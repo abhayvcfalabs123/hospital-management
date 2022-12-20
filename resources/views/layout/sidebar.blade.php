@@ -1,0 +1,185 @@
+<div class="app-sidebar sidebar-left">
+    <div class="closeIcn">
+       <div class="mob-select-area d-block align-items-center">
+          <select class="form-control">
+             <option selected="">Lorem ipsum docet lorem</option>
+             <option value="1">Lorem ipsum docet lorem-01</option>
+             <option value="2">Lorem ipsum docet lorem-02</option>
+             <option value="3">Lorem ipsum docet lorem-03</option>
+          </select>
+       </div>
+       <span></span>
+    </div>
+
+    <div class="sidebar-inner">
+       <div class="sidebar-list-item">
+          <div class="sidebar-mobile-item d-md-none">
+             <div class="top-area d-flex align-items-center justify-content-between">
+                <div class="user-comment">
+                   <span class="usrauth">
+                      <img src={{asset ("admin/images/icon-comment-blue.svg") }} alt="">
+                   </span>
+                </div>
+
+                <div class="bell">
+                   <div class="dropdown">
+                      <span class="ic-notification" data-toggle="dropdown">
+                         <img src={{ asset("admin/images/icon-bell-blue.svg") }} alt="">
+                         <span class="ic-budght">3</span>
+                      </span>
+                      <div class="dropdown-menu dropdown-menu-right">
+                         <ul>
+                            <li class="dropdown-item d-flex align-items-center">
+                               <span class="ic-text">
+                                  <a href="">Aayat Ridley commented on your post</a>
+                                  <a href="">"Some freestyle fun..".</a>
+                                  <small class="ic-clock">4 mins ago</small>
+                               </span>
+                            </li>
+                            <li class="dropdown-item d-flex align-items-center">
+                               <span class="ic-text">
+                                  <a href="">Aayat Ridley liked on your post</a>
+                                  <a href="">"Yahoo! 😆..".</a>
+                                  <small class="ic-clock">10 mins ago</small>
+                               </span>
+                            </li>
+                            <li class="dropdown-item d-flex align-items-center">
+                               <span class="ic-text">
+                                  <a href="">Aayat Ridley commented on your post</a>
+                                  <a href="">"Some freestyle fun..".</a>
+                                  <small class="ic-clock">4 mins ago</small>
+                               </span>
+                            </li>
+                            <li class="dropdown-item d-flex align-items-center">
+                               <span class="ic-text">
+                                  <a href="">Aayat Ridley commented on your post</a>
+                                  <a href="">"Some freestyle fun..".</a>
+                                  <small class="ic-clock">4 mins ago</small>
+                               </span>
+                            </li>
+                            <li class="dropdown-item d-flex align-items-center">
+                               <span class="ic-text">
+                                  <a href="">Aayat Ridley liked on your post</a>
+                                  <a href="">"Yahoo! 😆..".</a>
+                                  <small class="ic-clock">10 mins ago</small>
+                               </span>
+                            </li>
+                         </ul>
+                         <div class="ic-view-more col text-center">
+                            <a href="">See all recent notifications</a>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+
+                <div class="user-img">
+                   <div class="dropdown">
+                      <span class="ic-avatar d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
+                         <img src={{ asset("admin/images/icon-user.svg") }} alt="">
+                      </span>
+                      <div class="dropdown-menu dropdown-menu-right">
+                         <a href="#" class="dropdown-item"><i class="fa fa-user" aria-hidden="true"></i> My
+                            Profile</a>
+                         <div class="dropdown-divider"></div>
+                         <a href="#" class="dropdown-item"><i class="fa fa-user" aria-hidden="true"></i> Account
+                            Setting</a>
+                         <div class="dropdown-divider"></div>
+                         <a href="#" class="dropdown-item"><i class="fa fa-shopping-cart"
+                               aria-hidden="true"></i>
+                            Order History</a>
+                         <div class="dropdown-divider"></div>
+                         <a href="#" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> Log
+                            Out</a>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </div>
+          <div class="account-user-avatar">
+             <a href="">
+                <span>
+                   <img src={{asset("admin/images/ic-menu-1.svg") }}>
+                </span>
+                Giovanni Test
+             </a>
+          </div>
+          <ul class="list-unstyled">
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-2.svg") }}> </span>
+                   <span>Pagamenti</span>
+                </a>
+             </li>
+             <li class="active">
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
+                   Drive
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                   Clienti e Fornitori
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-5.svg") }}> </span>
+                   Prodotti
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
+                   Magazzino
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
+                   Fatture e doc.
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
+                   Mailing list
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-9.svg") }}> </span>
+                   Aliquote
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-10.svg") }}> </span>
+                   Conti e Risorse
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-11.svg") }}> </span>
+                   Tipi di pagamento
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-12.svg") }}> </span>
+                   Gestione categorie spese
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-13.svg") }}> </span>
+                   Scadenzario
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-14.svg") }}> </span>
+                   Fascicoli e pratiche
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{ asset("admin/images/ic-menu-15.svg") }}> </span>
+                   Ordini e commesse
+                </a>
+             </li>
+             <li>
+                <a href=""><span><img src={{asset ("admin/images/ic-menu-16.svg") }}> </span>
+                   Webmail
+                </a>
+             </li>
+          </ul>
+       </div>
+    </div>
+ </div>
