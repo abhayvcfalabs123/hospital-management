@@ -104,22 +104,22 @@
              </a>
           </div>
           <ul class="list-unstyled">
-             <li>
+             {{-- <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-2.svg") }}> </span>
                    <span>Pagamenti</span>
                 </a>
-             </li>
-             <li class="active">
-                <a href=""><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
-                   Drive
+             </li> --}}
+             <li>
+                <a href="{{route('admin.dashboard')}}"><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
+                   Dashboard
                 </a>
              </li>
              <li>
-                <a href=""><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
-                   Clienti e Fornitori
+                <a href="{{route('services')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                   Services
                 </a>
              </li>
-             <li>
+             {{-- <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-5.svg") }}> </span>
                    Prodotti
                 </a>
@@ -178,7 +178,7 @@
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-16.svg") }}> </span>
                    Webmail
                 </a>
-             </li>
+             </li> --}}
           </ul>
        </div>
     </div>

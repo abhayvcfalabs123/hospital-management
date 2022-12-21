@@ -15,31 +15,32 @@ class AuthController extends Controller
 
     public function postLogin(Request $request)
     {
+
         $request->validate([
             'email' => 'required',
             'password' => 'required',
         ]);
-
+        // session()->flash('success','Item is successfully created.');
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
             Session::put('email', $request->email);
             if(Session::get('email'))
             {
                 return redirect()->intended('admin/dashboard')
-                        ->withSuccess('You have Successfully loggedin');
+                        ->with('success','You Are Successfully Logged In');
             }
-           
-            
+
+
         }
-  
-        return redirect("/")->withSuccess('Oppes! You have entered invalid credentials');
+
+        return redirect("/")->with('error','Incorrect Credientials');
     }
 
     public function logout() {
-        
+
         Session::flush();
         Auth::logout();
-  
+
         return redirect('/');
     }
 }

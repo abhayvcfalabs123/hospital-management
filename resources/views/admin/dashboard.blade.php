@@ -1,5 +1,4 @@
 @extends("layout.master")
-
 @section("title")
 About us | MyWebsite
 @endsection
@@ -155,5 +154,15 @@ About us | MyWebsite
      </div>
     </div>
   </div>
-
+  {{-- toaster message --}}
+<script>
+     @if(Session::has('success'))
+  toastr.options =
+  {
+  	"closeButton" : true,
+  	"progressBar" : true
+  }
+  		toastr.success("{{ session('success') }}");
+  @endif
+</script>
 @endsection

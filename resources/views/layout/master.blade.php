@@ -13,6 +13,13 @@
     <link rel="stylesheet" href={{asset("admin/css/font-awesome.min.css") }}>
     <link rel="stylesheet" href={{asset("admin/css/style.css") }}>
     <link rel="stylesheet" href={{ asset("admin/css/responsive.css") }}>
+    {{-- jquery cdn --}}
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+    {{-- toaster cdn --}}
+    <link rel="stylesheet" type="text/css"
+     href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
     <title>@yield('title')</title>
 </head>
 
@@ -43,7 +50,7 @@
    <script src={{asset("admin/js/bootstrap-select.min.js") }}></script>
    <script src={{asset("admin/js/custom.js") }}></script>
    <script>
-      
+
    $(function () {
          $('[data-toggle="tooltip"]').tooltip()
    })
@@ -53,7 +60,7 @@
         title: "<span> <span>Uscite</span> <br> <span>13.546</span> <span>€</span></span>",
         html: true
     });
-    
+
 });
    </script>
 </body>
