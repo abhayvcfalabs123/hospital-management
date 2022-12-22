@@ -115,16 +115,17 @@
                 </a>
              </li>
              <li>
+                <a href="{{route('doctor-information')}}"><span><img src={{asset ("admin/images/ic-menu-5.svg") }}> </span>
+                   Doctor Information
+                </a>
+             </li>
+             <li>
                 <a href="{{route('services')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
                    Services
                 </a>
              </li>
-             {{-- <li>
-                <a href=""><span><img src={{asset ("admin/images/ic-menu-5.svg") }}> </span>
-                   Prodotti
-                </a>
-             </li>
-             <li>
+
+             {{--<li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
                    Magazzino
                 </a>
