@@ -106,7 +106,7 @@ class PatientController extends Controller
             'allergies' => $request->allergies,
             'contact' => $request->contact,
             ]);
-        
+            Session::flash('message', 'Patient Information created successfully');
         return redirect()->back()->with('success','Patient Information created successfully');
     }
 

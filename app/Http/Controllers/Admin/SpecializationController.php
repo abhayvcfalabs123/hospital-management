@@ -95,5 +95,4 @@ class SpecializationController extends Controller
         ]);
 
     }
-    
 }

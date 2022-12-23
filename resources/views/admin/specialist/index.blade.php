@@ -126,7 +126,7 @@ Specialization  | Centro Medico Lucano
               <h6>Are you sure you want to delete this Specialization ?</h6>
 
              </div>
-           <div class="modal-footer">
+           <div class="modal-footer confirm_delete_btn">
              <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
              <button type="submit" class="btn btn-primary delete_ok">OK</button>
            </div>
