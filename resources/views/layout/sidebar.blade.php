@@ -123,13 +123,14 @@
                 <a href="{{route('patient_index')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
                    Patient
                 </a>
-             </li>
-             {{-- <li>
-                <a href=""><span><img src={{asset ("admin/images/ic-menu-5.svg") }}> </span>
-                   Prodotti
+                </li>
+             <li>
+                <a href="{{route('doctor')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                   Doctor Information
                 </a>
              </li>
-             <li>
+
+             {{--<li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
                    Magazzino
                 </a>

@@ -26,8 +26,8 @@ class PatientController extends Controller
             '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info patient_delete" value="'.$patients->id.'"   data-id="'.$patients->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
             '</tr>';
             }
-           $link = $patient->withQueryString()->links('pagination::bootstrap-5');
-         
+            $link = $patient->withQueryString()->links('pagination::bootstrap-5');
+            
         return view('admin.patient.index',['output_data'=>$output, 'link'=>$link]);
     }
 
@@ -37,7 +37,7 @@ class PatientController extends Controller
             $output="";
             if(!empty($request->search))
             {
-               
+                
                 $patient = PatientInfo::where('name', 'LIKE', '%'. $request->search. '%')
                                         ->orWhere('age', 'LIKE', '%'. $request->search. '%')
                                         ->orWhere('gender', 'LIKE', '%'. $request->search. '%')
@@ -46,7 +46,7 @@ class PatientController extends Controller
                                         ->orWhere('allergies', 'LIKE', '%'. $request->search. '%')
                                         ->orWhere('contact', 'LIKE', '%'. $request->search. '%')
                                         ->paginate(5);
-               
+                
                 foreach ($patient as $key => $patients) {
                     $output.='<tr id="edit" data-id="'.$patients->id.'">'.
                     '<td><div class="d-flex align-items-center justify-content-center">'.$patients->id.'</div></td>'.
@@ -110,27 +110,27 @@ class PatientController extends Controller
         return redirect()->back()->with('success','Patient Information created successfully');
     }
 
-    public function edit (Request $request){
+        public function edit (Request $request){
         $id = $request->id;
         $data = PatientInfo::find($id);
         
         
+            return response()->json([
+            'status' =>200,
+            'data' =>$data,
+        ]);
+    }
+    public function delete(Request $request)
+    {
+        $id = $request->id;
+        $patient = PatientInfo::find($id);
+        $request->session()->flash('success', "Patient Deleted successfully");
+        $patient->delete();
         return response()->json([
-           'status' =>200,
-           'data' =>$data,
-       ]);
-   }
-   public function delete(Request $request)
-   {
-     $id = $request->id;
-       $patient = PatientInfo::find($id);
-       $request->session()->flash('success', "Patient Deleted successfully");
-      $patient->delete();
-      return response()->json([
-        'status' => 200,
-         'id'=> $id
-      ]);
+            'status' => 200,
+            'id'=> $id
+        ]);
 
-   }
+    }
 
 }

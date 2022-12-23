@@ -2,7 +2,7 @@
     <div class="container-header">
         <div class="header-inner d-flex align-items-center">
         <div class="logo">
-            <a href=""><img src={{asset("admin/images/logo.svg")}} alt=""></a>
+            <a href=""><img class="header_logo" width="200" src={{asset("admin/images/main_logo.png")}}  alt=""></a>
         </div>
         <div class="mobile-nav">
             <img src={{asset("admin/images/icon-toggle.svg") }} alt="">

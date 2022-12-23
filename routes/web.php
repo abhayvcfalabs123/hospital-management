@@ -7,9 +7,13 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SpecializationController;
 use App\Http\Controllers\Admin\PatientController;
+use App\Http\Controllers\Admin\DoctorController;
 
 
 Route::get('/', function () {
+    if(Session::get('email')){
+        return view('admin.dashboard');
+    }
     return view('Auth.login');
 });
 Route::post('custom_login', [AuthController::class, 'postLogin'])->name('login.custom');
@@ -33,7 +37,19 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('specialist_update', [SpecializationController::class, 'update'])->name('specialist_update');
     Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
 
-    // Doctor Services
+    // Doctor
+    Route::get('doctor', [DoctorController::class, 'doctor'])->name('doctor');
+    Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
+
+    Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
+    Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
+    // Route::get('doctor_delete/{id}', [DoctorController::class, 'delete'])->name('delete-doctor');
+    Route::post('doctor_delete', [DoctorController::class, 'delete'])->name('delete-doctor');
+
+
+
+
+    // Services
     Route::get('services', [ServiceController::class, 'services'])->name('services');
 
      // ................. Patient information  module ..........................//

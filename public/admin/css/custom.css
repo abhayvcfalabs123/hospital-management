@@ -1,0 +1,30 @@
+
+.delete_ok{
+    background-color: #17a2b8;
+    color: white;
+    margin-left:10px!important;
+}
+
+.confirm_message{
+    text-align: center;
+}
+
+.confirm_delete_btn{
+    -webkit-box-align: center;
+    align-items: center;
+    -ms-flex-pack: center;
+    -webkit-box-pack: center;
+    justify-content: center!important;
+}
+
+.delete_confirm
+{
+    position: absolute;
+    top: 25%;
+}
+
+.header_logo
+{
+    width: 150px!important;
+    max-width:initial!important;
+}

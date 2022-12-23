@@ -20,8 +20,8 @@ class SpecializationController extends Controller
             '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info specialist_delete" value="'.$specialists->id.'"   data-id="'.$specialists->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
             '</tr>';
             }
-           $link = $specialist->withQueryString()->links('pagination::bootstrap-5');
-         
+            $link = $specialist->withQueryString()->links('pagination::bootstrap-5');
+            
         return view('admin.specialist.index',['output_data'=>$output, 'link'=>$link]);
     }
 
@@ -31,9 +31,9 @@ class SpecializationController extends Controller
             $output="";
             if(!empty($request->search))
             {
-               
+                
                 $specialist = Specialization::where('specialization', 'LIKE', '%'. $request->search. '%')->paginate(5);
-               
+                
                 foreach ($specialist as $key => $specialists) {
                     $output.='<tr id="edit" data-id="'.$specialists->id.'">'.
                     '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->id.'</div></td>'.
@@ -57,7 +57,7 @@ class SpecializationController extends Controller
 
                 return Response($output);
             }
-        }
+    }
 
     public function store(Request $request)
     {
@@ -77,23 +77,23 @@ class SpecializationController extends Controller
         $data = Specialization::find($id);
         
         return response()->json([
-           'status' =>200,
-           'data' =>$data,
-       ]);
-   }
+            'status' =>200,
+            'data' =>$data,
+        ]);
+    }
 
     public function delete(Request $request)
-   {
+    {
 
-     $id = $request->id;
-       $specialization = Specialization::find($id);
-       $request->session()->flash('success', "Specialization Deleted successfully");
-      $specialization->delete();
-      return response()->json([
+        $id = $request->id;
+        $specialization = Specialization::find($id);
+        $request->session()->flash('success', "Specialization Deleted successfully");
+        $specialization->delete();
+        return response()->json([
         'status' => 200,
-         'id'=> $id
-      ]);
+        'id'=> $id
+        ]);
 
-   }
- 
+    }
+    
 }

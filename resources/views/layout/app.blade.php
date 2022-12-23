@@ -16,6 +16,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
 
     <style>
+        body{
+            overflow: hidden;
+            font-family: Roboto,Helvetica Neue,sans-serif;
+        }
+
+
           .reset_password{
             position: absolute;
             top: 27%;
