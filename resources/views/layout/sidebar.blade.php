@@ -115,13 +115,13 @@
                 </a>
              </li>
              <li>
-               <a href="{{ route('specialist.index')}}"><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
+               <a href="{{ route('specialist_index')}}"><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
                  Specialization
                </a>
             </li>
              <li>
-                <a href="{{route('services')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
-                   Services
+                <a href="{{route('patient_index')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                   Patient
                 </a>
              </li>
              {{-- <li>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SpecializationController;
+use App\Http\Controllers\Admin\PatientController;
 
 
 Route::get('/', function () {
@@ -24,13 +25,24 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('logout', [AuthController::class, 'logout']);
 
     // ................. Specialization  module ..........................//
-    Route::resource('specialist', SpecializationController::class);
+    Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
+    Route::get('specialist_Search', [SpecializationController::class, 'specialistSearch'])->name('specialist_Search');
+    // Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
+    Route::post('specialist_store', [SpecializationController::class, 'store'])->name('specialist_store');
     Route::post('specialist_edit', [SpecializationController::class, 'edit'])->name('specialist_edit');
     Route::post('specialist_update', [SpecializationController::class, 'update'])->name('specialist_update');
-    Route::get('specialist_delete/{id}', [SpecializationController::class, 'delete'])->name('specialist_delete');
+    Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
 
     // Doctor Services
     Route::get('services', [ServiceController::class, 'services'])->name('services');
 
+     // ................. Patient information  module ..........................//
+     Route::get('patient_index', [PatientController::class, 'index'])->name('patient_index');
+    Route::get('patient_Search', [PatientController::class, 'patientSearch'])->name('patient_Search');
+     Route::post('patient_store', [PatientController::class, 'store'])->name('patient_store');
+     Route::post('patient_edit', [PatientController::class, 'edit'])->name('patient_edit');
+     Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
+     Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
+ 
 });
 });
