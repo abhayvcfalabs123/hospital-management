@@ -5,6 +5,7 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <!--Favicon-->
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
     <!-- Bootstrap CSS -->
@@ -12,6 +13,8 @@
     <link rel="stylesheet" href={{asset("admin/css/bootstrap-select.min.css")}}>
     <link rel="stylesheet" href={{asset("admin/css/font-awesome.min.css") }}>
     <link rel="stylesheet" href={{asset("admin/css/style.css") }}>
+    <link rel="stylesheet" href={{asset("admin/css/custom.css") }}>
+
     <link rel="stylesheet" href={{ asset("admin/css/responsive.css") }}>
     {{-- jquery cdn --}}
     <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>

@@ -1234,9 +1234,9 @@
                                 href="/signup"><span _ngcontent-yxf-c41="" _ngcontent-c3=""
                                     class="ng-tns-c41-0">Registrati</span></a></div>
                     </div>
-                </section><a _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0" href="/login">
+                </section><a _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0" href="{{url('/')}}">
                     <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="page-logo page-logo_auth ng-tns-c41-0"><img
-                            _ngcontent-yxf-c41="" width="200" src={{ asset('admin/images/login_logo.png') }}
+                            _ngcontent-yxf-c41="" width="300" src={{ asset('admin/images/main_logo.png') }}
                             class="ng-tns-c41-0">
                     </div>
                 </a>
@@ -1248,20 +1248,7 @@
                         <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="login__content-text ng-tns-c41-0">Il
                             Gestionale Rivoluzionario per Professionisti, Pmi, Imprese e Forfettari. Accedi alle
                             tantissime funzionalità uniche e innovative.</div>
-                        <nav _ngcontent-yxf-c41="" _ngcontent-c3="" class="social__icons-box ng-tns-c41-0"><a
-                                _ngcontent-yxf-c41="" _ngcontent-c4="" href="javascript:void(0);"
-                                class="social__icons-box-link social-login-icon facebook ng-tns-c41-0"></a>
-                            <asl-google-signin-button _ngcontent-yxf-c41="" class="ng-tns-c41-0">
-                                <div class="S9gUrf-YoZ4jf" style="position: relative;">
-                                    <div></div><iframe
-                                        src="https://accounts.google.com/gsi/button?type=icon&amp;size=medium&amp;client_id=274859730977-esbc1r11vevi9ninrpmdg4n60dab71ob.apps.googleusercontent.com&amp;iframe_id=gsi_939862_811086&amp;as=IwTXG4tzoaAViguVUPGbXA"
-                                        id="gsi_939862_811086" title="Sign in with Google Button"
-                                        style="display: block; position: relative; top: 0px; left: 0px; height: 44px; width: 64px; border: 0px; margin: -6px -16px;"></iframe>
-                                </div>
-                            </asl-google-signin-button><a _ngcontent-yxf-c41="" _ngcontent-c5=""
-                                href="javascript:void(0);"
-                                class="social__icons-box-link social-login-icon google ng-tns-c41-0"></a>
-                        </nav>
+
 
                         <form _ngcontent-yxf-c41="" novalidate="" _ngcontent-c3=""
                             class="login__form ng-untouched ng-pristine ng-valid ng-tns-c41-0 ng-invalid"
