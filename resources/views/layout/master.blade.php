@@ -22,8 +22,7 @@
     <link rel="stylesheet" type="text/css"
      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
-     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-     <script src="https://ajax.aspnetcdn.com/ajax/jquery.validate/1.9/jquery.validate.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
     <title>@yield('title')</title>
 </head>
 
@@ -53,7 +52,6 @@
    <script src={{asset("admin/js/bootstrap.min.js") }}></script>
    <script src={{asset("admin/js/bootstrap-select.min.js") }}></script>
    <script src={{asset("admin/js/custom.js") }}></script>
-   
    <script>
 
    $(function () {

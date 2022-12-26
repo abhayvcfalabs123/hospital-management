@@ -120,8 +120,8 @@
                </a>
             </li>
              <li>
-                <a href="{{route('patient_index')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
-                   Patient
+                <a href="{{route('patient')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                   Patient Information
                 </a>
                 </li>
              <li>
@@ -130,12 +130,12 @@
                 </a>
              </li>
 
-             {{--<li>
-                <a href=""><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
-                   Magazzino
+             {{-- <li>
+                <a href="{{route('doctor')}}"><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
+                  Sub Specialization
                 </a>
-             </li>
-             <li>
+             </li> --}}
+             {{--<li>
                 <a href=""><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
                    Fatture e doc.
                 </a>

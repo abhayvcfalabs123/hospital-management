@@ -25,12 +25,5 @@ class Specialization extends Model
 
     protected $dates = ['deleted_at'];
 
-    public function toSearchableArray()
-    {
-        return [
-            'specialization' => $this->specialization
-        ];
-    }
-
 
 }
