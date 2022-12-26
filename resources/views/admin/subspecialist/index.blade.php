@@ -60,8 +60,8 @@ Sub Specialization  | Centro Medico Lucano
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->specialization->specialization ?? '' }}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->sub_specialization}}</div></td>
                               <td class="text-center">
-                                <a  id="subspecialist_delete" value={{ $subspecialists->id }}   data-id={{$subspecialists->id }}><i class="fa fa-trash-o" style="color: red"></i></a></div>
-                              </td>
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default subspecialist_delete" value={{ $subspecialists->id }}   data-id={{ $subspecialists->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                           </td>
                           </tr>
                           @endforeach
                               </tbody>
@@ -121,36 +121,36 @@ Sub Specialization  | Centro Medico Lucano
           </div>
        </div>
     </div>
-  {{-- confirm delete pop modal --}}
-  <div class="modal fade" id="delete_confirm">
-   <div class="modal-dialog">
-     <div class="modal-content">
-       <div class="modal-header">
-         {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-           <span aria-hidden="true">&times;</span>
-         </button> --}}
-         <h4 class="modal-title"><b>Delete Sub Specialization</b></h4>
-       </div>
-       <div class="modal-body">
+   {{-- confirm delete pop modal --}}
+   <div class="modal fade" id="delete_confirm">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button> --}}
+            <h4 class="modal-title"><b>Delete Sub Specialization</b></h4>
+          </div>
+          <div class="modal-body">
 
 
-           <div class="box-body">
-             <div class="form-group">
-              <h6>Are you sure you want to delete this Sub Specialization ?</h6>
+              <div class="box-body">
+                <div class="form-group">
+                 <h6 class="confirm_message">Are you sure you want to delete this Sub Specialization ?</h6>
 
-             </div>
-           <div class="modal-footer confirm_delete_btn">
-             <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
-             <button type="submit" class="btn btn-primary delete_ok">OK</button>
-           </div>
+                </div>
+              <div class="modal-footer confirm_delete_btn">
+                <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-default delete_ok">OK</button>
+              </div>
 
-       </div>
-     </div>
-   </div>
- </div>
-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-{{-- end of confirm delete pop modal --}}
+  {{-- end of confirm delete pop modal --}}
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
@@ -229,7 +229,7 @@ Sub Specialization  | Centro Medico Lucano
 
          });
 //   Specialist delete
-      $(document).on('click','#subspecialist_delete',function(){
+      $(document).on('click','.subspecialist_delete',function(){
                   var id = $(this).val();
                   $('#delete_confirm').modal('show');
                   $('.delete_ok').click(function(){
