@@ -31,7 +31,7 @@ class DoctorController extends Controller
         '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
         '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
         '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
+        '<td> <div class="d-flex align-items-center justify-content-center"><a href = "#" class="doctor_delete delete_btn" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash-o" style="color: red"></i></a></div></td>'.
         '</tr>';
 
         }
@@ -65,7 +65,7 @@ class DoctorController extends Controller
             '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
             '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
             '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
+            '<td> <div class="d-flex align-items-center justify-content-center"><a href = "" class="doctor_delete delete_btn" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash-o" style="color: red"></i></a></div></td>'.
 
             '</tr>';
             }
@@ -91,7 +91,7 @@ class DoctorController extends Controller
                 '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
                 '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
                 '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
+                '<td> <div class="d-flex align-items-center justify-content-center"><a href = "" class="doctor_delete delete_btn" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash-o" style="color: red"></i></a></div></td>'.
 
                 '</tr>';
                 }

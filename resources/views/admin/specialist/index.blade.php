@@ -21,11 +21,7 @@ Specialization  | Centro Medico Lucano
                                  src="images/ic-new-product.svg" alt="">Add Specialization</a>
                         </li>
 
-                        <li class="ic-bar text-center">
-                           <a href="">
-                              <img src="images/ic-bar.svg" alt="">
-                           </a>
-                        </li>
+
 
                      </ul>
                   </div>
@@ -33,9 +29,7 @@ Specialization  | Centro Medico Lucano
                </div>
                      <div class="sec-filter-search">
                         <div class="d-md-flex align-items-center">
-                           <div class="filter-area">
-                              <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                           </div>
+
                            <form id='searchForm'>
                            <div class="search-area">
                               <div class="form-group m-0">
@@ -53,7 +47,7 @@ Specialization  | Centro Medico Lucano
                      <div class="product-services-table-wrapper">
                         <div class="table-responsive">
                            <table class="table table-bordered table-hover table-product-services" id="table_search">
-                              <thead style="background: #f6f6f6;color:black;"> 
+                              <thead style="background: #f6f6f6;color:black;">
                                  <tr >
                                     <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Specialization</div></th>
@@ -74,11 +68,7 @@ Specialization  | Centro Medico Lucano
                   <div class="card-product-services">
                      <div class="block-header d-flex">
                         <h3 class="px-0">Specialization</h3>
-                        <div class="ml-auto sec-details">
-                           <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                              <img src="images/ic-details.svg" alt="">
-                           </a>
-                        </div>
+
                      </div>
                      <form action="{{ route('specialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
                      @csrf
@@ -141,14 +131,14 @@ Specialization  | Centro Medico Lucano
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
-   
+
 </script>
     <script>
 
-     
+
         $(document).ready(function(){
-        
-           if ($("#registerUserForm").length > 0) 
+
+           if ($("#registerUserForm").length > 0)
                  {
                 $("#form").validate({
                  rules: {
@@ -163,7 +153,7 @@ Specialization  | Centro Medico Lucano
                 });
               }
             });
-           
+
               /*------------------------------------------
     --------------------------------------------
     Click to delete Button
@@ -222,9 +212,9 @@ Specialization  | Centro Medico Lucano
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-            
+
             var id = $(this).attr("data-id");
-            
+
             $.ajax({
                type:"post",
                url:"{{ route('specialist_edit') }}",
@@ -233,18 +223,18 @@ Specialization  | Centro Medico Lucano
                      console.log(response);
                      $('input[name="specialization"]').val(response.data.specialization);
                      $('input[name="specialist_id"]').val(response.data.id);
-                  
+
                }
             });
          });
       });
-            
-            
+
+
             </script>
-       
-        
+
+
          <script>
-           
+
             </script>
          <style>
             label.error {
@@ -254,7 +244,7 @@ Specialization  | Centro Medico Lucano
             #specialization{
             color: black;
             }
-            
+
          </style>
 
- @endsection   
+ @endsection

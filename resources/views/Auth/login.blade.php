@@ -1132,7 +1132,7 @@
     /*! CSS Used fontfaces */
     @font-face {
         font-family: GothamPro;
-        src: url(./GothamPro.woff) format("woff"), url(./GothamPro.eot) format("eot"), url(./GothamPro.ttf) format("truetype"), url(./GothamPro.svg) format("svg");
+        src: asset(.admin/fonts/GothamPro.woff) format("woff"), url(./GothamPro.eot) format("eot"), url(./GothamPro.ttf) format("truetype"), url(./GothamPro.svg) format("svg");
         font-weight: 400;
         font-style: normal;
     }
@@ -1140,7 +1140,7 @@
     @font-face {
 
         font-family: 'GothamPro Medium';
-        src: url('GothamPro-Medium.woff') format('woff2'), url('GothamPro-Medium.woff') format('woff2');
+        src: asset('admin/fonts/GothamPro-Medium.woff') format('woff2'), asset('admin/fonts/GothamPro-Medium.woff') format('woff2');
     }
 
 
@@ -1189,9 +1189,22 @@
     /*! CSS Used fontfaces */
     @font-face {
         font-family: GothamPro;
-        src: url(./GothamPro.woff) format("woff"), url(./GothamPro.eot) format("eot"), url(./GothamPro.ttf) format("truetype"), url(./GothamPro.svg) format("svg");
+        src: assets(.admin/fonts/GothamPro.woff) format("woff"), url(./GothamPro.eot) format("eot"), url(./GothamPro.ttf) format("truetype"), url(./GothamPro.svg) format("svg");
         font-weight: 400;
         font-style: normal;
+    }
+    .login_error
+    {
+        color: #848c8a;
+    font-family: GothamPro,serif;
+    font-size: .8125rem;
+    line-height: 16px;
+    margin: 0;
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    -webkit-transform: translateY(100%);
+    transform: translateY(100%);
     }
 </style>
 
@@ -1225,15 +1238,10 @@
                             <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="container-text__wrapper ng-tns-c41-0">
                                 <h1 _ngcontent-yxf-c41="" _ngcontent-c3="" class="image-container-title ng-tns-c41-0">
                                     Ciao, sei nuovo qui?</h1>
-                                <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="image-container-text ng-tns-c41-0">
-                                    Registrati </div>
+
                             </div>
                         </div>
-                        <div _ngcontent-yxf-c41="" class="ng-tns-c41-0"><a _ngcontent-yxf-c41="" _ngcontent-c3=""
-                                routerlink="/signup" class="image-container-btn white--btn--hover ng-tns-c41-0"
-                                href="/signup"><span _ngcontent-yxf-c41="" _ngcontent-c3=""
-                                    class="ng-tns-c41-0">Registrati</span></a></div>
-                    </div>
+
                 </section><a _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0" href="{{url('/')}}">
                     <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="page-logo page-logo_auth ng-tns-c41-0"><img
                             _ngcontent-yxf-c41="" width="300" src={{ asset('admin/images/main_logo.png') }}
@@ -1256,26 +1264,25 @@
                             @csrf
                             <div _ngcontent-yxf-c41="" _ngcontent-c3=""
                                 class="login__form-title-wrapper ng-tns-c41-0">
-                                <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="login__form-title ng-tns-c41-0">
-                                    OPPURE USA LE TUE CREDENZIALI</div>
+
                             </div>
                             <fieldset _ngcontent-yxf-c41="" _ngcontent-c3=""
                                 class="auth__form-fieldset ng-tns-c41-0">
                                 <fieldset _ngcontent-yxf-c41="" _ngcontent-c3=""
                                     class="auth__form-fieldset-input with--margin ng-tns-c41-0"><input
                                         _ngcontent-yxf-c41="" _ngcontent-c3="" type="text" name="email"
-                                        placeholder="Email" formcontrolname="login_email"
+                                        placeholder="Email" value="{{ old('email') }}" formcontrolname="login_email"
                                         class="login__form-input ng-tns-c41-0 ng-untouched ng-pristine ng-invalid">
                                     <p _ngcontent-yxf-c41="" _ngcontent-c7="" class="error__text ng-tns-c41-0"
                                         hidden=""> Email necessaria </p>
+                                        @error('email')
+                                        <span class="login_error">{{ $message }}</span>
+                                    @enderror
 
                                 </fieldset>
-                                <fieldset _ngcontent-yxf-c41="" _ngcontent-c3=""
-                                class="auth__form-fieldset-input ng-tns-c41-0">
-                            @error('email')
-                                <span class="text-danger">{{ $message }}</span>
-                            @enderror
-                            </fieldset>
+
+
+
 
 
                                 <div _ngcontent-yxf-c41="" _ngcontent-c3=""
@@ -1290,26 +1297,27 @@
                                             placeholder="Password">
                                         <p _ngcontent-yxf-c41="" _ngcontent-c7="" class="error__text ng-tns-c41-0"
                                             hidden=""> Inserisci la password </p>
-                                    </fieldset>
-                                    <fieldset _ngcontent-yxf-c41="" _ngcontent-c3=""
-                                        class="auth__form-fieldset-input ng-tns-c41-0">
-                                    @error('password')
-                                        <span class="text-danger">{{ $message }}</span>
+                                            @error('password')
+                                        <span class="login_error">{{ $message }}</span>
                                     @enderror
                                     </fieldset>
+
+
+
                                     <div _ngcontent-yxf-c41="" _ngcontent-c3=""
                                         class="sign__up-pass-eye ng-tns-c41-0"></div>
                                 </div>
                             </fieldset>
-                            <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="terms__wrapper ng-tns-c41-0">
+                            {{-- <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="terms__wrapper ng-tns-c41-0">
                                 <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0"> Accedendo o
                                     registrandoti dichiari di accettare i <a _ngcontent-yxf-c41="" target="_blank"
                                         _ngcontent-c3="" class="terms__link ng-tns-c41-0" href="terms">termini e le
                                         condizioni</a> e la <a _ngcontent-yxf-c41="" target="_blank" _ngcontent-c3=""
                                         class="terms__link ng-tns-c41-0" href="privacy">privacy policy. </a><br
                                         _ngcontent-yxf-c41="" class="ng-tns-c41-0"></div>
-                            </div><button _ngcontent-yxf-c41="" _ngcontent-c3="" name="login" id="login"
-                                type="submit" class="login__form-btn dark__btn--hover ng-tns-c41-0">
+                            </div> --}}
+                            <button _ngcontent-yxf-c41="" _ngcontent-c3="" name="login" id="login"
+                                type="submit" class="login__form-btn dark__btn--hover ng-tns-c41-0" disabled>
                                 Effettua l'accesso </button>
                             <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="terms__wrapper ng-tns-c41-0">
                                 <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0"><br
@@ -1339,5 +1347,17 @@
   @endif
 
 
+</script>
+
+<script>
+$(document).ready(function() {
+
+    //  $(':input[type="submit"]').prop('disabled', true);
+    //  $('input[type="password"]').keyup(function() {
+    //     if($(this).val() != '') {
+    //        $(':input[type="submit"]').prop('disabled', false);
+    //     }
+    //  });
+ });
 </script>
 @endsection

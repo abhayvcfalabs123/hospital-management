@@ -12,18 +12,26 @@ use Auth;
 
 class AuthController extends Controller
 {
+      /**
+     * these is login function
+     *
+     * @param sting $email $password
+     *
+     * @return
+     */
 
     public function postLogin(Request $request)
     {
 
         $request->validate([
-            'email' => 'required',
+            'email' => 'required|email:rfc,dns',
             'password' => 'required',
         ]);
-        // session()->flash('success','Item is successfully created.');
+
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
             Session::put('email', $request->email);
+
             if(Session::get('email'))
             {
                 return redirect()->intended('admin/dashboard')

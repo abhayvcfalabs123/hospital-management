@@ -21,11 +21,7 @@ Patient  | Centro Medico Lucano
                                      src="images/ic-new-product.svg" alt="">Add Patient</a>
                             </li>
 
-                            <li class="ic-bar text-center">
-                               <a href="">
-                                  <img src="images/ic-bar.svg" alt="">
-                               </a>
-                            </li>
+
 
                          </ul>
                       </div>
@@ -33,9 +29,7 @@ Patient  | Centro Medico Lucano
                    </div>
                    <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
-                         <div class="filter-area">
-                            <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                         </div>
+
                          <form id='searchForm'>
                          <div class="search-area">
                             <div class="form-group m-0">
@@ -57,7 +51,7 @@ Patient  | Centro Medico Lucano
                             <thead style="
                             background: #f6f6f6;
                             color:black;
-                        "> 
+                        ">
                                 <tr >
                                     <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Name</div></th>
@@ -84,11 +78,7 @@ Patient  | Centro Medico Lucano
                 <div class="card-product-services">
                    <div class="block-header d-flex">
                       <h3 class="px-0">PATIENT INFORMATION</h3>
-                      <div class="ml-auto sec-details">
-                         <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                            <img src="images/ic-details.svg" alt="">
-                         </a>
-                      </div>
+
                    </div>
                    <form action="{{ route('patient_store') }}" method="POST" enctype="multipart/form-data" id="form" name="form">
                     @csrf
@@ -219,13 +209,13 @@ Patient  | Centro Medico Lucano
 </div>
 
 {{-- end of confirm delete pop modal --}}
- 
+
 
     <script>
 
-     
+
         $(document).ready(function(){
-        
+
             if ($("#form").length > 0) {
                 $("#form").validate({
                  rules: {
@@ -239,9 +229,9 @@ Patient  | Centro Medico Lucano
                 });
             }
             });
-           
-        
-        
+
+
+
               /*------------------------------------------
             --------------------------------------------
             Click to Edit Button
@@ -261,7 +251,7 @@ Patient  | Centro Medico Lucano
                        data : {'id' : id},
                        success:function(response){
                            console.log(response);
-                          
+
                            $('input[name="patient_id"]').val(response.data.id);
                            $('input[name="name"]').val(response.data.name);
                           $('input[name="age"]').val(response.data.age);
@@ -271,9 +261,9 @@ Patient  | Centro Medico Lucano
                           $('input[name="contact"]').val(response.data.contact);
                           jQuery('select[name=gender]').val(response.data.gender);
                         jQuery('.selectpicker').selectpicker('refresh');
-                          
+
                        }
-                       
+
                     });
                  });
               });
@@ -315,10 +305,10 @@ Patient  | Centro Medico Lucano
 
 
 
-        
+
         </script>
         <script>
-           @if(Session::has('success')) 
+           @if(Session::has('success'))
             toastr.options =
             {
                "closeButton" : true,
@@ -326,10 +316,10 @@ Patient  | Centro Medico Lucano
             }
                   toastr.success("{{ session('success') }}");
             @endif
-          
-          
+
+
           </script>
-         
+
         <style>
           label.error {
                color: #dc3545;
@@ -338,7 +328,7 @@ Patient  | Centro Medico Lucano
           #specialization{
            color: black;
           }
-          
+
         </style>
-        
+
  @endsection
