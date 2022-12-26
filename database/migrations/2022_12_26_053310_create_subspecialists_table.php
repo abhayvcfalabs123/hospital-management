@@ -15,7 +15,11 @@ return new class extends Migration
     {
         Schema::create('subspecialists', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('specialization_id');
+            $table->foreign('specialization_id')->references('id')->on('specializations')->onDelete('cascade');
+            $table->string('sub_specialization');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

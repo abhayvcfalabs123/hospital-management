@@ -10,99 +10,44 @@ use App\Models\Specialization;
 
 class DoctorController extends Controller
 {
-    public function doctor()
+    /**
+     * this function Index 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
+    public function index(Request $request)
     {
-
-        $output="";
-
-
+        $i =1;
         $all_specialization = Specialization::all();
+        if(!empty($request)){
+            $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
+                            ->where('first_name','LIKE', '%'. $request->search. '%')
+                            ->orWhere('last_name','LIKE', '%'. $request->search. '%')
+                            ->orWhere('email','LIKE', '%'. $request->search. '%')
+                            ->orWhere('mobile_no','LIKE', '%'. $request->search. '%')
+                            ->orWhere('license_no','LIKE', '%'. $request->search. '%')
+                            ->orWhere('gender','LIKE', '%'. $request->search. '%')
+                            ->select(['doctor_info.*', 'specializations.specialization'])
+                            ->paginate(10);
+        }else{
         $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
         ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-
-
-        foreach ($all_doctor as $key => $doctor_info) {
-        $output.='<tr id="edit" data-id="'.$doctor_info->id.'">'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->id.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->first_name.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->last_name.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->email.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->specialization.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-        '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-        '</tr>';
-
+   
         }
-       $link = $all_doctor->withQueryString()->links('pagination::bootstrap-5');
 
-        return view('admin.doctor.index',['output_data'=>$output, 'all_specialization'=>$all_specialization, 'link'=>$link]);
+        return view('admin.doctor.index',['i'=>$i,'all_doctor'=>$all_doctor,'all_specialization'=>$all_specialization, 'search'=>$request->search]);
 
     }
 
-    public function doctorSearch(Request $request)
-    {
-
-        // dd($request->search);
-            $output="";
-            if(!empty($request->search))
-            {
-            $all_specialization = Specialization::all();
-            $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
-                          ->where('first_name', 'LIKE', '%'. $request->search. '%')->orWhere('last_name', 'LIKE', '%'. $request->search. '%')
-                          ->orWhere('email', 'LIKE', '%'. $request->search. '%')
-                          ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-
-
-            foreach ($all_doctor as $key => $doctor_info) {
-            $output.='<tr id="edit" data-id="'.$doctor_info->id.'">'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->id.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->first_name.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->last_name.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->email.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->specialization.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-            '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-
-            '</tr>';
-            }
-
-
-            return Response($output);
-            }
-            else
-            {
-                $all_specialization = Specialization::all();
-                $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
-
-                ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-
-
-                foreach ($all_doctor as $key => $doctor_info) {
-                $output.='<tr id="edit" data-id="'.$doctor_info->id.'">'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->id.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->first_name.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->last_name.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->email.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->specialization.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->mobile_no.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->license_no.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center">'.$doctor_info->gender.'</div></td>'.
-                '<td> <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$doctor_info->id.'"   data-id="'.$doctor_info->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-
-                '</tr>';
-                }
-
-
-                return Response($output);
-            }
-
-
-
-               }
+    /**
+     * this function Store 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
 
     public function store(Request $request)
     {
@@ -127,21 +72,36 @@ class DoctorController extends Controller
             'license_no' => $request->license_no,
             'specialization_id' => $request->specialization,
             ]);
+            if(!empty($request->doctor_id)){
+                return redirect()->back()->with('success','Doctor Information Update successfully');
 
-        return redirect()->back()->with('success','Doctor Information created successfully');
+            }else{
+                return redirect()->back()->with('success','Doctor Information created successfully');
+            }
+
     }
-
+/**
+     * this function edit 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
     public function edit (Request $request){
         $id = $request->id;
         $data = DoctorInfo::find($id);
-
-
         return response()->json([
            'status' =>200,
            'data' =>$data,
        ]);
    }
-
+/**
+     * this function Delete
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
    public function delete(Request $request)
    {
 
@@ -154,7 +114,6 @@ class DoctorController extends Controller
          'id'=> $id
       ]);
 
-    //   return redirect()->back()->with('success','Doctor Information Deleted successfully');
    }
 
 }

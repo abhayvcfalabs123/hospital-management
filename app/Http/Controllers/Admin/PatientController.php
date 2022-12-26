@@ -9,80 +9,39 @@ use Session;
 
 class PatientController extends Controller
 {
+     /**
+     * this function Index 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
     public function index(Request $request)
     {
-        $output ="";
+        $i=1;
+        if(!empty($request)){
+            $patient = PatientInfo::where('name', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('age', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('gender', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('disease', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('blood_group', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('allergies', 'LIKE', '%'. $request->search. '%')
+            ->orWhere('contact', 'LIKE', '%'. $request->search. '%')
+            ->paginate(5);
+        }else{
         $patient = PatientInfo::paginate(5);
-        foreach ($patient as $key => $patients) {
-            $output.='<tr id="edit" data-id="'.$patients->id.'">'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->id.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->name.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->age.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->gender.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->disease.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->blood_group.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->allergies.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$patients->contact.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info patient_delete" value="'.$patients->id.'"   data-id="'.$patients->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-            '</tr>';
-            }
-            $link = $patient->withQueryString()->links('pagination::bootstrap-5');
+        }
             
-        return view('admin.patient.index',['output_data'=>$output, 'link'=>$link]);
+        return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
     }
 
-
-    public function patientSearch(Request $request)
-    {
-            $output="";
-            if(!empty($request->search))
-            {
-                
-                $patient = PatientInfo::where('name', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('age', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('gender', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('disease', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('blood_group', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('allergies', 'LIKE', '%'. $request->search. '%')
-                                        ->orWhere('contact', 'LIKE', '%'. $request->search. '%')
-                                        ->paginate(5);
-                
-                foreach ($patient as $key => $patients) {
-                    $output.='<tr id="edit" data-id="'.$patients->id.'">'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->id.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->name.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->age.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->gender.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->disease.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->blood_group.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->allergies.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->contact.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$patients->id.'"   data-id="'.$patients->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-                    '</tr>';
-                    }
-            return Response($output);
-            }
-            else
-            {
-                $patient = PatientInfo::paginate(5);
-                foreach ($patient as $key => $patients) {
-                    $output.='<tr id="edit" data-id="'.$patients->id.'">'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->id.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->name.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->age.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->gender.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->disease.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->blood_group.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->allergies.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$patients->contact.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info patient_delete" value="'.$patients->id.'"   data-id="'.$patients->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-                    '</tr>';
-                    }
-
-
-                return Response($output);
-            }
-        }
+ /**
+     * this function Store 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
 
     public function store(Request $request)
     {
@@ -106,9 +65,20 @@ class PatientController extends Controller
             'allergies' => $request->allergies,
             'contact' => $request->contact,
             ]);
-            Session::flash('message', 'Patient Information created successfully');
-        return redirect()->back()->with('success','Patient Information created successfully');
+            if(!empty($request->patient_id)){
+                return redirect()->back()->with('success','Patient Information Update successfully');
+
+            }else{
+                return redirect()->back()->with('success','Patient Information created successfully');
+            }
     }
+    /**
+     * this function Edit 
+     * 
+     * @param sting $request
+     * 
+     * @return data
+     */
 
         public function edit (Request $request){
         $id = $request->id;
@@ -120,6 +90,13 @@ class PatientController extends Controller
             'data' =>$data,
         ]);
     }
+    /**
+     * this function Delete 
+     * 
+     * @param sting $request
+     * 
+     * @return data
+     */
     public function delete(Request $request)
     {
         $id = $request->id;

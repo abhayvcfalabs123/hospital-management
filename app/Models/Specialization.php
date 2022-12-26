@@ -25,5 +25,8 @@ class Specialization extends Model
 
     protected $dates = ['deleted_at'];
 
-
+    public function subspecialist()
+    {
+        return $this->hasOne('App\Models\Subspecialist');
+    }
 }

@@ -21,26 +21,18 @@ Specialization  | Centro Medico Lucano
                                  src="images/ic-new-product.svg" alt="">Add Specialization</a>
                         </li>
 
-                        <li class="ic-bar text-center">
-                           <a href="">
-                              <img src="images/ic-bar.svg" alt="">
-                           </a>
-                        </li>
-
                      </ul>
                   </div>
 
                </div>
                      <div class="sec-filter-search">
                         <div class="d-md-flex align-items-center">
-                           <div class="filter-area">
-                              <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                           </div>
-                           <form id='searchForm'>
+                           
+                           <form action="{{ route('specialist_index') }}" method="get">
                            <div class="search-area">
                               <div class="form-group m-0">
                                  <div class="search-filed position-relative">
-                                    <input class="form-control" type="text"  id="search" name="search" >
+                                    <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
                                        <img src="images/ic-search.svg" alt="">
                                     </button>
@@ -52,19 +44,38 @@ Specialization  | Centro Medico Lucano
                      </div>
                      <div class="product-services-table-wrapper">
                         <div class="table-responsive">
+                         
                            <table class="table table-bordered table-hover table-product-services" id="table_search">
                               <thead style="background: #f6f6f6;color:black;"> 
                                  <tr >
-                                    <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
+                                    <th><div class="d-flex align-items-center justify-content-center">S.No</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Specialization</div></th>
                                     <th class="text-center"><div class="d-flex align-items-center justify-content-center">Action</th>
                                  </tr>
                               </thead>
                               <tbody>
-                                {!! $output_data !!}
+
+                                
+                                 @if(count($specialist) > 0)
+                                 
+                                 @foreach($specialist as $specialists)
+                                 
+                                 <tr id="edit" data-id={{ $specialists->id }}>
+                                 <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
+                                 <td><div class="d-flex align-items-center justify-content-center">{{$specialists->specialization}}</div></td>
+                                 <td class="text-center">
+                                    <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default specialization_delete" value={{ $specialists->id }}   data-id={{ $specialists->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                              </td>
+                              </tr>
+                              @endforeach
+                           
                               </tbody>
+                              @else
+                             <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
+                              
+                              @endif
                            </table>
-                           {!! $link !!}
+                           {!! $specialist->withQueryString()->links('pagination::bootstrap-5') !!}
                         </div>
                      </div>
 
@@ -75,9 +86,7 @@ Specialization  | Centro Medico Lucano
                      <div class="block-header d-flex">
                         <h3 class="px-0">Specialization</h3>
                         <div class="ml-auto sec-details">
-                           <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                              <img src="images/ic-details.svg" alt="">
-                           </a>
+                           
                         </div>
                      </div>
                      <form action="{{ route('specialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
@@ -108,50 +117,61 @@ Specialization  | Centro Medico Lucano
           </div>
        </div>
     </div>
-  {{-- confirm delete pop modal --}}
-  <div class="modal fade" id="delete_confirm">
-   <div class="modal-dialog">
-     <div class="modal-content">
-       <div class="modal-header">
-         {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-           <span aria-hidden="true">&times;</span>
-         </button> --}}
-         <h4 class="modal-title"><b>Delete Specialization</b></h4>
-       </div>
-       <div class="modal-body">
+   {{-- confirm delete pop modal --}}
+   <div class="modal fade" id="delete_confirm">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button> --}}
+            <h4 class="modal-title"><b>Delete Specialist</b></h4>
+          </div>
+          <div class="modal-body">
 
 
-           <div class="box-body">
-             <div class="form-group">
-              <h6>Are you sure you want to delete this Specialization ?</h6>
+              <div class="box-body">
+                <div class="form-group">
+                 <h6 class="confirm_message">Are you sure you want to delete this Specialist information?</h6>
 
-             </div>
-           <div class="modal-footer confirm_delete_btn">
-             <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
-             <button type="submit" class="btn btn-primary delete_ok">OK</button>
-           </div>
+                </div>
+              <div class="modal-footer confirm_delete_btn">
+                <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-default delete_ok">OK</button>
+              </div>
 
-       </div>
-     </div>
-   </div>
- </div>
-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-{{-- end of confirm delete pop modal --}}
+  {{-- end of confirm delete pop modal --}}
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
    
 </script>
-    <script>
 
-     
-        $(document).ready(function(){
-        
-           if ($("#registerUserForm").length > 0) 
-                 {
-                $("#form").validate({
-                 rules: {
+<script>
+   @if(Session::has('success'))
+    toastr.options =
+    {
+       "closeButton" : true,
+       "progressBar" : true
+    }
+          toastr.success("{{ session('success') }}");
+    @endif
+
+
+   </script>
+      <script>
+         $(document).ready(function(){
+            
+            if ($("#registerUserForm").length > 0) 
+                  {
+                  $("#form").validate({
+                  rules: {
                     specialization: {
                           required: true,
                           maxlength: 100,
@@ -198,7 +218,7 @@ Specialization  | Centro Medico Lucano
 
          });
 //   Specialist delete
-      $(document).on('click','.specialist_delete',function(){
+      $(document).on('click','.specialization_delete',function(){
                   var id = $(this).val();
                   $('#delete_confirm').modal('show');
                   $('.delete_ok').click(function(){

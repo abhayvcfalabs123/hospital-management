@@ -14,4 +14,10 @@ class Subspecialist extends Model
 
     protected $guarded = [];
     protected $dates = ['deleted_at'];
+
+
+    public function specialization()
+    {
+        return $this->belongsTo('App\Models\Specialization');
+    }
 }

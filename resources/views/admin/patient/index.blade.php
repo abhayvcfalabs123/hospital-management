@@ -21,26 +21,19 @@ Patient  | Centro Medico Lucano
                                      src="images/ic-new-product.svg" alt="">Add Patient</a>
                             </li>
 
-                            <li class="ic-bar text-center">
-                               <a href="">
-                                  <img src="images/ic-bar.svg" alt="">
-                               </a>
-                            </li>
-
+                            
                          </ul>
                       </div>
 
                    </div>
                    <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
-                         <div class="filter-area">
-                            <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                         </div>
-                         <form id='searchForm'>
+                          
+                         <form action="{{ route('patient') }}" method="get">
                          <div class="search-area">
                             <div class="form-group m-0">
                                <div class="search-filed position-relative">
-                                  <input class="form-control" type="text" id="search" name="search">
+                                  <input class="form-control" type="text" value="{{ $search }}" id="search" name="search">
                                   <button class="btn-search">
                                      <img src="images/ic-search.svg" alt="">
                                   </button>
@@ -70,11 +63,29 @@ Patient  | Centro Medico Lucano
                                     <th class="text-center"><div class="d-flex align-items-center justify-content-center">Action</th>
                                   </tr>
                             </thead>
+                            @if(count($patient) > 0)
                             <tbody>
-                                 {!! $output_data !!}
+                              @foreach($patient as $patients)
+                              <tr id="edit" data-id={{ $patients->id }}>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->name}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->age}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->gender}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->disease}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->blood_group}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->allergies}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->contact}}</div></td>
+                              <td class="text-center">
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default patient_delete" value={{ $patients->id }}   data-id={{ $patients->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                           </td>
+                           </tr>
+                           @endforeach
                             </tbody>
+                            @else
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
+                             @endif
                          </table>
-                         {!! $link !!}
+                         {!! $patient->withQueryString()->links('pagination::bootstrap-5') !!}
                       </div>
                    </div>
 
@@ -85,9 +96,7 @@ Patient  | Centro Medico Lucano
                    <div class="block-header d-flex">
                       <h3 class="px-0">PATIENT INFORMATION</h3>
                       <div class="ml-auto sec-details">
-                         <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                            <img src="images/ic-details.svg" alt="">
-                         </a>
+                          
                       </div>
                    </div>
                    <form action="{{ route('patient_store') }}" method="POST" enctype="multipart/form-data" id="form" name="form">
@@ -190,38 +199,49 @@ Patient  | Centro Medico Lucano
        </div>
     </div>
     {{-- confirm delete pop modal --}}
-  <div class="modal fade" id="delete_confirm">
-   <div class="modal-dialog">
-     <div class="modal-content">
-       <div class="modal-header">
-         {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-           <span aria-hidden="true">&times;</span>
-         </button> --}}
-         <h4 class="modal-title"><b>Delete Patient</b></h4>
-       </div>
-       <div class="modal-body">
+    <div class="modal fade" id="delete_confirm">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title"><b>Delete Patient</b></h4>
+          </div>
+          <div class="modal-body">
 
 
-           <div class="box-body">
-             <div class="form-group">
-              <h6>Are you sure you want to delete this Patient ?</h6>
+              <div class="box-body">
+                <div class="form-group">
+                 <h6 class="confirm_message">Are you sure you want to delete this Patient information?</h6>
 
-             </div>
-           <div class="modal-footer">
-             <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
-             <button type="submit" class="btn btn-primary delete_ok">OK</button>
-           </div>
+                </div>
+              <div class="modal-footer confirm_delete_btn">
+                <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-default delete_ok">OK</button>
+              </div>
 
-       </div>
-     </div>
-   </div>
- </div>
-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-{{-- end of confirm delete pop modal --}}
+  {{-- end of confirm delete pop modal --}}
+
+<script>
+   @if(Session::has('success'))
+    toastr.options =
+    {
+       "closeButton" : true,
+       "progressBar" : true
+    }
+          toastr.success("{{ session('success') }}");
+    @endif
+
+
+   </script>
  
 
     <script>
+
 
      
         $(document).ready(function(){
@@ -298,37 +318,25 @@ Patient  | Centro Medico Lucano
                            });
                      });
 // ............  patient delete...................
-               $("#search").keydown(function(e) {
-            var search = $('#search').val();
-            console.log(search);
-            $.ajax({
-               type:"get",
-               url:"{{ route('patient_Search') }}",
-               data : {'search' : search},
-               success:function(data){
-                     console.log(data);
-                     $('tbody').html(data);
-                //    window.location.reload();
-                  }
-               });
-            });
+            //    $("#search").keydown(function(e) {
+            // var search = $('#search').val();
+            // console.log(search);
+            // $.ajax({
+            //    type:"get",
+            //    url:"{{ route('patient_Search') }}",
+            //    data : {'search' : search},
+            //    success:function(data){
+            //          console.log(data);
+            //          $('tbody').html(data);
+            //     //    window.location.reload();
+            //       }
+            //    });
+            // });
 
 
 
         
         </script>
-        <script>
-           @if(Session::has('success')) 
-            toastr.options =
-            {
-               "closeButton" : true,
-               "progressBar" : true
-            }
-                  toastr.success("{{ session('success') }}");
-            @endif
-          
-          
-          </script>
          
         <style>
           label.error {

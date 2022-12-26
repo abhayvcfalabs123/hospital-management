@@ -15,41 +15,21 @@ Doctor | Centro Medico Lucano
                       </div>
                       <div class="product-services-toolbar ml-auto">
                          <ul class="d-flex align-items-center flex-wrap">
-                            {{-- <li>
-                               <a href="" class="btn-services btn-categories-management">
-                                  <img src="images/ic-categories-management.svg" alt="">Gestione Categorie
-                               </a>
-                            </li>
-
-                            <li> <a href="" class="btn-services btn-excel"><img src="images/ic-excel-sm.svg" alt="">Excel</a></li>
-
-                            <li> <a href="" class="btn-services btn-pdf"><img src="images/ic-pdf-sm.svg" alt="">PDF</a>
-                            </li> --}}
-
                             <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">Add Doctor</a>
                             </li>
-
-                            <li class="ic-bar text-center">
-                               <a href="">
-                                  <img src="images/ic-bar.svg" alt="">
-                               </a>
-                            </li>
-
+ 
                          </ul>
                       </div>
 
                    </div>
                    <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
-                         <div class="filter-area">
-                            <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                         </div>
-                         <form id="searchForm">
-                            @csrf
+                         
+                         <form action="{{ route('doctor') }}" method="get">
                          <div class="search-area">
                             <div class="form-group m-0">
                                <div class="search-filed position-relative">
-                                  <input class="form-control" type="text" placeholder="" name="search" id="search">
+                                  <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
                                      <img src="images/ic-search.svg" alt="">
                                   </button>
@@ -65,7 +45,7 @@ Doctor | Centro Medico Lucano
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                  <th>ID</th>
+                                  <th>S.no</th>
                                   <th>First Name</th>
                                   <th>Last Name</th>
                                   <th>Email</th>
@@ -78,12 +58,30 @@ Doctor | Centro Medico Lucano
                                </tr>
                             </thead>
                             <tbody>
-
-
-{!! $output_data !!}
+                              @if(count($all_doctor) > 0)
+                              @foreach($all_doctor as $all_doctors)
+                              
+                              <tr id="edit" data-id={{ $all_doctors->id }}>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->email}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->specialization}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->license_no}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->gender}}</div></td>
+                              <td class="text-center">
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                           </td>
+                           </tr>
+                           @endforeach
                             </tbody>
+                            @else
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
+                              
+                            @endif
                          </table>
-{!!$link!!}
+                         {!! $all_doctor->withQueryString()->links('pagination::bootstrap-5') !!}
                       </div>
                    </div>
 
@@ -94,9 +92,7 @@ Doctor | Centro Medico Lucano
                     <div class="block-header d-flex">
                        <h3 class="px-0">DOCTOR INFORMATION</h3>
                        <div class="ml-auto sec-details">
-                          <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                             <img src="images/ic-details.svg" alt="">
-                          </a>
+                           
                        </div>
                     </div>
                     <form action="{{route('add-doctor')}}" method="POST" enctype="multipart/form-data" id="form">
@@ -260,24 +256,24 @@ Doctor | Centro Medico Lucano
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
          }
       });
-    // search
-        $("#search").keydown(function(e) {
-            var search = $('#search').val();
-            // console.log(search);
-            $.ajax({
-               type:"get",
-               url:"{{ route('doctor-search') }}",
-               data : {'search' : search},
-               success:function(data){
-                   console.log(data);
-                   $('tbody').html(data);
-                //    window.location.reload();
+   //  // search
+   //      $("#search").keydown(function(e) {
+   //          var search = $('#search').val();
+   //          // console.log(search);
+   //          $.ajax({
+   //             type:"get",
+   //             url:"{{ route('doctor-search') }}",
+   //             data : {'search' : search},
+   //             success:function(data){
+   //                 console.log(data);
+   //                 $('tbody').html(data);
+   //              //    window.location.reload();
 
-                }
-            });
+   //              }
+   //          });
 
 
-        });
+   //      });
 
     //   doctor delete
       $(document).on('click','.doctor_delete',function(){
@@ -301,7 +297,6 @@ Doctor | Centro Medico Lucano
         //  edit doctor
          $(document).on('click','#edit',function(){
             var id = $(this).attr('data-id');
-
             $.ajax({
                type:"post",
                url:"{{ route('edit-doctor') }}",

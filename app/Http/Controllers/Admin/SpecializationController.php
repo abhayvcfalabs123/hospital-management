@@ -9,69 +9,59 @@ use Session;
 
 class SpecializationController extends Controller
 {
+
+    /**
+     * this function Index 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
     public function index(Request $request)
     {
-        $output ="";
+        $i=1;
+        if(!empty($request)){
+            $specialist = Specialization::where('specialization', 'LIKE', '%'. $request->search. '%')
+            ->paginate(5);
+        }else{
         $specialist = Specialization::paginate(5);
-        foreach ($specialist as $key => $specialists) {
-            $output.='<tr id="edit" data-id="'.$specialists->id.'">'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->id.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->specialization.'</div></td>'.
-            '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info specialist_delete" value="'.$specialists->id.'"   data-id="'.$specialists->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-            '</tr>';
-            }
-            $link = $specialist->withQueryString()->links('pagination::bootstrap-5');
+        }
             
-        return view('admin.specialist.index',['output_data'=>$output, 'link'=>$link]);
+            
+        return view('admin.specialist.index',['i'=>$i,'specialist'=>$specialist, 'search'=>$request->search]);
     }
 
-
-    public function specialistSearch(Request $request)
-    {
-            $output="";
-            if(!empty($request->search))
-            {
-                
-                $specialist = Specialization::where('specialization', 'LIKE', '%'. $request->search. '%')->paginate(5);
-                
-                foreach ($specialist as $key => $specialists) {
-                    $output.='<tr id="edit" data-id="'.$specialists->id.'">'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->id.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->specialization.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$specialists->id.'"   data-id="'.$specialists->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-                    '</tr>';
-                    }
-            return Response($output);
-            }
-            else
-            {
-                $specialist = Specialization::paginate(5);
-                foreach ($specialist as $key => $specialists) {
-                    $output.='<tr id="edit" data-id="'.$specialists->id.'">'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->id.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center">'.$specialists->specialization.'</div></td>'.
-                    '<td><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-info doctor_delete" value="'.$specialists->id.'"   data-id="'.$specialists->id.'"><i class="fa fa-trash" style="color: white"></i></button></div></td>'.
-                    '</tr>';
-                    }
-
-
-                return Response($output);
-            }
-    }
+/**
+     * this function Store 
+     * 
+     * @param sting $request
+     * 
+     * @return 
+     */
 
     public function store(Request $request)
     {
         
         $request->validate([
-            'specialization' => 'required',
+            'specialization' => 'required|unique:specializations',
         ]);
         $newUser = Specialization::updateOrCreate(['id' => $request->specialist_id],[
             'specialization' => $request->specialization,
             ]);
         Session::flash('message', 'specialization created successfully'); 
+        if(!empty($request->specialist_id)){
+            return redirect()->back()->with('success','specialization Update successfully');
+        }else{
         return redirect()->back()->with('success','specialization created successfully');
+        }
     }
-
+/**
+     * this function Edit 
+     * 
+     * @param sting $request
+     * 
+     * @return data
+     */
     public function edit (Request $request){
         $id = $request->id;
         $data = Specialization::find($id);
@@ -81,10 +71,15 @@ class SpecializationController extends Controller
             'data' =>$data,
         ]);
     }
-
+/**
+     * this function Delete  
+     * 
+     * @param sting $request
+     * 
+     * @return data
+     */
     public function delete(Request $request)
     {
-
         $id = $request->id;
         $specialization = Specialization::find($id);
         $request->session()->flash('success', "Specialization Deleted successfully");

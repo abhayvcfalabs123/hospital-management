@@ -21,26 +21,17 @@ Sub Specialization  | Centro Medico Lucano
                                  src="images/ic-new-product.svg" alt="">Add Sub Specialization</a>
                         </li>
 
-                        <li class="ic-bar text-center">
-                           <a href="">
-                              <img src="images/ic-bar.svg" alt="">
-                           </a>
-                        </li>
-
                      </ul>
                   </div>
 
                </div>
                      <div class="sec-filter-search">
                         <div class="d-md-flex align-items-center">
-                           <div class="filter-area">
-                              <a href=""><img src="images/ic-filter-sm.svg" alt=""></a>
-                           </div>
-                           <form id='searchForm'>
+                           <form action="{{ route('sub-specialist') }}" method="get">
                            <div class="search-area">
                               <div class="form-group m-0">
                                  <div class="search-filed position-relative">
-                                    <input class="form-control" type="text"  id="search" name="search" >
+                                    <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
                                        <img src="images/ic-search.svg" alt="">
                                     </button>
@@ -62,10 +53,24 @@ Sub Specialization  | Centro Medico Lucano
                                  </tr>
                               </thead>
                               <tbody>
-                                {!! $output_data !!}
+                                 @if(count($subspecialist) > 0)
+                                @foreach($subspecialist as $subspecialists)
+                          <tr id="edit" data-id={{ $subspecialists->id }}>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$i}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->specialization->specialization ?? '' }}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->sub_specialization}}</div></td>
+                              <td class="text-center">
+                                <a  id="subspecialist_delete" value={{ $subspecialists->id }}   data-id={{$subspecialists->id }}><i class="fa fa-trash-o" style="color: red"></i></a></div>
+                              </td>
+                          </tr>
+                          @endforeach
                               </tbody>
+                              @else
+                              <tr ><td colspan="4"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
+                               
+                               @endif
                            </table>
-                           {!! $link !!}
+                           {!! $subspecialist->withQueryString()->links('pagination::bootstrap-5') !!}
                         </div>
                      </div>
 
@@ -75,30 +80,37 @@ Sub Specialization  | Centro Medico Lucano
                   <div class="card-product-services">
                      <div class="block-header d-flex">
                         <h3 class="px-0">Specialization</h3>
-                        <div class="ml-auto sec-details">
-                           <a href="" data-toggle="tooltip" data-placement="top" title="Dettagli">
-                              <img src="images/ic-details.svg" alt="">
-                           </a>
-                        </div>
                      </div>
-                     <form action="{{ route('sub_specialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
+                     <form action="{{ route('subspecialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
                      @csrf
                      <div class="form-single">
                         <div class="row">
                            <div class="col-12 form-group">
-                              <div class="filed-box">
-                                 <input type="hidden" name="specialist_id" id="specialist_id" value="{{old ('specialist_id') }}">
-                                 <label>Sub Specialization</label>
-                                 <input class="form-control" name="specialization" id="specialization" placeholder="specialization" value="{{old ('specialization') }}">
-                               @error('specialization')
-                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
-                               @enderror
-                            </div>
+                            <div class="filed-box">
+                                <input type="hidden" name="sub_specialist_id" id="sub_specialist_id" value="{{old ('sub_specialist_id') }}">
+                                <label>specialization</label>
+                                <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
+                                   title="specialization">
+                                   @foreach($all_specialization as $specialist)
+                                   <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->specialization}}</option>
+                                   @endforeach
+                                </select>
+                                @error('specialization')
+                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                                @enderror
+                             </div>
+                            <div class="filed-box">
+                                <label>Sub Specialization</label>
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" placeholder="sub specialization" value="{{old ('sub_specialization') }}">
+                              @error('sub_specialization')
+                              <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                              @enderror
+                           </div>
                          </div>
                       </div>
                       <div class="form-group">
                          <button class="btn-save w-100">
-                            Save & Edit
+                            Save & Update
                          </button>
                       </div>
 
@@ -117,14 +129,14 @@ Sub Specialization  | Centro Medico Lucano
          {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
            <span aria-hidden="true">&times;</span>
          </button> --}}
-         <h4 class="modal-title"><b>Delete Specialization</b></h4>
+         <h4 class="modal-title"><b>Delete Sub Specialization</b></h4>
        </div>
        <div class="modal-body">
 
 
            <div class="box-body">
              <div class="form-group">
-              <h6>Are you sure you want to delete this Specialization ?</h6>
+              <h6>Are you sure you want to delete this Sub Specialization ?</h6>
 
              </div>
            <div class="modal-footer confirm_delete_btn">
@@ -144,10 +156,28 @@ Sub Specialization  | Centro Medico Lucano
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
    
 </script>
+<script>
+   @if(Session::has('success'))
+    toastr.options =
+    {
+       "closeButton" : true,
+       "progressBar" : true
+    }
+          toastr.success("{{ session('success') }}");
+    @endif
+
+
+  </script>
     <script>
 
      
         $(document).ready(function(){
+
+         // search value set
+         // $("#search").keydown(function(e) {
+         //   var search = $('#search').val();
+         //    alert(search);
+         // });
         
            if ($("#registerUserForm").length > 0) 
                  {
@@ -186,7 +216,7 @@ Sub Specialization  | Centro Medico Lucano
             // console.log(search);
             $.ajax({
                type:"get",
-               url:"{{ route('specialist_Search') }}",
+               url:"{{ route('subspecialist_Search') }}",
                data : {'search' : search},
                success:function(data){
                      console.log(data);
@@ -199,14 +229,14 @@ Sub Specialization  | Centro Medico Lucano
 
          });
 //   Specialist delete
-      $(document).on('click','.specialist_delete',function(){
+      $(document).on('click','#subspecialist_delete',function(){
                   var id = $(this).val();
                   $('#delete_confirm').modal('show');
                   $('.delete_ok').click(function(){
                      $('#delete_confirm').modal('hide');
                      $.ajax({
                      type:"post",
-                     url:"{{ route('specialist_delete') }}",
+                     url:"{{ route('subspecialist_delete') }}",
                      data : {'id' : id},
                      success:function(response){
                         console.log(response);
@@ -225,15 +255,16 @@ Sub Specialization  | Centro Medico Lucano
          $(document).on('click','#edit',function(){
             
             var id = $(this).attr("data-id");
-            
             $.ajax({
                type:"post",
-               url:"{{ route('specialist_edit') }}",
+               url:"{{ route('subspecialist_edit') }}",
                data : {'id' : id},
                success:function(response){
                      console.log(response);
-                     $('input[name="specialization"]').val(response.data.specialization);
-                     $('input[name="specialist_id"]').val(response.data.id);
+                     $('input[name="sub_specialization"]').val(response.data.sub_specialization);
+                     $('input[name="sub_specialist_id"]').val(response.data.id);
+                     jQuery('select[name=specialization_id]').val(response.data.specialization_id);
+                        jQuery('.selectpicker').selectpicker('refresh');
                   
                }
             });

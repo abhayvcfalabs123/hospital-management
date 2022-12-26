@@ -130,11 +130,11 @@
                 </a>
              </li>
 
-             {{-- <li>
-                <a href="{{route('doctor')}}"><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
+             <li>
+                <a href="{{route('sub-specialist')}}"><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
                   Sub Specialization
                 </a>
-             </li> --}}
+             </li>
              {{--<li>
                 <a href=""><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
                    Fatture e doc.

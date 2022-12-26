@@ -38,7 +38,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
 
     //........................... Doctor Module ...........................//
-    Route::get('doctor', [DoctorController::class, 'doctor'])->name('doctor');
+    Route::get('doctor', [DoctorController::class, 'index'])->name('doctor');
     Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
     Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
     Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
@@ -54,7 +54,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
 
      // ................. Sub Specialization module ..........................//
-    Route::get('sub_specialist_index', [SubspecialistController::class, 'index'])->name('SubSpecialist');
+    Route::get('sub_specialist_index', [SubspecialistController::class, 'index'])->name('sub-specialist');
     Route::get('sub_specialist_Search', [SubspecialistController::class, 'subspecialistSearch'])->name('subspecialist_Search');
     Route::post('sub_specialist_store', [SubspecialistController::class, 'store'])->name('subspecialist_store');
     Route::post('sub_specialist_edit', [SubspecialistController::class, 'edit'])->name('subspecialist_edit');
