@@ -56,7 +56,7 @@ Sub Specialization  | Centro Medico Lucano
                                  @if(count($subspecialist) > 0)
                                 @foreach($subspecialist as $subspecialists)
                           <tr id="edit" data-id={{ $subspecialists->id }}>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$i}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->specialization->specialization ?? '' }}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->sub_specialization}}</div></td>
                               <td class="text-center">
@@ -95,13 +95,13 @@ Sub Specialization  | Centro Medico Lucano
                                    <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->specialization}}</option>
                                    @endforeach
                                 </select>
-                                @error('specialization')
+                                @error('specialization_id')
                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                 @enderror
                              </div>
                             <div class="filed-box">
                                 <label>Sub Specialization</label>
-                                <input class="form-control" name="sub_specialization" id="sub_specialization" placeholder="sub specialization" value="{{old ('sub_specialization') }}">
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="Sub Specialization" value="{{old ('sub_specialization') }}">
                               @error('sub_specialization')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror

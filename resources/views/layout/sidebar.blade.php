@@ -100,7 +100,7 @@
                 <span>
                    <img src={{asset("admin/images/ic-menu-1.svg") }}>
                 </span>
-                Giovanni Test
+                {{Session::get('email')}}
              </a>
           </div>
           <ul class="list-unstyled">
@@ -110,28 +110,28 @@
                 </a>
              </li> --}}
              <li>
-                <a href="{{route('admin.dashboard')}}"><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
+                <a href="{{route('admin.dashboard')}}"><span class="fa_icon"><i class="fa-solid fa-house-user"></i> </span>
                    Dashboard
                 </a>
              </li>
              <li>
-               <a href="{{ route('specialist_index')}}"><span><img src={{ asset("admin/images/ic-menu-3.svg") }}> </span>
+               <a href="{{ route('specialist_index')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i> </span>
                  Specialization
                </a>
             </li>
              <li>
-                <a href="{{route('patient')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                <a href="{{route('patient')}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-user-nurse"></i></span>
                    Patient Information
                 </a>
                 </li>
              <li>
-                <a href="{{route('doctor')}}"><span><img src={{asset ("admin/images/ic-menu-4.svg") }}> </span>
+                <a href="{{route('doctor')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
                    Doctor Information
                 </a>
              </li>
 
              <li>
-                <a href="{{route('sub-specialist')}}"><span><img src={{asset ("admin/images/ic-menu-6.svg") }}> </span>
+                <a href="{{route('sub-specialist')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
                   Sub Specialization
                 </a>
              </li>

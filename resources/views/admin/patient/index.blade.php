@@ -50,7 +50,7 @@ Patient  | Centro Medico Lucano
                             <thead style="
                             background: #f6f6f6;
                             color:black;
-                        "> 
+                        ">
                                 <tr >
                                     <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Name</div></th>
@@ -73,7 +73,7 @@ Patient  | Centro Medico Lucano
                               <td><div class="d-flex align-items-center justify-content-center">{{$patients->gender}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$patients->disease}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$patients->blood_group}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->allergies}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$patients->allergies=="Null" ? "--" : $patients->allergies}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$patients->contact}}</div></td>
                               <td class="text-center">
                                  <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default patient_delete" value={{ $patients->id }}   data-id={{ $patients->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
@@ -107,7 +107,7 @@ Patient  | Centro Medico Lucano
                             <div class="filed-box">
                                 <input type="hidden" name="patient_id" id="patient_id" value="">
                                <label>Name</label>
-                               <input class="form-control" name="name" id="name" placeholder="Name">
+                               <input class="form-control" name="name" id="name" value="{{old('name') }}" placeholder="Name">
                                @error('name')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -119,7 +119,7 @@ Patient  | Centro Medico Lucano
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>Age </label>
-                               <input class="form-control" id="age" name="age" placeholder="Age">
+                               <input class="form-control" id="age" name="age" value="{{old('age') }}" placeholder="Age">
                                @error('age')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -131,8 +131,8 @@ Patient  | Centro Medico Lucano
                                <label>Gender</label>
                                <select class="selectpicker select-custom common-select" id="gender" name="gender"
                                   title="Gender" >
-                                  <option value="Male" >Male</option>
-                                  <option value="Female" >Female</option>
+                                  <option value="Male"{{ old('gender') == "male" ? 'selected' : '' }} >Male</option>
+                                  <option value="Female"{{ old('gender') == "female" ? 'selected' : '' }} >Female</option>
                                </select>
                                @error('gender')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -144,7 +144,7 @@ Patient  | Centro Medico Lucano
                         <div class="col-12 form-group">
                            <div class="filed-box">
                               <label>Disease</label>
-                              <input class="form-control" id="disease" name="disease" placeholder="Disease">
+                              <input class="form-control" id="disease" name="disease" value="{{old('disease') }}" placeholder="Disease">
                               @error('disease')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -156,7 +156,7 @@ Patient  | Centro Medico Lucano
                         <div class="col-12 form-group">
                            <div class="filed-box">
                               <label>Blood Group</label>
-                              <input class="form-control" id="blood_group" name="blood_group" placeholder="Blood Group">
+                              <input class="form-control" id="blood_group" name="blood_group" value="{{ old('blood_group') }}" placeholder="Blood Group">
                               @error('blood_group')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -167,10 +167,7 @@ Patient  | Centro Medico Lucano
                         <div class="col-12 form-group">
                            <div class="filed-box">
                               <label>Allergies</label>
-                              <input class="form-control" id="allergies" name="allergies" placeholder="Allergies">
-                              @error('blood_group')
-                              <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
-                              @enderror
+                              <input class="form-control" id="allergies" name="allergies" value="{{ old('allergies') }}" placeholder="Allergies">
                            </div>
                         </div>
                      </div>
@@ -178,7 +175,7 @@ Patient  | Centro Medico Lucano
                         <div class="col-12 form-group">
                            <div class="filed-box">
                               <label>Contact</label>
-                              <input class="form-control" id="contact" name="contact" placeholder="Contact">
+                              <input class="form-control" id="contact" name="contact" value="{{ old('contact') }}" placeholder="Contact">
                               @error('contact')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -187,7 +184,7 @@ Patient  | Centro Medico Lucano
                      </div>
                       <div class="form-group">
                          <button class="btn-save w-100">
-                            Save & Edit
+                            Save & Update
                          </button>
                       </div>
 
@@ -245,7 +242,7 @@ Patient  | Centro Medico Lucano
 
      
         $(document).ready(function(){
-        
+
             if ($("#form").length > 0) {
                 $("#form").validate({
                  rules: {
@@ -259,9 +256,9 @@ Patient  | Centro Medico Lucano
                 });
             }
             });
-           
-        
-        
+
+
+
               /*------------------------------------------
             --------------------------------------------
             Click to Edit Button
@@ -281,7 +278,7 @@ Patient  | Centro Medico Lucano
                        data : {'id' : id},
                        success:function(response){
                            console.log(response);
-                          
+
                            $('input[name="patient_id"]').val(response.data.id);
                            $('input[name="name"]').val(response.data.name);
                           $('input[name="age"]').val(response.data.age);
@@ -291,9 +288,9 @@ Patient  | Centro Medico Lucano
                           $('input[name="contact"]').val(response.data.contact);
                           jQuery('select[name=gender]').val(response.data.gender);
                         jQuery('.selectpicker').selectpicker('refresh');
-                          
+
                        }
-                       
+
                     });
                  });
               });
@@ -335,7 +332,7 @@ Patient  | Centro Medico Lucano
 
 
 
-        
+
         </script>
          
         <style>
@@ -346,7 +343,7 @@ Patient  | Centro Medico Lucano
           #specialization{
            color: black;
           }
-          
+
         </style>
-        
+
  @endsection

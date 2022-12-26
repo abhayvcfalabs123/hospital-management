@@ -46,7 +46,7 @@ Specialization  | Centro Medico Lucano
                         <div class="table-responsive">
                          
                            <table class="table table-bordered table-hover table-product-services" id="table_search">
-                              <thead style="background: #f6f6f6;color:black;"> 
+                              <thead style="background: #f6f6f6;color:black;">
                                  <tr >
                                     <th><div class="d-flex align-items-center justify-content-center">S.No</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Specialization</div></th>
@@ -97,7 +97,7 @@ Specialization  | Centro Medico Lucano
                               <div class="filed-box">
                                  <input type="hidden" name="specialist_id" id="specialist_id" value="{{old ('specialist_id') }}">
                                  <label>Specialization</label>
-                                 <input class="form-control" name="specialization" id="specialization" placeholder="specialization" value="{{old ('specialization') }}">
+                                 <input class="form-control" name="specialization" id="specialization" placeholder="Specialization" value="{{old ('specialization') }}">
                                @error('specialization')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -106,7 +106,7 @@ Specialization  | Centro Medico Lucano
                       </div>
                       <div class="form-group">
                          <button class="btn-save w-100">
-                            Save & Edit
+                           Save & Update
                          </button>
                       </div>
 
@@ -150,7 +150,7 @@ Specialization  | Centro Medico Lucano
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
-   
+
 </script>
 
 <script>
@@ -183,7 +183,7 @@ Specialization  | Centro Medico Lucano
                 });
               }
             });
-           
+
               /*------------------------------------------
     --------------------------------------------
     Click to delete Button
@@ -242,9 +242,9 @@ Specialization  | Centro Medico Lucano
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-            
+
             var id = $(this).attr("data-id");
-            
+
             $.ajax({
                type:"post",
                url:"{{ route('specialist_edit') }}",
@@ -253,18 +253,18 @@ Specialization  | Centro Medico Lucano
                      console.log(response);
                      $('input[name="specialization"]').val(response.data.specialization);
                      $('input[name="specialist_id"]').val(response.data.id);
-                  
+
                }
             });
          });
       });
-            
-            
+
+
             </script>
-       
-        
+
+
          <script>
-           
+
             </script>
          <style>
             label.error {
@@ -274,7 +274,7 @@ Specialization  | Centro Medico Lucano
             #specialization{
             color: black;
             }
-            
+
          </style>
 
- @endsection   
+ @endsection

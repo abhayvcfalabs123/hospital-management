@@ -52,8 +52,7 @@ class PatientController extends Controller
             'gender' => 'required',
             'disease' => 'required',
             'blood_group' => 'required',
-            'allergies' => 'required',
-            'contact' => 'required|min:10',
+            'contact' => 'required',
         ]);
         
         $newUser = PatientInfo::updateOrCreate(['id' => $request->patient_id],[
@@ -62,7 +61,7 @@ class PatientController extends Controller
             'gender' => $request->gender,
             'disease' => $request->disease,
             'blood_group' => $request->blood_group,
-            'allergies' => $request->allergies,
+            'allergies' => $request->allergies ?? "Null",
             'contact' => $request->contact,
             ]);
             if(!empty($request->patient_id)){

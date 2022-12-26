@@ -194,7 +194,7 @@ Doctor | Centro Medico Lucano
                      </div>
                        <div class="form-group">
                           <button class="btn-save w-100">
-                             Save & Edit
+                           Save & Update
                           </button>
                        </div>
 
