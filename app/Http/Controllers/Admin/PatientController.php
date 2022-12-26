@@ -52,7 +52,7 @@ class PatientController extends Controller
             'gender' => 'required',
             'disease' => 'required',
             'blood_group' => 'required',
-            'contact' => 'required',
+            'contact' => 'required|numeric',
         ]);
         
         $newUser = PatientInfo::updateOrCreate(['id' => $request->patient_id],[
