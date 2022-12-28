@@ -11,11 +11,11 @@ use App\Models\Specialization;
 class DoctorController extends Controller
 {
     /**
-     * this function Index 
-     * 
+     * this function Index
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function index(Request $request)
     {
@@ -34,7 +34,7 @@ class DoctorController extends Controller
         }else{
         $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
         ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-   
+
         }
 
         return view('admin.doctor.index',['i'=>$i,'all_doctor'=>$all_doctor,'all_specialization'=>$all_specialization, 'search'=>$request->search]);
@@ -42,11 +42,11 @@ class DoctorController extends Controller
     }
 
     /**
-     * this function Store 
-     * 
+     * this function Store
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
 
     public function store(Request $request)
@@ -55,7 +55,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
-            'email'=>'required|unique:doctor_info,email,NULL,id,deleted_at,NULL',
+            'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
             'mobile_no' => 'required|numeric',
             'gender' => 'required',
             'license_no' => 'required',
@@ -84,11 +84,11 @@ class DoctorController extends Controller
 
     }
 /**
-     * this function edit 
-     * 
+     * this function edit
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function edit (Request $request){
         $id = $request->id;
@@ -100,10 +100,10 @@ class DoctorController extends Controller
    }
 /**
      * this function Delete
-     * 
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
    public function delete(Request $request)
    {

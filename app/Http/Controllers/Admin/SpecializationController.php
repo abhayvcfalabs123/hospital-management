@@ -4,18 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Specialization; 
+use App\Models\Specialization;
 use Session;
 
 class SpecializationController extends Controller
 {
 
     /**
-     * this function Index 
-     * 
+     * this function Index
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function index(Request $request)
     {
@@ -26,29 +26,29 @@ class SpecializationController extends Controller
         }else{
         $specialist = Specialization::paginate(5);
         }
-            
-            
+
+
         return view('admin.specialist.index',['i'=>$i,'specialist'=>$specialist, 'search'=>$request->search]);
     }
 
 /**
-     * this function Store 
-     * 
+     * this function Store
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
 
     public function store(Request $request)
     {
-        
+        // unique:doctor_info,email,NULL,id,deleted_at,NULL'
         $request->validate([
-            'specialization' => 'required|unique:specializations',
+            'specialization' => 'required|unique:specializations,specialization,NULL,id,deleted_at,NULL',
         ]);
         $newUser = Specialization::updateOrCreate(['id' => $request->specialist_id],[
             'specialization' => $request->specialization,
             ]);
-        Session::flash('message', 'specialization created successfully'); 
+        Session::flash('message', 'specialization created successfully');
         if(!empty($request->specialist_id)){
             return redirect()->back()->with('success','specialization Update successfully');
         }else{
@@ -56,26 +56,26 @@ class SpecializationController extends Controller
         }
     }
 /**
-     * this function Edit 
-     * 
+     * this function Edit
+     *
      * @param sting $request
-     * 
+     *
      * @return data
      */
     public function edit (Request $request){
         $id = $request->id;
         $data = Specialization::find($id);
-        
+
         return response()->json([
             'status' =>200,
             'data' =>$data,
         ]);
     }
 /**
-     * this function Delete  
-     * 
+     * this function Delete
+     *
      * @param sting $request
-     * 
+     *
      * @return data
      */
     public function delete(Request $request)

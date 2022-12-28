@@ -33,7 +33,7 @@ Sub Specialization  | Centro Medico Lucano
                                  <div class="search-filed position-relative">
                                     <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
-                                       <img src="images/ic-search.svg" alt="">
+                                       <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                     </button>
                                  </div>
                               </div>
@@ -44,7 +44,7 @@ Sub Specialization  | Centro Medico Lucano
                      <div class="product-services-table-wrapper">
                         <div class="table-responsive">
                            <table class="table table-bordered table-hover table-product-services" id="table_search">
-                              <thead style="background: #f6f6f6;color:black;"> 
+                              <thead style="background: #f6f6f6;color:black;">
                                  <tr >
                                     <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
                                     <th><div class="d-flex align-items-center justify-content-center">Specialization</div></th>
@@ -60,14 +60,14 @@ Sub Specialization  | Centro Medico Lucano
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->specialization->specialization ?? '' }}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->sub_specialization}}</div></td>
                               <td class="text-center">
-                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default subspecialist_delete" value={{ $subspecialists->id }}   data-id={{ $subspecialists->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default subspecialist_delete" value={{ $subspecialists->id }}   data-id={{ $subspecialists->id }}><i class="fa fa-trash-o" style="color: red" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"></i></button></div>
                            </td>
                           </tr>
                           @endforeach
                               </tbody>
                               @else
                               <tr ><td colspan="4"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
-                               
+
                                @endif
                            </table>
                            {!! $subspecialist->withQueryString()->links('pagination::bootstrap-5') !!}
@@ -154,7 +154,7 @@ Sub Specialization  | Centro Medico Lucano
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
-   
+
 </script>
 <script>
    @if(Session::has('success'))
@@ -169,8 +169,16 @@ Sub Specialization  | Centro Medico Lucano
 
   </script>
     <script>
+// paginate tooltip
+$(document).ready(function() {
 
-     
+$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+
+
+
+});
+
         $(document).ready(function(){
 
          // search value set
@@ -178,8 +186,8 @@ Sub Specialization  | Centro Medico Lucano
          //   var search = $('#search').val();
          //    alert(search);
          // });
-        
-           if ($("#registerUserForm").length > 0) 
+
+           if ($("#registerUserForm").length > 0)
                  {
                 $("#form").validate({
                  rules: {
@@ -194,7 +202,7 @@ Sub Specialization  | Centro Medico Lucano
                 });
               }
             });
-           
+
               /*------------------------------------------
     --------------------------------------------
     Click to delete Button
@@ -253,7 +261,7 @@ Sub Specialization  | Centro Medico Lucano
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-            
+
             var id = $(this).attr("data-id");
             $.ajax({
                type:"post",
@@ -265,18 +273,18 @@ Sub Specialization  | Centro Medico Lucano
                      $('input[name="sub_specialist_id"]').val(response.data.id);
                      jQuery('select[name=specialization_id]').val(response.data.specialization_id);
                         jQuery('.selectpicker').selectpicker('refresh');
-                  
+
                }
             });
          });
       });
-            
-            
+
+
             </script>
-       
-        
+
+
          <script>
-           
+
             </script>
          <style>
             label.error {
@@ -286,7 +294,7 @@ Sub Specialization  | Centro Medico Lucano
             #specialization{
             color: black;
             }
-            
+
          </style>
 
- @endsection   
+ @endsection

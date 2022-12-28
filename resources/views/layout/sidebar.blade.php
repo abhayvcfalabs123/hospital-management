@@ -135,12 +135,12 @@
                   Sub Specialization
                 </a>
              </li>
-             {{--<li>
-                <a href=""><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
-                   Fatture e doc.
+             <li>
+                <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i> </span>
+                   Doctor Service
                 </a>
              </li>
-             <li>
+          {{--   <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
                    Mailing list
                 </a>

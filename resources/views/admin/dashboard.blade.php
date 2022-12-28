@@ -13,8 +13,8 @@ Dashboard | Centro Medico Lucano
               <div class="header-title">
                  <h2 class="title01">Centro Medico Lucano</h2>
               </div>
-              
-              
+
+
            </div>
 
            <div class="costs-revenues-row d-flex flex-wrap justify-content-center">
@@ -23,7 +23,7 @@ Dashboard | Centro Medico Lucano
                     <span class="img"> <img src="images/ic-revenues.svg" alt=""> </span>
                     <div class="card-text">
                        <h4>Specialization</h4>
-                       <p><span>{{ $specialization }}</span></p>
+                       {{-- <p><span>{{ $specialization }}</span></p> --}}
                     </div>
                  </div>
               </div>
@@ -32,7 +32,7 @@ Dashboard | Centro Medico Lucano
                     <span class="img"> <img src="images/ic-costs.svg" alt=""> </span>
                     <div class="card-text">
                        <h4>Patient</h4>
-                       <p><span>{{ $patientInfo }}</span></p>
+                       {{-- <p><span>{{ $patientInfo }}</span></p> --}}
                     </div>
                  </div>
               </div>
@@ -41,7 +41,7 @@ Dashboard | Centro Medico Lucano
                     <span class="img"> <img src="images/ic-balance.svg" alt=""> </span>
                     <div class="card-text">
                        <h4>Doctor</h4>
-                       <p><span>{{ $doctorInfo }}</span></p>
+                       {{-- <p><span>{{ $doctorInfo }}</span></p> --}}
                     </div>
                  </div>
               </div>
@@ -50,7 +50,7 @@ Dashboard | Centro Medico Lucano
                     <span class="img"> <img src="images/ic-budget.svg" alt=""> </span>
                     <div class="card-text">
                        <h4>Sub Specialization</h4>
-                       <p><span>{{ $subspecialist }}</span></p>
+                       {{-- <p><span>{{ $subspecialist }}</span></p> --}}
                     </div>
                  </div>
               </div>
