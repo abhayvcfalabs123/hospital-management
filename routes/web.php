@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SpecializationController;
 use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
+use App\Http\Controllers\Admin\DocumentController;
 
 
 Route::get('/', function () {
@@ -60,6 +61,8 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('sub_specialist_edit', [SubspecialistController::class, 'edit'])->name('subspecialist_edit');
     Route::post('sub_specialist_update', [SubspecialistController::class, 'update'])->name('subspecialist_update');
     Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
-
+ 
+    // ................. Sub Specialization module ..........................//
+    Route::get('document', [DocumentController::class, 'index'])->name('document');
 });
 });

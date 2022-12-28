@@ -114,11 +114,11 @@
                    Dashboard
                 </a>
              </li>
-             <li>
+             {{-- <li>
                <a href="{{ route('specialist_index')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i> </span>
                  Specialization
                </a>
-            </li>
+            </li> --}}
              <li>
                 <a href="{{route('patient')}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-user-nurse"></i></span>
                    Patient Information
@@ -132,15 +132,15 @@
 
              <li>
                 <a href="{{route('sub-specialist')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
-                  Sub Specialization
-                </a>
-             </li>
-             {{--<li>
-                <a href=""><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
-                   Fatture e doc.
+                  Specialization
                 </a>
              </li>
              <li>
+                <a href="{{route('document')}}"><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
+                   Document
+                </a>
+             </li>
+             {{--<li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
                    Mailing list
                 </a>

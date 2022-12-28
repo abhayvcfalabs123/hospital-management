@@ -1,7 +1,7 @@
 @extends("layout.master")
 
 @section("title")
-Sub Specialization  | Centro Medico Lucano
+Specialization  | Centro Medico Lucano
 @endsection
 
 @section("content")
@@ -13,19 +13,19 @@ Sub Specialization  | Centro Medico Lucano
             <div class="sec-inner">
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
-                     <h2 class="title01">Sub Specialization</h2>
+                     <h2 class="title01">Specialization</h2>
                   </div>
                   <div class="product-services-toolbar ml-auto">
                      <ul class="d-flex align-items-center flex-wrap">
                         <li> <a href="" class="btn-services btn-create-page"><img
-                                 src="images/ic-new-product.svg" alt="">Add Sub Specialization</a>
+                                 src="images/ic-new-product.svg" alt="">Add Specialization & service</a>
                         </li>
 
                      </ul>
                   </div>
 
                </div>
-                     <div class="sec-filter-search">
+                     {{-- <div class="sec-filter-search">
                         <div class="d-md-flex align-items-center">
                            <form action="{{ route('sub-specialist') }}" method="get">
                            <div class="search-area">
@@ -40,46 +40,47 @@ Sub Specialization  | Centro Medico Lucano
                            </div>
                            </form>
                         </div>
-                     </div>
-                     <div class="product-services-table-wrapper">
-                        <div class="table-responsive">
-                           <table class="table table-bordered table-hover table-product-services" id="table_search">
-                              <thead style="background: #f6f6f6;color:black;"> 
-                                 <tr >
-                                    <th><div class="d-flex align-items-center justify-content-center">ID</div></th>
-                                    <th><div class="d-flex align-items-center justify-content-center">Specialization</div></th>
-                                    <th><div class="d-flex align-items-center justify-content-center">Sub Specialization</div></th>
-                                    <th class="text-center"><div class="d-flex align-items-center justify-content-center">Action</th>
-                                 </tr>
-                              </thead>
-                              <tbody>
-                                 @if(count($subspecialist) > 0)
-                                @foreach($subspecialist as $subspecialists)
-                          <tr id="edit" data-id={{ $subspecialists->id }}>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->specialization->specialization ?? '' }}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$subspecialists->sub_specialization}}</div></td>
-                              <td class="text-center">
-                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default subspecialist_delete" value={{ $subspecialists->id }}   data-id={{ $subspecialists->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
-                           </td>
-                          </tr>
-                          @endforeach
-                              </tbody>
-                              @else
-                              <tr ><td colspan="4"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
-                               
-                               @endif
-                           </table>
-                           {!! $subspecialist->withQueryString()->links('pagination::bootstrap-5') !!}
+                     </div> --}}
+                     @foreach ($subspecialist as $item)
+                         
+                   
+                     <div class="category-product-list">
+                        <div class="item-category-product">
+                           <div class="card-category-product">
+                              <div class="card-category-product-header d-flex align-items-center">
+                                 <div class="card-category-title">
+                                    <span>{{$item->name}}</span>
+                                 </div>
+                                 <div class="card-category-action ml-auto">
+                                    <ul class="d-flex align-items-center">
+                                       <li><button type="button" id="edit" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
+                                       <li><button type="button" class="btn btn-default subspecialist_delete" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
+                                    </ul>
+                                 </div>
+                              </div>
+                              <div class="card-category-product-body">
+                                 @foreach ($item->children as $subitem)
+                                     
+                              
+                                 <div class="category-text" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
+                                 @endforeach
+                              </div>
+                              <div class="card-category-product-footer d-flex">
+                                 {{-- <a href="" class="btn-new-subcategory ml-auto">
+                                    <img src="images/ic-new-category.svg" alt=""> Nuova Sottocategoria
+                                 </a> --}}
+                              </div>
+                           </div>
                         </div>
                      </div>
+                     @endforeach
 
                   </div>
                </div>
                <div class="column-md-4">
                   <div class="card-product-services">
                      <div class="block-header d-flex">
-                        <h3 class="px-0">Specialization</h3>
+                        <h3 class="px-0">Specialization & service</h3>
                      </div>
                      <form action="{{ route('subspecialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
                      @csrf
@@ -91,8 +92,9 @@ Sub Specialization  | Centro Medico Lucano
                                 <label>specialization</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
                                    title="specialization">
+                                   <option value="" > Please Select</option>
                                    @foreach($all_specialization as $specialist)
-                                   <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->specialization}}</option>
+                                   <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                    @endforeach
                                 </select>
                                 @error('specialization_id')
@@ -100,8 +102,8 @@ Sub Specialization  | Centro Medico Lucano
                                 @enderror
                              </div>
                             <div class="filed-box">
-                                <label>Sub Specialization</label>
-                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="Sub Specialization" value="{{old ('sub_specialization') }}">
+                                <label> Specialization & Doctor Services</label>
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="Doctor Services" value="{{old ('sub_specialization') }}">
                               @error('sub_specialization')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -261,9 +263,9 @@ Sub Specialization  | Centro Medico Lucano
                data : {'id' : id},
                success:function(response){
                      console.log(response);
-                     $('input[name="sub_specialization"]').val(response.data.sub_specialization);
+                     $('input[name="sub_specialization"]').val(response.data.name);
                      $('input[name="sub_specialist_id"]').val(response.data.id);
-                     jQuery('select[name=specialization_id]').val(response.data.specialization_id);
+                     jQuery('select[name=specialization_id]').val(response.data.parent_id);
                         jQuery('.selectpicker').selectpicker('refresh');
                   
                }

@@ -517,6 +517,7 @@ class ComposerStaticInit8d7be251de3ae6eeb14e2e5d6244b0c1
         'App\\Http\\Controllers\\Admin\\PatientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/PatientController.php',
         'App\\Http\\Controllers\\Admin\\ServiceController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/ServiceController.php',
         'App\\Http\\Controllers\\Admin\\SpecializationController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/SpecializationController.php',
+        'App\\Http\\Controllers\\Admin\\SubspecialistController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/SubspecialistController.php',
         'App\\Http\\Controllers\\Auth\\AuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/AuthController.php',
         'App\\Http\\Controllers\\Auth\\ForgotPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ForgotPasswordController.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',

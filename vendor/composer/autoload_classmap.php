@@ -13,6 +13,7 @@ return array(
     'App\\Http\\Controllers\\Admin\\PatientController' => $baseDir . '/app/Http/Controllers/Admin/PatientController.php',
     'App\\Http\\Controllers\\Admin\\ServiceController' => $baseDir . '/app/Http/Controllers/Admin/ServiceController.php',
     'App\\Http\\Controllers\\Admin\\SpecializationController' => $baseDir . '/app/Http/Controllers/Admin/SpecializationController.php',
+    'App\\Http\\Controllers\\Admin\\SubspecialistController' => $baseDir . '/app/Http/Controllers/Admin/SubspecialistController.php',
     'App\\Http\\Controllers\\Auth\\AuthController' => $baseDir . '/app/Http/Controllers/Auth/AuthController.php',
     'App\\Http\\Controllers\\Auth\\ForgotPasswordController' => $baseDir . '/app/Http/Controllers/Auth/ForgotPasswordController.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
