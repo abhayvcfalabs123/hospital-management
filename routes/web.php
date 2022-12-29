@@ -63,6 +63,10 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
  
     // ................. Sub Specialization module ..........................//
-    Route::get('document', [DocumentController::class, 'index'])->name('document');
+    Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');
+    Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
+    Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
+
+    
 });
 });

@@ -2836,6 +2836,275 @@ i.fa.fa-cog {
 /********/
 
 
+/* document css */
+
+.doc_cards_row {
+    margin-left: -4px;
+    margin-right: -4px;
+}
+.doc_cards_row .doc_cards_col {
+    padding-right: 4px;
+    padding-left: 4px;
+    margin-bottom: 11px;
+}
+.documents_cards {
+    background: #F6FBFF;
+    border-radius: 10px;
+    padding: 30px 25px 50px;
+    position: relative;
+    height: 100%;
+}
+.doc_cards_head {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.doc_cards_head .text {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    color: #2792BF;
+}
+.doc_cards_head .icon {
+    flex: 0 0 auto;
+    height: 45px;
+    width: 45px;
+    background: #E4F3F9;
+    border-radius: 50%;
+    line-height: 45px;
+    text-align: center;
+    margin-right: 9px;
+}
+.doc_cards_head .icon img {
+    max-height: 22px;
+}
+.doc_cards_body p {
+    font-size: 14px;
+    line-height: 26px;
+    color: #393D3E;
+}
+.doc_cards_lsts ul {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+.doc_cards_lsts ul li {
+    font-size: 14px;
+    line-height: 38px;
+    border-bottom: 1px solid #F1F1F6;
+    color: #393D3E;
+}
+.doc_cards_lsts ul li:last-child {
+    border-bottom: none;
+}
+.documents_cards .action_icons {
+    text-decoration: none;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    border: none;
+    background: #fff;
+    box-shadow: 0 3px 15px #dceaf5;
+    width: 37px;
+    height: 37px;
+    line-height: 35px;
+    border-radius: 50%;
+    -moz-transition: all ease-in 0.25s;
+    -webkit-transition: all ease-in 0.25s;
+    transition: all ease-in 0.25s;
+}
+.documents_cards .action_icons svg, .documents_cards .action_icons svg path {
+    -moz-transition: all ease-in 0.25s;
+    -webkit-transition: all ease-in 0.25s;
+    transition: all ease-in 0.25s;
+}
+.documents_cards .action_icons:hover {
+    background: #2792BF;
+}
+.documents_cards .action_icons:hover svg path {
+    stroke: #fff;
+}
+.documents_total_card {
+    background: #F6FBFF;
+    border-radius: 8px;
+    padding: 11px 25px;
+    position: relative;
+    margin-bottom: 11px;
+}
+/* document css */
+/* document modal css */
+.document_edit_modal .modal-header {
+    background: transparent;
+    padding-top: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #A8A9A9;
+    margin-bottom: 20px;
+    align-items: center;
+}
+.document_edit_modal .modal-content {
+    border: none;
+    border-radius: 23px;
+}
+.document_edit_modal .modal-title {
+    font-size: 12px;
+    line-height: 19px;
+    margin: 0;
+    color: #636462;
+}
+.document_edit_modal .modal-header .close {
+    padding: 0;
+    margin: 0;
+    opacity: 1;
+    color: #000000;
+}
+.document_edit_modal .modal-body {
+    padding: 0 25px 25px;
+    position: relative;
+    min-height: 350px;
+}
+.document_edit_modal .modal-body .form_bg_icon {
+    position: absolute;
+    bottom: -47px;
+    right: 0;
+    /* z-index: -1; */
+}
+.document_edit_modal .doc_cards_head .icon {
+    height: 25px;
+    width: 25px;
+    line-height: 21px;
+    margin-right: 4px;
+}
+.document_edit_modal .doc_cards_head .icon img {
+    max-height: 14px;
+}
+.document_edit_modal .doc_cards_head .text {
+    font-size: 14px;
+    line-height: 21px;
+}
+.document_edit_form input:focus {
+    outline: none;
+    box-shadow: none;
+    -webkit-box-shadow:none;
+}
+.document_edit_form .form_group {
+    margin-bottom: 18px;
+}
+.document_edit_form .form_label {
+    font-size: 12px;
+    line-height: 16px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: #555555;
+}
+.document_edit_form input, .document_edit_form select {
+    width: 100%;
+    border: 1px solid #A8A9A9;
+    height: 37px;
+    padding: 0 8px;
+    border-radius: 4px;
+    color: #555555;
+    font-size: 12px;
+}
+.document_edit_form .input_btn_group {
+    position: relative;
+}
+.document_edit_form .input_btn_group input{
+   padding-right: 35px;
+}
+.document_edit_form .input_btn_group .button_group {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 37px;
+    line-height: 37px;
+    border-left: 1px solid #A8A9A9;
+    width: 35px;
+    text-align: center;
+    cursor: pointer;
+}
+.document_edit_modal .modal-footer {
+    padding: 0;
+    text-align: center;
+    border: none;
+    position: relative;
+}
+.doc_savebtn {
+    width: 100%;
+    text-align: center;
+    height: 47px;
+    line-height: 47px;
+    padding: 0 15px;
+    color: #fff;
+    border-radius: 0 0 23px 23px;
+}
+/* document modal css */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* media query css */
+@media screen and (max-width:1300px) {
+    .documents_total_card{
+        padding: 15px 14px;
+    }
+    .documents_cards {
+        border-radius: 8px;
+        padding: 30px 14px 50px;
+    }
+    .doc_cards_head .icon {
+        height: 38px;
+        width: 38px;
+        line-height: 38px;
+    }
+    .doc_cards_head .icon img {
+        max-height: 18px;
+    }
+    .doc_cards_head .text {
+        font-size: 15px;
+        line-height: 20px;
+    }
+    .doc_cards_lsts ul li {
+        font-size: 13px;
+        line-height: 36px;
+    }
+    .doc_cards_body p {
+        font-size: 13px;
+        line-height: 23px;
+        color: #393D3E;
+    }
+}
+@media screen and (min-width:768px) and (max-width:860px) {
+    .doc_cards_row .doc_cards_col{
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+@media screen and (max-width:575px) {
+    .document_edit_modal .modal-body {
+        padding: 0 15px 25px;
+    }
+}
+/* media query css */
+
+
+
 
 
 

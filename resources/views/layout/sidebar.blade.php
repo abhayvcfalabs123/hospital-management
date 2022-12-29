@@ -136,7 +136,7 @@
                 </a>
              </li>
              <li>
-                <a href="{{route('document')}}"><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
+                <a href="{{route('document',[1,1,2022,1])}}"><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
                    Document
                 </a>
              </li>
