@@ -67,7 +67,9 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('doctor_service', [DoctorServiceController::class, 'index'])->name('doctor-service');
 
     Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
-
+    Route::post('add-doctor-service', [DoctorServiceController::class, 'addDoctorService'])->name('add-doctor-service');
+    Route::post('doctor_delete', [DoctorServiceController::class, 'delete'])->name('doctor_delete');
+    Route::post('doctor_service_edit', [DoctorServiceController::class, 'edit'])->name('doctor_service_edit');
 
     // ................. Sub Specialization module ..........................//
     Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');

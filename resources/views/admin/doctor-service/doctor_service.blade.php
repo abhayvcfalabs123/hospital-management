@@ -48,21 +48,39 @@ Doctor | Centro Medico Lucano
                                   <th>S.no</th>
                                   <th>First Name</th>
                                   <th>Last Name</th>
-                                  <th>Email</th>
-                                  <th>Specialization</th>
-                                  <th>Mobile Number</th>
-                                  <th>License Number</th>
-                                  <th>Gender</th>
+                                  <th>Service</th>
+                                  <th>Amount</th>
+
+                                  <th>Percent</th>
                                   <th>Action</th>
 
                                </tr>
                             </thead>
                             <tbody>
+                              @foreach ($doctor_service as $service )
+                              <tr id="edit" data-id={{ $service->id }}>
+                                <td>{{$i++}}</td>
+                                <td>{{$service->first_name}}</td>
+                                <td>{{$service->last_name}}</td>
+                                <td>{{$service->name}}</td>
+                                <td>{{$service->amount}}</td>
 
+                                <td>{{$service->percent}}</td>
+
+                                <td class="text-center">
+                                    <div class="d-flex align-items-center justify-content-center">
+                                        <button type="button" class="btn btn-default doctor_service_delete"
+                                            value={{ $service->id }} data-id={{ $service->id }}><i
+                                                class="fa fa-trash-o" style="color: red"
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Delete"></i></button></div>
+                                </td>
+                             </tr>
+                              @endforeach
                             </tbody>
 
                          </table>
-                         {{-- {!! $all_doctor->withQueryString()->links('pagination::bootstrap-5') !!} --}}
+                         {!! $doctor_service->withQueryString()->links('pagination::bootstrap-5') !!}
                       </div>
                    </div>
 
@@ -76,7 +94,7 @@ Doctor | Centro Medico Lucano
 
                        </div>
                     </div>
-                    <form action="{{route('add-doctor')}}" method="POST" enctype="multipart/form-data" id="form">
+                    <form action="{{route('add-doctor-service')}}" method="POST" enctype="multipart/form-data" id="form">
                      @csrf
                     <div class="form-single">
                       <input type="hidden" id="doctor_id" name="doctor_id" value="{{ old('doctor_id')}}">
@@ -226,8 +244,8 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                success:function(response){
                 //    console.log(response.data.name);
                    console.log(response);
-                   $.each(response.data, function () {
-                    $('#doctor_services').append('<option value="' + response.data[0].id + '">' + response.data.name + '</option>');
+                   $.each(response.data, function (index,value) {
+                    $('#doctor_services').append('<option value="' + value.id + '">' + value.name + '</option>');
                     jQuery('.selectpicker').selectpicker('refresh');
                    });
 
@@ -235,15 +253,15 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             });
     });
 
-    //   doctor delete
-      $(document).on('click','.doctor_delete',function(){
+    //   doctor service delete
+      $(document).on('click','.doctor_service_delete',function(){
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('.delete_ok').click(function(){
                 $('#delete_confirm').modal('hide');
                 $.ajax({
                type:"post",
-               url:"{{ route('delete-doctor') }}",
+               url:"{{ route('doctor_delete') }}",
                data : {'id' : id},
                success:function(response){
                    console.log(response);
@@ -259,24 +277,19 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             var id = $(this).attr('data-id');
             $.ajax({
                type:"post",
-               url:"{{ route('edit-doctor') }}",
+               url:"{{ route('doctor_service_edit') }}",
                data : {'id' : id},
                success:function(response){
                    console.log(response);
 
                    $('input[name="doctor_id"]').val(response.data.id);
-                   $('input[name="first_name"]').val(response.data.first_name);
-
-                   $('input[name="last_name"]').val(response.data.last_name);
-                   $('input[name="email"]').val(response.data.email);
-                   $('input[name="mobile_no"]').val(response.data.mobile_no);
-                   $('input[name="license_no"]').val(response.data.license_no);
-                //   $('input[name="gender"]').val(response.data.gender);
-                //   $('input[name="specialization"]').val(response.data.specialization_id);
-                   jQuery('select[name=gender]').val(response.data.gender);
-                   jQuery('select[name=specialization]').val(response.data.specialization_id);
-
-                        jQuery('.selectpicker').selectpicker('refresh');
+                   $('input[name="amount"]').val(response.data.amount);
+                   $('input[name="percent"]').val(response.data.percent);
+                   jQuery('select[name=doctor]').val(response.data.doctor_id);
+                //    jQuery('select[name=doctor_services]').val(response.data.sub_specialization);
+                  var service = $('#doctor_services').append('<option value="' + response.data.categories_id + '">' + response.data.name + '</option>');
+                //   jQuery('select[name=doctor_services]').val(service);
+                  jQuery('.selectpicker').selectpicker('refresh');
 
                }
             });
