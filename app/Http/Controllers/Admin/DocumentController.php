@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\DoctorInfo;
 use App\Models\DocumentType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -218,6 +219,18 @@ ca.zip
           AND c.is_deleted = 0 
         ');
 
-        return view('admin.document.createdocument', compact('documentTypes','documentNumber','companyData','customers'));
+
+        $doctors = DoctorInfo::get();
+        foreach($doctors as $d){
+            $d->services = DB::select('
+                SELECT s.id, s.amount, s.percent, c.name
+                from cml_doctor_services as s 
+                INNER JOIN categories as c 
+                ON c.id = s.sub_specialization
+                WHERE s.doctor_id = '.$d->id.'
+            ');
+        }
+
+        return view('admin.document.createdocument', compact('documentTypes','documentNumber','companyData','customers','doctors'));
     }
 }

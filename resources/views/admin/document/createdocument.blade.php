@@ -86,7 +86,7 @@
         </div>
         <div class="doc_cards_body">
             <p>You Have insert 14 Product</p>
-            <button type="button" class="action_icons" data-toggle="modal" data-target="#document_edit_modal">
+            <button type="button" class="action_icons" data-toggle="modal" data-target="#productModel">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -249,10 +249,6 @@
    </div>
  </div>
 
-
-
-
-
  <!-- Modal Generic Info Model -->
 <div class="modal fade document_edit_modal" id="customerInfoModel" tabindex="-1" role="dialog" aria-labelledby="customerInfoModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
@@ -337,6 +333,56 @@
    </div>
  </div>
 
+ <div class="modal fade document_edit_modal" id="productModel" tabindex="-1" role="dialog" aria-labelledby="productModel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+         <div class="modal-body">
+            <span class="form_bg_icon">
+               <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
+            </span>
+            <div class="modal-header">
+               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+            <div class="doc_cards_head">
+               <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
+               <span class="text">Select Products</span>
+            </div>
+            <div class="document_edit_form">
+               <div class="row">
+                  <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <input type="hidden" id="docCustName">
+                        <input type="hidden" id="docCustorId">
+                        <label class="form_label">Doctor Name</label>
+                        <div class="input_btn_group">
+                           <select class="form-control" id="doccCustId">
+                           <option value=''>Select Customer</option>
+                            @foreach($customers as $c)
+                            <option value='<?php echo json_encode($c); ?>'>{{$c->company_name}}</option>
+                            @endforeach
+                           </select>
+                          
+                        </div>
+                     </div>
+                  </div>
+
+                  
+            
+               </div>
+            </div>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" type="submit">Save Customer Info</button>
+         </div>
+      
+     </div>
+   </div>
+ </div>
+
+
 
 <script>
     const documentObj = {
@@ -354,7 +400,9 @@
             "state": "",
             "country": "",
             "zip": ""
-        }
+        },
+        doctorId:'',
+        products:[]
 
         };
     $(function () {
@@ -430,5 +478,8 @@
         $("#doccCustCity").val(documentObj.customer.country);
         $("#doccCustZip").val(documentObj.customer.zip);
    }
+
+   var doctos = JSON.parse('<?php echo json_encode($doctors); ?>');
+  
 </script>
 @endsection
