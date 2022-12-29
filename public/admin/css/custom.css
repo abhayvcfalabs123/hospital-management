@@ -33,3 +33,18 @@
     font-size: 18px!important;
     margin-right: 0px!important;
 }
+.modal-head{
+    justify-content: center!important;
+}
+
+.modal-box-content{
+    max-width: 550px;
+    width: 100%;
+}
+.modal-content{
+    border-radius: 1.3rem!important;;
+}
+.center-modal{
+    position: absolute;
+    top: 27%;
+}

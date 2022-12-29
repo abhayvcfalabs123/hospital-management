@@ -23,9 +23,10 @@ class SubspecialistController extends Controller
     {
        
         $i=1;
-        $all_specialization = Category::where('parent_id', null)->get();
+        $all_specialization = Category::where('parent_id', null)->where('is_deleted','0')->get();
       
             $subspecialist =Category::with('children')
+            ->where('is_deleted','0')
             ->whereNull('parent_id')
             ->orderBy('name', 'asc')
             ->get();
@@ -104,8 +105,9 @@ class SubspecialistController extends Controller
         $id = $request->id;
         
         $subspecialist = Category::find($id);
+        $doctorservice = Category::where('parent_id',$id)->update(['is_deleted'=>'1']);
         $request->session()->flash('success', "Sub Specialization Deleted successfully");
-        $subspecialist->delete();
+        $subspecialist->update(['is_deleted'=>'1']);
         return response()->json([
         'status' => 200,
         'id'=> $id

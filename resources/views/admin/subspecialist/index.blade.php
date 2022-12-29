@@ -1,7 +1,7 @@
 @extends("layout.master")
 
 @section("title")
-Specialization  | Centro Medico Lucano
+{{ __('messages.specialization') }}  | Centro Medico Lucano
 @endsection
 
 @section("content")
@@ -13,12 +13,12 @@ Specialization  | Centro Medico Lucano
             <div class="sec-inner">
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
-                     <h2 class="title01">Specialization</h2>
+                     <h2 class="title01">{{ __('messages.specialization') }}</h2>
                   </div>
                   <div class="product-services-toolbar ml-auto">
                      <ul class="d-flex align-items-center flex-wrap">
                         <li> <a href="" class="btn-services btn-create-page"><img
-                                 src="images/ic-new-product.svg" alt="">Add Specialization & service</a>
+                                 src="images/ic-new-product.svg" alt="">{{ __('messages.a_s&s') }}</a>
                         </li>
 
                      </ul>
@@ -41,6 +41,7 @@ Specialization  | Centro Medico Lucano
                            </form>
                         </div>
                      </div> --}}
+                     @if(count($subspecialist) > 0)
                      @foreach ($subspecialist as $item)
                          
                    
@@ -74,13 +75,18 @@ Specialization  | Centro Medico Lucano
                         </div>
                      </div>
                      @endforeach
+                  </tbody>
+                  @else
+                 <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><h5>{{ __('messages.dnf') }}</h5></div></td></tr>
+                  
+                  @endif
 
                   </div>
                </div>
                <div class="column-md-4">
                   <div class="card-product-services">
                      <div class="block-header d-flex">
-                        <h3 class="px-0">Specialization & service</h3>
+                        <h3 class="px-0">{{ __('messages.s&s') }}</h3>
                      </div>
                      <form action="{{ route('subspecialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
                      @csrf
@@ -92,7 +98,7 @@ Specialization  | Centro Medico Lucano
                                 <label>specialization</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
                                    title="specialization">
-                                   <option value="" > Please Select</option>
+                                   <option value="" >{{ __('messages.p&s') }}</option>
                                    @foreach($all_specialization as $specialist)
                                    <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                    @endforeach
@@ -102,8 +108,8 @@ Specialization  | Centro Medico Lucano
                                 @enderror
                              </div>
                             <div class="filed-box">
-                                <label> Specialization & Doctor Services</label>
-                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="Doctor Services" value="{{old ('sub_specialization') }}">
+                                <label> {{ __('messages.s_d&s') }}</label>
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="{{ __('messages.doctor_service') }}" value="{{old ('sub_specialization') }}">
                               @error('sub_specialization')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -124,26 +130,27 @@ Specialization  | Centro Medico Lucano
        </div>
     </div>
    {{-- confirm delete pop modal --}}
-   <div class="modal fade" id="delete_confirm">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
+   <div class="modal fade center-modal" id="delete_confirm" >
+      <div class="modal-dialog modal-box-content">
+        <div class="modal-content sdf">
+          <div class="modal-header modal-head">
             {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
               <span aria-hidden="true">&times;</span>
             </button> --}}
-            <h4 class="modal-title"><b>Delete Sub Specialization</b></h4>
+            <h4 class="modal-title" ><b>Confirm Your Action</b></h4>
           </div>
           <div class="modal-body">
 
 
               <div class="box-body">
                 <div class="form-group">
-                 <h6 class="confirm_message">Are you sure you want to delete this Sub Specialization ?</h6>
+                 <h6 class="confirm_message">Are You Sure You Want To Delete The Selected Item ?</h6>
 
                 </div>
               <div class="modal-footer confirm_delete_btn">
-                <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-default delete_ok">OK</button>
+               <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
+                <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
+           
               </div>
 
           </div>

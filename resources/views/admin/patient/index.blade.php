@@ -82,7 +82,7 @@ Patient  | Centro Medico Lucano
                            @endforeach
                             </tbody>
                             @else
-                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h5>Data not found</h5></div></td></tr>
                              @endif
                          </table>
                          {!! $patient->withQueryString()->links('pagination::bootstrap-5') !!}

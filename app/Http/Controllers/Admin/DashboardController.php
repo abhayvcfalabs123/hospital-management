@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Specialization; 
+use App\Models\Category; 
 use App\Models\DoctorInfo;
 use App\Models\PatientInfo; 
 use App\Models\Subspecialist; 
 use Session;
-use Auth;
+use Auth,App;
 
 class DashboardController extends Controller
 {
@@ -17,11 +17,10 @@ class DashboardController extends Controller
     {
         
         if(Auth::check()){
-            $specialization = Specialization::count();
-            
+            $specialization = Category::whereNull('parent_id')->where('is_deleted','0')->count();
             $doctorInfo = DoctorInfo::count();
             $patientInfo = PatientInfo::count();
-            $subspecialist = Subspecialist::count();
+            $subspecialist = Category::where('parent_id','!=','Null')->where('is_deleted','0')->count();
 
             return view('admin.dashboard',compact('specialization','doctorInfo','patientInfo','subspecialist'));
         }

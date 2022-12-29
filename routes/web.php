@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
 use App\Http\Controllers\Admin\DocumentController;
+use App\Http\Controllers\LangController;
 
 
 Route::get('/', function () {
@@ -28,6 +29,7 @@ Route::group(["middleware" => ["authCheck"]], function(){
 Route::group(['prefix' => 'admin'], function () {
 
     Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
     Route::get('logout', [AuthController::class, 'logout']);
 
     // ..................... Specialization  Module ..........................//
@@ -63,6 +65,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
  
     // ................. Sub Specialization module ..........................//
+    Route::get('locales/{lang}', 'Locale@index');
     Route::get('document', [DocumentController::class, 'index'])->name('document');
 });
 });

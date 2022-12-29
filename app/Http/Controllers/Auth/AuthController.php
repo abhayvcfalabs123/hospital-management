@@ -34,6 +34,7 @@ class AuthController extends Controller
 
             if(Session::get('email'))
             {
+                Session::put('lang_code',"itl");
                 return redirect()->intended('admin/dashboard')
                         ->with('success','You Are Successfully Logged In');
             }
