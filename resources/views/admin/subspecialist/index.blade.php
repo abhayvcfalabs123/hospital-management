@@ -33,7 +33,7 @@ Specialization  | Centro Medico Lucano
                                  <div class="search-filed position-relative">
                                     <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
-                                       <img src="images/ic-search.svg" alt="">
+                                       <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                     </button>
                                  </div>
                               </div>
@@ -42,8 +42,8 @@ Specialization  | Centro Medico Lucano
                         </div>
                      </div> --}}
                      @foreach ($subspecialist as $item)
-                         
-                   
+
+
                      <div class="category-product-list">
                         <div class="item-category-product">
                            <div class="card-category-product">
@@ -60,8 +60,8 @@ Specialization  | Centro Medico Lucano
                               </div>
                               <div class="card-category-product-body">
                                  @foreach ($item->children as $subitem)
-                                     
-                              
+
+
                                  <div class="category-text" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
                                  @endforeach
                               </div>
@@ -156,7 +156,7 @@ Specialization  | Centro Medico Lucano
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
-   
+
 </script>
 <script>
    @if(Session::has('success'))
@@ -171,8 +171,16 @@ Specialization  | Centro Medico Lucano
 
   </script>
     <script>
+// paginate tooltip
+$(document).ready(function() {
 
-     
+$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+
+
+
+});
+
         $(document).ready(function(){
 
          // search value set
@@ -180,8 +188,8 @@ Specialization  | Centro Medico Lucano
          //   var search = $('#search').val();
          //    alert(search);
          // });
-        
-           if ($("#registerUserForm").length > 0) 
+
+           if ($("#registerUserForm").length > 0)
                  {
                 $("#form").validate({
                  rules: {
@@ -196,7 +204,7 @@ Specialization  | Centro Medico Lucano
                 });
               }
             });
-           
+
               /*------------------------------------------
     --------------------------------------------
     Click to delete Button
@@ -255,7 +263,7 @@ Specialization  | Centro Medico Lucano
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-            
+
             var id = $(this).attr("data-id");
             $.ajax({
                type:"post",
@@ -267,18 +275,18 @@ Specialization  | Centro Medico Lucano
                      $('input[name="sub_specialist_id"]').val(response.data.id);
                      jQuery('select[name=specialization_id]').val(response.data.parent_id);
                         jQuery('.selectpicker').selectpicker('refresh');
-                  
+
                }
             });
          });
       });
-            
-            
+
+
             </script>
-       
-        
+
+
          <script>
-           
+
             </script>
          <style>
             label.error {
@@ -288,7 +296,7 @@ Specialization  | Centro Medico Lucano
             #specialization{
             color: black;
             }
-            
+
          </style>
 
- @endsection   
+ @endsection

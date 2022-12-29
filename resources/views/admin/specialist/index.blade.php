@@ -27,14 +27,14 @@ Specialization  | Centro Medico Lucano
                </div>
                      <div class="sec-filter-search">
                         <div class="d-md-flex align-items-center">
-                           
+
                            <form action="{{ route('specialist_index') }}" method="get">
                            <div class="search-area">
                               <div class="form-group m-0">
                                  <div class="search-filed position-relative">
                                     <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
-                                       <img src="images/ic-search.svg" alt="">
+                                       <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                     </button>
                                  </div>
                               </div>
@@ -44,7 +44,7 @@ Specialization  | Centro Medico Lucano
                      </div>
                      <div class="product-services-table-wrapper">
                         <div class="table-responsive">
-                         
+
                            <table class="table table-bordered table-hover table-product-services" id="table_search">
                               <thead style="background: #f6f6f6;color:black;">
                                  <tr >
@@ -55,24 +55,24 @@ Specialization  | Centro Medico Lucano
                               </thead>
                               <tbody>
 
-                                
+
                                  @if(count($specialist) > 0)
-                                 
+
                                  @foreach($specialist as $specialists)
-                                 
+
                                  <tr id="edit" data-id={{ $specialists->id }}>
                                  <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
                                  <td><div class="d-flex align-items-center justify-content-center">{{$specialists->specialization}}</div></td>
                                  <td class="text-center">
-                                    <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default specialization_delete" value={{ $specialists->id }}   data-id={{ $specialists->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                                    <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default specialization_delete" value={{ $specialists->id }}   data-id={{ $specialists->id }}><i class="fa fa-trash-o" style="color: red" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"></i></button></div>
                               </td>
                               </tr>
                               @endforeach
-                           
+
                               </tbody>
                               @else
-                             <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
-                              
+                             <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><h4>No Records</h4></div></td></tr>
+
                               @endif
                            </table>
                            {!! $specialist->withQueryString()->links('pagination::bootstrap-5') !!}
@@ -86,7 +86,7 @@ Specialization  | Centro Medico Lucano
                      <div class="block-header d-flex">
                         <h3 class="px-0">Specialization</h3>
                         <div class="ml-auto sec-details">
-                           
+
                         </div>
                      </div>
                      <form action="{{ route('specialist_store') }}" method="POST" enctype="multipart/form-data" id="form">
@@ -165,10 +165,11 @@ Specialization  | Centro Medico Lucano
 
 
    </script>
+
       <script>
          $(document).ready(function(){
-            
-            if ($("#registerUserForm").length > 0) 
+
+            if ($("#registerUserForm").length > 0)
                   {
                   $("#form").validate({
                   rules: {
@@ -183,6 +184,15 @@ Specialization  | Centro Medico Lucano
                 });
               }
             });
+// paginate tooltip
+            $(document).ready(function() {
+
+            $('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+            $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+
+
+
+});
 
               /*------------------------------------------
     --------------------------------------------

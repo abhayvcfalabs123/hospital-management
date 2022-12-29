@@ -17,21 +17,21 @@ Doctor | Centro Medico Lucano
                          <ul class="d-flex align-items-center flex-wrap">
                             <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">Add Doctor</a>
                             </li>
- 
+
                          </ul>
                       </div>
 
                    </div>
                    <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
-                         
+
                          <form action="{{ route('doctor') }}" method="get">
                          <div class="search-area">
                             <div class="form-group m-0">
                                <div class="search-filed position-relative">
                                   <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
-                                     <img src="images/ic-search.svg" alt="">
+                                     <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                   </button>
                                </div>
                             </div>
@@ -60,25 +60,25 @@ Doctor | Centro Medico Lucano
                             <tbody>
                               @if(count($all_doctor) > 0)
                               @foreach($all_doctor as $all_doctors)
-                              
+
                               <tr id="edit" data-id={{ $all_doctors->id }}>
                               <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->email}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->specialization}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->license_no}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->gender}}</div></td>
                               <td class="text-center">
-                                 <div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button"  data-bs-toggle="tooltip" data-bs-placement="top" title="Delete" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
                            </td>
                            </tr>
                            @endforeach
                             </tbody>
                             @else
-                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>Data not found</h4></div></td></tr>
-                              
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>No Records</h4></div></td></tr>
+
                             @endif
                          </table>
                          {!! $all_doctor->withQueryString()->links('pagination::bootstrap-5') !!}
@@ -92,7 +92,7 @@ Doctor | Centro Medico Lucano
                     <div class="block-header d-flex">
                        <h3 class="px-0">DOCTOR INFORMATION</h3>
                        <div class="ml-auto sec-details">
-                           
+
                        </div>
                     </div>
                     <form action="{{route('add-doctor')}}" method="POST" enctype="multipart/form-data" id="form">
@@ -178,7 +178,7 @@ Doctor | Centro Medico Lucano
                                <select class="selectpicker select-custom common-select" id="specialization" name="specialization"
                                   title="Specialization">
                                   @foreach($all_specialization as $specialist)
-                                  <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->specialization}}</option>
+                                  <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                   @endforeach
 
 
@@ -244,7 +244,15 @@ Doctor | Centro Medico Lucano
 
 
 
+     // paginate tooltip
+     $(document).ready(function() {
 
+$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+
+
+
+});
       /*------------------------------------------
     --------------------------------------------
     Click to Edit Button

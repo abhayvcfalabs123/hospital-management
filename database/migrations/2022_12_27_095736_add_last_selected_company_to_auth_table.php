@@ -13,12 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('auth')) {
+
         Schema::table('auth', function (Blueprint $table) {
             $table->unsignedBigInteger('last_selected_company')->nullable();
             $table->foreign('last_selected_company')
             ->references('id')->on('companies');
         });
     }
+}
 
     /**
      * Reverse the migrations.

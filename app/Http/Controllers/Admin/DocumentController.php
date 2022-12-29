@@ -202,6 +202,22 @@ ORDER BY
         if (!$documentNumber->number) {
             $documentNumber->number = 1;
         }
-        return view('admin.document.createdocument', compact('documentTypes','documentNumber','companyData'));
+
+        $customers = DB::select('
+          SELECT c.id, c.company_name,
+          ca.address_line_1,
+ca.address_line_2,
+ca.city,
+ca.state,
+ca.country,
+ca.zip
+          
+          from customers as c 
+          LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
+          WHERE c.companies_id = ' . $admin->last_selected_company . '
+          AND c.is_deleted = 0 
+        ');
+
+        return view('admin.document.createdocument', compact('documentTypes','documentNumber','companyData','customers'));
     }
 }

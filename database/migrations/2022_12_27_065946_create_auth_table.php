@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('auth')) {
         Schema::create('auth', function (Blueprint $table) {
             $table->id();
             $table->string('first_name')->nullable();
@@ -43,6 +44,7 @@ return new class extends Migration
             $table->timestamps();
         });
     }
+}
 
     /**
      * Reverse the migrations.
