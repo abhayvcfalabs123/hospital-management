@@ -66,7 +66,7 @@ Doctor | Centro Medico Lucano
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->email}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->specialization}}</div></td>
+                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->license_no}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->gender}}</div></td>
@@ -178,7 +178,7 @@ Doctor | Centro Medico Lucano
                                <select class="selectpicker select-custom common-select" id="specialization" name="specialization"
                                   title="Specialization">
                                   @foreach($all_specialization as $specialist)
-                                  <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->specialization}}</option>
+                                  <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                   @endforeach
 
 

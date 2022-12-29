@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Subspecialist; 
+use App\Models\Category; 
 use App\Models\Specialization; 
-use Session;
+use Session, Auth;
 
 class SubspecialistController extends Controller
 {
@@ -20,15 +21,16 @@ class SubspecialistController extends Controller
      */
     public function index(Request $request)
     {
+       
         $i=1;
-        $all_specialization = Specialization::all();
-        if(!empty($request)){
-            $subspecialist = Subspecialist::with('specialization')->
-            where('sub_specialization', 'LIKE', '%'. $request->search. '%')
-            ->paginate(5);
-        }else{
-            $subspecialist = Subspecialist::with('specialization')->paginate(5);
-        }
+        $all_specialization = Category::where('parent_id', null)->get();
+      
+            $subspecialist =Category::with('children')
+            ->whereNull('parent_id')
+            ->orderBy('name', 'asc')
+            ->get();
+            
+        
    
         return view('admin.subspecialist.index',['i'=>$i,'subspecialist'=>$subspecialist ,'all_specialization'=>$all_specialization, 'search'=>$request->search]);
     }
@@ -43,23 +45,54 @@ class SubspecialistController extends Controller
 
     public function store(Request $request)
     {
+      
+        $admin = Auth::user();
+        $spe = Category::where('parent_id','!=',$request->specialization_id)->where('id',$request->sub_specialist_id)->first();
         $request->validate([
-            'specialization_id' => 'required',
+            // 'specialization_id' => 'required',
             'sub_specialization' => 'required',
         ]);
-        $newUser = Subspecialist::updateOrCreate(['id' => $request->sub_specialist_id],[
-            'specialization_id' => $request->specialization_id,
-            'sub_specialization' => $request->sub_specialization,
+        if(!empty($spe)){
+            Category::where('id', $request->sub_specialist_id)
+            ->update([
+                'parent_id' => $request->specialization_id
             ]);
-        // Session::flash('message', 'Sub Specialization created successfully'); 
-        return redirect()->back()->with('success','Sub Specialization created successfully');
+            return redirect()->back()->with('success','Specialization update successfully');
+        }else{
+        if(!empty($request->sub_specialist_id)){
+            Category::where('id', $request->sub_specialist_id)
+            ->update([
+                'name' => $request->sub_specialization
+            ]);
+            return redirect()->back()->with('success','Doctor Services update successfully');
+        }elseif(!empty($request->specialization_id)){
+            $user= new Category();
+            $user->name= $request->sub_specialization;
+            $user->parent_id= $request->specialization_id;
+            $user->user_id= $admin->user_type;
+            $user->company_id= $admin->last_selected_company;
+            $user->save();
+            return redirect()->back()->with('success','Doctor Services created successfully');
+        }else{
+            $user= new Category();
+            $user->name= $request->sub_specialization;
+            $user->user_id= $admin->user_type;
+            $user->company_id= $admin->last_selected_company;
+            $user->save();
+            return redirect()->back()->with('success',' Specialization created successfully');
+        }
+        
     }
+    }
+
 
     public function edit (Request $request){
         $id = $request->id;
        
-        $data = Subspecialist::find($id);
-        
+         $data = Category::find($id);
+        // $data =Category::with('children')
+        //     ->whereNull('parent_id')
+        //     ->first();
         return response()->json([
             'status' =>200,
             'data' =>$data,
@@ -70,7 +103,7 @@ class SubspecialistController extends Controller
     {
         $id = $request->id;
         
-        $subspecialist = Subspecialist::find($id);
+        $subspecialist = Category::find($id);
         $request->session()->flash('success', "Sub Specialization Deleted successfully");
         $subspecialist->delete();
         return response()->json([

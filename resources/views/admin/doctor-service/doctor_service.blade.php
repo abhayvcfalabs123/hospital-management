@@ -101,7 +101,7 @@ Doctor | Centro Medico Lucano
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>Doctor Services</label>
-                               <select class="selectpicker select-custom common-select" id="doctor_service" name="doctor_service"
+                               <select class="selectpicker select-custom common-select" id="doctor_services" name="doctor_service"
                                   title="Doctor Services">
 
 
@@ -224,8 +224,12 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                url:"{{ route('select-doctor-services') }}",
                data : {'id' : id},
                success:function(response){
+                //    console.log(response.data.name);
                    console.log(response);
-                //    window.location.reload();
+                   $.each(response.data, function () {
+                    $('#doctor_services').append('<option value="' + response.data[0].id + '">' + response.data.name + '</option>');
+                    jQuery('.selectpicker').selectpicker('refresh');
+                   });
 
                 }
             });

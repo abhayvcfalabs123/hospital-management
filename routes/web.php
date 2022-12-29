@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
 use App\Http\Controllers\Admin\DoctorServiceController;
+use App\Http\Controllers\Admin\DocumentController;
 
 
 Route::get('/', function () {
@@ -67,5 +68,8 @@ Route::group(['prefix' => 'admin'], function () {
 
     Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
 
+
+    // ................. Sub Specialization module ..........................//
+    Route::get('document', [DocumentController::class, 'index'])->name('document');
 });
 });

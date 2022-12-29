@@ -15,8 +15,10 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
+        
         if(Auth::check()){
             $specialization = Specialization::count();
+            
             $doctorInfo = DoctorInfo::count();
             $patientInfo = PatientInfo::count();
             $subspecialist = Subspecialist::count();

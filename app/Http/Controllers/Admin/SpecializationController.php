@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Specialization;
-use Session;
+use App\Models\Category;
+use Session, Auth;
 
 class SpecializationController extends Controller
 {
@@ -21,10 +21,10 @@ class SpecializationController extends Controller
     {
         $i=1;
         if(!empty($request)){
-            $specialist = Specialization::where('specialization', 'LIKE', '%'. $request->search. '%')
+            $specialist = Category::where('is_deleted','0')->where('name', 'LIKE', '%'. $request->search. '%')
             ->paginate(5);
         }else{
-        $specialist = Specialization::paginate(5);
+        $specialist = Category::where('is_deleted','0')->paginate(5);
         }
 
 
@@ -41,13 +41,22 @@ class SpecializationController extends Controller
 
     public function store(Request $request)
     {
-        // unique:doctor_info,email,NULL,id,deleted_at,NULL'
+        $admin = Auth::user();
         $request->validate([
-            'specialization' => 'required|unique:specializations,specialization,NULL,id,deleted_at,NULL',
+            'specialization' => 'required',
         ]);
-        $newUser = Specialization::updateOrCreate(['id' => $request->specialist_id],[
-            'specialization' => $request->specialization,
-            ]);
+        if(!empty($request->specialist_id)){
+            Category::where('id', $request->specialist_id)
+            ->update([
+                'name' => $request->specialization
+             ]);
+        }else{
+            $user= new Category();
+            $user->name= $request->specialization;
+            $user->user_id= $admin->user_type;
+            $user->company_id= $admin->last_selected_company;
+            $user->save();
+        }
         Session::flash('message', 'specialization created successfully');
         if(!empty($request->specialist_id)){
             return redirect()->back()->with('success','specialization Update successfully');
@@ -64,8 +73,7 @@ class SpecializationController extends Controller
      */
     public function edit (Request $request){
         $id = $request->id;
-        $data = Specialization::find($id);
-
+        $data = Category::find($id);
         return response()->json([
             'status' =>200,
             'data' =>$data,
@@ -81,9 +89,9 @@ class SpecializationController extends Controller
     public function delete(Request $request)
     {
         $id = $request->id;
-        $specialization = Specialization::find($id);
+        $specialization = Category::find($id);
         $request->session()->flash('success', "Specialization Deleted successfully");
-        $specialization->delete();
+        $specialization->update(array('is_deleted' => '1'));
         return response()->json([
         'status' => 200,
         'id'=> $id

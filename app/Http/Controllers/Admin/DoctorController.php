@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Specialization;
+use App\Models\Category;
+
 
 
 class DoctorController extends Controller
@@ -20,21 +22,23 @@ class DoctorController extends Controller
     public function index(Request $request)
     {
         $i =1;
-        $all_specialization = Specialization::all();
+        // $all_specialization = Specialization::all();
+        $all_specialization = Category::whereNull('parent_id')->where('is_deleted','0')->get();
         if(!empty($request)){
-            $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
+            $all_doctor = DoctorInfo::join('categories', 'categories.id', '=', 'doctor_info.specialization_id')
                             ->where('first_name','LIKE', '%'. $request->search. '%')
                             ->orWhere('last_name','LIKE', '%'. $request->search. '%')
                             ->orWhere('email','LIKE', '%'. $request->search. '%')
                             ->orWhere('mobile_no','LIKE', '%'. $request->search. '%')
                             ->orWhere('license_no','LIKE', '%'. $request->search. '%')
                             ->orWhere('gender','LIKE', '%'. $request->search. '%')
-                            ->select(['doctor_info.*', 'specializations.specialization'])
+                            ->select(['doctor_info.*', 'categories.name'])
                             ->paginate(10);
+                            // dd($all_doctor);
         }else{
-        $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
-        ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-
+        $all_doctor = DoctorInfo::join('categories', 'categories.id', '=', 'doctor_info.specialization_id')
+        ->select(['doctor_info.*', 'categories.name'])->paginate(10);
+        // dd($all_doctor);
         }
 
         return view('admin.doctor.index',['i'=>$i,'all_doctor'=>$all_doctor,'all_specialization'=>$all_specialization, 'search'=>$request->search]);
@@ -65,7 +69,7 @@ class DoctorController extends Controller
             'email.unique' =>"This email is already exists",
         ]);
 
-        // dd($request->all());
+        //  dd($request->all());
         $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id],[
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,

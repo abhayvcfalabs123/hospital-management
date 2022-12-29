@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
+use App\Models\Category;
 
 class DoctorServiceController extends Controller
 {
@@ -32,13 +33,14 @@ class DoctorServiceController extends Controller
 
     public function selectDoctorService(Request $request)
     {
-        // $doctor_services = DoctorInfo::select('doctor_info.*','specializations.*')
-        // ->join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
-        // ->where('doctor_info.id', $request->id)
-        // ->get();
+        $doctor = DoctorInfo::where('id', $request->id)->first();
+        $doctor_services = Category::where('id', $doctor->specialization_id)
+        ->first();
+        $doctor_services_sub = Category::where('parent_id', $doctor_services->id)
+        ->get();
        return response()->json([
         'status' => 200,
-        'data' => $request->id
+        'data' => $doctor_services_sub
        ]);
     }
 }
