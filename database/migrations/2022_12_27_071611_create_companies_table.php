@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('companies')) {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
@@ -23,7 +24,7 @@ return new class extends Migration
             $table->string('company_number')->nullable();
             $table->string('website')->nullable();
             $table->integer('business_sector')->nullable();
-            
+
             $table->unsignedBigInteger('owner')->nullable();
             $table->foreign('owner')
             ->references('id')->on('auth');
@@ -47,6 +48,7 @@ return new class extends Migration
             $table->timestamps();
         });
     }
+}
 
     /**
      * Reverse the migrations.

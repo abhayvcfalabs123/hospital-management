@@ -10,6 +10,10 @@ return array(
     'App\\Exceptions\\Handler' => $baseDir . '/app/Exceptions/Handler.php',
     'App\\Http\\Controllers\\Admin\\DashboardController' => $baseDir . '/app/Http/Controllers/Admin/DashboardController.php',
     'App\\Http\\Controllers\\Admin\\DoctorController' => $baseDir . '/app/Http/Controllers/Admin/DoctorController.php',
+<<<<<<< HEAD
+=======
+    'App\\Http\\Controllers\\Admin\\DoctorServiceController' => $baseDir . '/app/Http/Controllers/Admin/DoctorServiceController.php',
+>>>>>>> ebcab417943143733ac1ace2def09918a5f94d8e
     'App\\Http\\Controllers\\Admin\\DocumentController' => $baseDir . '/app/Http/Controllers/Admin/DocumentController.php',
     'App\\Http\\Controllers\\Admin\\PatientController' => $baseDir . '/app/Http/Controllers/Admin/PatientController.php',
     'App\\Http\\Controllers\\Admin\\ServiceController' => $baseDir . '/app/Http/Controllers/Admin/ServiceController.php',
@@ -35,7 +39,12 @@ return array(
     'App\\Models\\Category' => $baseDir . '/app/Models/Category.php',
     'App\\Models\\Company' => $baseDir . '/app/Models/Company.php',
     'App\\Models\\Customer' => $baseDir . '/app/Models/Customer.php',
+<<<<<<< HEAD
+=======
+    'App\\Models\\CustomerAddress' => $baseDir . '/app/Models/CustomerAddress.php',
+>>>>>>> ebcab417943143733ac1ace2def09918a5f94d8e
     'App\\Models\\DoctorInfo' => $baseDir . '/app/Models/DoctorInfo.php',
+    'App\\Models\\DoctorService' => $baseDir . '/app/Models/DoctorService.php',
     'App\\Models\\PatientInfo' => $baseDir . '/app/Models/PatientInfo.php',
     'App\\Models\\Specialization' => $baseDir . '/app/Models/Specialization.php',
     'App\\Models\\Subspecialist' => $baseDir . '/app/Models/Subspecialist.php',

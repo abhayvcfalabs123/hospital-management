@@ -33,7 +33,7 @@
                                  <div class="search-filed position-relative">
                                     <input class="form-control" type="text" value="{{$search}}" id="search" name="search" >
                                     <button class="btn-search" type="submit">
-                                       <img src="images/ic-search.svg" alt="">
+                                       <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                     </button>
                                  </div>
                               </div>
@@ -43,8 +43,8 @@
                      </div> --}}
                      @if(count($subspecialist) > 0)
                      @foreach ($subspecialist as $item)
-                         
-                   
+
+
                      <div class="category-product-list">
                         <div class="item-category-product">
                            <div class="card-category-product">
@@ -61,8 +61,8 @@
                               </div>
                               <div class="card-category-product-body">
                                  @foreach ($item->children as $subitem)
-                                     
-                              
+
+
                                  <div class="category-text" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
                                  @endforeach
                               </div>
@@ -118,7 +118,7 @@
                       </div>
                       <div class="form-group">
                          <button class="btn-save w-100">
-                            Save & Update
+                           {{ __('messages.s&u') }}
                          </button>
                       </div>
 
@@ -163,7 +163,7 @@
 
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.1/bootstrap3-typeahead.min.js">
-   
+
 </script>
 <script>
    @if(Session::has('success'))
@@ -178,8 +178,16 @@
 
   </script>
     <script>
+// paginate tooltip
+$(document).ready(function() {
 
-     
+$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+
+
+
+});
+
         $(document).ready(function(){
 
          // search value set
@@ -187,8 +195,8 @@
          //   var search = $('#search').val();
          //    alert(search);
          // });
-        
-           if ($("#registerUserForm").length > 0) 
+
+           if ($("#registerUserForm").length > 0)
                  {
                 $("#form").validate({
                  rules: {
@@ -203,7 +211,7 @@
                 });
               }
             });
-           
+
               /*------------------------------------------
     --------------------------------------------
     Click to delete Button
@@ -262,7 +270,7 @@
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-            
+
             var id = $(this).attr("data-id");
             $.ajax({
                type:"post",
@@ -274,18 +282,18 @@
                      $('input[name="sub_specialist_id"]').val(response.data.id);
                      jQuery('select[name=specialization_id]').val(response.data.parent_id);
                         jQuery('.selectpicker').selectpicker('refresh');
-                  
+
                }
             });
          });
       });
-            
-            
+
+
             </script>
-       
-        
+
+
          <script>
-           
+
             </script>
          <style>
             label.error {
@@ -295,7 +303,7 @@
             #specialization{
             color: black;
             }
-            
+
          </style>
 
- @endsection   
+ @endsection

@@ -13,8 +13,8 @@
               <div class="header-title">
                  <h2 class="title01">{{ __('messages.title') }}</h2>
               </div>
-              
-              
+
+
            </div>
 
            <div class="costs-revenues-row d-flex flex-wrap justify-content-center">

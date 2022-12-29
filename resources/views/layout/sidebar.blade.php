@@ -135,12 +135,12 @@
                   {{ __('messages.specialization') }}
                 </a>
              </li>
-             {{-- <li>
-                <a href="{{route('document')}}"><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
-                   Document
+             <li>
+                <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i> </span>
+                  {{ __('messages.doctor_service') }}
                 </a>
-             </li> --}}
-             {{--<li>
+             </li>
+          {{--   <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
                    Mailing list
                 </a>

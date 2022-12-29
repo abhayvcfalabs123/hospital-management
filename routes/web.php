@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SpecializationController;
 use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
+use App\Http\Controllers\Admin\DoctorServiceController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\LangController;
 
@@ -63,7 +64,13 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('sub_specialist_edit', [SubspecialistController::class, 'edit'])->name('subspecialist_edit');
     Route::post('sub_specialist_update', [SubspecialistController::class, 'update'])->name('subspecialist_update');
     Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
- 
+
+    // ..................... Doctor Service ..........................//
+    Route::get('doctor_service', [DoctorServiceController::class, 'index'])->name('doctor-service');
+
+    Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
+
+
     // ................. Sub Specialization module ..........................//
     Route::get('locales/{lang}', 'Locale@index');
     Route::get('document', [DocumentController::class, 'index'])->name('document');

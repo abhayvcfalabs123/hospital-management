@@ -4,18 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Category; 
+use App\Models\Category;
 use Session, Auth;
 
 class SpecializationController extends Controller
 {
 
     /**
-     * this function Index 
-     * 
+     * this function Index
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function index(Request $request)
     {
@@ -26,17 +26,17 @@ class SpecializationController extends Controller
         }else{
         $specialist = Category::where('is_deleted','0')->paginate(5);
         }
-            
-            
+
+
         return view('admin.specialist.index',['i'=>$i,'specialist'=>$specialist, 'search'=>$request->search]);
     }
 
 /**
-     * this function Store 
-     * 
+     * this function Store
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
 
     public function store(Request $request)
@@ -57,7 +57,7 @@ class SpecializationController extends Controller
             $user->company_id= $admin->last_selected_company;
             $user->save();
         }
-        Session::flash('message', 'specialization created successfully'); 
+        Session::flash('message', 'specialization created successfully');
         if(!empty($request->specialist_id)){
             return redirect()->back()->with('success','specialization Update successfully');
         }else{
@@ -65,10 +65,10 @@ class SpecializationController extends Controller
         }
     }
 /**
-     * this function Edit 
-     * 
+     * this function Edit
+     *
      * @param sting $request
-     * 
+     *
      * @return data
      */
     public function edit (Request $request){
@@ -80,10 +80,10 @@ class SpecializationController extends Controller
         ]);
     }
 /**
-     * this function Delete  
-     * 
+     * this function Delete
+     *
      * @param sting $request
-     * 
+     *
      * @return data
      */
     public function delete(Request $request)

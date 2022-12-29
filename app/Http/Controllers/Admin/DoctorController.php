@@ -6,35 +6,39 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Specialization;
+use App\Models\Category;
+
 
 
 class DoctorController extends Controller
 {
     /**
-     * this function Index 
-     * 
+     * this function Index
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function index(Request $request)
     {
         $i =1;
-        $all_specialization = Specialization::all();
+        // $all_specialization = Specialization::all();
+        $all_specialization = Category::whereNull('parent_id')->where('is_deleted','0')->get();
         if(!empty($request)){
-            $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
+            $all_doctor = DoctorInfo::join('categories', 'categories.id', '=', 'doctor_info.specialization_id')
                             ->where('first_name','LIKE', '%'. $request->search. '%')
                             ->orWhere('last_name','LIKE', '%'. $request->search. '%')
                             ->orWhere('email','LIKE', '%'. $request->search. '%')
                             ->orWhere('mobile_no','LIKE', '%'. $request->search. '%')
                             ->orWhere('license_no','LIKE', '%'. $request->search. '%')
                             ->orWhere('gender','LIKE', '%'. $request->search. '%')
-                            ->select(['doctor_info.*', 'specializations.specialization'])
+                            ->select(['doctor_info.*', 'categories.name'])
                             ->paginate(10);
+                            // dd($all_doctor);
         }else{
-        $all_doctor = DoctorInfo::join('specializations', 'specializations.id', '=', 'doctor_info.specialization_id')
-        ->select(['doctor_info.*', 'specializations.specialization'])->paginate(10);
-   
+        $all_doctor = DoctorInfo::join('categories', 'categories.id', '=', 'doctor_info.specialization_id')
+        ->select(['doctor_info.*', 'categories.name'])->paginate(10);
+        // dd($all_doctor);
         }
 
         return view('admin.doctor.index',['i'=>$i,'all_doctor'=>$all_doctor,'all_specialization'=>$all_specialization, 'search'=>$request->search]);
@@ -42,11 +46,11 @@ class DoctorController extends Controller
     }
 
     /**
-     * this function Store 
-     * 
+     * this function Store
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
 
     public function store(Request $request)
@@ -55,7 +59,7 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
-            'email'=>'required|unique:doctor_info,email,NULL,id,deleted_at,NULL',
+            'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
             'mobile_no' => 'required|numeric',
             'gender' => 'required',
             'license_no' => 'required',
@@ -65,7 +69,7 @@ class DoctorController extends Controller
             'email.unique' =>"This email is already exists",
         ]);
 
-        // dd($request->all());
+        //  dd($request->all());
         $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id],[
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
@@ -76,19 +80,19 @@ class DoctorController extends Controller
             'specialization_id' => $request->specialization,
             ]);
             if(!empty($request->doctor_id)){
-                return redirect()->back()->with('success','Doctor Information Update successfully');
+                return redirect()->back()->with('success',__('messages.doctor_info_update'));
 
             }else{
-                return redirect()->back()->with('success','Doctor Information created successfully');
+                return redirect()->back()->with('success',__('messages.doctor_info_create'));
             }
 
     }
 /**
-     * this function edit 
-     * 
+     * this function edit
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
     public function edit (Request $request){
         $id = $request->id;
@@ -100,17 +104,17 @@ class DoctorController extends Controller
    }
 /**
      * this function Delete
-     * 
+     *
      * @param sting $request
-     * 
-     * @return 
+     *
+     * @return
      */
    public function delete(Request $request)
    {
 
      $id = $request->id;
        $doctor = DoctorInfo::find($id);
-       $request->session()->flash('success', "Doctor Information Deleted successfully");
+       $request->session()->flash('success', __('messages.doctor_info_delete'));
       $doctor->delete();
       return response()->json([
         'status' => 200,

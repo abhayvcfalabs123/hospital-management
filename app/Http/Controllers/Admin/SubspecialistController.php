@@ -46,7 +46,7 @@ class SubspecialistController extends Controller
 
     public function store(Request $request)
     {
-      
+        // dd($request->all());
         $admin = Auth::user();
         $spe = Category::where('parent_id','!=',$request->specialization_id)->where('id',$request->sub_specialist_id)->first();
         $request->validate([
@@ -58,14 +58,20 @@ class SubspecialistController extends Controller
             ->update([
                 'parent_id' => $request->specialization_id
             ]);
-            return redirect()->back()->with('success','Specialization update successfully');
+            return redirect()->back()->with('success',__('messages.ds_update'));
         }else{
         if(!empty($request->sub_specialist_id)){
+            $speci = Category::whereNull('parent_id')->where('id',$request->sub_specialist_id)->first();
+            
             Category::where('id', $request->sub_specialist_id)
             ->update([
                 'name' => $request->sub_specialization
             ]);
-            return redirect()->back()->with('success','Doctor Services update successfully');
+            if(!empty($speci)){
+                return redirect()->back()->with('success',__('messages.sp_update'));
+            }else{
+                return redirect()->back()->with('success',__('messages.ds_update'));
+            }
         }elseif(!empty($request->specialization_id)){
             $user= new Category();
             $user->name= $request->sub_specialization;
@@ -73,14 +79,14 @@ class SubspecialistController extends Controller
             $user->user_id= $admin->user_type;
             $user->company_id= $admin->last_selected_company;
             $user->save();
-            return redirect()->back()->with('success','Doctor Services created successfully');
+            return redirect()->back()->with('success', __('messages.ds_create'));
         }else{
             $user= new Category();
             $user->name= $request->sub_specialization;
             $user->user_id= $admin->user_type;
             $user->company_id= $admin->last_selected_company;
             $user->save();
-            return redirect()->back()->with('success',' Specialization created successfully');
+            return redirect()->back()->with('success', __('messages.sp_create'));
         }
         
     }
@@ -106,7 +112,7 @@ class SubspecialistController extends Controller
         
         $subspecialist = Category::find($id);
         $doctorservice = Category::where('parent_id',$id)->update(['is_deleted'=>'1']);
-        $request->session()->flash('success', "Sub Specialization Deleted successfully");
+        $request->session()->flash('success',__('messages.sp_delete'));
         $subspecialist->update(['is_deleted'=>'1']);
         return response()->json([
         'status' => 200,

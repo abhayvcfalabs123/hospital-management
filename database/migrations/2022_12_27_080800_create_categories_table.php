@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('categories')) {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();
@@ -27,7 +28,7 @@ return new class extends Migration
             $table->timestamp('modified_at')->useCurrent();
         });
     }
-
+    }
     /**
      * Reverse the migrations.
      *
