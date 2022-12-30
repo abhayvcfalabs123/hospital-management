@@ -78,7 +78,7 @@
                   </tbody>
                   @else
                  <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><p>{{ __('messages.No_records_found') }}</p></div></td></tr>
-                  
+
                   @endif
 
                   </div>
@@ -150,7 +150,7 @@
               <div class="modal-footer confirm_delete_btn">
                <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
                 <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
-           
+
               </div>
 
           </div>
