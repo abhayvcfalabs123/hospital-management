@@ -1,4 +1,4 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content") 
+@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
 <div class="dashaboard-inner">
    <div class="sec-invoices-documents">
       <div class="header-toolbar d-lg-flex align-items-center">
@@ -63,7 +63,7 @@
                            @foreach($monthTotal as $m)
                            <li class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
-                                 class="text-pag div"> 
+                                 class="text-pag div">
                               {{$m['m']==1? __('messages.document_month_jan'):''}}
                               {{$m['m']==2? __('messages.document_month_feb'):''}}
                               {{$m['m']==3? __('messages.document_month_march'):''}}
@@ -227,6 +227,7 @@
                </div>
             </div>
          </div>
+
       </div>
    </div>
 </div>
@@ -235,7 +236,7 @@
        $("#documentTypeId").change(function (e) {
            window.location.href = "{{route('change-document')}}?id=" + $("#documentTypeId").val();
        })
-   
+
        $("#yearId").change(function (e) {
            let year = $("#yearId").val();
            let doc = {{ Request:: segment(3)
@@ -244,13 +245,42 @@
    let page = 1;
    window.location.href = `/admin/document/${doc}/${month}/${year}/1`;
        })
-   
+
    $(".documentRow").click(function (e) {
        let id = $(this).attr("data-id");
        $("#docSidebar").show();
    })
-   
-   
+
+
+    $(document).on('click','.documentRow',function(){
+
+        $.ajaxSetup({
+         headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+         }
+      });
+            var id = $(this).attr('data-id');
+            // alert(id);
+
+            $.ajax({
+               type:"post",
+               url:"{{ route('document-edit') }}",
+               data : {'id' : id},
+               success:function(response){
+                   console.log(response);
+
+                //    var html = '<tr>';
+                //     html += '<td>'+response.document.created_at+'</td>';
+                //     // html += '<td>'+response.document.+'</td></tr>';
+                //     html += '<td>'+response.document.document_amount+'</td></tr>';
+                //     $('#table_data').prepend(html);
+
+
+               }
+            });
+   });
+
+
    })
 </script>
 @endsection
