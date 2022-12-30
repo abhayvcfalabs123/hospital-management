@@ -15,11 +15,17 @@ use App\Http\Controllers\LangController;
 
 
 Route::get('/', function () {
-
+    // dd(Session::get('email'));
     if(Session::get('email')){
+
         return redirect('/admin/dashboard');
+
+    }else {
+        // dd('heer');
         return view('Auth.login');
     }
+
+
 });
 Route::post('custom_login', [AuthController::class, 'postLogin'])->name('login.custom');
 Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
