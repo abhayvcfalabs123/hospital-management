@@ -199,7 +199,7 @@ WHERE
 ORDER BY 
   d1.id
         ');
-        $documentNumber =  $documentNumber[0];
+        $documentNumber = $documentNumber[0];
         if (!$documentNumber->number) {
             $documentNumber->number = 1;
         }
@@ -221,16 +221,111 @@ ca.zip
 
 
         $doctors = DoctorInfo::get();
-        foreach($doctors as $d){
+        foreach ($doctors as $d) {
             $d->services = DB::select('
                 SELECT s.id, s.amount, s.percent, c.name
                 from cml_doctor_services as s 
                 INNER JOIN categories as c 
                 ON c.id = s.sub_specialization
-                WHERE s.doctor_id = '.$d->id.'
+                WHERE s.doctor_id = ' . $d->id . '
             ');
         }
 
-        return view('admin.document.createdocument', compact('documentTypes','documentNumber','companyData','customers','doctors'));
+        $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
+
+        $payment_mode = DB::select('SELECT * FROM payment_mode');
+
+
+        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode'));
     }
+
+
+    public function documentSave(Request $request)
+    {
+
+        // dd($request->all());
+        $admin = Auth::user();
+        $request->validate([
+            'document_type_id' => 'required',
+            'document_create_date' => 'required',
+            'document_number' => 'required',
+            'doctorId' => 'required',
+        ]);
+
+        $docId = DB::table('documents')->insert([
+            'customer_id' => $request->customer['id'],
+            'company_id' => $admin->last_selected_company,
+            'user_id' => $admin->id,
+            'customer_name' => $request->customer['company_name'],
+            'customer_address' => $request->customer['address_line_1'],
+            'customer_city' => $request->customer['city'],
+            'customer_zip' => $request->customer['zip'],
+            'customer_state' => $request->customer['state'],
+            'customer_province' => $request->customer['country'],
+            'customer_fiscal_code' => '',
+            'customer_vat_number' => '',
+            'document_create_date' => $request->document_create_date,
+            'document_number' => $request->document_number,
+            'document_suffix' => $request->document_suffix,
+            'document_amount' => '0',
+            'document_type' => $request->document_type_id,
+            'customer_recipient_code' => '',
+            'sdi_trans_format' => '',
+            'sdi_tp' => '',
+            'sdi_currency' => 1,
+            'is_received' => 0,
+            'created_at' => date('Y-m-d H:i:s'),
+            'updated_at' => date('Y-m-d H:i:s'),
+            'is_stamp' => 0,
+            'stamp' => 0,
+            'opposite_document_accept' => 0
+        ]);
+
+        $dcuId = DB::getPdo()->lastInsertId();
+
+        foreach ($request->products as $p) {
+            if ($p['id']) {
+                DB::table('document_products')->insert([
+                    'code' => '',
+                    'product_id' => null,
+                    'document_id' => $dcuId,
+                    'price' => $p['amount'],
+                    'quantity' => 1,
+                    'vat' => $p['vat'],
+                    'discount' => 0,
+                    'price_discounted' => $p['amount'],
+                    'total_vat' => $p['total_vat'],
+                    'total_withoutvat' => $p['amount'],
+                    'u_measure' => null,
+                    'total' => $p['total_with_vat'],
+                    'type' => 1,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                    'description' => $p['name']
+                ]);
+            }
+        }
+
+        DB::table('document_payments')->insert([
+            "document_id" => $dcuId,
+            "expire_date" => $request->document_create_date,
+            "wallet_id" => null,
+            "wallet_coordinate" => null,
+            "payment_mode_id" => $request->payment_mode['id'],
+            "payment_refference" => '',
+            "note" => '',
+            "payment_status" => 0,
+            "expiry_date_moved" => 0,
+            "status" => 1,
+            "amount" => $request->total,
+            "coordinate" => '',
+            'created_at' => date('Y-m-d H:i:s'),
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+
+        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        return json_encode(array('status' => true, "id" => $dcuId));
+
+    }
+
 }

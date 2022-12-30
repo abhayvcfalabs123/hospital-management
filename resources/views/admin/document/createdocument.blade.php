@@ -1,9 +1,9 @@
 @extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content") 
-<div class="dashaboard-inner">
+<div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" >
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
-                     <h2 class="title01">New Documenti- {{$documentTypes->name}}</h2>
+                     <h2 class="title01" >New Documenti- {{$documentTypes->name}}</h2>
                   </div>
                  
                </div>
@@ -21,13 +21,13 @@
     <div class="doc_cards_body">
         <div class="doc_cards_lsts">
             <ul>
-                <li>Type: <span id="docTypeId"></span></li>
-                <li>Date: <span id="docDateId"></span></li>
-            <li>Number: <span id="docNumberId"></span></li>
-            <li>Numeration: <span id="docSuffixId"></span></li>
+                <li>Type: <span ng-bind="obj.type"></span></li>
+                <li>Date: <span ng-bind="obj.document_create_date | date:'dd.MM.yyyy'"></span></li>
+            <li>Number: <span ng-bind="obj.document_number"></span></li>
+            <li>Numeration: <span ng-bind="obj.document_suffix"></span></li>
             </ul>
         </div>
-        <button type="button" class="action_icons" id="genericInfoButton" data-toggle="modal" data-target="#genericInfoModel">
+        <button type="button" class="action_icons" ng-click="genericInfoModel()">
             <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                 <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                     <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -55,8 +55,14 @@
             <span class="text">Customer Details</span>
         </div>
         <div class="doc_cards_body">
-           <p id="customerId">select patient </p>
-            <button type="button" class="action_icons" onClick="openCustomerModel()" data-toggle="modal" data-target="#customerInfoModel">
+                <span class="text" ng-if="!obj.customer.id">Customer Info</span>
+               <span class="text" ng-if="obj.customer.id">
+                <p>Company name: @{{obj.customer.company_name}}</p>
+                <p>Address: @{{obj.customer.address_line_1}} <br>
+                @{{obj.customer.start}} @{{obj.customer.city}} @{{obj.customer.country}} @{{obj.customer.zip}}
+            </p>
+</span>
+            <button type="button" class="action_icons" ng-click="openCustomer()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -85,8 +91,9 @@
             <span class="text">Row Document</span>
         </div>
         <div class="doc_cards_body">
-            <p>You Have insert 14 Product</p>
-            <button type="button" class="action_icons" data-toggle="modal" data-target="#productModel">
+        <p class="text" ng-if="!obj.products[0].id">Select doctor and service</p>
+        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} services selected</p>
+            <button type="button" class="action_icons" ng-click="openModelProduct()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -118,13 +125,16 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>15.000,00 10/12/2022</li>
-                    <li>15.000,00 10/12/2022</li>
-                    <li>15.000,00 10/12/2022</li>
-                    <li>15.000,00 10/12/2022</li>
+                    <li ng-if="!obj.payment_mode">Select payment mode</li>
+                    <li ng-if="obj.payment_mode">
+                        @{{obj.document_create_date | date:'dd.MM.yyyy'}} 
+                        @{{getTotalWithoutVat()}} &euro;
+                        @{{obj.payment_mode.name}}
+
+                    </li>
                 </ul>
             </div>
-            <button type="button" class="action_icons" data-toggle="modal" data-target="#document_edit_modal">
+            <button type="button" class="action_icons" ng-click="openDocumentPayment()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -145,6 +155,20 @@
 </div>
 
 <div class="col-md-9"></div>
+<!-- colm end -->
+<!-- colm start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>Total Vat: @{{gettotalVat()}}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- colm end -->
 
 <!-- colm end -->
 <!-- colm start -->
@@ -153,13 +177,14 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total Without Vat</li>
-                    <li>Total With Vat</li>
+                    <li>Total Without Vat: @{{getTotalWithoutVat()}} &euro;</li>
+                   
                 </ul>
             </div>
         </div>
     </div>
 </div>
+
 <!-- colm end -->
 <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
@@ -167,18 +192,18 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total to Pay</li>
-                    <li>Total Paid</li>
+                    <li>Total With Vat: @{{getTotalWithVat()}} &euro;</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
-<!-- colm end -->
-</div>
+
+
+<button type="submit" class="btn-save w-100" ng-click="subMitDocument()"> Save Document </button>
 </section>
 <!-- documents section -->
-</div>
+
 
 
 
@@ -206,7 +231,7 @@
                      <div class="form_group">
                         <label class="form_label">Document Type*</label>
                         <div class="input_btn_group">
-                           <input type="text" name="" readonly id="documentType" value="561">
+                           <input type="text" name="" ng-model="obj.type" readonly id="documentType">
                           
                         </div>
                      </div>
@@ -215,7 +240,7 @@
                      <div class="form_group">
                         <label class="form_label">Date*</label>
                         <div class="input_btn_group">
-                           <input type="date" name="documentDate" id="documentDate">
+                           <input type="date" name="documentDate" ng-model="obj.document_create_date" id="documentDate">
                            <span class="button_group">
                               <img src="/admin/images/documents/calendar.svg" alt="calendar">
                            </span>
@@ -226,7 +251,7 @@
                      <div class="form_group">
                         <label class="form_label">Number*</label>
                         <div class="input-group">
-                        <input type="number" name="documentNumber"  id="documentNumber" value="">
+                        <input type="number" name="documentNumber" ng-model="obj.document_number"  id="documentNumber" value="">
                         </div>
                      </div>
                   </div>
@@ -234,7 +259,7 @@
                      <div class="form_group">
                         <label class="form_label">Suffix</label>
                         <div class="input-group">
-                        <input type="text" name="documentSuffix"  id="documentSuffix" value="">
+                        <input type="text" name="documentSuffix" ng-model="obj.document_suffix"  id="documentSuffix" value="">
                         </div>
                      </div>
                   </div>
@@ -242,7 +267,7 @@
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" id="saveGenInfo" type="submit">Save Generic Info</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="genericInfoModelClose()" type="submit">Save Generic Info</button>
          </div>
       
      </div>
@@ -275,13 +300,9 @@
                         <input type="hidden" id="docCustorId">
                         <label class="form_label">Customer Name</label>
                         <div class="input_btn_group">
-                           <select class="form-control" id="doccCustId">
-                           <option value=''>Select Customer</option>
-                            @foreach($customers as $c)
-                            <option value='<?php echo json_encode($c); ?>'>{{$c->company_name}}</option>
-                            @endforeach
+                           <select class="form-control" ng-model="obj.customer">
+                           <option ng-repeat="option in customers" ng-value="option">@{{option.company_name}}</option>
                            </select>
-                          
                         </div>
                      </div>
                   </div>
@@ -289,35 +310,35 @@
                   <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">Address</label>
-                        <input type="text" id="doccCustAddress">
+                        <input type="text" ng-model="obj.customer.address_line_1" id="doccCustAddress">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">State</label>
-                        <input type="text" id="doccCustState">
+                        <input type="text" ng-model="obj.customer.state" id="doccCustState">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">Country</label>
-                        <input type="text" id="doccCustCountry">
+                        <input type="text" ng-model="obj.customer.country" id="doccCustCountry">
                      </div>
                    </div>
                 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">City</label>
-                        <input type="text" id="doccCustCity">
+                        <input type="text" ng-model="obj.customer.city" id="doccCustCity">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">Zip</label>
-                        <input type="text" id="doccCustZip">
+                        <input type="text" ng-model="obj.customer.zip" id="doccCustZip">
                      </div>
                    </div>
                
@@ -326,12 +347,13 @@
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" type="submit">Save Customer Info</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closeModel()" type="submit">Save Customer Info</button>
          </div>
       
      </div>
    </div>
  </div>
+
 
  <div class="modal fade document_edit_modal" id="productModel" tabindex="-1" role="dialog" aria-labelledby="productModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
@@ -358,24 +380,72 @@
                         <input type="hidden" id="docCustorId">
                         <label class="form_label">Doctor Name</label>
                         <div class="input_btn_group">
-                           <select class="form-control" id="doccCustId">
-                           <option value=''>Select Customer</option>
-                            @foreach($customers as $c)
-                            <option value='<?php echo json_encode($c); ?>'>{{$c->company_name}}</option>
-                            @endforeach
+                           <select class="form-control" ng-change="changeServices()" ng-model="obj.doctorId" id="doccCustId">
+                           <option value=''>Select doctor</option>
+                           <option ng-repeat="option in doctors" ng-value="option.id">@{{option.first_name}} @{{option.last_name}}</option>
                            </select>
-                          
                         </div>
                      </div>
                   </div>
 
-                  
-            
+                  <div class="col-lg-12">
+                    <table class="table table-response table-bordered">
+                        <thead>
+                            <tr>
+                                <th width="20%">Service Name</th>
+                                <th>Price</th>
+                                <th>Commision</th>
+                                <th>Vat</th>
+                                <th>Total </th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="p in obj.products" >
+                                <td>
+                                    <select ng-change="selectService(p,services)" ng-model="p.id">
+                                        <option ng-value="0">Select Services</option>
+<option ng-repeat="option in services" ng-value="option.id" >@{{option.name}}</option>
+                                    </select>
+                                </td>
+                                <td>
+                                <input type="number" ng-change="changeVat(p.vat,p)" ng-model="p.amount">
+                                </td>
+                                <td>
+                                <input type="number" ng-model="p.percent">
+                                </td>
+                                <td>
+                                <select ng-change="changeVat(p.vat,p)" ng-model="p.vat">
+                                    <option ng-value="0">Select vat</option>
+<option ng-repeat="option in vats" ng-value="option.id" >@{{option.name}}</option>
+                                </select>
+                                </td>
+                                <td>
+                                    
+                                <input ng-model="p.total_with_vat">
+                                </td>
+                                <td>
+                                    <a href="javascript:void(0)" ng-click="removeIndex($index)" ng-if="$index > 0">
+                                    <i class="fa fa-trash-o" style="color: red"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="toolbar-button-group ml-auto">
+                     <ul class="d-flex align-items-center flex-wrap">
+                     <li> <a href="javascript:void(0)" ng-click="addRow()" class="btn-item btn-create-page">
+                        <span>
+                            <img src="/admin/images/iocn-add.svg" alt="">Crea
+                                 row</span></a></li>
+                     </ul>
+                  </div>
+                  </div>
                </div>
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" type="submit">Save Customer Info</button>
+            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">Save Service Info</button>
          </div>
       
      </div>
@@ -383,6 +453,56 @@
  </div>
 
 
+
+  <!-- Modal Generic Info Model -->
+<div class="modal fade document_edit_modal" id="paymentModel" tabindex="-1" role="dialog" aria-labelledby="customerInfoModel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+         <div class="modal-body">
+            <span class="form_bg_icon">
+               <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
+            </span>
+            <div class="modal-header">
+               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+            <div class="doc_cards_head">
+               <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
+               <span class="text">Document Payment Info</span>
+            </div>
+            <div class="document_edit_form">
+               <div class="row">
+                  <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <input type="hidden" id="docCustName">
+                        <input type="hidden" id="docCustorId">
+                        <label class="form_label">Payment Mode</label>
+                        <div class="input_btn_group">
+                           <select class="form-control" ng-model="obj.payment_mode">
+                           <option selected>Select Payment Mode</option>
+                           <option ng-repeat="option in payment_mode" ng-value="option">@{{option.name}}</option>
+                           </select>
+                        </div>
+                     </div>
+                  </div>
+                
+               </div>
+            </div>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">Save Payment Info</button>
+         </div>
+      
+     </div>
+   </div>
+ </div>
+
+
+ </div>
+
+ <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 
 <script>
     const documentObj = {
@@ -402,84 +522,161 @@
             "zip": ""
         },
         doctorId:'',
-        products:[]
+        products:[{
+            id:0,
+            name:'',
+            percent:0,
+            vat:0,
+            amount:0,
+            total_vat:0,
+            total_with_vat:0
+        }]
 
         };
-    $(function () {
-        
+  
+</script>
 
-    applyChanges();
 
-    function applyChanges() {
-        $("#docTypeId").html(documentObj.type);
-        $("#docDateId").html(documentObj.document_create_date);
-        $("#docNumberId").html(documentObj.document_number);
-        $("#docSuffixId").html(documentObj.document_suffix);
-        if(documentObj.customer.id){
-            $("#customerId").html(
-            `<p>Customer Name : ${documentObj.customer.company_name}</p>
-            <p>Address:
-            <span>${documentObj.customer.address_line_1}</span>
-            <span>${documentObj.customer.city}</span>
-            <span>${documentObj.customer.state}</span>
-            <span>${documentObj.customer.zip}</span>
-            </p>
-            `
-        );
+<script>
+var app = angular.module('myApp', []);
+app.controller('personCtrl', function($scope,$http,$filter) {
+ $scope.obj = documentObj;
+ var parts =documentObj.document_create_date.split('-');
+ var mydate = new Date(parts[2], parts[1] - 1, parts[0]); 
+ $scope.obj.document_create_date = mydate;
+ $scope.customers = JSON.parse('<?php echo json_encode($customers); ?>');
+ $scope.doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
+ $scope.vats = JSON.parse('<?php echo json_encode($vats); ?>')
+ $scope.payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
+ $scope.services = [];
+ $scope.obj.payment_mode = $scope.payment_mode[0];
+
+ //$scope.obj.customer = $scope.customers[0];
+ $scope.obj.doctorId = $scope.doctors[0].id;
+ $scope.services = $scope.doctors[0].services;
+ $scope.genericInfoModel = function(){
+    $("#genericInfoModel").modal('show');
+ }
+
+ $scope.genericInfoModelClose = function (){
+    $("#genericInfoModel").modal('hide');
+ }
+
+ $scope.openCustomer = function (){
+    $("#customerInfoModel").modal('show');
+ }
+ 
+ $scope.closeModel = function(){
+    $("#customerInfoModel").modal('hide');
+ }
+
+ $scope.openModelProduct = function(){
+    $("#productModel").modal('show');
+ }
+
+ $scope.changeServices = function (){
+    for(let i =0; i < $scope.doctors.length; i++){
+        if($scope.doctors[i].id == $scope.obj.doctorId){
+            $scope.services = $scope.doctors[i].services;
         }
-        
-        
+    }
+ }
+
+ $scope.selectService = function(p,s){
+    for(let i = 0; i < s.length; i++){
+        if(s[i].id == p.id){
+            p.name = s[i].name;
+            p.amount = s[i].amount;
+            p.percent = s[i].percent;
+            p.total_with_vat = p.amount;
+        }
+    }
+ }
+
+ $scope.addRow = function (){
+    $scope.obj.products.push({
+            id:0,
+            name:'',
+            amount:0,
+            percent:0,
+            vat:0,
+            total_vat:0,
+            total_with_vat:0
+        })
+ }
+
+ $scope.removeIndex = function (i){
+    $scope.obj.products.splice(i,1)
+ }
+
+ $scope.changeVat = function (vat, p){
+    if(!vat){
+        return 
+    }
+    let v = {};
+    for(let i = 0; i < $scope.vats.length; i++){
+        if(vat === $scope.vats[i].id){
+            v = $scope.vats[i];
+        }
+    }
+    p.total_vat =  ((v.value/100)*p.amount);
+    p.total_with_vat = p.amount + p.total_vat;
+ }
+
+ $scope.closeProduct = function (){
+    $("#productModel").modal('hide');
+ }
+
+ $scope.getTotalWithoutVat = function (){
+    let total = 0;
+    for(let i = 0; i < $scope.obj.products.length; i++){
+        total += ($scope.obj.products[i].amount || 0);
+    }
+    $scope.obj.total = total;
+    return total.toFixed(2);
+ }
+
+ $scope.getTotalWithVat = function (){
+    let total = 0;
+    for(let i = 0; i < $scope.obj.products.length; i++){
+        total += ($scope.obj.products[i].total_with_vat || 0);
     }
 
-    $("#genericInfoButton").click(function(){
-        var parts =documentObj.document_create_date.split('-');
-        var mydate = new Date(parts[2], parts[1] - 1, parts[0]); 
-        $("#documentType").val(documentObj.type);
-        $("#documentDate").val(mydate.toISOString().split('T')[0]);
-        $("#documentNumber").val(documentObj.document_number);
-        $("#documentSuffix").val(documentObj.document_suffix);
-    })
+    $scope.obj.total_with_vat = total;
 
-    $("#saveGenInfo").click(function(){
-        let obj =  $("#documentDate").val().split('-');
-        documentObj.document_create_date =  obj[2] + '-' + obj[1]+'-'+obj[0];
-        documentObj.document_number =  $("#documentNumber").val();
-        documentObj.document_suffix =  $("#documentSuffix").val();
-        applyChanges();
-        $('#genericInfoModel').modal('hide');
-    });
+    return total.toFixed(2);
+ }
 
-    $("#saveCustInfo").click(function(){
-        documentObj.customer.address_line_1 = $("#doccCustAddress").val();
-        documentObj.customer.state = $("#doccCustState").val();
-        documentObj.customer.company_name = $("#doccCustCountry").val();
-        documentObj.customer.country = $("#doccCustCity").val();
-        documentObj.customer.zip = $("#doccCustZip").val();
-        applyChanges();
-        $('#customerInfoModel').modal('hide');
-    })
+ $scope.gettotalVat = function (){
+    let total = 0;
+    for(let i = 0; i < $scope.obj.products.length; i++){
+        total += ($scope.obj.products[i].total_vat || 0);
+    }
+    $scope.obj.total_vat = total;
+    return total.toFixed(2);
+ }
 
-  
+ $scope.openDocumentPayment = function (){
+    $("#paymentModel").modal('show');
+ }
 
-   $("#doccCustId").change(function(e){
-    documentObj.customer = JSON.parse($("#doccCustId").val());
-    openCustomerModel();
-    applyChanges();
-   })
+ $scope.closePaymentModel = function (){
+    $("#paymentModel").modal('hide');
+ }
 
-    })
 
-    function openCustomerModel(){
-        $("#docCustorId").val(documentObj.customer.id);
-        $("#docCustName").val(documentObj.customer.company_name);
-        $("#doccCustAddress").val(documentObj.customer.address_line_1);
-        $("#doccCustState").val(documentObj.customer.state);
-        $("#doccCustCountry").val(documentObj.customer.company_name);
-        $("#doccCustCity").val(documentObj.customer.country);
-        $("#doccCustZip").val(documentObj.customer.zip);
-   }
+$scope.subMitDocument = function (){
+    $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date,'yyyy-MM-dd');
+    $.post("/admin/document-save", { "_token": "{{ csrf_token() }}",...$scope.obj}, function(result){
+    result = JSON.parse(result);
+    if(result.status){
+        window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+    }
+  });
+}
 
-   var doctos = JSON.parse('<?php echo json_encode($doctors); ?>');
-  
+
+});
+
 </script>
 @endsection
