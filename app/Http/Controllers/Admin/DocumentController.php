@@ -324,8 +324,32 @@ ca.zip
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-      //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
+
+    }
+
+    // get document details
+    public function getDocumentDetail(Request $request)
+    {
+        //dd($request->id);
+
+        $id = $request->id;
+
+        $documentData = DB::select('SELECT d.*, dt.name as doc_name FROM documents as d 
+        INNER JOIN document_type as dt ON dt.id = d.document_type
+        WHERE d.id = ' . $id . '
+        ');
+
+        $documentPaymentsData = DB::select('SELECT pd.*, pm.name FROM document_payments as pd 
+          INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
+          WHERE document_id = ' . $id . '
+         ');
+        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData'));
+
+
+
+
 
     }
 
