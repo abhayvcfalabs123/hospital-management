@@ -88,7 +88,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
     Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
 
-    Route::post('document-edit/', [DocumentController::class, 'documentEdit'])->name('document-edit');
-
+    Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
+    
 });
 });

@@ -105,18 +105,18 @@ class DocumentController extends Controller
         $admin = Auth::user();
         $companyData = Company::select('last_type_of_document_loaded_id')->where('id', $admin->last_selected_company)->first();
         $documentTypes = DocumentType::get();
-        $documentsData = DB::select('SELECT
-        d.id,
-        d.customer_id,
+        $documentsData = DB::select('SELECT 
+        d.id, 
+        d.customer_id, 
         d.customer_name,
-        d.document_number,
+        d.document_number, 
         d.document_suffix,
         d.document_create_date,
         dt.*
       FROM documents as d
-      left JOIN documents_totals as dt
+      left JOIN documents_totals as dt 
       ON dt.Document_id = d.id
-      WHERE
+      WHERE 
       d.company_id = ' . $admin->last_selected_company . '
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
@@ -124,18 +124,18 @@ class DocumentController extends Controller
       LIMIT ' . $page . ', 30
       ');
 
-        $documentTotalByMonth = DB::select('SELECT
+        $documentTotalByMonth = DB::select('SELECT 
       SUM(dt.TotalToPaid-dt.TotalPaid) as total_to_paid,
       SUM(dt.TotalPaid) as total_paid,
       MONTH(d.document_create_date) as m,
       SUM((dt.TotalToPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_to_paid_per,
       SUM((dt.TotalPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_paid_per
-
+      
 
     FROM documents as d
-    left JOIN documents_totals as dt
+    left JOIN documents_totals as dt 
     ON dt.Document_id = d.id
-    WHERE
+    WHERE 
     d.company_id = ' . $admin->last_selected_company . '
     AND d.document_type = ' . $docId . '
 
@@ -150,11 +150,11 @@ class DocumentController extends Controller
 
 
 
-        $documentTotalCount = DB::select('SELECT
-        COUNT(d.id) as total
+        $documentTotalCount = DB::select('SELECT 
+        COUNT(d.id) as total 
       FROM documents as d
-
-      WHERE
+  
+      WHERE 
       d.company_id = ' . $admin->last_selected_company . '
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
@@ -184,19 +184,19 @@ class DocumentController extends Controller
         }
 
         $documentNumber = DB::select('
-        SELECT
-  (max(document_number * 1) + 1) as number
-FROM
-  documents d1
-WHERE
+        SELECT 
+  (max(document_number * 1) + 1) as number 
+FROM 
+  documents d1 
+WHERE 
   YEAR(d1.document_create_date) = YEAR(current_date())
   ' . $suffixCondition . '
    AND company_id = ' . $admin->last_selected_company . '
    AND document_type = ' . $docId . '
-  AND document_number > 0
-  and document_number is not NULL
-  AND document_is_delete = 0
-ORDER BY
+  AND document_number > 0 
+  and document_number is not NULL 
+  AND document_is_delete = 0 
+ORDER BY 
   d1.id
         ');
         $documentNumber = $documentNumber[0];
@@ -212,11 +212,11 @@ ca.city,
 ca.state,
 ca.country,
 ca.zip
-
-          from customers as c
+          
+          from customers as c 
           LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
           WHERE c.companies_id = ' . $admin->last_selected_company . '
-          AND c.is_deleted = 0
+          AND c.is_deleted = 0 
         ');
 
 
@@ -224,8 +224,8 @@ ca.zip
         foreach ($doctors as $d) {
             $d->services = DB::select('
                 SELECT s.id, s.amount, s.percent, c.name
-                from cml_doctor_services as s
-                INNER JOIN categories as c
+                from cml_doctor_services as s 
+                INNER JOIN categories as c 
                 ON c.id = s.sub_specialization
                 WHERE s.doctor_id = ' . $d->id . '
             ');
@@ -324,29 +324,33 @@ ca.zip
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-      //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
 
-    public function documentEdit(Request $request)
+    // get document details
+    public function getDocumentDetail(Request $request)
     {
+        //dd($request->id);
+
         $id = $request->id;
-        $document = DB::table('documents')->find($id);
-        $document_id = $document->id;
-        $document_payment = DB::table('document_payments')->where('document_id' , $document_id)->get();
-    //    dd($document_payment);
 
-        // $document = DB::table('document_payments')
-        // ->join('documents', 'documents.id', '=', 'document_payments.document_id')
-        // ->where('documents.id',$request->id)
-        // ->get();
+        $documentData = DB::select('SELECT d.*, dt.name as doc_name FROM documents as d 
+        INNER JOIN document_type as dt ON dt.id = d.document_type
+        WHERE d.id = ' . $id . '
+        ');
 
-        return response()->json([
-         'status' => 200,
-         'document' => $document,
-          'data' => $document_payment
-        ]);
+        $documentPaymentsData = DB::select('SELECT pd.*, pm.name FROM document_payments as pd 
+          INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
+          WHERE document_id = ' . $id . '
+         ');
+        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData'));
+
+
+
+
+
     }
 
 }

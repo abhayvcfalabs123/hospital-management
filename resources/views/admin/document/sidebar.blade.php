@@ -1,0 +1,82 @@
+<div class="card-document">
+               <div class="block-header">
+                  <h3 class="px-0">{{$documentData[0]->doc_name}} {{date('d.m.Y',strtotime($documentData[0]->document_create_date))}} - {{$documentData[0]->document_number}}/{{$documentData[0]->document_suffix}}</h3>
+                  <p>
+                     <a>{{$documentData[0]->customer_name}}</a>
+                  </p>
+               </div>
+               <div class="sec-service-cost">
+                  <div class="service-cost-inner">
+                     <div class="card-payment block-simple">
+                        <div class="block-title-header">
+                           <div class="d-flex align-items-center">
+                              <div class="block-title">{{__('messages.document_Pagamenti')}}</div>
+                              <!-- <div class="ml-auto custom_color">
+                                 <button class="btn-register-payment" style="border: 0px;">
+                                     <img src="/admin/images/ic-register-payment.svg" alt=""> Registra pagamento
+                                 </button>
+                                 </div> -->
+                           </div> 
+                        </div> 
+                        <div class="body-item">
+                           <div class="table-responsive">
+                              <table class="table table-small-main table-bordered payment-table-small">
+                                 <div class="col-12">
+                                    <div class="row">
+                                       <table class="table table-bordered text-center">
+                                          <thead>
+                                             <tr>
+                                                <th>{{__('messages.document_table_Data')}}</th>
+                                                <th>{{__('messages.document_Modalità')}}</th>
+                                                <th style="text-align: right;">{{__('messages.document_Importo')}}</th>
+                                                <th style="width: 83px;">&nbsp;</th>
+                                             </tr>
+                                          </thead>
+                                          <tbody>
+                                            @if(count($documentPaymentsData) ==0 )
+                                             <td colspan="7" class="empty-list">{{__('messages.document_Non_ci_sono_pagamenti')}}..</td>
+                                          @endif
+                                          @foreach($documentPaymentsData as $d)
+                                             <tr>
+                                                <td>{{date('d.m.Y',strtotime($d->expire_date))}}</td>
+                                                <td>{{$d->name}}</td>
+                                                <td>{{$d->amount}} &euro;</td>
+                                                <td><i class="custom_pointer">
+                                 <img placement="top" src="/admin/images/ic-warning-red.svg">
+                                 </i></td>
+                                             </tr>
+                                             @endforeach
+                                         
+                                            </tbody>
+                                       </table>
+                                    </div>
+                                 </div>
+                              </table>
+                           </div>
+                        </div>
+                        <div class="footer-item">
+                           <div class="button-group-top">
+                              <div class="button-group-row d-flex align-items-center">
+                                 <!-- <div class="button-box custom_color">
+                                    <a class="btn-duplicate">
+                                        <img src="/admin/images/ic-duplicate.svg" alt=""> Duplica </a>
+                                    </div>
+                                    <div class="button-box custom_color">
+                                    <a class="btn-print">
+                                        <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
+                                    </div> -->
+                                 <div class="button-box custom_color">
+                                    <a class="btn-modify">
+                                    <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
+                                 </div>
+                                 <div class="btn-box-middle">
+                                    <a class="btn-remove custom_pointer" style="color: #e84655;">
+                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
