@@ -114,7 +114,7 @@ class DocumentController extends Controller
         d.document_create_date,
         dt.*
       FROM documents as d
-      INNER JOIN documents_totals as dt 
+      left JOIN documents_totals as dt 
       ON dt.Document_id = d.id
       WHERE 
       d.company_id = ' . $admin->last_selected_company . '
@@ -133,7 +133,7 @@ class DocumentController extends Controller
       
 
     FROM documents as d
-    INNER JOIN documents_totals as dt 
+    left JOIN documents_totals as dt 
     ON dt.Document_id = d.id
     WHERE 
     d.company_id = ' . $admin->last_selected_company . '
@@ -324,7 +324,7 @@ ca.zip
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+      //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
