@@ -56,19 +56,20 @@ class DoctorController extends Controller
     public function store(Request $request)
     {
 
+        if($request->doctor_id == null){
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
             'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
             'mobile_no' => 'required|numeric',
             'gender' => 'required',
-            
+
             'specialization' => 'required'
 
         ],[
             'email.unique' =>"This email is already exists",
         ]);
-
+            }
         //  dd($request->all());
         $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id],[
             'first_name' => $request->first_name,

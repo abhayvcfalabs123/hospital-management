@@ -55,7 +55,7 @@
                             color:black;
                         ">
                                         <tr>
-                                            
+
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.description') }}</div>
                                             </th>
@@ -72,8 +72,8 @@
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.province') }}
                                                 </div>
                                             </th>
-                                           
-                                        
+
+
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.fiscal_Code') }}</div>
                                             </th>
@@ -92,7 +92,7 @@
                                         <tbody>
                                             @foreach ($patient as $patients)
                                                 <tr id="edit" data-id={{ $patients->id }}>
-                                                 
+
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->company_name }}</div>
@@ -113,8 +113,8 @@
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->state }}</div>
                                                     </td>
-                                                   
-                                                   
+
+
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->recipient_code }}</div>
@@ -270,7 +270,7 @@
                                     <div class="row gutters-spacers two-col">
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>{{ __('messages.vat_number') }}</label>
+                                                <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
                                                     name="vat_number" placeholder="{{ __('messages.vat_number') }}"
                                                     value="{{ old('vat_number') }}">

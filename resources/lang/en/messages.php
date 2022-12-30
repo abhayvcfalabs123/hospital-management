@@ -45,7 +45,7 @@ return [
     'pec_Email'=>'PEC Email',
     'es_code'=>'ES Code',
     'fiscal_Code'=>'Fiscal Code',
-    'vat_number'=>'VAT Number',
+    'vat_Number'=>'VAT Number',
     'country'=>'Country',
     'esc_ei'=>'ES code for electronic invoice',
     's&u'=>'Save & Update ',
