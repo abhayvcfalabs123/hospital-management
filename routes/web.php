@@ -46,7 +46,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
     Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
     Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
-    Route::post('doctor_delete', [DoctorController::class, 'delete'])->name('delete-doctor');
+    Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
 
 
      // ................. Patient information  module ..........................//
@@ -69,10 +69,17 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('doctor_service', [DoctorServiceController::class, 'index'])->name('doctor-service');
 
     Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
-
+    Route::post('add-doctor-service', [DoctorServiceController::class, 'addDoctorService'])->name('add-doctor-service');
+    Route::post('doctor_delete', [DoctorServiceController::class, 'delete'])->name('doctor_delete');
+    Route::post('doctor_service_edit', [DoctorServiceController::class, 'edit'])->name('doctor_service_edit');
 
     // ................. Sub Specialization module ..........................//
     Route::get('locales/{lang}', 'Locale@index');
-    Route::get('document', [DocumentController::class, 'index'])->name('document');
+    // Route::get('document', [DocumentController::class, 'index'])->name('document');
+    Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');
+    Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
+    Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
+
+    
 });
 });

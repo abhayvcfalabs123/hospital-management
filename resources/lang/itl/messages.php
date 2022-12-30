@@ -50,6 +50,7 @@ return [
     'add_doctor_service'=> 'Aggiungi servizio medico',
     'amount'=> 'Importo',
     'percent'=> 'Per cento',
+    'document'=> 'Documento',
     //.........msg ...............//
     //................ msg ...................//
     'login'=> 'Hai effettuato l`accesso con successo',

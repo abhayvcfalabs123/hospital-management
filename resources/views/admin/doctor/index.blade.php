@@ -291,7 +291,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                 $('#delete_confirm').modal('hide');
                 $.ajax({
                type:"post",
-               url:"{{ route('delete-doctor') }}",
+               url:"{{route('delete_doctors') }}",
                data : {'id' : id},
                success:function(response){
                    console.log(response);
