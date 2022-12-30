@@ -45,14 +45,13 @@
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                  <th>{{ __('messages.s_no') }}</th>
+                                 <th>{{ __('messages.s_no') }}</th>
                                   <th>{{ __('messages.first_name') }}</th>
                                   <th>{{ __('messages.last_name') }}</th>
-                                  <th>{{ __('messages.email') }}</th>
-                                  <th>{{ __('messages.specialization') }}</th>
-                                  <th>{{ __('messages.mobile') }}</th>
-                                  <th>{{ __('messages.license') }}</th>
-                                  <th>{{ __('messages.gender') }}</th>
+                                  <th>{{ __('messages.Service') }}</th>
+                                  <th>{{ __('messages.amount') }}</th>
+
+                                  <th>{{ __('messages.percent') }}</th>
                                   <th>{{ __('messages.action') }}</th>
 
                                </tr>

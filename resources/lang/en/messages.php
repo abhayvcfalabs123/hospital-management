@@ -25,6 +25,7 @@ return [
     'gender'=> 'Gender',
     'doctor' => 'Doctor',
     'doctor_service' => 'Doctor Service',
+    'Service' => 'Service',
     'dashboard' => 'Dashboard',
     'patient' => 'Patient',
     'doctor_info'=> 'Doctor Information',
@@ -68,8 +69,8 @@ return [
     'patient_info_delete'=> 'Patient Information Delete successfully',
 
       //............Document.............//
-    'document_title'=> 'document_title',
-    'document_new_document'=>'document_new_document',
+    'document_title'=> 'title',
+    'document_new_document'=>'new document',
     'document_month_jan'=>'jan',
     'document_month_feb'=>'feb',
     'document_month_march'=>'march',
