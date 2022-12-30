@@ -48,6 +48,10 @@ class Kernel extends HttpKernel
         'authCheck' => [ 
             \App\Http\Middleware\AuthCheck::class,
          ],
+
+         'preventBackHistory' => [
+            \App\Http\Middleware\PreventBackHistory::class,
+         ],
     ];
 
     /**

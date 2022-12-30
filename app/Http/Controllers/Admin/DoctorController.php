@@ -62,7 +62,7 @@ class DoctorController extends Controller
             'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
             'mobile_no' => 'required|numeric',
             'gender' => 'required',
-            'license_no' => 'required',
+            
             'specialization' => 'required'
 
         ],[
@@ -76,7 +76,7 @@ class DoctorController extends Controller
             'gender' => $request->gender,
             'email' => $request->email,
             'mobile_no' => $request->mobile_no,
-            'license_no' => $request->license_no,
+            'license_no' => $request->license_no ?? '',
             'specialization_id' => $request->specialization,
             ]);
             if(!empty($request->doctor_id)){
