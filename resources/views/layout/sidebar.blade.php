@@ -136,6 +136,8 @@
                 </a>
              </li>
              <li>
+                <a href="{{route('document',[1,1,2022,1])}}"><span><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
+                   Document
                 <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i> </span>
                    Doctor Service
                 </a>

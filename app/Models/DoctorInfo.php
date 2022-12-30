@@ -14,4 +14,8 @@ class DoctorInfo extends Model
     protected $guarded = [];
     protected $dates = ['deleted_at'];
     public $table = 'doctor_info';
+
+    public function services(){
+        return $this->hasMany(DoctorService::class, 'doctor_id', 'id');
+    }
 }
