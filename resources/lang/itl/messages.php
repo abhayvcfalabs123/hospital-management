@@ -34,7 +34,7 @@ return [
     's_d&s'=> 'Specializzazione e servizi medici',
     'patient_information'=> 'Informazioni per il paziente',
     'add_patient'=>'Aggiungi paziente',
-    'description'=>'Description',
+    'description'=>'Descrizione',
     'address'=>'Indirizzo',
     'postal_code'=>'Codice Postale',
     'city'=>'Città',

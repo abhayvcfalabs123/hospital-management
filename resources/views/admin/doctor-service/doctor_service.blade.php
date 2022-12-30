@@ -61,12 +61,12 @@
                               @foreach ($doctor_service as $service )
                               <tr id="edit" data-id={{ $service->id }}>
                                 
-                                <td>{{$service->first_name}}</td>
-                                <td>{{$service->last_name}}</td>
-                                <td>{{$service->name}}</td>
-                                <td>{{$service->amount}}</td>
+                                <td><div class="d-flex align-items-center justify-content-center">{{$service->first_name}}</div></td>
+                                <td><div class="d-flex align-items-center justify-content-center">{{$service->last_name}}</div></td>
+                                <td><div class="d-flex align-items-center justify-content-center">{{$service->name}}</div></td>
+                                <td><div class="d-flex align-items-center justify-content-center">{{$service->amount}}</div></td>
 
-                                <td>{{$service->percent}}</td>
+                                <td><div class="d-flex align-items-center justify-content-center">{{$service->percent}}</div></td>
 
                                 <td class="text-center">
                                     <div class="d-flex align-items-center justify-content-center">
