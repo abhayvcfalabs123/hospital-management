@@ -23,14 +23,36 @@ class DoctorServiceController extends Controller
         $i = 1;
         $all_doctor = DoctorInfo::all();
 
-        $doctor_service = DB::table('cml_doctor_services')
-        ->join('doctor_info', 'doctor_info.id', '=', 'cml_doctor_services.doctor_id')
-        ->join('categories', 'categories.id', '=', 'cml_doctor_services.sub_specialization')
-        ->wherenull('cml_doctor_services.deleted_at')
-        ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name')
-        ->paginate(10);
+        if(!empty($request->search)){
+
+            $doctor_service = DB::table('cml_doctor_services')
+            ->join('doctor_info', 'doctor_info.id', '=', 'cml_doctor_services.doctor_id')
+            ->join('categories', 'categories.id', '=', 'cml_doctor_services.sub_specialization')
+            ->where(function($query) use ($request){
+                $query->where('doctor_info.first_name','LIKE', '%'. $request->search. '%')
+                ->orWhere('doctor_info.last_name','LIKE', '%'. $request->search. '%')
+                ->orWhere('categories.name','LIKE', '%'. $request->search. '%')
+                ->orWhere('cml_doctor_services.amount','LIKE', '%'. $request->search. '%')
+                ->orWhere('cml_doctor_services.percent','LIKE', '%'. $request->search. '%');
+            })
+            ->wherenull('cml_doctor_services.deleted_at')
+            ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name')
+            ->paginate(10);
+
+        }else{
+
+            $doctor_service = DB::table('cml_doctor_services')
+            ->join('doctor_info', 'doctor_info.id', '=', 'cml_doctor_services.doctor_id')
+            ->join('categories', 'categories.id', '=', 'cml_doctor_services.sub_specialization')
+            ->wherenull('cml_doctor_services.deleted_at')
+            ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name')
+            ->paginate(10);
+
+        }
+
+
 // dd($doctor_service);
-        return view('admin.doctor-service.doctor_service',['i'=> $i,'all_doctor'=>$all_doctor, 'doctor_service'=>$doctor_service]);
+        return view('admin.doctor-service.doctor_service',['i'=> $i,'all_doctor'=>$all_doctor, 'doctor_service'=>$doctor_service, 'search'=>$request->search]);
     }
 
      /**
@@ -54,19 +76,45 @@ class DoctorServiceController extends Controller
        ]);
     }
 
+    /**
+     * this function Add doctor services
+     *
+     * @param sting $request
+     *
+     * @return @json
+     */
+
     public function addDoctorService(Request $request)
+     {
+
+       $request->validate([
+        'doctor' => 'required',
+        'doctor_service' => 'required',
+        'amount'=>'required|numeric',
+        'percent' => 'required|numeric',
+
+
+    ]);
+    if($request->doctor_id == null)
     {
-//   dd($request->all());
-        $request->validate([
-            'doctor' => 'required',
-            'doctor_service' => 'required',
-            'amount'=>'required|numeric',
-            'percent' => 'required|numeric',
+        $all_service = DoctorService::where('doctor_id' , $request->doctor)->where('sub_specialization', $request->doctor_service)
+        ->first();
+
+        if($all_service == null){
+            DoctorService::create([
+            'doctor_id' => $request->doctor,
+            'sub_specialization' => $request->doctor_service,
+            'amount' => $request->amount,
+            'percent' => $request->percent,
+            ]);
+            return redirect()->back()->with('success','Doctor Service created successfully');
+
+        }
+        return redirect()->back()->with('success','Doctor Service Already Exist');
+
+    }
 
 
-        ]);
-
-        //  dd($request->all());
         $doctor_service = DoctorService::updateOrCreate(['id' => $request->doctor_id],[
             'doctor_id' => $request->doctor,
             'sub_specialization' => $request->doctor_service,
@@ -82,6 +130,15 @@ class DoctorServiceController extends Controller
             }
 
     }
+
+    /**
+     * this function Delete doctor services
+     *
+     * @param sting $request id
+     *
+     * @return @json
+     */
+
     public function delete(Request $request)
     {
         $id = $request->id;
@@ -95,6 +152,14 @@ class DoctorServiceController extends Controller
         ]);
 
     }
+
+    /**
+     * this function Edit doctor services
+     *
+     * @param sting $request id
+     *
+     * @return @json
+     */
 
     public function edit (Request $request){
         $id = $request->id;

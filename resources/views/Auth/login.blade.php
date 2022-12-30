@@ -1272,7 +1272,7 @@
                                     class="auth__form-fieldset-input with--margin ng-tns-c41-0"><input
                                         _ngcontent-yxf-c41="" _ngcontent-c3="" type="text" name="email"
                                         placeholder="Email" value="{{ old('email') }}" formcontrolname="login_email"
-                                        class="login__form-input ng-tns-c41-0 ng-untouched ng-pristine ng-invalid">
+                                        class="myinput login__form-input ng-tns-c41-0 ng-untouched ng-pristine ng-invalid">
                                     <p _ngcontent-yxf-c41="" _ngcontent-c7="" class="error__text ng-tns-c41-0"
                                         hidden=""> Email necessaria </p>
                                         @error('email')
@@ -1288,12 +1288,12 @@
                                 <div _ngcontent-yxf-c41="" _ngcontent-c3=""
                                     class="sign__up-pass-wrapper ng-tns-c41-0">
                                     <fieldset _ngcontent-yxf-c41="" _ngcontent-c3=""
-                                        class="auth__form-fieldset-input ng-tns-c41-0">
+                                        class="auth__form-fieldset-input ng-tns-c41-0 field">
                                         {{-- <label _ngcontent-yxf-c41=""
                                             for="password" class="sr-only ng-tns-c41-0">Password</label> --}}
                                         <input _ngcontent-yxf-c41="" _ngcontent-c3="" type="password" id="password"
                                             name="password" formcontrolname="login_password"
-                                            class="login__form-input ng-tns-c41-0 ng-untouched ng-pristine ng-invalid"
+                                            class="myinput login__form-input ng-tns-c41-0 ng-untouched ng-pristine ng-invalid"
                                             placeholder="Password">
                                         <p _ngcontent-yxf-c41="" _ngcontent-c7="" class="error__text ng-tns-c41-0"
                                             hidden=""> Inserisci la password </p>
@@ -1317,7 +1317,7 @@
                                         _ngcontent-yxf-c41="" class="ng-tns-c41-0"></div>
                             </div> --}}
                             <button _ngcontent-yxf-c41="" _ngcontent-c3="" name="login" id="login"
-                                type="submit" class="login__form-btn dark__btn--hover ng-tns-c41-0" >
+                                type="submit" class="actions login__form-btn dark__btn--hover ng-tns-c41-0" disabled="disabled" >
                                 Effettua l'accesso </button>
                             <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="terms__wrapper ng-tns-c41-0">
                                 <div _ngcontent-yxf-c41="" _ngcontent-c3="" class="ng-tns-c41-0"><br
@@ -1346,18 +1346,37 @@
   		toastr.error("{{ session('error') }}");
   @endif
 
+  @if(Session::has('success'))
+  toastr.options =
+  {
+  	"closeButton" : true,
+  	"progressBar" : true
+  }
+  		toastr.success("{{ session('success') }}");
+  @endif
+
 
 </script>
 
 <script>
-$(document).ready(function() {
 
-    //  $(':input[type="submit"]').prop('disabled', true);
-    //  $('input[type="password"]').keyup(function() {
-    //     if($(this).val() != '') {
-    //        $(':input[type="submit"]').prop('disabled', false);
-    //     }
-    //  });
- });
+
+ $(document).ready(function() {
+    $('.myinput').keyup(function() {
+
+        var empty = false;
+        $('.myinput').each(function() {
+            if ($(this).val().length == 0) {
+                empty = true;
+            }
+        });
+
+        if (empty) {
+            $('.actions').attr('disabled', 'disabled');
+        } else {
+            $('.actions').attr('disabled', false);
+        }
+    });
+});
 </script>
 @endsection
