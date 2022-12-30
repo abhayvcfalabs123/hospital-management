@@ -113,10 +113,10 @@ class PatientController extends Controller
                 ]);
 
             if(!empty($request->patient_id)){
-                return redirect()->back()->with('success','Patient Information Update successfully');
+                return redirect()->back()->with('success',__('messages.patient_info_update'));
 
             }else{
-                return redirect()->back()->with('success','Patient Information created successfully');
+                return redirect()->back()->with('success',__('messages.patient_info_update'));
             }
     }
     /**
@@ -153,7 +153,7 @@ class PatientController extends Controller
         $id = $request->id;
         $patient = Customer::where('id',$id)->update(['is_deleted' => '1']);
         $patients = CustomerAddress::where('customer_id',$id)->update(['is_deleted' => '1']);
-        $request->session()->flash('success', "Patient Deleted successfully");
+        $request->session()->flash('success', __('messages.patient_info_delete'));
         return response()->json([
             'status' => 200,
             'id'=> $id

@@ -8,7 +8,17 @@
             <img src={{asset("admin/images/icon-toggle.svg") }} data-bs-toggle="tooltip" data-bs-placement="top" title="Sidebar" alt="">
         </div>
         <div class="navbar-full d-flex align-items-center">
-
+         <div class="select-area">
+            <form class="d-sms-inline-block">
+               <div class="form-group m-0">
+                  <select class="form-control changeLang">
+                     <option selected>Language</option>
+                     <option value="en" {{ session()->get('locale') == 'en' ? 'selected="selected"' : '' }}>English</option>
+                     <option value="itl" {{ session()->get('locale') == 'itl' ? 'selected="selected"' : '' }}>italian</option>
+                  </select>
+               </div>
+            </form>
+         </div>
 
            <div class="header-right ml-auto">
               <div class="top-area d-flex align-items-center">
@@ -27,9 +37,9 @@
                           <div class="dropdown-divider"></div> --}}
 
 
-
-                          <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> Log
-                             Out</a>
+                          <div class="dropdown-divider"></div>
+                          <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
+                             </a>
                        </div>
                     </div>
                  </div>

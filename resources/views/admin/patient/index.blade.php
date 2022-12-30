@@ -1,7 +1,7 @@
 @extends('layout.master')
 
 @section('title')
-    Patient | Centro Medico Lucano
+{{ __('messages.patient_information') }} | Centro Medico Lucano
 @endsection
 
 @section('content')
@@ -13,12 +13,12 @@
                     <div class="sec-inner">
                         <div class="header-toolbar d-lg-flex align-items-center">
                             <div class="header-title">
-                                <h2 class="title01">PATIENT INFORMATION</h2>
+                                <h2 class="title01">{{ __('messages.patient_information') }}</h2>
                             </div>
                             <div class="product-services-toolbar ml-auto">
                                 <ul class="d-flex align-items-center flex-wrap">
                                     <li> <a href="" class="btn-services btn-create-page"><img
-                                                src="images/ic-new-product.svg" alt="">Add Patient</a>
+                                                src="images/ic-new-product.svg" alt="">{{ __('messages.add_patient') }}</a>
                                     </li>
 
 
@@ -56,42 +56,42 @@
                         ">
                                         <tr>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">ID</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.s_no') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Description</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.description') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Address</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.address') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Postal Code</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.postal_code') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">City</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.city') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Province
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.province') }}
                                                 </div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">PEC Email
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.pec_Email') }}
                                                 </div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">ES Code</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.es_code') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Fiscal Code</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.fiscal_Code') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">VAT Number</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.vat_number') }}</div>
                                             </th>
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">Country</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.country') }}</div>
                                             </th>
                                             <th class="text-center">
-                                                <div class="d-flex align-items-center justify-content-center">Action
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.action') }}
                                             </th>
                                         </tr>
                                     </thead>
@@ -159,7 +159,7 @@
                                         <tr>
                                             <td colspan="12">
                                                 <div class="d-flex align-items-center justify-content-center">
-                                                    <h4>No Records</h4>
+                                                    <h6>{{ __('messages.dnf') }}</h6>
                                                 </div>
                                             </td>
                                         </tr>
@@ -174,7 +174,7 @@
                 <div class="column-md-4">
                     <div class="card-product-services">
                         <div class="block-header d-flex">
-                            <h3 class="px-0">PATIENT INFORMATION</h3>
+                            <h3 class="px-0">{{ __('messages.patient_information') }}</h3>
                             <div class="ml-auto sec-details">
 
                             </div>
@@ -187,9 +187,9 @@
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
                                             <input type="hidden" name="patient_id" id="patient_id" value="">
-                                            <label>DESCRIPTION</label>
+                                            <label>{{ __('messages.description') }}</label>
                                             <input class="form-control" name="description" id="description"
-                                                value="{{ old('description') }}" placeholder="Business Name">
+                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}">
                                             @error('description')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -201,9 +201,9 @@
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
 
-                                            <label>ADDRESS</label>
+                                            <label>{{ __('messages.address') }}</label>
                                             <input class="form-control" name="address" id="address"
-                                                value="{{ old('address') }}" placeholder="Address">
+                                                value="{{ old('address') }}" placeholder="{{ __('messages.address') }}">
                                             @error('address')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -214,9 +214,9 @@
                                 <div class="row gutters-spacers two-col">
                                     <div class="col-md-6 form-group">
                                         <div class="filed-box">
-                                            <label>POSTAL CODE</label>
+                                            <label>{{ __('messages.postal_code') }}</label>
                                             <input class="form-control" type="text" id="postal_code"
-                                                name="postal_code" placeholder="POSTAL CODE"
+                                                name="postal_code" placeholder="{{ __('messages.postal_code') }}"
                                                 value="{{ old('postal_code') }}">
                                             @error('postal_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -226,9 +226,9 @@
 
                                     <div class="col-md-6 form-group">
                                         <div class="filed-box">
-                                            <label>CITY</label>
+                                            <label>{{ __('messages.city') }}</label>
                                             <input class="form-control" type="text" id="city" name="city"
-                                                placeholder="CITY" value="{{ old('city') }}">
+                                                placeholder="{{ __('messages.city') }}" value="{{ old('city') }}">
                                             @error('city')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -237,9 +237,9 @@
                                     <div class="row gutters-spacers two-col">
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>PROVINCE</label>
+                                                <label>{{ __('messages.province') }}</label>
                                                 <input class="form-control" type="text" id="province"
-                                                    name="province" placeholder="Province (initial)"
+                                                    name="province" placeholder="{{ __('messages.province') }}"
                                                     value="{{ old('province') }}">
                                                 @error('province')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -249,9 +249,9 @@
 
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>PEC email</label>
+                                                <label>{{ __('messages.pec_Email') }}</label>
                                                 <input class="form-control" type="email" id="email_pec"
-                                                    name="email_pec" value="{{ old('email_pec') }}">
+                                                    name="email_pec" value="{{ old('email_pec') }}" placeholder="{{ __('messages.pec_Email') }}">
                                                 @error('email_pec')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
@@ -263,9 +263,9 @@
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
 
-                                            <label>ES Code for Electronic Invoice</label>
+                                            <label>{{ __('messages.esc_ei') }}</label>
                                             <input class="form-control" name="es_code" id="es_code"
-                                                value="{{ old('es_code') }}">
+                                                value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
                                             @error('es_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -275,9 +275,9 @@
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
 
-                                            <label>FISCAL CODE</label>
+                                            <label>{{ __('messages.fiscal_Code') }}</label>
                                             <input class="form-control" name="fiscal_code" id="fiscal_code"
-                                                placeholder="FISCAL CODE" value="{{ old('fiscal_code') }}">
+                                                placeholder="{{ __('messages.fiscal_Code') }}" value="{{ old('fiscal_code') }}">
                                             @error('fiscal_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -287,9 +287,9 @@
                                     <div class="row gutters-spacers two-col">
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>VAT NUMBER</label>
+                                                <label>{{ __('messages.vat_number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
-                                                    name="vat_number" placeholder="VAT number"
+                                                    name="vat_number" placeholder="{{ __('messages.vat_number') }}"
                                                     value="{{ old('vat_number') }}">
                                                 @error('vat_number')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -299,9 +299,9 @@
 
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>COUNTRY (IT)</label>
+                                                <label>{{ __('messages.country') }}(IT)</label>
                                                 <input class="form-control" type="text" id="country" name="country"
-                                                    placeholder="IT" value="{{ old('country') }}">
+                                                    placeholder="{{ __('messages.country') }}IT" value="{{ old('country') }}">
                                                 @error('country')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
@@ -317,7 +317,7 @@
 
                                         <div class="form-group">
                                             <button class="btn-save w-100">
-                                                Save & Update
+                                                {{ __('messages.s&u') }}
                                             </button>
                                         </div>
 

@@ -114,7 +114,7 @@ class DocumentController extends Controller
         d.document_create_date,
         dt.*
       FROM documents as d
-      INNER JOIN documents_totals as dt
+      left JOIN documents_totals as dt
       ON dt.Document_id = d.id
       WHERE
       d.company_id = ' . $admin->last_selected_company . '
@@ -133,7 +133,7 @@ class DocumentController extends Controller
 
 
     FROM documents as d
-    INNER JOIN documents_totals as dt
+    left JOIN documents_totals as dt
     ON dt.Document_id = d.id
     WHERE
     d.company_id = ' . $admin->last_selected_company . '
@@ -267,7 +267,7 @@ ca.zip
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => '0',
+            'document_amount' => ($request->total || 0),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -292,12 +292,13 @@ ca.zip
                     'price' => $p['amount'],
                     'quantity' => 1,
                     'vat' => $p['vat'],
+                    'commision' => ($p['percent'] || 0),
                     'discount' => 0,
-                    'price_discounted' => $p['amount'],
-                    'total_vat' => $p['total_vat'],
-                    'total_withoutvat' => $p['amount'],
+                    'price_discounted' => ($p['amount'] || 0),
+                    'total_vat' => ($p['total_vat'] || 0),
+                    'total_withoutvat' => ($p['amount'] || 0),
                     'u_measure' => null,
-                    'total' => $p['total_with_vat'],
+                    'total' => ($p['total_with_vat'] || 0),
                     'type' => 1,
                     'created_at' => date('Y-m-d H:i:s'),
                     'updated_at' => date('Y-m-d H:i:s'),
@@ -317,13 +318,13 @@ ca.zip
             "payment_status" => 0,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => $request->total,
+            "amount" => ($request->total || 0),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+      //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }

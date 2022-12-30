@@ -80,10 +80,10 @@ class DoctorController extends Controller
             'specialization_id' => $request->specialization,
             ]);
             if(!empty($request->doctor_id)){
-                return redirect()->back()->with('success','Doctor Information Update successfully');
+                return redirect()->back()->with('success',__('messages.doctor_info_update'));
 
             }else{
-                return redirect()->back()->with('success','Doctor Information created successfully');
+                return redirect()->back()->with('success',__('messages.doctor_info_create'));
             }
 
     }
@@ -114,7 +114,7 @@ class DoctorController extends Controller
 
      $id = $request->id;
        $doctor = DoctorInfo::find($id);
-       $request->session()->flash('success', "Doctor Information Deleted successfully");
+       $request->session()->flash('success', __('messages.doctor_info_delete'));
       $doctor->delete();
       return response()->json([
         'status' => 200,

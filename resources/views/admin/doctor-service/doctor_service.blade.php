@@ -1,6 +1,6 @@
 @extends('layout.master')
 @section('title')
-Doctor | Centro Medico Lucano
+{{ __('messages.doctor_service') }} | Centro Medico Lucano
 @endsection
 @section('content')
 
@@ -11,11 +11,11 @@ Doctor | Centro Medico Lucano
                 <div class="sec-inner">
                    <div class="header-toolbar d-lg-flex align-items-center">
                       <div class="header-title">
-                         <h2 class="title01">DOCTOR SERVICE</h2>
+                         <h2 class="title01">{{ __('messages.doctor_service') }}</h2>
                       </div>
                       <div class="product-services-toolbar ml-auto">
                          <ul class="d-flex align-items-center flex-wrap">
-                            <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">Add Doctor Service</a>
+                            <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">{{ __('messages.add_doctor_service') }}</a>
                             </li>
 
                          </ul>
@@ -45,14 +45,14 @@ Doctor | Centro Medico Lucano
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                  <th>S.no</th>
-                                  <th>First Name</th>
-                                  <th>Last Name</th>
-                                  <th>Service</th>
-                                  <th>Amount</th>
+                                 <th>{{ __('messages.s_no') }}</th>
+                                  <th>{{ __('messages.first_name') }}</th>
+                                  <th>{{ __('messages.last_name') }}</th>
+                                  <th>{{ __('messages.Service') }}</th>
+                                  <th>{{ __('messages.amount') }}</th>
 
-                                  <th>Percent</th>
-                                  <th>Action</th>
+                                  <th>{{ __('messages.percent') }}</th>
+                                  <th>{{ __('messages.action') }}</th>
 
                                </tr>
                             </thead>
@@ -89,7 +89,7 @@ Doctor | Centro Medico Lucano
              <div class="column-md-4">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
-                       <h3 class="px-0">DOCTOR SERVICE</h3>
+                       <h3 class="px-0">{{ __('messages.doctor_service') }}</h3>
                        <div class="ml-auto sec-details">
 
                        </div>
@@ -101,9 +101,9 @@ Doctor | Centro Medico Lucano
                       <div class="row gutters-spacers two-col">
                         <div class="col-md-6 form-group">
                             <div class="filed-box">
-                               <label>Doctor</label>
+                               <label>{{ __('messages.doctor') }}</label>
                                <select class="selectpicker select-custom common-select" id="doctor" name="doctor"
-                                  title="Doctor">
+                                  title="{{ __('messages.doctor') }}">
                                   @foreach($all_doctor as $doctor)
                                   <option value="{{$doctor->id}}" {{ old('doctor') == $doctor->id ? 'selected' : '' }}>{{$doctor->first_name.' '.$doctor->last_name}}</option>
                                   @endforeach
@@ -118,9 +118,9 @@ Doctor | Centro Medico Lucano
 
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
-                               <label>Doctor Services</label>
+                               <label>{{ __('messages.doctor_service') }}</label>
                                <select class="selectpicker select-custom common-select" id="doctor_services" name="doctor_service"
-                                  title="Doctor Services">
+                                  title="{{ __('messages.doctor_service') }}">
 
 
 
@@ -138,8 +138,8 @@ Doctor | Centro Medico Lucano
                        <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
-                               <label>Amount</label>
-                               <input class="form-control" type="text" id="amount" name="amount" placeholder="Amount"  value="{{ old('amount') }}">
+                               <label>{{ __('messages.amount') }}</label>
+                               <input class="form-control" type="text" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="{{ old('amount') }}">
                                @error('amount')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -150,8 +150,8 @@ Doctor | Centro Medico Lucano
                       <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
-                               <label>Percent</label>
-                               <input class="form-control" type="text" id="percent" name="percent" placeholder="Percent"  value="{{ old('percent') }}">
+                               <label>{{ __('messages.percent') }}</label>
+                               <input class="form-control" type="text" id="percent" name="percent" placeholder="{{ __('messages.percent') }}"  value="{{ old('percent') }}">
                                @error('percent')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror

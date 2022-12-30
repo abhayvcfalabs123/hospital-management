@@ -111,7 +111,7 @@
              </li> --}}
              <li>
                 <a href="{{route('admin.dashboard')}}"><span class="fa_icon"><i class="fa-solid fa-house-user"></i> </span>
-                   Dashboard
+                  {{ __('messages.dashboard') }}
                 </a>
              </li>
              {{-- <li>
@@ -121,28 +121,28 @@
             </li> --}}
              <li>
                 <a href="{{route('patient')}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-user-nurse"></i></span>
-                   Patient Information
+                  {{ __('messages.patient_information') }}
                 </a>
                 </li>
              <li>
                 <a href="{{route('doctor')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
-                   Doctor Information
+                  {{ __('messages.doctor_info') }}
                 </a>
              </li>
 
              <li>
                 <a href="{{route('sub-specialist')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
-                  Specialization
+                  {{ __('messages.specialization') }}
                 </a>
              </li>
              <li>
                 <a href="{{route('document',[1,1,2022,1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
-                   Document
+                    {{ __('messages.document') }}
                 </a>
             </li>
             <li>
                 <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i> </span>
-                   Doctor Service
+                  {{ __('messages.doctor_service') }}
                 </a>
              </li>
           {{--   <li>

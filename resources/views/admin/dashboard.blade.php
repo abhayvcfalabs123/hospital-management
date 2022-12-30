@@ -1,6 +1,6 @@
 @extends("layout.master")
 @section("title")
-Dashboard | Centro Medico Lucano
+{{ __('messages.dashboard') }} | Centro Medico Lucano
 @endsection
 
 @section("content")
@@ -11,7 +11,7 @@ Dashboard | Centro Medico Lucano
         <div class="card-costs-revenues">
            <div class="header-toolbar d-lg-flex align-items-center">
               <div class="header-title">
-                 <h2 class="title01">Centro Medico Lucano</h2>
+                 <h2 class="title01">{{ __('messages.title') }}</h2>
               </div>
 
 
@@ -22,8 +22,8 @@ Dashboard | Centro Medico Lucano
                  <div class="card-block">
                     <span class="img"> <img src="images/ic-revenues.svg" alt=""> </span>
                     <div class="card-text">
-                       <h4>Specialization</h4>
-                       {{-- <p><span>{{ $specialization }}</span></p> --}}
+                       <h4>{{ __('messages.specialization') }}</h4>
+                       <p><span>{{ $specialization }}</span></p>
                     </div>
                  </div>
               </div>
@@ -31,8 +31,8 @@ Dashboard | Centro Medico Lucano
                  <div class="card-block">
                     <span class="img"> <img src="images/ic-costs.svg" alt=""> </span>
                     <div class="card-text">
-                       <h4>Patient</h4>
-                       {{-- <p><span>{{ $patientInfo }}</span></p> --}}
+                       <h4>{{ __('messages.patient') }}</h4>
+                       <p><span>{{ $patientInfo }}</span></p>
                     </div>
                  </div>
               </div>
@@ -40,8 +40,8 @@ Dashboard | Centro Medico Lucano
                  <div class="card-block">
                     <span class="img"> <img src="images/ic-balance.svg" alt=""> </span>
                     <div class="card-text">
-                       <h4>Doctor</h4>
-                       {{-- <p><span>{{ $doctorInfo }}</span></p> --}}
+                       <h4>{{ __('messages.doctor') }}</h4>
+                       <p><span>{{ $doctorInfo }}</span></p>
                     </div>
                  </div>
               </div>
@@ -49,8 +49,8 @@ Dashboard | Centro Medico Lucano
                  <div class="card-block">
                     <span class="img"> <img src="images/ic-budget.svg" alt=""> </span>
                     <div class="card-text">
-                       <h4>Sub Specialization</h4>
-                       {{-- <p><span>{{ $subspecialist }}</span></p> --}}
+                       <h4>{{ __('messages.doctor_service') }}</h4>
+                       <p><span>{{ $subspecialist }}</span></p>
                     </div>
                  </div>
               </div>
@@ -72,4 +72,6 @@ Dashboard | Centro Medico Lucano
   		toastr.success("{{ session('success') }}");
   @endif
 </script>
+
+
 @endsection

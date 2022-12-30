@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
 use App\Http\Controllers\Admin\DoctorServiceController;
 use App\Http\Controllers\Admin\DocumentController;
+use App\Http\Controllers\LangController;
 
 
 Route::get('/', function () {
@@ -29,6 +30,7 @@ Route::group(["middleware" => ["authCheck"]], function(){
 Route::group(['prefix' => 'admin'], function () {
 
     Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
     Route::get('logout', [AuthController::class, 'logout']);
 
     // ..................... Specialization  Module ..........................//
@@ -72,6 +74,8 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('doctor_service_edit', [DoctorServiceController::class, 'edit'])->name('doctor_service_edit');
 
     // ................. Sub Specialization module ..........................//
+    Route::get('locales/{lang}', 'Locale@index');
+    // Route::get('document', [DocumentController::class, 'index'])->name('document');
     Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');
     Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
     Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');

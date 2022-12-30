@@ -11,11 +11,11 @@ Doctor | Centro Medico Lucano
                 <div class="sec-inner">
                    <div class="header-toolbar d-lg-flex align-items-center">
                       <div class="header-title">
-                         <h2 class="title01">DOCTOR INFORMATION</h2>
+                         <h2 class="title01">{{ __('messages.doctor_info') }}</h2>
                       </div>
                       <div class="product-services-toolbar ml-auto">
                          <ul class="d-flex align-items-center flex-wrap">
-                            <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">Add Doctor</a>
+                            <li> <a href="" class="btn-services btn-create-page"><img src="images/ic-new-product.svg" alt="">{{ __('messages.add_d') }}</a>
                             </li>
 
                          </ul>
@@ -45,15 +45,15 @@ Doctor | Centro Medico Lucano
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                  <th>S.no</th>
-                                  <th>First Name</th>
-                                  <th>Last Name</th>
-                                  <th>Email</th>
-                                  <th>Specialization</th>
-                                  <th>Mobile Number</th>
-                                  <th>License Number</th>
-                                  <th>Gender</th>
-                                  <th>Action</th>
+                                  <th>{{ __('messages.s_no') }}</th>
+                                  <th>{{ __('messages.first_name') }}</th>
+                                  <th>{{ __('messages.last_name') }}</th>
+                                  <th>{{ __('messages.email') }}</th>
+                                  <th>{{ __('messages.spe') }}</th>
+                                  <th>{{ __('messages.mobile') }}</th>
+                                  <th>{{ __('messages.license') }}</th>
+                                  <th>{{ __('messages.gender') }}</th>
+                                  <th>{{ __('messages.action') }}</th>
 
                                </tr>
                             </thead>
@@ -77,8 +77,8 @@ Doctor | Centro Medico Lucano
                            @endforeach
                             </tbody>
                             @else
-                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h4>No Records</h4></div></td></tr>
-
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h5>{{ __('messages.dnf') }}</h5></div></td></tr>
+                              
                             @endif
                          </table>
                          {!! $all_doctor->withQueryString()->links('pagination::bootstrap-5') !!}
@@ -90,7 +90,7 @@ Doctor | Centro Medico Lucano
              <div class="column-md-4">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
-                       <h3 class="px-0">DOCTOR INFORMATION</h3>
+                       <h3 class="px-0">{{ __('messages.doctor_info') }}</h3>
                        <div class="ml-auto sec-details">
 
                        </div>
@@ -103,8 +103,8 @@ Doctor | Centro Medico Lucano
                        <div class="row gutters-spacers two-col">
                           <div class="col-md-6 form-group">
                              <div class="filed-box">
-                                <label>First Name </label>
-                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="First Name"  value="{{ old('first_name') }}">
+                                <label>{{ __('messages.first_name') }}</label>
+                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}">
                                 @error('first_name')
                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                 @enderror
@@ -113,8 +113,8 @@ Doctor | Centro Medico Lucano
 
                           <div class="col-md-6 form-group">
                             <div class="filed-box">
-                               <label>Last Name </label>
-                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="Last Name"  value="{{ old('last_name') }}">
+                               <label>{{ __('messages.last_name') }}</label>
+                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="{{ __('messages.last_name') }}"  value="{{ old('last_name') }}">
                                @error('last_name')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -126,8 +126,8 @@ Doctor | Centro Medico Lucano
                        <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
-                               <label>Email</label>
-                               <input class="form-control" type="email" id="email" name="email" placeholder="Email"  value="{{ old('email') }}">
+                               <label>{{ __('messages.email') }}</label>
+                               <input class="form-control" type="email" id="email" name="email" placeholder="{{ __('messages.email') }}"  value="{{ old('email') }}">
                                @error('email')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -138,8 +138,8 @@ Doctor | Centro Medico Lucano
                       <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
-                               <label>Mobile Number</label>
-                               <input class="form-control" type="text" id="mobile_no" name="mobile_no" placeholder="Mobile Number"  value="{{ old('mobile_no') }}">
+                               <label>{{ __('messages.mobile') }}</label>
+                               <input class="form-control" type="text" id="mobile_no" name="mobile_no" placeholder="{{ __('messages.mobile') }}"  value="{{ old('mobile_no') }}">
                                @error('mobile_no')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -149,8 +149,8 @@ Doctor | Centro Medico Lucano
                       <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
-                               <label>License Number</label>
-                               <input class="form-control" type="text" id="license_no" name="license_no" placeholder="License Number"  value="{{ old('license_no') }}">
+                               <label>{{ __('messages.license') }}</label>
+                               <input class="form-control" type="text" id="license_no" name="license_no" placeholder="{{ __('messages.license') }}"  value="{{ old('license_no') }}">
                                @error('license_no')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -160,11 +160,11 @@ Doctor | Centro Medico Lucano
                       <div class="row gutters-spacers two-col">
                         <div class="col-md-6 form-group">
                             <div class="filed-box">
-                               <label>Gender</label>
+                               <label>{{ __('messages.gender') }}</label>
                                <select class="selectpicker select-custom common-select" id="gender" name="gender"
-                                  title="Gender">
-                                  <option value="male" {{ old('gender') == "male" ? 'selected' : '' }}>Male</option>
-                                  <option value="female" {{ old('gender') == "female" ? 'selected' : '' }}>Female</option>
+                                  title="{{ __('messages.gender') }}">
+                                  <option value="male" {{ old('gender') == "male" ? 'selected' : '' }}>{{ __('messages.male') }}</option>
+                                  <option value="female" {{ old('gender') == "female" ? 'selected' : '' }}>{{ __('messages.female') }}</option>
                                </select>
                                @error('gender')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -174,9 +174,9 @@ Doctor | Centro Medico Lucano
 
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
-                               <label>Specialization</label>
+                               <label>{{ __('messages.spe') }}</label>
                                <select class="selectpicker select-custom common-select" id="specialization" name="specialization"
-                                  title="Specialization">
+                                  title="{{ __('messages.spe') }}">
                                   @foreach($all_specialization as $specialist)
                                   <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                   @endforeach
@@ -194,7 +194,7 @@ Doctor | Centro Medico Lucano
                      </div>
                        <div class="form-group">
                           <button class="btn-save w-100">
-                           Save & Update
+                           {{ __('messages.s&u') }}
                           </button>
                        </div>
 
@@ -292,7 +292,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                 $('#delete_confirm').modal('hide');
                 $.ajax({
                type:"post",
-               url:"{{ route('delete_doctors') }}",
+               url:"{{route('delete_doctors') }}",
                data : {'id' : id},
                success:function(response){
                    console.log(response);

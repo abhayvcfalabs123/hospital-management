@@ -24,7 +24,7 @@ return new class extends Migration
             ->references('id')->on('companies')->onDelete('cascade');
             $table->integer('status')->default('1')->comment('1:Active,0:Inactive',);
             $table->integer('is_deleted')->default('0')->comment('1:Deleted:Not deleted',);
-            $table->timestamp('created_at');
+            $table->timestamp('created_at')->nullable();;
             $table->timestamp('modified_at')->useCurrent();
         });
     }
