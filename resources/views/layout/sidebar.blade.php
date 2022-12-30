@@ -111,7 +111,7 @@
              </li> --}}
              <li>
                 <a href="{{route('admin.dashboard')}}"><span class="fa_icon"><i class="fa-solid fa-house-user"></i> </span>
-                  {{ __('messages.dashboard') }} 
+                  {{ __('messages.dashboard') }}
                 </a>
              </li>
              {{-- <li>
@@ -138,6 +138,8 @@
              <li>
                 <a href="{{route('document',[1,date('m'),date('Y'),1])}}"><span ><img src={{ asset("admin/images/ic-menu-7.svg") }}> </span>
                   {{ __('messages.document') }}
+                <a href="{{route('document',[1,1,2022,1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
+                    {{ __('messages.document') }}
                 </a>
             </li>
             <li>

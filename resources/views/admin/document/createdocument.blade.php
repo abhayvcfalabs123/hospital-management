@@ -1,11 +1,11 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content") 
+@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
 <div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" id="dhaboard" style="display:none;">
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
                      <h2 class="title01" >{{__('messages.document_create_New_Documenti')}}- {{$documentTypes->name}}</h2>
                   </div>
-                 
+
                </div>
 <!-- header toolbar end -->
 <!-- documents section -->
@@ -52,13 +52,13 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/location.svg" alt="icon"></span>
-            <span class="text">Customer Details{{__('messages.document_create_Customer Details')}}</span>
+            <span class="text">{{__('messages.document_create_Customer_Details')}}</span>
         </div>
         <div class="doc_cards_body">
-                <span class="text" ng-if="!obj.customer.id">Customer Info</span>
+                <span class="text" ng-if="!obj.customer.id">{{__('messages.document_create_Customer_Info')}}</span>
                <span class="text" ng-if="obj.customer.id">
-                <p>Company name: @{{obj.customer.company_name}}</p>
-                <p>Address: @{{obj.customer.address_line_1}} <br>
+                <p>{{__('messages.document_create_Company_name')}}: @{{obj.customer.company_name}}</p>
+                <p>{{__('messages.document_create_Address')}}: @{{obj.customer.address_line_1}} <br>
                 @{{obj.customer.start}} @{{obj.customer.city}} @{{obj.customer.country}} @{{obj.customer.zip}}
             </p>
 </span>
@@ -88,11 +88,11 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
-            <span class="text">Row Document</span>
+            <span class="text">{{__('messages.document_create_Row_Document')}}</span>
         </div>
         <div class="doc_cards_body">
-        <p class="text" ng-if="!obj.products[0].id">Select doctor and service</p>
-        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} services selected</p>
+        <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>
+        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} {{__('messages.document_create_services_selected ')}}</p>
             <button type="button" class="action_icons" ng-click="openModelProduct()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
@@ -120,14 +120,14 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/pensionfund.svg" alt="icon"></span>
-            <span class="text">Payment</span>
+            <span class="text">{{__('messages.document_create_Payment')}}</span>
         </div>
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li ng-if="!obj.payment_mode">Select payment mode</li>
+                    <li ng-if="!obj.payment_mode">{{__('messages.document_create_Select_payment_mode')}}</li>
                     <li ng-if="obj.payment_mode">
-                        @{{obj.document_create_date | date:'dd.MM.yyyy'}} 
+                        @{{obj.document_create_date | date:'dd.MM.yyyy'}}
                         @{{getTotalWithoutVat()}} &euro;
                         @{{obj.payment_mode.name}}
 
@@ -162,7 +162,7 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total Vat: @{{gettotalVat()}} &euro;</li>
+                    <li>{{__('messages.document_create_Total_Vat')}}: @{{gettotalVat()}} &euro;</li>
                 </ul>
             </div>
         </div>
@@ -177,8 +177,8 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total Without Vat: @{{getTotalWithoutVat()}} &euro;</li>
-                   
+                    <li>{{__('messages.document_create_Total_Without_Vat')}}: @{{getTotalWithoutVat()}} &euro;</li>
+
                 </ul>
             </div>
         </div>
@@ -192,7 +192,7 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total With Vat: @{{getTotalWithVat()}} &euro;</li>
+                    <li>{{__('messages.document_create_Total_With_Vat')}}: @{{getTotalWithVat()}} &euro;</li>
                 </ul>
             </div>
         </div>
@@ -200,8 +200,8 @@
 </div>
 
 
-<button type="submit" class="btn-save w-25" ng-click="subMitDocument()"> Save Document </button> &nbsp;
-<button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument()"> Save & Continue Document </button>
+<button type="submit" class="btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Save_Document')}}</button> &nbsp;
+<button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Save_&_Continue_Document')}}</button>
 
 </section>
 <!-- documents section -->
@@ -218,38 +218,38 @@
                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
             </span>
             <div class="modal-header">
-               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                <span aria-hidden="true">&times;</span>
                </button>
             </div>
             <div class="doc_cards_head">
                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-               <span class="text">Generic info</span>
+               <span class="text">{{__('messages.document_create_Generic_info')}}</span>
             </div>
             <div class="document_edit_form">
                <div class="row">
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Document Type*</label>
+                        <label class="form_label"> {{__('messages.document_create_generic_info_Document_Type')}}*</label>
                         <div class="input_btn_group">
                            <input type="text" name="" ng-model="obj.type" readonly id="documentType">
-                          
+
                         </div>
                      </div>
                   </div>
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Date*</label>
+                        <label class="form_label">{{__('messages.document_create_generic_info_Date')}}*</label>
                         <div class="input_btn_group">
                            <input type="date" name="documentDate" ng-model="obj.document_create_date" id="documentDate">
-                           
+
                         </div>
                      </div>
                   </div>
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Number*</label>
+                        <label class="form_label">{{__('messages.document_create_generic_info_Number')}}*</label>
                         <div class="input-group">
                         <input type="number" name="documentNumber" ng-model="obj.document_number"  id="documentNumber" value="">
                         </div>
@@ -257,7 +257,7 @@
                   </div>
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Suffix</label>
+                        <label class="form_label">{{__('messages.document_create_generic_info_Suffix')}}</label>
                         <div class="input-group">
                         <input type="text" name="documentSuffix" ng-model="obj.document_suffix"  id="documentSuffix" value="">
                         </div>
@@ -267,9 +267,9 @@
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" ng-click="genericInfoModelClose()" type="submit">Save Generic Info</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="genericInfoModelClose()" type="submit"> {{__('messages.document_create_generic_info_Save_Generic_Info')}}</button>
          </div>
-      
+
      </div>
    </div>
  </div>
@@ -283,14 +283,14 @@
                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
             </span>
             <div class="modal-header">
-               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                <span aria-hidden="true">&times;</span>
                </button>
             </div>
             <div class="doc_cards_head">
                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-               <span class="text">Customer Info</span>
+               <span class="text"> {{__('messages.document_create_Customer_Info')}}</span>
             </div>
             <div class="document_edit_form">
                <div class="row">
@@ -298,7 +298,7 @@
                      <div class="form_group">
                         <input type="hidden" id="docCustName">
                         <input type="hidden" id="docCustorId">
-                        <label class="form_label">Customer Name</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_Name')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-model="obj.customer">
                            <option ng-repeat="option in customers" ng-value="option">@{{option.company_name}}</option>
@@ -309,47 +309,47 @@
 
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Address</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_Address')}}</label>
                         <input type="text" ng-model="obj.customer.address_line_1" id="doccCustAddress">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">State</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_State')}}</label>
                         <input type="text" ng-model="obj.customer.state" id="doccCustState">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Country</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_Country')}}</label>
                         <input type="text" ng-model="obj.customer.country" id="doccCustCountry">
                      </div>
                    </div>
-                
+
                    <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">City</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_City')}}</label>
                         <input type="text" ng-model="obj.customer.city" id="doccCustCity">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <label class="form_label">Zip</label>
+                        <label class="form_label">{{__('messages.document_create_Customer_Zip')}}</label>
                         <input type="text" ng-model="obj.customer.zip" id="doccCustZip">
                      </div>
                    </div>
-               
-                
+
+
                </div>
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" ng-click="closeModel()" type="submit">Save Customer Info</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closeModel()" type="submit">{{__('messages.document_create_Customer_Save_Customer_Info')}}</button>
          </div>
-      
+
      </div>
    </div>
  </div>
@@ -363,14 +363,14 @@
                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
             </span>
             <div class="modal-header">
-               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                <span aria-hidden="true">&times;</span>
                </button>
             </div>
             <div class="doc_cards_head">
                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-               <span class="text">Select Products</span>
+               <span class="text">{{__('messages.document_create_Row_Document_Select_Products')}}</span>
             </div>
             <div class="document_edit_form">
                <div class="row">
@@ -378,10 +378,10 @@
                      <div class="form_group">
                         <input type="hidden" id="docCustName">
                         <input type="hidden" id="docCustorId">
-                        <label class="form_label">Doctor Name</label>
+                        <label class="form_label">{{__('messages.document_create_Row_Document_Doctor_Name')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-change="changeServices()" ng-model="obj.doctorId" id="doccCustId">
-                           <option value=''>Select doctor</option>
+                           <option value=''>{{__('messages.document_create_Row_Document_Select_doctor')}} </option>
                            <option ng-repeat="option in doctors" ng-value="option.id">@{{option.first_name}} @{{option.last_name}}</option>
                            </select>
                         </div>
@@ -392,11 +392,11 @@
                     <table class="table table-response table-bordered">
                         <thead>
                             <tr>
-                                <th width="20%">Service Name</th>
-                                <th>Price</th>
-                                <th>Commision</th>
-                                <th>Vat</th>
-                                <th>Total </th>
+                                <th width="20%">{{__('messages.document_create_Row_Document_Service_Name')}}</th>
+                                <th>{{__('messages.document_create_Row_Document_Price')}}</th>
+                                <th>{{__('messages.document_create_Row_Document_Commision')}}</th>
+                                <th>{{__('messages.document_create_Row_Document_Vat')}}</th>
+                                <th>{{__('messages.document_create_Row_Document_Total')}} </th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -404,7 +404,7 @@
                             <tr ng-repeat="p in obj.products" >
                                 <td>
                                     <select ng-change="selectService(p,services)" ng-model="p.id">
-                                        <option ng-value="0">Select Services</option>
+                                        <option ng-value="0">{{__('messages.document_create_Row_Document_Select_Services')}}</option>
 <option ng-repeat="option in services" ng-value="option.id" >@{{option.name}}</option>
                                     </select>
                                 </td>
@@ -416,12 +416,12 @@
                                 </td>
                                 <td>
                                 <select ng-change="changeVat(p.vat,p)" ng-model="p.vat">
-                                    <option ng-value="0">Select vat</option>
+                                    <option ng-value="0">{{__('messages.document_create_Row_Document_Select_vat')}}</option>
 <option ng-repeat="option in vats" ng-value="option.id" >@{{option.name}}</option>
                                 </select>
                                 </td>
                                 <td>
-                                    
+
                                 <input ng-model="p.total_with_vat">
                                 </td>
                                 <td>
@@ -436,8 +436,7 @@
                      <ul class="d-flex align-items-center flex-wrap">
                      <li> <a href="javascript:void(0)" ng-click="addRow()" class="btn-item btn-create-page">
                         <span>
-                            <img src="/admin/images/iocn-add.svg" alt="">Crea
-                                 row</span></a></li>
+                            <img src="/admin/images/iocn-add.svg" alt="">{{__('messages.document_create_Row_Document_Crea_row')}}</span></a></li>
                      </ul>
                   </div>
                   </div>
@@ -445,9 +444,9 @@
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">Save Service Info</button>
+            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
          </div>
-      
+
      </div>
    </div>
  </div>
@@ -463,14 +462,14 @@
                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
             </span>
             <div class="modal-header">
-               <h5 class="modal-title" id="document_edit_modal">Document Add edit Model</h5>
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                <span aria-hidden="true">&times;</span>
                </button>
             </div>
             <div class="doc_cards_head">
                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-               <span class="text">Document Payment Info</span>
+               <span class="text">{{__('messages.document_create_Document_Payment_Info')}}</span>
             </div>
             <div class="document_edit_form">
                <div class="row">
@@ -478,23 +477,23 @@
                      <div class="form_group">
                         <input type="hidden" id="docCustName">
                         <input type="hidden" id="docCustorId">
-                        <label class="form_label">Payment Mode</label>
+                        <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_Mode')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-model="obj.payment_mode">
-                           <option selected>Select Payment Mode</option>
+                           <option selected>{{__('messages.document_create_Document_Payment_Info_Select_Payment_Mode')}}</option>
                            <option ng-repeat="option in payment_mode" ng-value="option">@{{option.name}}</option>
                            </select>
                         </div>
                      </div>
                   </div>
-                
+
                </div>
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">Save Payment Info</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">Save Payment Info{{__('messages.document_create_Document_Payment_Info_Save_Payment_Info')}}</button>
          </div>
-      
+
      </div>
    </div>
  </div>
@@ -536,7 +535,7 @@
         }]
 
         };
-  
+
 </script>
 
 
@@ -545,7 +544,7 @@ var app = angular.module('myApp', []);
 app.controller('personCtrl', function($scope,$http,$filter) {
  $scope.obj = documentObj;
  var parts =documentObj.document_create_date.split('-');
- var mydate = new Date(parts[2], parts[1] - 1, parts[0]); 
+ var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
  $scope.obj.document_create_date = mydate;
  $scope.customers = JSON.parse('<?php echo json_encode($customers); ?>');
  $scope.doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
@@ -568,7 +567,7 @@ app.controller('personCtrl', function($scope,$http,$filter) {
  $scope.openCustomer = function (){
     $("#customerInfoModel").modal('show');
  }
- 
+
  $scope.closeModel = function(){
     $("#customerInfoModel").modal('hide');
  }
@@ -614,7 +613,7 @@ app.controller('personCtrl', function($scope,$http,$filter) {
 
  $scope.changeVat = function (vat, p){
     if(!vat){
-        return 
+        return
     }
     let v = {};
     for(let i = 0; i < $scope.vats.length; i++){
@@ -670,17 +669,17 @@ app.controller('personCtrl', function($scope,$http,$filter) {
 
 $scope.subMitDocument = function (){
     if(!$scope.obj.document_number){
-        toastr.error("document_number_is_required");
+        toastr.error("{{__('messages.document_create_document_number_is_required')}}");
         return;
     }
 
     if(!$scope.obj.document_create_date){
-        toastr.error("document_create_is_required");
+        toastr.error("{{__('messages.document_create_document_create_is_required')}}");
         return;
     }
 
     if(!$scope.obj.customer.id){
-        toastr.error("document_customer_is_required");
+        toastr.error("{{__('messages.document_create_document_customer_is_required')}}");
         return;
     }
 
@@ -690,9 +689,9 @@ $scope.subMitDocument = function (){
             isProduct = true;
         }
     }
-   
+
     if(!isProduct){
-        toastr.error("document_service_is_required");
+        toastr.error("{{__('messages.document_create_document_service_is_required')}}");
         return;
     }
 

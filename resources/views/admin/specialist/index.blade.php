@@ -252,7 +252,7 @@ Specialization  | Centro Medico Lucano
     --------------------------------------------
     --------------------------------------------*/
          $(document).on('click','#edit',function(){
-
+         
             var id = $(this).attr("data-id");
 
             $.ajax({
