@@ -3,7 +3,7 @@
    <div class="sec-invoices-documents">
       <div class="header-toolbar d-lg-flex align-items-center">
          <div class="header-title">
-            <h2 class="title01">Documenti</h2>
+            <h2 class="title01">{{ __('messages.document_title') }}</h2>
          </div>
          <div class="toolbar-button-group ml-auto">
             <div class="d-flex align-items-center">
@@ -11,7 +11,7 @@
                   <div class="invoices-button-item custom_pointer">
                      <a class="btn-item btn-create-page" href="{{route('document-create',[$companyData->last_type_of_document_loaded_id])}}">
                      <span>
-                     <img src="/admin/images/iocn-add.svg" alt="">Nuovo documento </span>
+                     <img src="/admin/images/iocn-add.svg" alt="">{{ __('messages.document_new_document') }}</span>
                      </a>
                   </div>
                </div>
@@ -64,18 +64,18 @@
                            <li class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
                                  class="text-pag div"> 
-                              {{$m['m']==1?'Jan':''}}
-                              {{$m['m']==2?'Feb':''}}
-                              {{$m['m']==3?'March':''}}
-                              {{$m['m']==4?'Apr':''}}
-                              {{$m['m']==5?'May':''}}
-                              {{$m['m']==6?'June':''}}
-                              {{$m['m']==7?'July':''}}
-                              {{$m['m']==8?'Aug':''}}
-                              {{$m['m']==9?'Sep':''}}
-                              {{$m['m']==10?'Oct':''}}
-                              {{$m['m']==11?'Nov':''}}
-                              {{$m['m']==12?'Dec':''}}
+                              {{$m['m']==1? __('messages.document_month_jan'):''}}
+                              {{$m['m']==2? __('messages.document_month_feb'):''}}
+                              {{$m['m']==3? __('messages.document_month_march'):''}}
+                              {{$m['m']==4? __('messages.document_month_april') :''}}
+                              {{$m['m']==5? __('messages.document_month_may') :''}}
+                              {{$m['m']==6? __('messages.document_month_june'):''}}
+                              {{$m['m']==7? __('messages.document_month_july') :''}}
+                              {{$m['m']==8? __('messages.document_month_aug'):''}}
+                              {{$m['m']==9? __('messages.document_month_sep'):''}}
+                              {{$m['m']==10? __('messages.document_month_oct'):''}}
+                              {{$m['m']==11? __('messages.document_month_nov'):''}}
+                              {{$m['m']==12?__('messages.document_month_dec'):''}}
                               </a>
                               <div class="w-100 div">
                                  @if(!($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
@@ -116,13 +116,13 @@
                      <table class="table table-bordered table-hover table-documents">
                         <thead>
                            <tr>
-                              <th>Numero</th>
-                              <th>Data</th>
-                              <th>Soggetto</th>
-                              <th>Totale</th>
-                              <th> Da pagare</th>
-                              <th> Stato</th>
-                              <th>SDI</th>
+                              <th>{{__('messages.document_table_Numero')}}</th>
+                              <th>{{__('messages.document_table_Data')}}</th>
+                              <th>{{__('messages.document_table_Soggetto')}}</th>
+                              <th>{{__('messages.document_table_Totale')}}</th>
+                              <th>{{__('messages.document_Da_pagare')}}</th>
+                              <th>{{__('messages.document_table_Stato')}}</th>
+                              <th>{{__('messages.document_table_SDI')}}</th>
                            </tr>
                         </thead>
                         <tbody>
@@ -146,7 +146,7 @@
                            @endforeach
                            @if(count($documentsData) == 0)
                            <tr class="active div">
-                              <td colspan="7">No records found</td>
+                              <td colspan="7">{{__('messages.No_records_found')}}</td>
                            </tr>
                            @endif
                         </tbody>
@@ -159,9 +159,9 @@
          <div class="column-3" id="docSidebar" style="height: 100%; ">
             <div class="card-document">
                <div class="block-header">
-                  <h3 class="px-0"> Fattura 19/10/2022- 17/</h3>
+                  <h3 class="px-0">{{__('messages.document_Fattura')}} 19/10/2022- 17/</h3>
                   <p>
-                     <a>RIFUGIO S.R.L.</a>
+                     <a>{{__('messages.document_RIFUGIO')}} S.R.L.</a>
                   </p>
                </div>
                <div class="sec-service-cost">
@@ -169,7 +169,7 @@
                      <div class="card-payment block-simple">
                         <div class="block-title-header">
                            <div class="d-flex align-items-center">
-                              <div class="block-title"> Pagamenti </div>
+                              <div class="block-title">{{__('messages.document_Pagamenti')}}</div>
                               <!-- <div class="ml-auto custom_color">
                                  <button class="btn-register-payment" style="border: 0px;">
                                      <img src="/admin/images/ic-register-payment.svg" alt=""> Registra pagamento
@@ -185,14 +185,14 @@
                                        <table class="table table-bordered text-center">
                                           <thead>
                                              <tr>
-                                                <th>Data</th>
-                                                <th>Modalità</th>
-                                                <th style="text-align: right;">Importo</th>
+                                                <th>{{__('messages.document_table_Data')}}</th>
+                                                <th>{{__('messages.document_Modalità')}}</th>
+                                                <th style="text-align: right;">{{__('messages.document_Importo')}}</th>
                                                 <th style="width: 83px;">&nbsp;</th>
                                              </tr>
                                           </thead>
                                           <tbody>
-                                             <td colspan="7" class="empty-list">Non ci sono pagamenti..</td>
+                                             <td colspan="7" class="empty-list">{{__('messages.document_Non_ci_sono_pagamenti')}}..</td>
                                           </tbody>
                                        </table>
                                     </div>
@@ -213,11 +213,11 @@
                                     </div> -->
                                  <div class="button-box custom_color">
                                     <a class="btn-modify">
-                                    <img src="/admin/images/ic-modify.svg" alt=""> Modifica </a>
+                                    <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
                                  </div>
                                  <div class="btn-box-middle">
                                     <a class="btn-remove custom_pointer" style="color: #e84655;">
-                                    <img src="/admin/images/ic-remove.svg" alt=""> Elimina </a>
+                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a>
                                  </div>
                               </div>
                            </div>

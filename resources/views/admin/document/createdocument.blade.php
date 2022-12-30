@@ -3,7 +3,7 @@
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
-                     <h2 class="title01" >New Documenti- {{$documentTypes->name}}</h2>
+                     <h2 class="title01" >{{__('messages.document_create_New_Documenti')}}- {{$documentTypes->name}}</h2>
                   </div>
                  
                </div>
@@ -16,15 +16,15 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-        <span class="text">Generic info</span>
+        <span class="text">{{__('messages.document_create_Generic_info')}}</span>
         </div>
     <div class="doc_cards_body">
         <div class="doc_cards_lsts">
             <ul>
-                <li>Type: <span ng-bind="obj.type"></span></li>
-                <li>Date: <span ng-bind="obj.document_create_date | date:'dd.MM.yyyy'"></span></li>
-            <li>Number: <span ng-bind="obj.document_number"></span></li>
-            <li>Numeration: <span ng-bind="obj.document_suffix"></span></li>
+                <li>{{__('messages.document_create_Generic_info_Type')}}: <span ng-bind="obj.type"></span></li>
+                <li>{{__('messages.document_create_Generic_info_Date')}}: <span ng-bind="obj.document_create_date | date:'dd.MM.yyyy'"></span></li>
+            <li> {{__('messages.document_create_Generic_info_Number')}}: <span ng-bind="obj.document_number"></span></li>
+            <li>{{__('messages.document_create_Generic_info_Numeration')}}: <span ng-bind="obj.document_suffix"></span></li>
             </ul>
         </div>
         <button type="button" class="action_icons" ng-click="genericInfoModel()">
@@ -52,7 +52,7 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/location.svg" alt="icon"></span>
-            <span class="text">Customer Details</span>
+            <span class="text">Customer Details{{__('messages.document_create_Customer Details')}}</span>
         </div>
         <div class="doc_cards_body">
                 <span class="text" ng-if="!obj.customer.id">Customer Info</span>
