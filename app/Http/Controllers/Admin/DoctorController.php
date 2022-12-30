@@ -109,7 +109,7 @@ class DoctorController extends Controller
      *
      * @return
      */
-   public function delete(Request $request)
+   public function delete_new(Request $request)
    {
 
      $id = $request->id;

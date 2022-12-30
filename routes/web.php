@@ -44,7 +44,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
     Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
     Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
-    Route::post('doctor_delete', [DoctorController::class, 'delete'])->name('delete-doctor');
+    Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
 
 
      // ................. Patient information  module ..........................//

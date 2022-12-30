@@ -25,11 +25,11 @@ Doctor | Centro Medico Lucano
                    <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
 
-                         <form action="{{ route('doctor') }}" method="get">
+                         <form action="{{ route('doctor-service') }}" method="get">
                          <div class="search-area">
                             <div class="form-group m-0">
                                <div class="search-filed position-relative">
-                                  <input class="form-control" type="text" value="" name="search" id="search">
+                                  <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
                                      <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
                                   </button>
@@ -80,7 +80,7 @@ Doctor | Centro Medico Lucano
                             </tbody>
 
                          </table>
-                         {!! $doctor_service->withQueryString()->links('pagination::bootstrap-5') !!}
+                         {{-- {!! $doctor_service->withQueryString()->links('pagination::bootstrap-5') !!} --}}
                       </div>
                    </div>
 
@@ -175,13 +175,11 @@ Doctor | Centro Medico Lucano
     </div>
 
     {{-- confirm delete pop modal --}}
-    <div class="modal fade" id="delete_confirm">
+    {{-- <div class="modal fade" id="delete_confirm">
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button> --}}
+
               <h4 class="modal-title"><b>Delete Doctor</b></h4>
             </div>
             <div class="modal-body">
@@ -201,9 +199,41 @@ Doctor | Centro Medico Lucano
           </div>
         </div>
       </div>
-    </div>
+    </div> --}}
 
     {{-- end of confirm delete pop modal --}}
+
+     {{-- confirm delete pop modal --}}
+   <div class="modal fade center-modal" id="delete_confirm" >
+    <div class="modal-dialog modal-box-content">
+      <div class="modal-content sdf">
+        <div class="modal-header modal-head">
+          {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button> --}}
+          <h4 class="modal-title" ><b>Confirm Your Action</b></h4>
+        </div>
+        <div class="modal-body">
+
+
+            <div class="box-body">
+              <div class="form-group">
+               <h6 class="confirm_message">Are You Sure You Want To Delete The Selected Item ?</h6>
+
+              </div>
+            <div class="modal-footer confirm_delete_btn">
+             <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
+              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
+
+            </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- end of confirm delete pop modal --}}
 
 
   <script>
