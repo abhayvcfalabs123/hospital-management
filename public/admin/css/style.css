@@ -3103,7 +3103,9 @@ i.fa.fa-cog {
 }
 /* media query css */
 
-
+a{
+    cursor: pointer;
+}
 
 
 
