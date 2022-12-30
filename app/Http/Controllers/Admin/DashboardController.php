@@ -15,6 +15,7 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
+        // dd('asdf');
         if(Auth::check()){
 
             $specialization = Category::whereNull('parent_id')->where('is_deleted','0')->count();
