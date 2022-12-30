@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Category;
 use App\Models\DoctorService;
-use DB;
+use DB; 
 
 class DoctorServiceController extends Controller
 {
