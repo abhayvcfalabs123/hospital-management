@@ -73,15 +73,15 @@ class PatientController extends Controller
         // dd($request->all());
         $request->validate([
             'description' => 'required',
-            'address' => 'required',
-            'postal_code' => 'required',
-            'city' => 'required',
-            'province' => 'required',
-            'email_pec' => 'required|email',
-            'es_code' => 'required',
-            'fiscal_code' => 'required',
-            'vat_number' => 'required',
-            'country' => 'required',
+            // 'address' => 'required',
+            // 'postal_code' => 'required',
+            // 'city' => 'required',
+            // 'province' => 'required',
+            // 'email_pec' => 'required|email',
+            // 'es_code' => 'required',
+            // 'fiscal_code' => 'required',
+            // 'vat_number' => 'required',
+            // 'country' => 'required',
 
         ]);
 // dd($request->all());

@@ -330,32 +330,36 @@
         </div>
     </div>
     {{-- confirm delete pop modal --}}
-    <div class="modal fade" id="delete_confirm">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title"><b>Delete Patient</b></h4>
-                </div>
-                <div class="modal-body">
-
-
-                    <div class="box-body">
-                        <div class="form-group">
-                            <h6 class="confirm_message">Are you sure you want to delete this Patient information?</h6>
-
-                        </div>
-                        <div class="modal-footer confirm_delete_btn">
-                            <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">Cancel</button>
-                            <button type="button" class="btn btn-default delete_ok">OK</button>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
+   <div class="modal fade center-modal" id="delete_confirm" >
+    <div class="modal-dialog modal-box-content">
+      <div class="modal-content sdf">
+        <div class="modal-header modal-head">
+          {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button> --}}
+          <h4 class="modal-title" ><b>Confirm Your Action</b></h4>
         </div>
-    </div>
+        <div class="modal-body">
 
-    {{-- end of confirm delete pop modal --}}
+
+            <div class="box-body">
+              <div class="form-group">
+               <h6 class="confirm_message">Are You Sure You Want To Delete The Selected Item ?</h6>
+
+              </div>
+            <div class="modal-footer confirm_delete_btn">
+             <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
+              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
+
+            </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{-- end of confirm delete pop modal --}}
 
     <script>
         @if (Session::has('success'))
