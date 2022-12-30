@@ -77,12 +77,12 @@
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.fiscal_Code') }}</div>
                                             </th>
-                                            <th>
+                                            {{-- <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.vat_number') }}</div>
                                             </th>
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.country') }}</div>
-                                            </th>
+                                            </th> --}}
                                             <th class="text-center">
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.action') }}
                                             </th>
@@ -119,14 +119,14 @@
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->recipient_code }}</div>
                                                     </td>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->vat_number }}</div>
                                                     </td>
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->country }}</div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td class="text-center">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             <button type="button" class="btn btn-default patient_delete"
