@@ -1,5 +1,5 @@
 @extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content") 
-<div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" >
+<div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" id="dhaboard" style="display:none;">
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
@@ -162,7 +162,7 @@
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>Total Vat: @{{gettotalVat()}}</li>
+                    <li>Total Vat: @{{gettotalVat()}} &euro;</li>
                 </ul>
             </div>
         </div>
@@ -200,7 +200,9 @@
 </div>
 
 
-<button type="submit" class="btn-save w-100" ng-click="subMitDocument()"> Save Document </button>
+<button type="submit" class="btn-save w-25" ng-click="subMitDocument()"> Save Document </button> &nbsp;
+<button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument()"> Save & Continue Document </button>
+
 </section>
 <!-- documents section -->
 
@@ -241,9 +243,7 @@
                         <label class="form_label">Date*</label>
                         <div class="input_btn_group">
                            <input type="date" name="documentDate" ng-model="obj.document_create_date" id="documentDate">
-                           <span class="button_group">
-                              <img src="/admin/images/documents/calendar.svg" alt="calendar">
-                           </span>
+                           
                         </div>
                      </div>
                   </div>
@@ -505,6 +505,9 @@
  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 
 <script>
+    $(function(){
+        $("#dhaboard").show();
+    })
     const documentObj = {
             type: '{{$documentTypes->name}}',
             document_type_id: {{ $documentTypes-> id}},
@@ -666,6 +669,33 @@ app.controller('personCtrl', function($scope,$http,$filter) {
 
 
 $scope.subMitDocument = function (){
+    if(!$scope.obj.document_number){
+        toastr.error("document_number_is_required");
+        return;
+    }
+
+    if(!$scope.obj.document_create_date){
+        toastr.error("document_create_is_required");
+        return;
+    }
+
+    if(!$scope.obj.customer.id){
+        toastr.error("document_customer_is_required");
+        return;
+    }
+
+    let isProduct = false;
+    for(let i = 0; i < $scope.obj.products.length; i++){
+        if($scope.obj.products[i].id){
+            isProduct = true;
+        }
+    }
+   
+    if(!isProduct){
+        toastr.error("document_service_is_required");
+        return;
+    }
+
     $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date,'yyyy-MM-dd');
     $.post("/admin/document-save", { "_token": "{{ csrf_token() }}",...$scope.obj}, function(result){
     result = JSON.parse(result);

@@ -156,7 +156,7 @@
                </div>
             </div>
          </div>
-         <div class="column-3" id="docSidebar" style="height: 100%; display:none;">
+         <div class="column-3" id="docSidebar" style="height: 100%; ">
             <div class="card-document">
                <div class="block-header">
                   <h3 class="px-0"> Fattura 19/10/2022- 17/</h3>
