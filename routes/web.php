@@ -90,5 +90,7 @@ Route::group(['prefix' => 'admin'], function () {
 
     Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
     
+    Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
+
 });
 });

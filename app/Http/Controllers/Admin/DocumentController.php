@@ -353,4 +353,17 @@ ca.zip
 
     }
 
+    public function getDocumentDoctorService(Request $request)
+    {   
+        $id = $request->id;
+        $all_doctor = DB::table('cml_doctor_services')->where('id', $id)->first();
+        $doctor_id = $all_doctor->doctor_id;
+        $doctor =  DB::table('doctor_info')->where('id', $doctor_id)->first();
+        // dd($doctor);
+        return response()->json([
+          'status' => 200,
+          'data' => $doctor,
+        ]);
+    }
+
 }

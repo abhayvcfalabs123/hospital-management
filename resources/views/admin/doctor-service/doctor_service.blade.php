@@ -140,10 +140,8 @@
                                @enderror
                             </div>
                          </div>
-
-
-
                      </div>
+                    
 
                        <div class="row">
                          <div class="col-12 form-group">
@@ -156,7 +154,24 @@
                             </div>
                          </div>
                       </div>
+                      <div class="row">
+                        <div class="col-12 form-group">
+                           <div class="filed-box">
+                              <label>Commision Type</label>
+                              <select class="selectpicker select-custom common-select" id="commision_type" name="commision_type"
+                              title="commision_type">
+                              <option value="">Select Commision</option>
+                              <option value="1"{{ old('commision_type') == "1" ? 'selected' : '' }}>Direct</option>
+                              <option value="2"{{ old('commision_type') == "2" ? 'selected' : '' }}>Percent</option>
 
+
+                           </select>
+                           @error('commision_type')
+                           <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                           @enderror
+                           </div>
+                        </div>
+                     </div>
                       <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
@@ -320,15 +335,16 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                url:"{{ route('doctor_service_edit') }}",
                data : {'id' : id},
                success:function(response){
-                   console.log(response);
+                   console.log(response.data.commision_type);
 
                    $('input[name="doctor_id"]').val(response.data.id);
                    $('input[name="amount"]').val(response.data.amount);
                    $('input[name="percent"]').val(response.data.percent);
                    jQuery('select[name=doctor]').val(response.data.doctor_id);
+                   jQuery('select[name=commision_type]').val(response.data.commision_type);
                 //    jQuery('select[name=doctor_services]').val(response.data.sub_specialization);
                   var service = $('#doctor_services').append('<option value="' + response.data.categories_id + '">' + response.data.name + '</option>');
-                //   jQuery('select[name=doctor_services]').val(service);
+                  
                   jQuery('.selectpicker').selectpicker('refresh');
 
                }

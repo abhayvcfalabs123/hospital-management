@@ -153,5 +153,6 @@ return [
     'document_create_document_create_is_required'=>'document_create_is_required',
     'document_create_document_customer_is_required'=>'document_customer_is_required',
     'document_create_document_service_is_required'=>'document_service_is_required',
+    'document_create_add_Customer_Info'=>'Add Customer',
 
 ];

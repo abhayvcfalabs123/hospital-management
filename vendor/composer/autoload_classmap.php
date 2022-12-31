@@ -10,10 +10,7 @@ return array(
     'App\\Exceptions\\Handler' => $baseDir . '/app/Exceptions/Handler.php',
     'App\\Http\\Controllers\\Admin\\DashboardController' => $baseDir . '/app/Http/Controllers/Admin/DashboardController.php',
     'App\\Http\\Controllers\\Admin\\DoctorController' => $baseDir . '/app/Http/Controllers/Admin/DoctorController.php',
-<<<<<<< HEAD
-=======
     'App\\Http\\Controllers\\Admin\\DoctorServiceController' => $baseDir . '/app/Http/Controllers/Admin/DoctorServiceController.php',
->>>>>>> ebcab417943143733ac1ace2def09918a5f94d8e
     'App\\Http\\Controllers\\Admin\\DocumentController' => $baseDir . '/app/Http/Controllers/Admin/DocumentController.php',
     'App\\Http\\Controllers\\Admin\\PatientController' => $baseDir . '/app/Http/Controllers/Admin/PatientController.php',
     'App\\Http\\Controllers\\Admin\\ServiceController' => $baseDir . '/app/Http/Controllers/Admin/ServiceController.php',
@@ -28,6 +25,7 @@ return array(
     'App\\Http\\Middleware\\Authenticate' => $baseDir . '/app/Http/Middleware/Authenticate.php',
     'App\\Http\\Middleware\\EncryptCookies' => $baseDir . '/app/Http/Middleware/EncryptCookies.php',
     'App\\Http\\Middleware\\Language' => $baseDir . '/app/Http/Middleware/Language.php',
+    'App\\Http\\Middleware\\PreventBackHistory' => $baseDir . '/app/Http/Middleware/PreventBackHistory.php',
     'App\\Http\\Middleware\\PreventRequestsDuringMaintenance' => $baseDir . '/app/Http/Middleware/PreventRequestsDuringMaintenance.php',
     'App\\Http\\Middleware\\RedirectIfAuthenticated' => $baseDir . '/app/Http/Middleware/RedirectIfAuthenticated.php',
     'App\\Http\\Middleware\\TrimStrings' => $baseDir . '/app/Http/Middleware/TrimStrings.php',
@@ -39,12 +37,10 @@ return array(
     'App\\Models\\Category' => $baseDir . '/app/Models/Category.php',
     'App\\Models\\Company' => $baseDir . '/app/Models/Company.php',
     'App\\Models\\Customer' => $baseDir . '/app/Models/Customer.php',
-<<<<<<< HEAD
-=======
     'App\\Models\\CustomerAddress' => $baseDir . '/app/Models/CustomerAddress.php',
->>>>>>> ebcab417943143733ac1ace2def09918a5f94d8e
     'App\\Models\\DoctorInfo' => $baseDir . '/app/Models/DoctorInfo.php',
     'App\\Models\\DoctorService' => $baseDir . '/app/Models/DoctorService.php',
+    'App\\Models\\DocumentType' => $baseDir . '/app/Models/DocumentType.php',
     'App\\Models\\PatientInfo' => $baseDir . '/app/Models/PatientInfo.php',
     'App\\Models\\Specialization' => $baseDir . '/app/Models/Specialization.php',
     'App\\Models\\Subspecialist' => $baseDir . '/app/Models/Subspecialist.php',

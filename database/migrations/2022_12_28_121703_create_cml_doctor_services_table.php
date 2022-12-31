@@ -13,6 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
+        if (!Schema::hasTable('cml_doctor_services')) {
         Schema::create('cml_doctor_services', function (Blueprint $table) {
             $table->id();
             $table->integer('doctor_id');
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
         });
+    }
     }
 
     /**

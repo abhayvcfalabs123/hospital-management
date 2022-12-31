@@ -86,12 +86,13 @@ class DoctorServiceController extends Controller
 
     public function addDoctorService(Request $request)
      {
-
+//  dd($request->all());
        $request->validate([
         'doctor' => 'required',
         'doctor_service' => 'required',
         'amount'=>'required|numeric',
         'percent' => 'required|numeric',
+        'commision_type' => 'required',
 
 
     ]);
@@ -106,6 +107,7 @@ class DoctorServiceController extends Controller
             'sub_specialization' => $request->doctor_service,
             'amount' => $request->amount,
             'percent' => $request->percent,
+            'commision_type' => $request->commision_type,
             ]);
             return redirect()->back()->with('success','Doctor Service created successfully');
 
@@ -170,6 +172,7 @@ class DoctorServiceController extends Controller
         ->wherenull('cml_doctor_services.deleted_at')
         ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name','categories.id as categories_id')
         ->first();
+        // dd($doctor_service);
           return response()->json([
             'status' =>200,
             'data' => $doctor_service
