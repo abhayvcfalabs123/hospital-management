@@ -63,13 +63,13 @@
                                  @foreach ($item->children as $subitem)
 
 
-                                 <div class="category-text" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
+                                 <div class="category-text" id="edit" data-id={{ $subitem->id }} style="cursor: pointer;">{{ $subitem->name }}</div>
                                  @endforeach
                               </div>
                               <div class="card-category-product-footer d-flex">
-                                 {{-- <a href="" class="btn-new-subcategory ml-auto">
-                                    <img src="images/ic-new-category.svg" alt=""> Nuova Sottocategoria
-                                 </a> --}}
+                                 <a href="" class="btn-new-subcategory ml-auto">
+                                    <img src="images/ic-new-category.svg" alt=""> {{ __('messages.a_s&s') }}
+                                 </a>
                               </div>
                            </div>
                         </div>

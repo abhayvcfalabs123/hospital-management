@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\DoctorInfo;
 use App\Models\PatientInfo;
 use App\Models\Subspecialist;
+use App\Models\Customer;
+use App\Models\DoctorService;
 use Session;
 use Auth,App;
 
@@ -20,8 +22,8 @@ class DashboardController extends Controller
 
             $specialization = Category::whereNull('parent_id')->where('is_deleted','0')->count();
             $doctorInfo = DoctorInfo::count();
-            $patientInfo = PatientInfo::count();
-            $subspecialist = Category::where('parent_id','!=','Null')->where('is_deleted','0')->count();
+            $patientInfo = Customer::where('is_deleted','0')->count();
+            $subspecialist = DoctorService::count();
 
             return view('admin.dashboard',compact('specialization','doctorInfo','patientInfo','subspecialist'));
         }

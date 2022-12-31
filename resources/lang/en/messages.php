@@ -49,7 +49,7 @@ return [
     'country'=>'Country',
     'esc_ei'=>'ES code for electronic invoice',
     's&u'=>'Save & Update ',
-    'doctor_service'=> 'Doctor Service',
+    'doctor_services'=> 'Doctor Service',
     'add_doctor_service'=> 'Add Doctor Service',
     'amount'=> 'Amount',
     'percent'=> 'Percent',
