@@ -416,24 +416,37 @@
             "city": "",
             "state": "",
             "country": "",
-            "zip": ""
+            "zip": "",
+            "vat_number":"",
+            "phone1":"",
+            "email":"",
+            "fiscal_code":""
+
         },   
-        /// Fine 
-
-
         products:[{
             service_id: 0,
             doctor_id: 0,
-            id:0,
             name:'',
             percent:0,
             vat:0,
             amount:0,
             total_vat:0,
             total_with_vat:0,
-            doctor_name:''
-        }]
-
+            doctor_name:'',
+            service_name:''
+        }],
+        "expiry_date": '<?php echo date('d-m-Y') ?>',
+        "payment_mode": {
+            "id": 0,
+            "name": "",
+            "sdi_modality": "",
+        },
+        "total_vat": 0,
+        "total": 0,
+        "total_with_vat": 0,
+        "total_with_vat_stamp": 0,
+        "stampAmount": 0,
+        "stamp": ""  
         };
 
         var customers = JSON.parse('<?php echo json_encode($customers); ?>');
@@ -441,7 +454,7 @@
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
         var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
-var crfToken = '{{ csrf_token() }}';
+        var crfToken = '{{ csrf_token() }}';
 </script>
 
 <script src="/admin/js/document.js"></script>

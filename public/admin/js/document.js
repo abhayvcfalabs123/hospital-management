@@ -119,7 +119,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             amount:0,
             total_vat:0,
             total_with_vat:0,
-            doctor_name: ''
+            doctor_name: '',
+            service_name:''
         })
     }
 
@@ -223,6 +224,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
 
         $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date, 'yyyy-MM-dd');
+        $scope.obj.expiry_date = $filter('date')($scope.obj.expiry_date, 'yyyy-MM-dd');
         $.post("/admin/document-save", { "_token": crfToken, ...$scope.obj }, function (result) {
             result = JSON.parse(result);
             if (result.status) {

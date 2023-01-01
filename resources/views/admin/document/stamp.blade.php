@@ -29,7 +29,7 @@
                             <div class="form_group">
                                <label class="form_label">Stamp</label>
                                <div class="input-group">
-                               <input ng-model="obj.stamp" type="number" name="stamp" ng-model="obj.document_stamp"  id="stamp" value="">
+                               <input ng-model="obj.stamp" type="number" name="stamp"  id="stamp" value="">
                                </div>
                             </div>
                          </div>

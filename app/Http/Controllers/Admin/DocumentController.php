@@ -206,6 +206,8 @@ ORDER BY
 
         $customers = DB::select('
           SELECT c.id, c.company_name,
+          c.fiscal_code, c.vat_number,
+          c.phone1,c.email,
           ca.address_line_1,
 ca.address_line_2,
 ca.city,
@@ -250,7 +252,7 @@ WHERE  s.deleted_at  is null
     public function documentSave(Request $request)
     {
 
-        dd(json_encode($request->all()));
+        
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
@@ -258,9 +260,7 @@ WHERE  s.deleted_at  is null
             'document_number' => 'required',
             'doctorId' => 'required',
         ]);
-
-        $cid = $request->customer['id'];
-        $customer = DB::select('SELECT * FROM customers WHERE id = '.$cid.'');
+        
 
          DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
@@ -272,14 +272,14 @@ WHERE  s.deleted_at  is null
             'customer_zip' => $request->customer['zip'],
             'customer_state' => $request->customer['state'],
             'customer_province' => $request->customer['country'],
-            'customer_fiscal_code' => $customer[0]->fiscal_code,
-            'customer_vat_number' => $customer[0]->vat_number,
-            'customer_phone' => $customer[0]->phone1,
-            'customer_email' => $customer[0]->email,
+            'customer_fiscal_code' => $request->customer['fiscal_code'],
+            'customer_vat_number' => $request->customer['vat_number'],
+            'customer_phone' => $request->customer['phone1'],
+            'customer_email' => $request->customer['email'],
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => ($request->total_with_vat_stamp || 0),
+            'document_amount' => (float)($request->total_with_vat_stamp),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -296,36 +296,38 @@ WHERE  s.deleted_at  is null
         $dcuId = DB::getPdo()->lastInsertId();
 
         foreach ($request->products as $p) {
-            if ($p['service'] && $p['service']['id'] ) {
-               
+            if ($p['doctor_id'] ) {
+             
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
                     'document_id' => $dcuId,
-                    'price' => $p['amount'],
+                    'price' => (float) $p['amount'],
                     'quantity' => 1,
                     'vat' => $p['vat'],
-                    'commision' => ($p['percent'] || 0),
-                    'commision_type' => ($p['service']['commision_type'] || 0),
+                    'commision' => (float) ($p['percent'] ),
+                    'commision_type' => ($p['commision_type'] ),
                     'discount' => 0,
-                    'price_discounted' => ($p['amount'] || 0),
-                    'total_vat' => ($p['total_vat'] || 0),
-                    'total_withoutvat' => ($p['amount'] || 0),
+                    'price_discounted' => (float) ($p['amount']),
+                    'total_vat' => (float) ($p['total_vat']),
+                    'total_withoutvat' => (float) ($p['amount'] ),
                     'u_measure' => null,
-                    'total' => ($p['total_with_vat'] || 0),
+                    'total' => (float) ($p['total_with_vat'] ),
                     'type' => 1,
                     'created_at' => date('Y-m-d H:i:s'),
                     'updated_at' => date('Y-m-d H:i:s'),
                     'description' => $p['name'],
-                    'doctor_id' => ($p['service']['id']),
-                    'service_id' => ($p['service']['service_id'])
+                    'doctor_id' => ($p['doctor_id']),
+                    'service_id' => ($p['service_id']),
+                    'doctor_name' => ($p['doctor_name']),
+                    'service_name' => ($p['service_name'])
                 ]);
             }
         }
 
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
-            "expire_date" => date('Y-m-d',strtotime($request->expiry_date)),
+            "expire_date" => $request->expiry_date,
             "wallet_id" => null,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
@@ -334,7 +336,7 @@ WHERE  s.deleted_at  is null
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => ($request->total_with_vat_stamp || 0),
+            "amount" => (float) ($request->total_with_vat_stamp),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
