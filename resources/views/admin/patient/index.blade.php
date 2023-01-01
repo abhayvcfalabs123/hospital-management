@@ -1,7 +1,7 @@
 @extends('layout.master')
 
 @section('title')
-{{ __('messages.patient_information') }} | Centro Medico Lucano
+{{ __('messages.patient_information') }} |  {{__('messages.title')}} 
 @endsection
 
 @section('content')
@@ -320,19 +320,19 @@
           {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button> --}}
-          <h4 class="modal-title" ><b>Confirm Your Action</b></h4>
+          <h4 class="modal-title" ><b>{{__('messages.Confirm_Your_Action')}}</b></h4>
         </div>
         <div class="modal-body">
 
 
             <div class="box-body">
               <div class="form-group">
-               <h6 class="confirm_message">Are You Sure You Want To Delete The Selected Item ?</h6>
+               <h6 class="confirm_message">{{__('messages.Are_You_Sure_You_Want_To_Delete_The_Selected_Item')}}</h6>
 
               </div>
             <div class="modal-footer confirm_delete_btn">
-             <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
-              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
+             <button type="button" class="btn btn-default delete_ok">{{__('messages.Yes_I_m_Sure')}}</button> &nbsp;
+              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">{{__('messages.No_Cancel')}}</button>
 
             </div>
 

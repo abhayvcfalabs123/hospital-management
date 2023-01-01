@@ -1,6 +1,6 @@
 @extends("layout.master")
 @section("title")
-{{ __('messages.dashboard') }} | Centro Medico Lucano
+{{ __('messages.dashboard') }} | {{__('messages.title')}}
 @endsection
 
 @section("content")

@@ -1,6 +1,6 @@
 @extends('layout.master')
 @section('title')
-{{ __('messages.doctor_service') }} | Centro Medico Lucano
+{{ __('messages.doctor_service') }} | {{__('messages.title')}}
 @endsection
 @section('content')
 
@@ -140,10 +140,8 @@
                                @enderror
                             </div>
                          </div>
-
-
-
                      </div>
+                    
 
                        <div class="row">
                          <div class="col-12 form-group">
@@ -156,7 +154,24 @@
                             </div>
                          </div>
                       </div>
+                      <div class="row">
+                        <div class="col-12 form-group">
+                           <div class="filed-box">
+                              <label>{{__('messages.Doctor_service_Commision_Type')}}</label>
+                              <select class="selectpicker select-custom common-select" id="commision_type" name="commision_type"
+                              title="{{__('messages.Doctor_service_Commision_Type')}}">
+                              <option value="">{{__('messages.Doctor_service_Select_Commision')}}</option>
+                              <option value="1"{{ old('commision_type') == "1" ? 'selected' : '' }}>{{__('messages.Doctor_service_Direct')}}</option>
+                              <option value="2"{{ old('commision_type') == "2" ? 'selected' : '' }}>{{__('messages.Doctor_service_Percent')}}</option>
 
+
+                           </select>
+                           @error('commision_type')
+                           <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                           @enderror
+                           </div>
+                        </div>
+                     </div>
                       <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
@@ -172,7 +187,7 @@
 
                        <div class="form-group">
                           <button class="btn-save w-100">
-                           Save & Update
+                           {{ __('messages.s&u') }}
                           </button>
                        </div>
 
@@ -221,19 +236,19 @@
           {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button> --}}
-          <h4 class="modal-title" ><b>Confirm Your Action</b></h4>
+          <h4 class="modal-title" ><b>{{__('messages.Confirm_Your_Action')}}</b></h4>
         </div>
         <div class="modal-body">
 
 
             <div class="box-body">
               <div class="form-group">
-               <h6 class="confirm_message">Are You Sure You Want To Delete The Selected Item ?</h6>
+               <h6 class="confirm_message">{{__('messages.Are_You_Sure_You_Want_To_Delete_The_Selected_Item')}}</h6>
 
               </div>
             <div class="modal-footer confirm_delete_btn">
-             <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
-              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
+             <button type="button" class="btn btn-default delete_ok">{{__('messages.Yes_I_m_Sure')}}</button> &nbsp;
+              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">{{__('messages.No_Cancel')}}</button>
 
             </div>
 
@@ -320,15 +335,16 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                url:"{{ route('doctor_service_edit') }}",
                data : {'id' : id},
                success:function(response){
-                   console.log(response);
+                   console.log(response.data.commision_type);
 
                    $('input[name="doctor_id"]').val(response.data.id);
                    $('input[name="amount"]').val(response.data.amount);
                    $('input[name="percent"]').val(response.data.percent);
                    jQuery('select[name=doctor]').val(response.data.doctor_id);
+                   jQuery('select[name=commision_type]').val(response.data.commision_type);
                 //    jQuery('select[name=doctor_services]').val(response.data.sub_specialization);
                   var service = $('#doctor_services').append('<option value="' + response.data.categories_id + '">' + response.data.name + '</option>');
-                //   jQuery('select[name=doctor_services]').val(service);
+                  
                   jQuery('.selectpicker').selectpicker('refresh');
 
                }

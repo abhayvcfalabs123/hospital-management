@@ -24,9 +24,6 @@ class PatientController extends Controller
 
         $i=1;
         if(!empty($request->search)){
-
-
-
             $patient = CustomerAddress::select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
             ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
             ->where(function($query) use ($request){
@@ -54,6 +51,7 @@ class PatientController extends Controller
          ->where('customers.is_deleted', '0')
          ->where('customer_address.is_deleted', '0')
          ->paginate(10);
+        //  dd($patient);
  }
         return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
 

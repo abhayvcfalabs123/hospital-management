@@ -1,4 +1,4 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
+@extends("layout.master") @section("title") {{__('messages.document_title_Patient')}} | {{__('messages.title')}} @endsection @section("content")
 <div class="dashaboard-inner">
    <div class="sec-invoices-documents">
       <div class="header-toolbar d-lg-flex align-items-center">
@@ -96,7 +96,7 @@
                            </li>
                            @endforeach
                            <li class="columnyear">
-                              <span class="text-pag">ANNO</span>
+                              <span class="text-pag">{{ __('messages.document_ANNO') }}</span>
                               <select id="yearId">
                                  <option <?php if(Request::segment(5)==2024) echo 'selected' ; ?> value="2024">2024</option>
                                  <option <?php if(Request::segment(5)==2023) echo 'selected' ; ?> value="2023">2023</option>
@@ -151,6 +151,29 @@
                            @endif
                         </tbody>
                      </table>
+                     
+
+                    
+@if($documentTotalCount[0]->total > 30)
+                           <nav aria-label="Page navigation example">
+  <ul class="pagination">
+ 
+
+
+    @php
+
+                           $total_records = $documentTotalCount[0]->total;
+                               $limit=30;
+                               $total_page = ceil($total_records/$limit);
+                           @endphp
+
+                           @for ($i = 1; $i <= $total_page; $i++)
+                           <li class="page-item"><a class="page-link" href="{{route('document', [Request::segment(3),Request::segment(4),Request::segment(5),$i ])}}">{{$i}}</a></li>
+                           @endfor
+
+  </ul>
+</nav>
+@endif
                      <div class="float-data row custom_page_style"></div>
                   </div>
                </div>
@@ -163,7 +186,64 @@
       </div>
    </div>
 </div>
+ {{-- confirm delete pop modal --}}
+ <div class="modal fade center-modal" id="delete_confirm" >
+   <div class="modal-dialog modal-box-content">
+     <div class="modal-content sdf">
+       <div class="modal-header modal-head">
+         {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+         </button> --}}
+         <h4 class="modal-title" ><b> {{__('messages.Confirm_Your_Action')}}</b></h4>
+       </div>
+       <div class="modal-body">
+
+
+           <div class="box-body">
+             <div class="form-group">
+              <h6 class="confirm_message">{{__('messages.Are_You_Sure_You_Want_To_Delete_The_Selected_Item')}}</h6>
+
+             </div>
+           <div class="modal-footer confirm_delete_btn">
+            <button type="button" class="btn btn-default delete_ok">{{__('messages.Yes_I_m_Sure')}}</button> &nbsp;
+             <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">{{__('messages.No_Cancel')}}</button>
+
+           </div>
+
+       </div>
+     </div>
+   </div>
+ </div>
+</div>
+
+{{-- end of confirm delete pop modal --}}
+
+
+
 <script>
+
+$(document).on('click', '.document_delete', function() {
+            var id = $(this).val();
+            // console.log(id);
+            $('#delete_confirm').modal('show');
+            $('.delete_ok').click(function() {
+                $('#delete_confirm').modal('hide');
+                $.ajax({
+                    type: "post",
+                    url: "{{ route('document_delete') }}",
+                    data: {
+                        'id': id
+                    },
+                    success: function(response) {
+                        console.log(response);
+                        window.location.reload();
+
+                    }
+                });
+
+            });
+        });
+
    $(function () {
        $("#documentTypeId").change(function (e) {
            window.location.href = "{{route('change-document')}}?id=" + $("#documentTypeId").val();
@@ -209,4 +289,19 @@
    
 
 </script>
+<script>
+   @if(Session::has('success'))
+    toastr.options =
+    {
+       "closeButton" : true,
+       "progressBar" : true
+    }
+          toastr.success("{{ session('success') }}");
+    @endif
+
+
+  </script>
+  
+
+  
 @endsection
