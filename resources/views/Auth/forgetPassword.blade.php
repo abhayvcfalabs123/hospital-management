@@ -1274,7 +1274,7 @@
                                             class="myinput login__form-input ng-untouched ng-pristine ng-invalid"
                                             placeholder="Email" id="email_address" name="email">
                                         <p _ngcontent-tgk-c99="" _ngcontent-c7="" class="error__text" hidden="">
-                                            Email necessaria </p>
+                                            {{ __('messages.Email_necessaria') }} </p>
                                             @if ($errors->has('email'))
                                       <span class="login_error">{{ $errors->first('email') }}</span>
                                   @endif
@@ -1289,8 +1289,8 @@
                                         <fieldset _ngcontent-tgk-c99="" _ngcontent-c3=""
                                             class="auth__form-fieldset-input reset_btn"><button _ngcontent-tgk-c99=""
                                                 name="login" id="login" _ngcontent-c3="" type="submit"
-                                                class="actions login__form-btn dark__btn--hover" disabled="disabled">Reset Yours
-                                                Password</button></fieldset>
+                                                class="actions login__form-btn dark__btn--hover" disabled="disabled">
+                                                {{ __('messages.Reset_Yours_Password') }}</button></fieldset>
                                     </div>
                                 </fieldset>
                                 <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="terms__wrapper"></div>

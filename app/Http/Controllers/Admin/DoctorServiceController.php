@@ -109,10 +109,10 @@ class DoctorServiceController extends Controller
             'percent' => $request->percent,
             'commision_type' => $request->commision_type,
             ]);
-            return redirect()->back()->with('success','Doctor Service created successfully');
+            return redirect()->back()->with('success', __ ('messages.Doctor_service_create'));
 
         }
-        return redirect()->back()->with('success','Doctor Service Already Exist');
+        return redirect()->back()->with('success', __ ('messages.Doctor_service_exist'));
 
     }
 
@@ -125,10 +125,10 @@ class DoctorServiceController extends Controller
 
             ]);
             if(!empty($request->doctor_id)){
-                return redirect()->back()->with('success','Doctor Service Update successfully');
+                return redirect()->back()->with('success',__ ('messages.Doctor_service_update'));
 
             }else{
-                return redirect()->back()->with('success','Doctor Service created successfully');
+                return redirect()->back()->with('success',__ ('messages.Doctor_service_create'));
             }
 
     }
@@ -147,7 +147,7 @@ class DoctorServiceController extends Controller
 
         $doctor_service = DoctorService::find($request->id);
         $doctor_service->delete();
-        $request->session()->flash('success', "Doctor Service Deleted successfully");
+        $request->session()->flash('success',__ ('messages.Doctor_service_Deleted'));
         return response()->json([
             'status' => 200,
             'id'=> $id

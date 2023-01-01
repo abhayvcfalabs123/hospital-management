@@ -1237,7 +1237,7 @@
                             <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="animate-text">
                                 <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="container-text__wrapper">
                                     <h1 _ngcontent-tgk-c99="" _ngcontent-c3="" class="image-container-title">
-                                      Reset Password</h1>
+                                        {{ __('messages.Reset_Password') }}</h1>
 
                                 </div>
                             </div>
@@ -1275,7 +1275,7 @@
                                             class="myinput login__form-input ng-untouched ng-pristine ng-invalid"
                                             placeholder="New Password" id="password" name="password">
                                         <p _ngcontent-tgk-c99="" _ngcontent-c7="" class="error__text" hidden="">
-                                            Email necessaria </p>
+                                            {{ __('messages.Email_necessaria') }}</p>
                                             @if ($errors->has('password'))
                                       <span class="login_error">{{ $errors->first('password') }}</span>
                                   @endif
@@ -1289,7 +1289,7 @@
                                             class="myinput login__form-input ng-untouched ng-pristine ng-invalid"
                                             placeholder="Confirm Password" id="password-confirm" name="password_confirmation">
                                         <p _ngcontent-tgk-c99="" _ngcontent-c7="" class="error__text" hidden="">
-                                            Email necessaria </p>
+                                            {{ __('messages.Email_necessaria') }} </p>
                                             @if ($errors->has('password_confirmation'))
                                       <span class="login_error">{{ $errors->first('password_confirmation') }}</span>
                                   @endif

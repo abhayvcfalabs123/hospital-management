@@ -14,7 +14,7 @@
              </div>
              <div class="doc_cards_head">
                 <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-                <span class="text">Stamp</span>
+                <span class="text">{{__('messages.document_create_Document_Stamp')}}</span>
              </div>
              <div class="document_edit_form">
                 <div class="row">
@@ -27,7 +27,7 @@
                      <div class="toolbar-button-group ml-auto">
                         <div class="col-md-6 col-12">
                             <div class="form_group">
-                               <label class="form_label">Stamp</label>
+                               <label class="form_label">{{__('messages.document_create_Document_Stamp')}}</label>
                                <div class="input-group">
                                <input ng-model="obj.stamp" type="number" name="stamp" ng-model="obj.document_stamp"  id="stamp" value="">
                                </div>

@@ -1473,11 +1473,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - altre
-                                                                                                operazioni che non
-                                                                                                concorrono alla formazione
-                                                                                                del plafond (N3.6)</a>
+                                                                                                class="ng-star-inserted"> {{__ ('messages.services_Non_imponibili_altre_operazioni_che_non_concorrono_alla_formazione_del_plafond ') }}(N3.6)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1486,10 +1482,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - cessione di
-                                                                                                rottami e altri materiali di
-                                                                                                recupero</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Inversione_contabile_cessione_di_rottami_e_altri_materiali_di_recupero') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1498,9 +1491,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - cessione di oro
-                                                                                                e argento puro (N6.2)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Inversione_contabile_cessione_di_oro_e_argento_puro ') }}(N6.2)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1509,9 +1500,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - subappalto nel
-                                                                                                settore edile (N6.3)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Inversione_contabile_subappalto_nel_settore_edile') }}(N6.3)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1520,9 +1509,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - cessione di
-                                                                                                fabbricati (N6.4)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Inversione_contabile_cessione_di_fabbricati') }} (N6.4)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1531,10 +1518,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - cessione di
-                                                                                                telefoni cellulari
-                                                                                                (N6.5)</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_Inversione_contabile_cessione_di_telefoni_cellulari') }}(N6.5)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1543,10 +1528,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - cessione di
-                                                                                                prodotti elettronici
-                                                                                                (N6.6)</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_Inversione_contabile_cessione_di_prodotti_elettronici') }} (N6.6)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1555,10 +1538,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - prestazioni
-                                                                                                comparto edile e settori
-                                                                                                connessi (N6.7)</a>
+                                                                                                class="ng-star-inserted"> {{__ ('messages.services_Inversione_contabile_prestazioni_comparto_edile_e_settori_connessi') }}(N6.7)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1567,10 +1547,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - operazioni
-                                                                                                settore energetico
-                                                                                                (N6.8)</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_Inversione_contabile_operazioni_settore_energetico') }}(N6.8)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1579,9 +1557,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Inversione
-                                                                                                contabile - altri casi
-                                                                                                (N6.9)</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_Inversione_contabile_altri_casi') }}(N6.9)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1590,8 +1567,9 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">IVA
-                                                                                                NO RIT</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_IVA_NO_RIT') }}
+                                                                                            </a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1600,7 +1578,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">New
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_New') }}
                                                                                             </a>
                                                                                             <!---->
                                                                                             <!---->
