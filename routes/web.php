@@ -15,10 +15,17 @@ use App\Http\Controllers\LangController;
 
 
 Route::get('/', function () {
+    // dd(Session::get('email'));
     if(Session::get('email')){
-        return view('admin.dashboard');
+
+        return redirect('/admin/dashboard');
+
+    }else {
+        // dd('heer');
+        return view('Auth.login');
     }
-    return view('Auth.login');
+
+
 });
 Route::post('custom_login', [AuthController::class, 'postLogin'])->name('login.custom');
 Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPasswordForm'])->name('forget.password.get');
@@ -80,6 +87,8 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
     Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
     Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
+
+    Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
     
 });
 });

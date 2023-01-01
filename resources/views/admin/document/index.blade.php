@@ -1,4 +1,4 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content") 
+@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
 <div class="dashaboard-inner">
    <div class="sec-invoices-documents">
       <div class="header-toolbar d-lg-flex align-items-center">
@@ -63,7 +63,7 @@
                            @foreach($monthTotal as $m)
                            <li class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
-                                 class="text-pag div"> 
+                                 class="text-pag div">
                               {{$m['m']==1? __('messages.document_month_jan'):''}}
                               {{$m['m']==2? __('messages.document_month_feb'):''}}
                               {{$m['m']==3? __('messages.document_month_march'):''}}
@@ -157,76 +157,9 @@
             </div>
          </div>
          <div class="column-3" id="docSidebar" style="height: 100%; ">
-            <div class="card-document">
-               <div class="block-header">
-                  <h3 class="px-0">{{__('messages.document_Fattura')}} 19/10/2022- 17/</h3>
-                  <p>
-                     <a>{{__('messages.document_RIFUGIO')}} S.R.L.</a>
-                  </p>
-               </div>
-               <div class="sec-service-cost">
-                  <div class="service-cost-inner">
-                     <div class="card-payment block-simple">
-                        <div class="block-title-header">
-                           <div class="d-flex align-items-center">
-                              <div class="block-title">{{__('messages.document_Pagamenti')}}</div>
-                              <!-- <div class="ml-auto custom_color">
-                                 <button class="btn-register-payment" style="border: 0px;">
-                                     <img src="/admin/images/ic-register-payment.svg" alt=""> Registra pagamento
-                                 </button>
-                                 </div> -->
-                           </div>
-                        </div>
-                        <div class="body-item">
-                           <div class="table-responsive">
-                              <table class="table table-small-main table-bordered payment-table-small">
-                                 <div class="col-12">
-                                    <div class="row">
-                                       <table class="table table-bordered text-center">
-                                          <thead>
-                                             <tr>
-                                                <th>{{__('messages.document_table_Data')}}</th>
-                                                <th>{{__('messages.document_Modalità')}}</th>
-                                                <th style="text-align: right;">{{__('messages.document_Importo')}}</th>
-                                                <th style="width: 83px;">&nbsp;</th>
-                                             </tr>
-                                          </thead>
-                                          <tbody>
-                                             <td colspan="7" class="empty-list">{{__('messages.document_Non_ci_sono_pagamenti')}}..</td>
-                                          </tbody>
-                                       </table>
-                                    </div>
-                                 </div>
-                              </table>
-                           </div>
-                        </div>
-                        <div class="footer-item">
-                           <div class="button-group-top">
-                              <div class="button-group-row d-flex align-items-center">
-                                 <!-- <div class="button-box custom_color">
-                                    <a class="btn-duplicate">
-                                        <img src="/admin/images/ic-duplicate.svg" alt=""> Duplica </a>
-                                    </div>
-                                    <div class="button-box custom_color">
-                                    <a class="btn-print">
-                                        <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
-                                    </div> -->
-                                 <div class="button-box custom_color">
-                                    <a class="btn-modify">
-                                    <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
-                                 </div>
-                                 <div class="btn-box-middle">
-                                    <a class="btn-remove custom_pointer" style="color: #e84655;">
-                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
+            
          </div>
+
       </div>
    </div>
 </div>
@@ -235,7 +168,7 @@
        $("#documentTypeId").change(function (e) {
            window.location.href = "{{route('change-document')}}?id=" + $("#documentTypeId").val();
        })
-   
+
        $("#yearId").change(function (e) {
            let year = $("#yearId").val();
            let doc = {{ Request:: segment(3)
@@ -244,13 +177,36 @@
    let page = 1;
    window.location.href = `/admin/document/${doc}/${month}/${year}/1`;
        })
-   
+
    $(".documentRow").click(function (e) {
-       let id = $(this).attr("data-id");
-       $("#docSidebar").show();
+      let id = $(this).attr("data-id");
+      getADetails(id);
+    });
+         /*******************************************/ 
+     
+         @if(count($documentsData) > 0)
+         getADetails({{$documentsData[0]->id}});
+         @endif
    })
    
+
+   function getADetails(id){
+      
+         $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        $.ajax({
+           url: '/admin/document_detail/'+id,
+           type: 'get',
+           success: function(response){
+             $("#docSidebar").html(response);
+             $("#docSidebar").show();
+           }
+         });
+   }
    
-   })
+
 </script>
 @endsection

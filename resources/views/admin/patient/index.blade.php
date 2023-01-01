@@ -55,9 +55,7 @@
                             color:black;
                         ">
                                         <tr>
-                                            <th>
-                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.s_no') }}</div>
-                                            </th>
+
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.description') }}</div>
                                             </th>
@@ -74,22 +72,17 @@
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.province') }}
                                                 </div>
                                             </th>
-                                            <th>
-                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.pec_Email') }}
-                                                </div>
-                                            </th>
-                                            <th>
-                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.es_code') }}</div>
-                                            </th>
+
+
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.fiscal_Code') }}</div>
                                             </th>
-                                            <th>
+                                            {{-- <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.vat_number') }}</div>
                                             </th>
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.country') }}</div>
-                                            </th>
+                                            </th> --}}
                                             <th class="text-center">
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.action') }}
                                             </th>
@@ -99,10 +92,7 @@
                                         <tbody>
                                             @foreach ($patient as $patients)
                                                 <tr id="edit" data-id={{ $patients->id }}>
-                                                    <td>
-                                                        <div class="d-flex align-items-center justify-content-center">
-                                                            {{ $i++ }}</div>
-                                                    </td>
+
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->company_name }}</div>
@@ -123,27 +113,20 @@
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->state }}</div>
                                                     </td>
-                                                    <td>
-                                                        <div class="d-flex align-items-center justify-content-center">
-                                                            {{ $patients->email_pec }}
-                                                        </div>
-                                                    </td>
+
+
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->recipient_code }}</div>
                                                     </td>
-                                                    <td>
-                                                        <div class="d-flex align-items-center justify-content-center">
-                                                            {{ $patients->recipient_code }}</div>
-                                                    </td>
-                                                    <td>
+                                                    {{-- <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->vat_number }}</div>
                                                     </td>
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->country }}</div>
-                                                    </td>
+                                                    </td> --}}
                                                     <td class="text-center">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             <button type="button" class="btn btn-default patient_delete"
@@ -159,7 +142,7 @@
                                         <tr>
                                             <td colspan="12">
                                                 <div class="d-flex align-items-center justify-content-center">
-                                                    <h6>{{ __('messages.dnf') }}</h6>
+                                                    <p>{{ __('messages.No_records_found') }}</p>
                                                 </div>
                                             </td>
                                         </tr>
@@ -287,7 +270,7 @@
                                     <div class="row gutters-spacers two-col">
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
-                                                <label>{{ __('messages.vat_number') }}</label>
+                                                <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
                                                     name="vat_number" placeholder="{{ __('messages.vat_number') }}"
                                                     value="{{ old('vat_number') }}">

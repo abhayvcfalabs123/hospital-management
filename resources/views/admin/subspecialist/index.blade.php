@@ -63,13 +63,13 @@
                                  @foreach ($item->children as $subitem)
 
 
-                                 <div class="category-text" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
+                                 <div class="category-text" style="cursor: pointer;" id="edit" data-id={{ $subitem->id }}>{{ $subitem->name }}</div>
                                  @endforeach
                               </div>
                               <div class="card-category-product-footer d-flex">
-                                 {{-- <a href="" class="btn-new-subcategory ml-auto">
-                                    <img src="images/ic-new-category.svg" alt=""> Nuova Sottocategoria
-                                 </a> --}}
+                                  <a href="" class="btn-new-subcategory ml-auto">
+                                    <img src="images/ic-new-category.svg" alt="">{{ __('messages.a_s&s') }}
+                                 </a> 
                               </div>
                            </div>
                         </div>
@@ -77,8 +77,8 @@
                      @endforeach
                   </tbody>
                   @else
-                 <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><h5>{{ __('messages.dnf') }}</h5></div></td></tr>
-                  
+                 <tr ><td colspan="3"><div class="d-flex align-items-center justify-content-center"><p>{{ __('messages.No_records_found') }}</p></div></td></tr>
+
                   @endif
 
                   </div>
@@ -93,7 +93,7 @@
                      <div class="form-single">
                         <div class="row">
                            <div class="col-12 form-group">
-                            <div class="filed-box">
+                            <div class="filed-box special">
                                 <input type="hidden" name="sub_specialist_id" id="sub_specialist_id" value="{{old ('sub_specialist_id') }}">
                                 <label>specialization</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
@@ -150,7 +150,7 @@
               <div class="modal-footer confirm_delete_btn">
                <button type="button" class="btn btn-default delete_ok">Yes I`m Sure ?</button> &nbsp;
                 <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">No Cancel</button>
-           
+
               </div>
 
           </div>
@@ -277,7 +277,13 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                url:"{{ route('subspecialist_edit') }}",
                data : {'id' : id},
                success:function(response){
+                  var parent_id = response.data.parent_id;
+                    console.log(parent_id);
                      console.log(response);
+                     if(parent_id == null)
+                     {
+                        $('.special').css({'display':'none'});
+                     }
                      $('input[name="sub_specialization"]').val(response.data.name);
                      $('input[name="sub_specialist_id"]').val(response.data.id);
                      jQuery('select[name=specialization_id]').val(response.data.parent_id);

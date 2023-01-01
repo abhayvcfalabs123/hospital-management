@@ -45,14 +45,13 @@ Doctor | Centro Medico Lucano
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                  <th>{{ __('messages.s_no') }}</th>
+                                 
                                   <th>{{ __('messages.first_name') }}</th>
                                   <th>{{ __('messages.last_name') }}</th>
                                   <th>{{ __('messages.email') }}</th>
                                   <th>{{ __('messages.spe') }}</th>
                                   <th>{{ __('messages.mobile') }}</th>
-                                  <th>{{ __('messages.license') }}</th>
-                                  <th>{{ __('messages.gender') }}</th>
+                                  
                                   <th>{{ __('messages.action') }}</th>
 
                                </tr>
@@ -62,14 +61,13 @@ Doctor | Centro Medico Lucano
                               @foreach($all_doctor as $all_doctors)
 
                               <tr id="edit" data-id={{ $all_doctors->id }}>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$i++}}</div></td>
+                              
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->email}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->license_no}}</div></td>
-                              <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->gender}}</div></td>
+
                               <td class="text-center">
                                  <div class="d-flex align-items-center justify-content-center"><button type="button"  data-bs-toggle="tooltip" data-bs-placement="top" title="Delete" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
                            </td>
@@ -77,7 +75,7 @@ Doctor | Centro Medico Lucano
                            @endforeach
                             </tbody>
                             @else
-                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><h5>{{ __('messages.dnf') }}</h5></div></td></tr>
+                            <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><p>{{ __('messages.No_records_found') }}</p></div></td></tr>
                               
                             @endif
                          </table>
