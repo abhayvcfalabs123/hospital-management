@@ -1,4 +1,4 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
+@extends("layout.master") @section("title") {{__('messages.document_title_Patient')}} |{{__('messages.title')}} @endsection @section("content")
 <div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" id="dhaboard" style="display:none;">
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
@@ -158,11 +158,11 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
-            <span class="text">STAMP</span>
+            <span class="text">{{__('messages.document_create_Document_Stamp')}}</span>
         </div>
         <div class="doc_cards_body">
         <p class="text" ng-if="!obj.stamp">{{__('messages.document_create_Select_stamp_number')}}</p>
-        <p class="text" ng-if="obj.stamp">Stamp Number: @{{obj.stamp}}</p>
+        <p class="text" ng-if="obj.stamp">{{__('messages.document_create_Document_Stamp_Number')}}: @{{obj.stamp}}</p>
             <button type="button" class="action_icons" ng-click="openModelStamp()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
@@ -191,7 +191,7 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
-            <span class="text">INSURANCE</span>
+            <span class="text">{{__('messages.document_create_Document_Insurance')}} </span>
         </div>
         <div class="doc_cards_body">
         <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>

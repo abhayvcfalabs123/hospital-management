@@ -30,14 +30,14 @@
                      </div>
                   </div>
                   <div class="col-md-6 col-6">
-                    <label class="form_label">Payment date</label>
+                    <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_date')}}</label>
                         <input type="date" ng-model="obj.expiry_date" id="payment_date" name="payment_date">
                   </div>
                </div>
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">Save Payment Info{{__('messages.document_create_Document_Payment_Info_Save_Payment_Info')}}</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">{{__('messages.document_create_Document_Payment_Info_Save_Payment_Info')}}</button>
          </div>
      </div>
    </div>

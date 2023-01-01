@@ -89,6 +89,7 @@ Route::group(['prefix' => 'admin'], function () {
     Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
 
     Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
+    Route::post('document_delete', [DocumentController::class, 'Documentdelete'])->name('document_delete');
     
     Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
 

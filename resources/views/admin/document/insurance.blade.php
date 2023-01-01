@@ -14,7 +14,7 @@
              </div>
              <div class="doc_cards_head">
                 <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-                <span class="text">Insurance</span>
+                <span class="text">{{__('messages.document_create_Document_Insurance')}}</span>
              </div>
              <div class="document_edit_form">
                 <div class="row">
@@ -29,7 +29,7 @@
                             <div class="col-md-6 col-6">
                                <div class="form_group">
                                   
-                                  <label class="form_label">Select Insurance</label>
+                                  <label class="form_label">{{__('messages.document_create_Document_Insurance_Select_Insurance')}}</label>
                                   <div class="input_btn_group">
                                      <select class="form-control" ng-model="obj.insurance">
                                      <option ng-repeat="option in insurances" ng-value="option.id" >@{{option.name}}</option>
@@ -42,7 +42,7 @@
                             </div>
           
                             <div class="col-md-6 col-6">
-                              <label class="form_label">Insurance Amount</label>
+                              <label class="form_label">{{__('messages.document_create_Document_Insurance_Insurance_Amount')}}</label>
                                   <input type="number" ng-model="obj.insurance_amount" id="payment_date" name="payment_date">
                             </div>
                         
@@ -53,7 +53,7 @@
                              <input style="width: 20px;
     height: 20px;
     padding-left: 0;
-    margin-left: -15px;" type="checkbox" ng-model="obj.is_stamp"  > Is Stamp Cover</label>
+    margin-left: -15px;" type="checkbox" ng-model="obj.is_stamp"  >{{__('messages.document_create_Document_Insurance_Is_Stamp_Cover')}}</label>
                         </div> 
                          
                       

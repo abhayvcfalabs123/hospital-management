@@ -375,12 +375,16 @@ WHERE  s.deleted_at  is null
           INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
           WHERE document_id = ' . $id . '
          ');
+        //   dd($documentData[0]->id);
         return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData'));
 
+    }
 
-
-
-
+    public function Documentdelete(Request $request){
+        $document = DB::table('documents')->where('id',$request->id)->update([
+                'document_is_delete'=> '1',
+        ]);
+        return redirect()->back()->with('success',__('Document Delete Successfully'));
     }
 
     public function getDocumentDoctorService(Request $request)
