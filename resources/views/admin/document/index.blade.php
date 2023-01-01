@@ -152,6 +152,28 @@
                         </tbody>
                      </table>
                      
+
+                    
+@if($documentTotalCount[0]->total > 30)
+                           <nav aria-label="Page navigation example">
+  <ul class="pagination">
+ 
+
+
+    @php
+
+                           $total_records = $documentTotalCount[0]->total;
+                               $limit=30;
+                               $total_page = ceil($total_records/$limit);
+                           @endphp
+
+                           @for ($i = 1; $i <= $total_page; $i++)
+                           <li class="page-item"><a class="page-link" href="{{route('document', [Request::segment(3),Request::segment(4),Request::segment(5),$i ])}}">{{$i}}</a></li>
+                           @endfor
+
+  </ul>
+</nav>
+@endif
                      <div class="float-data row custom_page_style"></div>
                   </div>
                </div>

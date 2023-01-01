@@ -68,6 +68,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.changeCustomer = function () {
         for (let i = 0; i < $scope.customers.length; i++) {
             if ($scope.obj.customer.id == $scope.customers[i].id) {
+
                 $scope.obj.customer = $scope.customers[i];
                 break;
             }
@@ -214,19 +215,19 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
 
-    $scope.subMitDocument = function () {
+    $scope.subMitDocument = function (isStay) {
         if (!$scope.obj.document_number) {
-            toastr.error("{{__('messages.document_create_document_number_is_required')}}");
+            toastr.error(err1);
             return;
         }
 
         if (!$scope.obj.document_create_date) {
-            toastr.error("{{__('messages.document_create_document_create_is_required')}}");
+            toastr.error(err2);
             return;
         }
 
         if (!$scope.obj.customer.id) {
-            toastr.error("{{__('messages.document_create_document_customer_is_required')}}");
+            toastr.error(err3);
             return;
         }
 
@@ -239,19 +240,80 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             $.post("/admin/document-save", { "_token": crfToken, ...$scope.obj }, function (result) {
                 result = JSON.parse(result);
                 if (result.status) {
-                    // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+                    if (!isStay) {
+                        window.location.href = hrefCode;
+                    } else {
+                        window.location.href = '/admin/document_edit/' + result.id;
+                    }
+
                 }
             });
         } else {
             $.post("/admin/document-update-save", { "_token": crfToken, ...$scope.obj }, function (result) {
                 result = JSON.parse(result);
-                if (result.status) {
-                    // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+                if (!isStay) {
+                    window.location.href = hrefCode;
+                } else {
+                    window.location.href = '/admin/document_edit/' + result.id;
                 }
             });
         }
-
     }
 
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': crfToken
+        }
+    });
 
+    $('#addCustomer').click(function (e) {
+        e.preventDefault();
+        $('#addCustomerModal').modal('show');
+        $('#saveBtn').click(function () {
+            $.ajax({
+                type: "post",
+                url: "/admin/document_add_customer",
+                data: {
+                    'description': $("input[name='description']").val(),
+                    'address': $('#address').val(),
+                    'postal_code': $('#postal_code').val(),
+                    'city': $('#city').val(),
+                    'province': $('#province').val(),
+                    'es_code': $('#es_code').val(),
+                    'email_pec': $('#email_pec').val(),
+                    'fiscal_code': $('#fiscal_code').val(),
+                    'vat_number': $('#vat_number').val(),
+                    'country': $('#country').val(),
+                },
+                success: function (result) {
+                    toastr.options = {
+                        "closeButton": true,
+                        "newestOnTop": true,
+                        "positionClass": "toast-top-right"
+                    };
+
+                    if (result.errors) {
+
+                        jQuery('.alert-danger').show();
+                        jQuery('.alert-danger').append(result.errors[0]);
+
+                    }
+                    else {
+                        toastr.success(result.success);
+                        $scope.$apply(function() {
+                            $scope.customers =  result.customer;
+                            $scope.obj.customer.id =  result.customer_id;
+                            $scope.changeCustomer();
+                          });
+                      
+                        $('#addCustomerModal').modal('hide');
+                    }
+          
+
+                },
+
+            });
+        });
+
+    })
 });

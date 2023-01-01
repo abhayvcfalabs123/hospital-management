@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
-use App\Models\DoctorInfo;
+use App\Models\Customer;
+use App\Models\CustomerAddress;
 use App\Models\DocumentType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -159,8 +160,10 @@ class DocumentController extends Controller
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
       AND YEAr(d.document_create_date) = ' . $year . '
-      LIMIT ' . $page . ', 30
+      
       ');
+
+        //dd($documentTotalCount);
 
         return view('admin.document.index', compact('documentTypes', 'companyData', 'documentsData', 'documentTotalCount', 'monthTotal'));
     }
@@ -433,7 +436,7 @@ ORDER BY
         }
 
 
-          DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
@@ -540,7 +543,7 @@ ORDER BY
             DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
         }
 
-          DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
@@ -583,6 +586,55 @@ ORDER BY
             'status' => 200,
             'data' => $doctor,
         ]);
+    }
+
+    public function documentAddCustomer(Request $request)
+    {
+
+
+        $validator = \Validator::make($request->all(), [
+            'description' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()->all()]);
+        }
+
+
+
+        $customer = Customer::create([
+            'company_name' => $request->description,
+            'email_pec' => $request->email_pec,
+            'vat_number' => $request->vat_number,
+            'fiscal_code' => $request->fiscal_code,
+            'recipient_code' => $request->es_code,
+            'companies_id' => 1,
+
+        ]);
+
+        $id = $customer->id;
+
+        $customer_address = CustomerAddress::create([
+            'address_line_1' => $request->address,
+            'zip' => $request->postal_code,
+            'city' => $request->city,
+            'state' => $request->province,
+            'country' => $request->country,
+
+            'customer_id' => $id,
+
+
+        ]);
+
+   
+        return response()->json([
+            'status' => 200,
+            'customer' => $this->getCustomers(1),
+            'customer_id'=>$id,
+            'success' => __('messages.customer_info_created')
+
+        ]);
+
     }
 
 }

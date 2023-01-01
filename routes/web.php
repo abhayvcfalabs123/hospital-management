@@ -16,11 +16,11 @@ use App\Http\Controllers\LangController;
 
 Route::get('/', function () {
     // dd(Session::get('email'));
-    if(Session::get('email')){
+    if (Session::get('email')) {
 
         return redirect('/admin/dashboard');
 
-    }else {
+    } else {
         // dd('heer');
         return view('Auth.login');
     }
@@ -33,70 +33,75 @@ Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPa
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
 
-Route::group(["middleware" => ["authCheck"]], function(){
-Route::group(['prefix' => 'admin'], function () {
+Route::group(["middleware" => ["authCheck"]], function () {
+    Route::group(['prefix' => 'admin'], function () {
 
-    Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
-    Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
-    Route::get('logout', [AuthController::class, 'logout']);
+        Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
+        Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
+        Route::get('logout', [AuthController::class, 'logout']);
 
-    // ..................... Specialization  Module ..........................//
-    Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
-    Route::get('specialist_Search', [SpecializationController::class, 'specialistSearch'])->name('specialist_Search');
-    Route::post('specialist_store', [SpecializationController::class, 'store'])->name('specialist_store');
-    Route::post('specialist_edit', [SpecializationController::class, 'edit'])->name('specialist_edit');
-    Route::post('specialist_update', [SpecializationController::class, 'update'])->name('specialist_update');
-    Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
+        // ..................... Specialization  Module ..........................//
+        Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
+        Route::get('specialist_Search', [SpecializationController::class, 'specialistSearch'])->name('specialist_Search');
+        Route::post('specialist_store', [SpecializationController::class, 'store'])->name('specialist_store');
+        Route::post('specialist_edit', [SpecializationController::class, 'edit'])->name('specialist_edit');
+        Route::post('specialist_update', [SpecializationController::class, 'update'])->name('specialist_update');
+        Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
 
-    //........................... Doctor Module ...........................//
-    Route::get('doctor', [DoctorController::class, 'index'])->name('doctor');
-    Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
-    Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
-    Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
-    Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
+        //........................... Doctor Module ...........................//
+        Route::get('doctor', [DoctorController::class, 'index'])->name('doctor');
+        Route::get('doctor_search', [DoctorController::class, 'doctorSearch'])->name('doctor-search');
+        Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
+        Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
+        Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
 
 
-     // ................. Patient information  module ..........................//
-    Route::get('patient_index', [PatientController::class, 'index'])->name('patient');
-    Route::get('patient_Search', [PatientController::class, 'patientSearch'])->name('patient_Search');
-    Route::post('patient_store', [PatientController::class, 'store'])->name('patient_store');
-    Route::post('patient_edit', [PatientController::class, 'edit'])->name('patient_edit');
-    Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
-    Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
+        // ................. Patient information  module ..........................//
+        Route::get('patient_index', [PatientController::class, 'index'])->name('patient');
+        Route::get('patient_Search', [PatientController::class, 'patientSearch'])->name('patient_Search');
+        Route::post('patient_store', [PatientController::class, 'store'])->name('patient_store');
+        Route::post('patient_edit', [PatientController::class, 'edit'])->name('patient_edit');
+        Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
+        Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
 
-     // ................. Sub Specialization module ..........................//
-    Route::get('sub_specialist_index', [SubspecialistController::class, 'index'])->name('sub-specialist');
-    Route::get('sub_specialist_Search', [SubspecialistController::class, 'subspecialistSearch'])->name('subspecialist_Search');
-    Route::post('sub_specialist_store', [SubspecialistController::class, 'store'])->name('subspecialist_store');
-    Route::post('sub_specialist_edit', [SubspecialistController::class, 'edit'])->name('subspecialist_edit');
-    Route::post('sub_specialist_update', [SubspecialistController::class, 'update'])->name('subspecialist_update');
-    Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
+        // ................. Sub Specialization module ..........................//
+        Route::get('sub_specialist_index', [SubspecialistController::class, 'index'])->name('sub-specialist');
+        Route::get('sub_specialist_Search', [SubspecialistController::class, 'subspecialistSearch'])->name('subspecialist_Search');
+        Route::post('sub_specialist_store', [SubspecialistController::class, 'store'])->name('subspecialist_store');
+        Route::post('sub_specialist_edit', [SubspecialistController::class, 'edit'])->name('subspecialist_edit');
+        Route::post('sub_specialist_update', [SubspecialistController::class, 'update'])->name('subspecialist_update');
+        Route::post('sub_specialist_delete', [SubspecialistController::class, 'delete'])->name('subspecialist_delete');
 
-    // ..................... Doctor Service ..........................//
-    Route::get('doctor_service', [DoctorServiceController::class, 'index'])->name('doctor-service');
+        // ..................... Doctor Service ..........................//
+        Route::get('doctor_service', [DoctorServiceController::class, 'index'])->name('doctor-service');
 
-    Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
-    Route::post('add-doctor-service', [DoctorServiceController::class, 'addDoctorService'])->name('add-doctor-service');
-    Route::post('doctor_delete', [DoctorServiceController::class, 'delete'])->name('doctor_delete');
-    Route::post('doctor_service_edit', [DoctorServiceController::class, 'edit'])->name('doctor_service_edit');
+        Route::post('select-doctor_service', [DoctorServiceController::class, 'selectDoctorService'])->name('select-doctor-services');
+        Route::post('add-doctor-service', [DoctorServiceController::class, 'addDoctorService'])->name('add-doctor-service');
+        Route::post('doctor_delete', [DoctorServiceController::class, 'delete'])->name('doctor_delete');
+        Route::post('doctor_service_edit', [DoctorServiceController::class, 'edit'])->name('doctor_service_edit');
 
-    // ................. Sub Specialization module ..........................//
-    Route::get('locales/{lang}', 'Locale@index');
-    // Route::get('document', [DocumentController::class, 'index'])->name('document');
-    Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');
-    Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
-    Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
-    Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
+        // ................. Sub Specialization module ..........................//
+        Route::get('locales/{lang}', 'Locale@index');
+        // Route::get('document', [DocumentController::class, 'index'])->name('document');
+        Route::get('document/{docId}/{month}/{year}/{page}', [DocumentController::class, 'index'])->name('document');
+        Route::get('change-document', [DocumentController::class, 'changeDocument'])->name('change-document');
+        Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
+        Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
 
-    Route::post('document-update-save/', [DocumentController::class, 'documentUpdate'])->name('document-save');
+        Route::post('document-update-save/', [DocumentController::class, 'documentUpdate'])->name('document-update-save');
 
-    
-    Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
-    Route::post('document_delete', [DocumentController::class, 'Documentdelete'])->name('document_delete');
-    
-    Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
 
-    Route::get('document_edit/{id}', [DocumentController::class, 'document_edit'])->name('document_edit');
+        Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
+        Route::post('document_delete', [DocumentController::class, 'Documentdelete'])->name('document_delete');
 
-});
+        Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
+
+        Route::get('document_edit/{id}', [DocumentController::class, 'document_edit'])->name('document_edit');
+
+
+
+        Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
+
+    }
+    );
 });
