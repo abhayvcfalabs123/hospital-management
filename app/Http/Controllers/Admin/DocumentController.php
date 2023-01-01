@@ -436,7 +436,7 @@ ORDER BY
         }
 
 
-        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+       // DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
@@ -543,7 +543,7 @@ ORDER BY
             DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
         }
 
-        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+    //    DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
