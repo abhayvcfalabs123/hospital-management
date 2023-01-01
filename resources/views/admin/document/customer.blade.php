@@ -1,0 +1,84 @@
+<!-- Modal Generic Info Model -->
+<div class="modal fade document_edit_modal" id="customerInfoModel" tabindex="-1" role="dialog" aria-labelledby="customerInfoModel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+         <div class="modal-body">
+            <span class="form_bg_icon">
+               <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
+            </span>
+            <div class="modal-header">
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+
+            <div style="display: inline-flex;">
+            <div class="doc_cards_head ">
+               <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
+               <span class="text"> {{__('messages.document_create_Customer_Info')}}</span>
+            </div>
+            <div class="card-category-product-footer d-flex" style="height:25px; margin-left:470px;">
+                <a href="" class="btn-new-subcategory ml-auto" ng-click="addCustomer()">
+                   <img src="{{asset('admin/images/ic-new-category.svg')}}" alt=""> {{ __('messages.document_create_add_Customer_Info') }}
+                </a>
+             </div>
+            </div>
+            <div class="document_edit_form">
+               <div class="row">
+                  <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_Name')}}</label>
+                        <div class="input_btn_group">
+                           <select class="form-control" ng-change="changeCustomer()" ng-model="obj.customer.id">
+                            <option ng-value="0">{{__('messages.document_create_Select_Customer')}}</otion>
+                           <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
+                           </select>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_Address')}}</label>
+                        <input type="text" ng-model="obj.customer.address_line_1" id="doccCustAddress">
+                     </div>
+                   </div>
+
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_State')}}</label>
+                        <input type="text" ng-model="obj.customer.state" id="doccCustState">
+                     </div>
+                   </div>
+
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_Country')}}</label>
+                        <input type="text" ng-model="obj.customer.country" id="doccCustCountry">
+                     </div>
+                   </div>
+
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_City')}}</label>
+                        <input type="text" ng-model="obj.customer.city" id="doccCustCity">
+                     </div>
+                   </div>
+
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Customer_Zip')}}</label>
+                        <input type="text" ng-model="obj.customer.zip" id="doccCustZip">
+                     </div>
+                   </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closeModel()" type="submit">{{__('messages.document_create_Customer_Save_Customer_Info')}}</button>
+         </div>
+
+     </div>
+   </div>
+ </div>

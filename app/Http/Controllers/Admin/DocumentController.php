@@ -229,7 +229,7 @@ WHERE  s.deleted_at  is null
 
         foreach ($doctors as $d) {
             $d->services = DB::select('
-                SELECT s.id, s.amount, s.percent, c.first_name, c.last_name
+                SELECT s.id, s.amount, s.percent,s.commision_type, c.first_name, c.last_name
                 from cml_doctor_services as s 
                 INNER JOIN doctor_info as c 
                 ON c.id = s.doctor_id
@@ -250,7 +250,7 @@ WHERE  s.deleted_at  is null
     public function documentSave(Request $request)
     {
 
-        // dd($request->all());
+        dd(json_encode($request->all()));
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
@@ -261,7 +261,6 @@ WHERE  s.deleted_at  is null
 
         $cid = $request->customer['id'];
         $customer = DB::select('SELECT * FROM customers WHERE id = '.$cid.'');
-
 
          DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
@@ -297,7 +296,8 @@ WHERE  s.deleted_at  is null
         $dcuId = DB::getPdo()->lastInsertId();
 
         foreach ($request->products as $p) {
-            if ($p['services'] ) {
+            if ($p['service'] && $p['service']['id'] ) {
+               
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
@@ -306,6 +306,7 @@ WHERE  s.deleted_at  is null
                     'quantity' => 1,
                     'vat' => $p['vat'],
                     'commision' => ($p['percent'] || 0),
+                    'commision_type' => ($p['service']['commision_type'] || 0),
                     'discount' => 0,
                     'price_discounted' => ($p['amount'] || 0),
                     'total_vat' => ($p['total_vat'] || 0),
@@ -315,7 +316,9 @@ WHERE  s.deleted_at  is null
                     'type' => 1,
                     'created_at' => date('Y-m-d H:i:s'),
                     'updated_at' => date('Y-m-d H:i:s'),
-                    'description' => $p['name']
+                    'description' => $p['name'],
+                    'doctor_id' => ($p['service']['id']),
+                    'service_id' => ($p['service']['service_id'])
                 ]);
             }
         }
@@ -342,6 +345,7 @@ WHERE  s.deleted_at  is null
                 'document_id' => $dcuId,
                 'insurance_id' => $request->insurance,
                 'amount' => ($request->insurance_amount || 0),
+                'is_stamp_covered'=>($request->is_stamp?1:0),
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
