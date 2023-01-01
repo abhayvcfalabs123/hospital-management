@@ -296,7 +296,7 @@
 
 
 <button type="submit" class="btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Save_Document')}}</button> &nbsp;
-<button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Save_&_Continue_Document')}}</button>
+<button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument(1)">{{__('messages.document_create_Save_&_Continue_Document')}}</button>
 
 </section>
 <!-- documents section -->
@@ -390,7 +390,9 @@
 @include('admin.document.payment')
 <!-- Insurance Model Balde End -->
 
-
+<!-- Create create_customer Model Balde -->
+@include('admin.document.create_customer')
+<!-- Create create_customer Model Balde End -->
 
 
  </div>
@@ -454,6 +456,12 @@
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
         var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
         var crfToken = '{{ csrf_token() }}';
+
+        let err1 = "{{__('messages.document_create_document_number_is_required')}}";
+        let err2 = "{{__('messages.document_create_document_create_is_required')}}";
+        let err3 = "{{__('messages.document_create_document_customer_is_required')}}";
+
+        let hrefCode = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1";
 </script>
 
 <script src="/admin/js/document.js"></script>
