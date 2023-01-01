@@ -31,7 +31,7 @@
                                   
                                   <label class="form_label">{{__('messages.document_create_Document_Insurance_Select_Insurance')}}</label>
                                   <div class="input_btn_group">
-                                     <select class="form-control" ng-model="obj.insurance">
+                                     <select class="form-control" ng-model="obj.insurance_id">
                                      <option ng-repeat="option in insurances" ng-value="option.id" >@{{option.name}}</option>
                                      </select>
                                      

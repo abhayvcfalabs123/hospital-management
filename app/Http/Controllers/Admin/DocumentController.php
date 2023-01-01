@@ -173,6 +173,26 @@ class DocumentController extends Controller
         return redirect()->to('/admin/document/' . $docId['id'] . '/' . date('m') . '/' . date('Y') . '/1');
     }
 
+    function getCustomers($companyId)
+    {
+        $customers = DB::select('
+      SELECT c.id, c.company_name,
+      c.fiscal_code, c.vat_number,
+      c.phone1,c.email,
+      ca.address_line_1,
+ca.address_line_2,
+ca.city,
+ca.state,
+ca.country,
+ca.zip
+      
+      from customers as c 
+      LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
+      WHERE c.companies_id = ' . $companyId . '
+      AND c.is_deleted = 0 
+    ');
+        return $customers;
+    }
     public function documentCreate(Request $request, $docId)
     {
         $admin = Auth::user();
@@ -204,38 +224,9 @@ ORDER BY
             $documentNumber->number = 1;
         }
 
-        $customers = DB::select('
-          SELECT c.id, c.company_name,
-          ca.address_line_1,
-ca.address_line_2,
-ca.city,
-ca.state,
-ca.country,
-ca.zip
-          
-          from customers as c 
-          LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
-          WHERE c.companies_id = ' . $admin->last_selected_company . '
-          AND c.is_deleted = 0 
-        ');
+        $customers = $this->getCustomers($admin->last_selected_company);
 
-        $doctors = DB::select('
-SELECT s.id, c.name
-from cml_doctor_services as s 
-INNER JOIN categories as c 
-ON c.id = s.sub_specialization
-WHERE  s.deleted_at  is null
-');
-
-        foreach ($doctors as $d) {
-            $d->services = DB::select('
-                SELECT s.id, s.amount, s.percent,s.commision_type, c.first_name, c.last_name
-                from cml_doctor_services as s 
-                INNER JOIN doctor_info as c 
-                ON c.id = s.doctor_id
-                WHERE s.id = ' . $d->id . '
-            ');
-        }
+        $doctors = $this->getAllServices();
 
         $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
 
@@ -246,23 +237,111 @@ WHERE  s.deleted_at  is null
         return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
     }
 
+    public function getDocumentProducts($documentId)
+    {
+        $documentProducts = DB::select('
+          SELECT 
+           id, 
+           document_id,
+           commision as percent,
+           commision_type,
+           price as amount,
+           quantity,
+           vat,
+           discount,
+           price_discounted,
+           total_vat,
+           total_withoutvat,
+           u_measure,
+           total as total_with_vat,
+           type,
+           created_at,
+           description,
+           doctor_id,
+           doctor_name,
+           service_id,
+           service_name
+            from document_products 
+           WHERE document_id = ' . $documentId . '
+                 
+       ');
 
+        return $documentProducts;
+    }
+
+    function getDocumentPayment($documentId)
+    {
+        $payment = DB::select('SELECT * from document_payments WHERE document_id = ' . $documentId);
+        if (count($payment)) {
+            return $payment[0];
+        }
+    }
+
+    function getDocumentInsurance($documentId)
+    {
+        $payment = DB::select('SELECT * from cml_document_insurances WHERE document_id = ' . $documentId);
+        if (count($payment)) {
+            return $payment[0];
+        } else {
+            return (object) array();
+        }
+    }
+
+    public function document_edit(Request $request, $docId)
+    {
+        $admin = Auth::user();
+        $companyData = Company::select('default_numeration')->where('id', $admin->last_selected_company)->first();
+        $document = DB::select('SELECT * FROM documents where id=' . $docId);
+        if (count($document)) {
+            $document = $document[0];
+            $documentTypes = DocumentType::where(array("id" => $document->document_type))->first();
+            $customers = $this->getCustomers($admin->last_selected_company);
+            $doctors = $this->getAllServices();
+            $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
+            $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
+            $payment_mode = DB::select('SELECT * FROM payment_mode');
+            $productList = $this->getDocumentProducts($document->id);
+            $payment = $this->getDocumentPayment($document->id);
+            $insu = $this->getDocumentInsurance($document->id);
+            return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
+        }
+    }
+
+    function getAllServices()
+    {
+        $doctors = DB::select('
+        SELECT s.id, c.name
+        from cml_doctor_services as s 
+        INNER JOIN categories as c 
+        ON c.id = s.sub_specialization
+        WHERE  s.deleted_at  is null
+        ');
+
+        foreach ($doctors as $d) {
+            $d->services = DB::select('
+                    SELECT s.id, s.amount, s.percent,s.commision_type, c.first_name, c.last_name
+                    from cml_doctor_services as s 
+                    INNER JOIN doctor_info as c 
+                    ON c.id = s.doctor_id
+                    WHERE s.id = ' . $d->id . '
+                ');
+        }
+
+        return $doctors;
+    }
     public function documentSave(Request $request)
     {
 
-        dd(json_encode($request->all()));
+
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
             'document_create_date' => 'required',
-            'document_number' => 'required',
-            'doctorId' => 'required',
+            'document_number' => 'required'
         ]);
 
-        $cid = $request->customer['id'];
-        $customer = DB::select('SELECT * FROM customers WHERE id = '.$cid.'');
 
-         DB::table('documents')->insert([
+        DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
@@ -272,14 +351,14 @@ WHERE  s.deleted_at  is null
             'customer_zip' => $request->customer['zip'],
             'customer_state' => $request->customer['state'],
             'customer_province' => $request->customer['country'],
-            'customer_fiscal_code' => $customer[0]->fiscal_code,
-            'customer_vat_number' => $customer[0]->vat_number,
-            'customer_phone' => $customer[0]->phone1,
-            'customer_email' => $customer[0]->email,
+            'customer_fiscal_code' => $request->customer['fiscal_code'],
+            'customer_vat_number' => $request->customer['vat_number'],
+            'customer_phone' => $request->customer['phone1'],
+            'customer_email' => $request->customer['email'],
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => ($request->total_with_vat_stamp || 0),
+            'document_amount' => (float) ($request->total_with_vat_stamp),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -288,7 +367,7 @@ WHERE  s.deleted_at  is null
             'is_received' => 0,
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s'),
-            'is_stamp' => $request->stamp?1:0,
+            'is_stamp' => $request->stamp ? 1 : 0,
             'stamp' => $request->stamp,
             'opposite_document_accept' => 0
         ]);
@@ -296,36 +375,38 @@ WHERE  s.deleted_at  is null
         $dcuId = DB::getPdo()->lastInsertId();
 
         foreach ($request->products as $p) {
-            if ($p['service'] && $p['service']['id'] ) {
-               
+            if ($p['doctor_id']) {
+
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
                     'document_id' => $dcuId,
-                    'price' => $p['amount'],
+                    'price' => (float) $p['amount'],
                     'quantity' => 1,
                     'vat' => $p['vat'],
-                    'commision' => ($p['percent'] || 0),
-                    'commision_type' => ($p['service']['commision_type'] || 0),
+                    'commision' => (float) ($p['percent']),
+                    'commision_type' => ($p['commision_type']),
                     'discount' => 0,
-                    'price_discounted' => ($p['amount'] || 0),
-                    'total_vat' => ($p['total_vat'] || 0),
-                    'total_withoutvat' => ($p['amount'] || 0),
+                    'price_discounted' => (float) ($p['amount']),
+                    'total_vat' => (float) ($p['total_vat']),
+                    'total_withoutvat' => (float) ($p['amount']),
                     'u_measure' => null,
-                    'total' => ($p['total_with_vat'] || 0),
+                    'total' => (float) ($p['total_with_vat']),
                     'type' => 1,
                     'created_at' => date('Y-m-d H:i:s'),
                     'updated_at' => date('Y-m-d H:i:s'),
                     'description' => $p['name'],
-                    'doctor_id' => ($p['service']['id']),
-                    'service_id' => ($p['service']['service_id'])
+                    'doctor_id' => ($p['doctor_id']),
+                    'service_id' => ($p['service_id']),
+                    'doctor_name' => ($p['doctor_name']),
+                    'service_name' => ($p['service_name'])
                 ]);
             }
         }
 
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
-            "expire_date" => date('Y-m-d',strtotime($request->expiry_date)),
+            "expire_date" => $request->expiry_date,
             "wallet_id" => null,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
@@ -334,29 +415,135 @@ WHERE  s.deleted_at  is null
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => ($request->total_with_vat_stamp || 0),
+            "amount" => (float) ($request->total_with_vat_stamp),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        if ($request->insurance) {
+        if ($request->insurance_id) {
             DB::table('cml_document_insurances')->insert([
                 'document_id' => $dcuId,
-                'insurance_id' => $request->insurance,
+                'insurance_id' => $request->insurance_id,
                 'amount' => ($request->insurance_amount || 0),
-                'is_stamp_covered'=>($request->is_stamp?1:0),
+                'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
         }
 
 
-        //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+          DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
 
+
+    function documentUpdate(Request $request)
+    {
+        $admin = Auth::user();
+        $request->validate([
+            'document_type_id' => 'required',
+            'document_create_date' => 'required',
+            'document_number' => 'required'
+        ]);
+
+
+        DB::table('documents')->where(['id' => $request->id])->update([
+            'customer_id' => $request->customer['id'],
+            'company_id' => $admin->last_selected_company,
+            'user_id' => $admin->id,
+            'customer_name' => $request->customer['company_name'],
+            'customer_address' => $request->customer['address_line_1'],
+            'customer_city' => $request->customer['city'],
+            'customer_zip' => $request->customer['zip'],
+            'customer_state' => $request->customer['state'],
+            'customer_province' => $request->customer['country'],
+            'customer_fiscal_code' => $request->customer['fiscal_code'],
+            'customer_vat_number' => $request->customer['vat_number'],
+            'customer_phone' => $request->customer['phone1'],
+            'customer_email' => $request->customer['email'],
+            'document_create_date' => $request->document_create_date,
+            'document_number' => $request->document_number,
+            'document_suffix' => $request->document_suffix,
+            'document_amount' => (float) ($request->total_with_vat_stamp),
+            'document_type' => $request->document_type_id,
+            'customer_recipient_code' => '',
+            'sdi_trans_format' => '',
+            'sdi_tp' => '',
+            'sdi_currency' => 1,
+            'is_received' => 0,
+            'updated_at' => date('Y-m-d H:i:s'),
+            'is_stamp' => $request->stamp ? 1 : 0,
+            'stamp' => $request->stamp,
+            'opposite_document_accept' => 0
+        ]);
+
+        $dcuId = $request->id;
+        DB::table('document_products')->where(['document_id' => $dcuId])->delete();
+
+        foreach ($request->products as $p) {
+            if ($p['doctor_id']) {
+
+                DB::table('document_products')->insert([
+                    'code' => '',
+                    'product_id' => null,
+                    'document_id' => $dcuId,
+                    'price' => (float) $p['amount'],
+                    'quantity' => 1,
+                    'vat' => $p['vat'],
+                    'commision' => (float) ($p['percent']),
+                    'commision_type' => ($p['commision_type']),
+                    'discount' => 0,
+                    'price_discounted' => (float) ($p['amount']),
+                    'total_vat' => (float) ($p['total_vat']),
+                    'total_withoutvat' => (float) ($p['amount']),
+                    'u_measure' => null,
+                    'total' => (float) ($p['total_with_vat']),
+                    'type' => 1,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                    'description' => $p['service_name'],
+                    'doctor_id' => ($p['doctor_id']),
+                    'service_id' => ($p['service_id']),
+                    'doctor_name' => ($p['doctor_name']),
+                    'service_name' => ($p['service_name'])
+                ]);
+            }
+        }
+
+        DB::table('document_payments')->where(["document_id" => $dcuId])->update([
+            "expire_date" => $request->expiry_date,
+            "wallet_id" => null,
+            "wallet_coordinate" => null,
+            "payment_mode_id" => $request->payment_mode['id'],
+            "payment_refference" => '',
+            "note" => '',
+            "payment_status" => 1,
+            "expiry_date_moved" => 0,
+            "status" => 1,
+            "amount" => (float) ($request->total_with_vat_stamp),
+            "coordinate" => '',
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+
+        if ($request->insurance_id) {
+            DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->updateOrInsert([
+                'insurance_id' => $request->insurance_id,
+                'document_id' => $dcuId,
+                'amount' => ($request->insurance_amount || 0),
+                'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+        } else {
+            DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
+        }
+
+          DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        return json_encode(array('status' => true, "id" => $dcuId));
+
+    }
     // get document details
     public function getDocumentDetail(Request $request)
     {
@@ -378,11 +565,12 @@ WHERE  s.deleted_at  is null
 
     }
 
-    public function Documentdelete(Request $request){
-        $document = DB::table('documents')->where('id',$request->id)->update([
-                'document_is_delete'=> '1',
+    public function Documentdelete(Request $request)
+    {
+        $document = DB::table('documents')->where('id', $request->id)->update([
+            'document_is_delete' => '1',
         ]);
-        return redirect()->back()->with('success',__('Document Delete Successfully'));
+        return redirect()->back()->with('success', __('Document Delete Successfully'));
     }
 
     public function getDocumentDoctorService(Request $request)

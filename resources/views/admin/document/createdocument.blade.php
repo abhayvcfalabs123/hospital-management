@@ -194,9 +194,8 @@
             <span class="text">{{__('messages.document_create_Document_Insurance')}} </span>
         </div>
         <div class="doc_cards_body">
-        <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>
-        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} {{__('messages.document_create_services_selected ')}}</p>
-            <button type="button" class="action_icons" ng-click="openModelInsurance()">
+        <p class="text" ng-if="!obj.insurance_id">{{__('messages.document_create_Select_insurance')}}</p>
+        <p class="text" ng-if="obj.insurance_id">@{{obj.products.length}} {{__('messages.document_create_1_insurance_selected')}}</p>  <button type="button" class="action_icons" ng-click="openModelInsurance()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">
@@ -416,24 +415,37 @@
             "city": "",
             "state": "",
             "country": "",
-            "zip": ""
+            "zip": "",
+            "vat_number":"",
+            "phone1":"",
+            "email":"",
+            "fiscal_code":""
+
         },   
-        /// Fine 
-
-
         products:[{
             service_id: 0,
             doctor_id: 0,
-            id:0,
             name:'',
             percent:0,
             vat:0,
             amount:0,
             total_vat:0,
             total_with_vat:0,
-            doctor_name:''
-        }]
-
+            doctor_name:'',
+            service_name:''
+        }],
+        "expiry_date": '<?php echo date('d-m-Y') ?>',
+        "payment_mode": {
+            "id": 0,
+            "name": "",
+            "sdi_modality": "",
+        },
+        "total_vat": 0,
+        "total": 0,
+        "total_with_vat": 0,
+        "total_with_vat_stamp": 0,
+        "stampAmount": 0,
+        "stamp": ""  
         };
 
         var customers = JSON.parse('<?php echo json_encode($customers); ?>');
@@ -441,7 +453,7 @@
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
         var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
-var crfToken = '{{ csrf_token() }}';
+        var crfToken = '{{ csrf_token() }}';
 </script>
 
 <script src="/admin/js/document.js"></script>

@@ -11,10 +11,19 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.payment_mode = payment_mode
     $scope.insurances = insurances
     $scope.services = [];
-    $scope.obj.payment_mode = $scope.payment_mode[0];
 
-    //$scope.obj.customer = $scope.customers[0];
-    $scope.obj.doctorId = $scope.doctors[0].id;
+    if (!$scope.obj.id) {
+        $scope.obj.payment_mode = $scope.payment_mode[0];
+    } else {
+        for (let i = 0; i < $scope.payment_mode.length; i++) {
+            if ($scope.obj.payment_mode.id == $scope.payment_mode[i].id) {
+                $scope.obj.payment_mode = $scope.payment_mode[i];
+                break;
+            }
+        }
+    }
+
+
     $scope.services = $scope.doctors;
     $scope.genericInfoModel = function () {
         $("#genericInfoModel").modal('show');
@@ -77,7 +86,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.changeDoctor = function (p) {
-        let priceObj = { amount: 0, percent: 0, total_with_vat: 0, commision_type: 0, doctor_name:'' };
+        let priceObj = { amount: 0, percent: 0, total_with_vat: 0, commision_type: 0, doctor_name: '' };
 
         for (let i = 0; i < $scope.services.length; i++) {
             if (p.service_id == $scope.services[i].id) {
@@ -101,25 +110,26 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         p.percent = priceObj.percent;
         p.total_with_vat = priceObj.amount;
         p.commision_type = priceObj.commision_type;
-        p.doctor_name = priceObj.first_name  + ' ' + priceObj.last_name;
+        p.doctor_name = priceObj.first_name + ' ' + priceObj.last_name;
 
 
     }
 
- 
+
 
     $scope.addRow = function () {
         $scope.obj.products.push({
             service_id: 0,
             doctor_id: 0,
-            id:0,
-            name:'',
-            percent:0,
-            vat:0,
-            amount:0,
-            total_vat:0,
-            total_with_vat:0,
-            doctor_name: ''
+            id: 0,
+            name: '',
+            percent: 0,
+            vat: 0,
+            amount: 0,
+            total_vat: 0,
+            total_with_vat: 0,
+            doctor_name: '',
+            service_name: ''
         })
     }
 
@@ -128,8 +138,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.changeVat = function (vat, p) {
-      
-        let v = {value: 0};
+
+        let v = { value: 0 };
         for (let i = 0; i < $scope.vats.length; i++) {
             if (vat === $scope.vats[i].id) {
                 v = $scope.vats[i];
@@ -149,7 +159,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.getTotalWithoutVat = function () {
         let total = 0;
         for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += ($scope.obj.products[i].amount || 0);
+            total += (Number($scope.obj.products[i].amount) || 0);
         }
         $scope.obj.total = total;
         if ($scope.obj.total > 77.47) {
@@ -161,7 +171,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.getTotalWithVat = function () {
         let total = 0;
         for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += ($scope.obj.products[i].total_with_vat || 0);
+            total += (Number($scope.obj.products[i].total_with_vat) || 0);
         }
 
         $scope.obj.total_with_vat = total;
@@ -173,7 +183,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.getTotalWithVatStamp = function () {
         let total = 0;
         for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += ($scope.obj.products[i].total_with_vat || 0);
+            total += (Number($scope.obj.products[i].total_with_vat) || 0);
         }
         $scope.obj.total_with_vat_stamp = total + $scope.obj.stampAmount;
         return (total + ($scope.obj.stampAmount || 0)).toFixed(2);
@@ -182,7 +192,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.gettotalVat = function () {
         let total = 0;
         for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += ($scope.obj.products[i].total_vat || 0);
+            total += (Number($scope.obj.products[i].total_vat) || 0);
         }
         $scope.obj.total_vat = total;
         return total.toFixed(2);
@@ -223,12 +233,24 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
 
         $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date, 'yyyy-MM-dd');
-        $.post("/admin/document-save", { "_token": crfToken, ...$scope.obj }, function (result) {
-            result = JSON.parse(result);
-            if (result.status) {
-                // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
-            }
-        });
+        $scope.obj.expiry_date = $filter('date')($scope.obj.expiry_date, 'yyyy-MM-dd');
+
+        if (!$scope.obj.id) {
+            $.post("/admin/document-save", { "_token": crfToken, ...$scope.obj }, function (result) {
+                result = JSON.parse(result);
+                if (result.status) {
+                    // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+                }
+            });
+        } else {
+            $.post("/admin/document-update-save", { "_token": crfToken, ...$scope.obj }, function (result) {
+                result = JSON.parse(result);
+                if (result.status) {
+                    // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+                }
+            });
+        }
+
     }
 
 

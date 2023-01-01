@@ -67,7 +67,7 @@
                                         <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
                                     </div> -->
                                  <div class="button-box custom_color">
-                                    <a class="btn-modify">
+                                    <a class="btn-modify" href="{{url('admin/document_edit/'.$documentData[0]->id) }}">
                                     <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
                                  </div>
                                  <div class="btn-box-middle">

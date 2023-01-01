@@ -88,10 +88,15 @@ Route::group(['prefix' => 'admin'], function () {
     Route::get('document-create/{docId}', [DocumentController::class, 'documentCreate'])->name('document-create');
     Route::post('document-save/', [DocumentController::class, 'documentSave'])->name('document-save');
 
+    Route::post('document-update-save/', [DocumentController::class, 'documentUpdate'])->name('document-save');
+
+    
     Route::get('document_detail/{id}', [DocumentController::class, 'getDocumentDetail'])->name('document_detail');
     Route::post('document_delete', [DocumentController::class, 'Documentdelete'])->name('document_delete');
     
     Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
+
+    Route::get('document_edit/{id}', [DocumentController::class, 'document_edit'])->name('document_edit');
 
 });
 });
