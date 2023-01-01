@@ -122,6 +122,7 @@ class DocumentController extends Controller
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
       AND YEAr(d.document_create_date) = ' . $year . '
+      AND d.document_is_delete = 0
       LIMIT ' . $page . ', 30
       ');
 
@@ -141,6 +142,7 @@ class DocumentController extends Controller
     AND d.document_type = ' . $docId . '
 
     AND YEAr(d.document_create_date) = ' . $year . '
+    AND d.document_is_delete = 0
     GROUP BY MONTH(d.document_create_date)
     ');
 
@@ -160,6 +162,7 @@ class DocumentController extends Controller
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
       AND YEAr(d.document_create_date) = ' . $year . '
+      AND d.document_is_delete = 0
       
       ');
 
