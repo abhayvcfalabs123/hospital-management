@@ -194,9 +194,8 @@
             <span class="text">{{__('messages.document_create_Document_Insurance')}} </span>
         </div>
         <div class="doc_cards_body">
-        <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>
-        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} {{__('messages.document_create_services_selected ')}}</p>
-            <button type="button" class="action_icons" ng-click="openModelInsurance()">
+        <p class="text" ng-if="!obj.insurance_id">{{__('messages.document_create_Select_insurance')}}</p>
+        <p class="text" ng-if="obj.insurance_id">@{{obj.products.length}} {{__('messages.document_create_1_insurance_selected')}}</p>  <button type="button" class="action_icons" ng-click="openModelInsurance()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
                         <g id="Icon_feather-edit" data-name="Icon feather-edit" transform="translate(10.667 11)">

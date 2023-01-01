@@ -48,6 +48,7 @@
                                         </select>
                                 </td>
                                 <td>
+                                   
                                 <input type="number" ng-change="changeVat(p.vat,p)" ng-model="p.amount">
                                 </td>
                                
