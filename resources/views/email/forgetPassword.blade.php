@@ -1,4 +1,4 @@
-<h1>Forget Password Email</h1>
+<h1>{{ __('messages.Forget_Password_Email') }}</h1>
    
-You can reset password from bellow link:
-<a href="{{ route('reset.password.get', $token) }}">Reset Password</a>
+{{ __('messages.Password_link') }}:
+<a href="{{ route('reset.password.get', $token) }}"> {{ __('messages.Reset_Password') }}</a>

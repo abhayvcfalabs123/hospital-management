@@ -4,6 +4,10 @@
 
 return [
      //.......All view.............//
+
+     'Email_necessaria' => 'Email necessaria',
+     'Reset_Yours_Password' => 'Reset Yours Password',
+     'Reset_Password' => 'Reset Password',
      'log_out' => 'Disconnettersi',
     'title' => 'Centro Medico Lucano',
     'No_records_found' => 'Nessuna registrazione',
@@ -11,6 +15,9 @@ return [
     'Are_You_Sure_You_Want_To_Delete_The_Selected_Item' => 'Are You Sure You Want To Delete The Selected Item ?',
     'Yes_I_m_Sure' => 'Yes I`m Sure ?',
     'No_Cancel' => 'No Cancel',
+    'Forget_Password_Email' => 'Forget Password Email',
+    'Password_link' => 'You can reset password from bellow link',
+   
 
     'male' => 'Maschia',
     'female' => 'Femmina',
@@ -24,7 +31,7 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
-    'doctor_service' => 'Prestazione medici',
+    'doctor_service' => 'servizio medico',
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
     'first_name'=> 'Nome',
@@ -59,6 +66,8 @@ return [
     //.........msg ...............//
     //................ msg ...................//
     'login'=> 'Hai effettuato l`accesso con successo',
+    'password_reset_ink'=>'We have e-mailed your password reset link!',
+    'password_changed'=>'Your password has been changed!',
     'sp_create'=> 'Specializzazione creata con successo',
     'sp_update'=> 'Aggiornamento della specializzazione riuscito',
     'sp_delete'=> 'Eliminazione della specializzazione riuscita',
@@ -70,6 +79,11 @@ return [
     'patient_info_update'=> 'Aggiornamento delle informazioni sul paziente riuscito',
     'patient_info_crete'=> 'Le informazioni sul paziente sono state create correttamente',
     'patient_info_delete'=> 'Informazioni sul paziente Eliminazione riuscita',
+    'Doctor_service_create'=> 'Doctor Service created successfully',
+    'Doctor_service_exist'=> 'Doctor Service Already Exist',
+    'Doctor_service_update'=> 'Doctor Service Update successfully',
+    'Doctor_service_create'=> 'Doctor Service created successfully',
+    'Doctor_service_Deleted'=> 'Doctor Service Deleted successfully',
 
     //............Document.............//
     'document_title'=> 'DOCUMENTI',
@@ -144,8 +158,10 @@ return [
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
+    'document_create_stamp_amount'=>'stamp Amount',
     'document_title_Patient'=>'Patient',
     'document_create_Document_Stamp_Number'=>'Stamp Number',
+    'document_create_Select_Customer'=>'Select Customer',
     'document_ANNO'=>'ANNO',
     'Doctor'=>'Doctor',
     'Doctor_service_Commision_Type'=>'Commision Type',
@@ -236,6 +252,17 @@ return [
     'services_Non_imponibili_cessioni_verso_San_Marino'=>'Non imponibili cessioni verso San Marino',
     'services_Non_imponibili_operazioni_assimilate_alle_cessioni_all’esportazione'=>'Non imponibili - operazioni assimilate alle cessioni all’esportazione',
     'services_Non_imponibili_a_seguito_di_dichiarazioni_d’intento'=>'Non imponibili - a seguito di dichiarazioni d’intento',
+    'services_Non_imponibili_altre_operazioni_che_non_concorrono_alla_formazione_del_plafond'=>'Non imponibili - altre operazioni che non concorrono alla formazione del plafond',
+    'services_Inversione_contabile_cessione_di_rottami_e_altri_materiali_di_recupero'=>'Inversione contabile - cessione di rottami e altri materiali di recupero',
+    'services_Inversione_contabile_cessione_di_oro_e_argento_puro'=>'Inversione contabile - cessione di oro e argento puro',
+    'services_Inversione_contabile_subappalto_nel_settore_edile'=>'Inversione contabile - subappalto nel settore edile',
+    'services_Inversione_contabile_cessione_di_fabbricati'=>'Inversione contabile - cessione di fabbricati',
+    'services_Inversione_contabile_cessione_di_telefoni_cellulari'=>'Inversione contabile cessione di telefoni cellulari',
+    'services_Inversione_contabile_cessione_di_prodotti_elettronici'=>'Inversione contabile cessione di prodotti elettronici',
+    'services_Inversione_contabile_prestazioni_comparto_edile_e_settori_connessi'=>'Inversione contabile - prestazioni comparto edile e settori connessi',
+    'services_Inversione_contabile_altri_casi'=>'Inversione contabile - altri_casi',
+    'services_IVA_NO_RIT'=>'services_IVA_NO_RIT',
+    'services_New'=>'New',
     
 
 

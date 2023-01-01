@@ -49,7 +49,7 @@ class ForgotPasswordController extends Controller
               $message->subject('Reset Password');
           });
 
-          return back()->with('success', 'We have e-mailed your password reset link!');
+          return back()->with('success', __('messages.password_reset_ink'));
       }
       /**
        * Write code on Method
@@ -88,6 +88,6 @@ class ForgotPasswordController extends Controller
 
           DB::table('password_resets')->where(['email'=> $updatePassword->email])->delete();
 
-          return redirect('/')->with('success', 'Your password has been changed!');
+          return redirect('/')->with('success', __('messages.password_changed'));
       }
 }

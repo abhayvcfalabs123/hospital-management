@@ -4,7 +4,14 @@
 
 return [
     //.......All view.............//
+    'Email_necessaria' => 'Email required',
+    'Reset_Yours_Password' => 'Reset Yours Password',
+    'Reset_Password' => 'Reset Password',
+    'Forget_Password_Email' => 'Forget Password Email',
+    'Password_link' => 'You can reset password from bellow link',
     'log_out' => 'Log out',
+    'password_reset_ink'=>'We have e-mailed your password reset link!',
+    'password_changed'=>'Your password has been changed!',
     'title' => 'Centro Medico Lucano',
     'No_records_found' => 'No records found',
     'Confirm_Your_Action' => 'Confirm Your Action',
@@ -53,7 +60,6 @@ return [
     'country'=>'Country',
     'esc_ei'=>'ES code for electronic invoice',
     's&u'=>'Save & Update ',
-    'doctor_services'=> 'Doctor Service',
     'add_doctor_service'=> 'Add Doctor Service',
     'amount'=> 'Amount',
     'percent'=> 'Percent',
@@ -164,7 +170,10 @@ return [
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
+    'document_create_stamp_amount'=>'stamp Amount',
+    'document_create_Total_to_paid'=>'Total to paid',
     'document_title_Patient'=>'Patient',
+    'document_create_Select_Customer'=>'Select Customer',
     'document_ANNO'=>'ANNO',
     'Doctor'=>'Doctor',
     'Doctor_service_Commision_Type'=>'Commision Type',
