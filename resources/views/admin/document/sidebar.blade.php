@@ -37,6 +37,7 @@
                                              <td colspan="7" class="empty-list">{{__('messages.document_Non_ci_sono_pagamenti')}}..</td>
                                           @endif
                                           @foreach($documentPaymentsData as $d)
+                                         
                                              <tr>
                                                 <td>{{date('d.m.Y',strtotime($d->expire_date))}}</td>
                                                 <td>{{$d->name}}</td>
@@ -70,8 +71,10 @@
                                     <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
                                  </div>
                                  <div class="btn-box-middle">
-                                    <a class="btn-remove custom_pointer" style="color: #e84655;">
-                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a>
+                                    {{-- <a href="{{url('admin/document_delete/'.$documentData[0]->id) }}" class="btn-remove custom_pointer"  style="color: #e84655;" >
+                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a> --}}
+                                       <button style="width: 100%; background-color:white" type="button" data-id={{ $documentData[0]->id }}  value={{ $documentData[0]->id}}  class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
+                                    <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </button>
                                  </div>
                               </div>
                            </div>

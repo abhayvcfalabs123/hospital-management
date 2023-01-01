@@ -892,6 +892,7 @@ console.log(p.id);
                     },
                     success: function(response) {
                         console.log(response.data);
+                        p.doctors = response.data
 
                   
                     }
@@ -900,6 +901,7 @@ console.log(p.id);
 
     for(let i = 0; i < s.length; i++){
         if(s[i].id == p.id){
+            
             p.name = s[i].name;
             p.amount = s[i].amount;
             p.percent = s[i].percent;
