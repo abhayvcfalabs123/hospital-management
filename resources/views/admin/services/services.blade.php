@@ -998,7 +998,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Servizio</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Servizio')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1007,8 +1007,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto/Servizio
-                                                                                                Sanitario</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto/Servizio_Sanitario')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1017,8 +1016,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto
-                                                                                                con Lotto</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto_con_Lotto')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1027,8 +1025,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto
-                                                                                                con Scadenza</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto_con_Scadenza')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1037,8 +1034,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto
-                                                                                                con Lotto e Scadenza</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto_con_Lotto_e_Scadenza')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1093,7 +1089,7 @@
                                                                                         aria-expanded="false"><span
                                                                                             _ngcontent-fca-c93=""
                                                                                             style="width: 92%;">
-                                                                                            caratteristiche </span>
+                                                                                            {{__('messages.services_caratteristiche')}} </span>
                                                                                         <div _ngcontent-fca-c93=""><b
                                                                                                 _ngcontent-fca-c93=""></b>
                                                                                         </div><i _ngcontent-fca-c93=""
@@ -1107,7 +1103,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">caratteristiche</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_caratteristiche')}} </a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1116,7 +1112,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Testing
+                                                                                                class="ng-star-inserted">{{__('messages.services_Testing')}}
                                                                                                 45</a>
                                                                                             <!---->
                                                                                             <!---->
@@ -1126,7 +1122,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">condizione</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_condizione')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1135,8 +1131,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Test
-                                                                                                From API</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Test_From_API')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1145,8 +1140,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">tipologia
-                                                                                                vino</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_tipologia_vino')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1155,7 +1149,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Kg</a>
+                                                                                                class="ng-star-inserted"> {{__('messages.services_Kg')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1164,7 +1158,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Mq</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Mq')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1173,7 +1167,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Mt</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Mt')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1182,7 +1176,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Nr</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Nr') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1191,7 +1185,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Ore</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Ore') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1200,7 +1194,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Pz</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Pz') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1209,7 +1203,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Rt</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Rt') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1218,7 +1212,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Lt</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Lt') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1227,7 +1221,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Mc</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Mc') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1236,7 +1230,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Qle</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Qle') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1245,7 +1239,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Tn</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Tn') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1254,7 +1248,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Ct</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Ct') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1263,7 +1257,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Mtxcm</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Mtxcm') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1272,7 +1266,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Nr</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Nr') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1328,8 +1322,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Escluse
-                                                                                                ex art. 15 (N1)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Escluse_ex_art') }} 15 (N1)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1338,7 +1331,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Esenti
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Esenti') }}
                                                                                                 (N4)</a>
                                                                                             <!---->
                                                                                             <!---->
@@ -1348,9 +1341,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Regime
-                                                                                                del margine / IVA non
-                                                                                                esposta in fattura (N5)</a>
+                                                                                                class="ng-star-inserted">  {{__ ('messages.services_Regime_el_margine_/_IVA_non_esposta _in _fattura') }}(N5)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1359,8 +1350,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">IVA
-                                                                                                assolta in altro stato UE
+                                                                                                class="ng-star-inserted"> {{__ ('messages.services_IVA_assolta_in_altro_stato_UE') }}
                                                                                                 (N7)</a>
                                                                                             <!---->
                                                                                             <!---->
@@ -1400,8 +1390,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">ESENTE
-                                                                                                IVA</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_SENTE_IVA ') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1410,8 +1399,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">NUOVA
-                                                                                                ALIQUOTA</a>
+                                                                                                class="ng-star-inserted"> {{__ ('messages.services_NUOVA_ALIQUOTA ') }}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1420,8 +1408,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                soggette (N2.2)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_soggette') }}(N2.2)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1430,8 +1417,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                soggette (N2.1)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_soggette') }} (N2.1)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1440,8 +1426,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - esportazioni
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_imponibili_esportazioni') }}
                                                                                                 (N3.1)</a>
                                                                                             <!---->
                                                                                             <!---->
@@ -1451,9 +1436,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - cessioni
-                                                                                                intracomunitarie (N3.2)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_imponibili_cessioni_intracomunitarie') }}(N3.2)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1462,9 +1445,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - cessioni verso
-                                                                                                San Marino (N3.3)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_imponibili_cessioni_verso_San_Marino') }} (N3.3)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1473,10 +1454,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - operazioni
-                                                                                                assimilate alle cessioni
-                                                                                                all’esportazione (N3.4)</a>
+                                                                                                class="ng-star-inserted">{{__ ('messages.services_Non_imponibili_operazioni_assimilate_alle_cessioni_all’esportazione') }}(N3.4)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1485,10 +1463,8 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Non
-                                                                                                imponibili - a seguito di
-                                                                                                dichiarazioni d’intento
-                                                                                                (N3.5)</a>
+                                                                                                class="ng-star-inserted">
+                                                                                                {{__ ('messages.services_Non_imponibili_a_seguito_di_dichiarazioni_d’intento') }} (N3.5)</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
