@@ -219,24 +219,31 @@ ca.zip
           AND c.is_deleted = 0 
         ');
 
+        $doctors = DB::select('
+SELECT s.id, c.name
+from cml_doctor_services as s 
+INNER JOIN categories as c 
+ON c.id = s.sub_specialization
+WHERE  s.deleted_at  is null
+');
 
-        $doctors = DoctorInfo::get();
         foreach ($doctors as $d) {
             $d->services = DB::select('
-                SELECT s.id, s.amount, s.percent, c.name
+                SELECT s.id, s.amount, s.percent, c.first_name, c.last_name
                 from cml_doctor_services as s 
-                INNER JOIN categories as c 
-                ON c.id = s.sub_specialization
-                WHERE s.doctor_id = ' . $d->id . '
+                INNER JOIN doctor_info as c 
+                ON c.id = s.doctor_id
+                WHERE s.id = ' . $d->id . '
             ');
         }
 
         $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
 
+        $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
         $payment_mode = DB::select('SELECT * FROM payment_mode');
 
 
-        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode'));
+        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
     }
 
 
@@ -252,7 +259,11 @@ ca.zip
             'doctorId' => 'required',
         ]);
 
-        $docId = DB::table('documents')->insert([
+        $cid = $request->customer['id'];
+        $customer = DB::select('SELECT * FROM customers WHERE id = '.$cid.'');
+
+
+         DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
@@ -262,12 +273,14 @@ ca.zip
             'customer_zip' => $request->customer['zip'],
             'customer_state' => $request->customer['state'],
             'customer_province' => $request->customer['country'],
-            'customer_fiscal_code' => '',
-            'customer_vat_number' => '',
+            'customer_fiscal_code' => $customer[0]->fiscal_code,
+            'customer_vat_number' => $customer[0]->vat_number,
+            'customer_phone' => $customer[0]->phone1,
+            'customer_email' => $customer[0]->email,
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => ($request->total || 0),
+            'document_amount' => ($request->total_with_vat_stamp || 0),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -276,15 +289,15 @@ ca.zip
             'is_received' => 0,
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s'),
-            'is_stamp' => 0,
-            'stamp' => 0,
+            'is_stamp' => $request->stamp?1:0,
+            'stamp' => $request->stamp,
             'opposite_document_accept' => 0
         ]);
 
         $dcuId = DB::getPdo()->lastInsertId();
 
         foreach ($request->products as $p) {
-            if ($p['id']) {
+            if ($p['services'] ) {
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
@@ -309,20 +322,31 @@ ca.zip
 
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
-            "expire_date" => $request->document_create_date,
+            "expire_date" => date('Y-m-d',strtotime($request->expiry_date)),
             "wallet_id" => null,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
             "note" => '',
-            "payment_status" => 0,
+            "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => ($request->total || 0),
+            "amount" => ($request->total_with_vat_stamp || 0),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
         ]);
+
+        if ($request->insurance) {
+            DB::table('cml_document_insurances')->insert([
+                'document_id' => $dcuId,
+                'insurance_id' => $request->insurance,
+                'amount' => ($request->insurance_amount || 0),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+        }
+
 
         //  DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
@@ -358,15 +382,14 @@ ca.zip
     }
 
     public function getDocumentDoctorService(Request $request)
-    {   
+    {
         $id = $request->id;
-        $all_doctor = DB::table('cml_doctor_services')->where('id', $id)->first();
-        $doctor_id = $all_doctor->doctor_id;
-        $doctor =  DB::table('doctor_info')->where('id', $doctor_id)->first();
+
+        $doctor = DB::select('SE');
         // dd($doctor);
         return response()->json([
-          'status' => 200,
-          'data' => $doctor,
+            'status' => 200,
+            'data' => $doctor,
         ]);
     }
 

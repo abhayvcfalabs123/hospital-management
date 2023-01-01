@@ -1,4 +1,4 @@
-@extends("layout.master") @section("title") Patient | Centro Medico Lucano @endsection @section("content")
+@extends("layout.master") @section("title") {{__('messages.document_title_Patient')}} |{{__('messages.title')}} @endsection @section("content")
 <div class="dashaboard-inner" ng-app="myApp" ng-controller="personCtrl" id="dhaboard" style="display:none;">
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
@@ -127,8 +127,8 @@
                 <ul>
                     <li ng-if="!obj.payment_mode">{{__('messages.document_create_Select_payment_mode')}}</li>
                     <li ng-if="obj.payment_mode">
-                        @{{obj.document_create_date | date:'dd.MM.yyyy'}}
-                        @{{getTotalWithoutVat()}} &euro;
+                        @{{obj.expiry_date | date:'dd.MM.yyyy'}}
+                        @{{getTotalWithVatStamp()}} &euro;
                         @{{obj.payment_mode.name}}
 
                     </li>
@@ -154,15 +154,15 @@
     </div>
 </div>
 <!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col" ng-if="obj.total > 77.47">
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
-            <span class="text">STAMP</span>
+            <span class="text">{{__('messages.document_create_Document_Stamp')}}</span>
         </div>
         <div class="doc_cards_body">
-        <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>
-        <p class="text" ng-if="obj.products[0].id">@{{obj.products.length}} {{__('messages.document_create_services_selected ')}}</p>
+        <p class="text" ng-if="!obj.stamp">{{__('messages.document_create_Select_stamp_number')}}</p>
+        <p class="text" ng-if="obj.stamp">{{__('messages.document_create_Document_Stamp_Number')}}: @{{obj.stamp}}</p>
             <button type="button" class="action_icons" ng-click="openModelStamp()">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226" viewBox="0 0 17.226 17.226">
                     <g id="Group_271" data-name="Group 271" transform="translate(-9.917 -10.25)">
@@ -191,7 +191,7 @@
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
-            <span class="text">INSURANCE</span>
+            <span class="text">{{__('messages.document_create_Document_Insurance')}} </span>
         </div>
         <div class="doc_cards_body">
         <p class="text" ng-if="!obj.products[0].id">{{__('messages.document_create_Select_doctor_and_service')}}</p>
@@ -236,6 +236,20 @@
 </div>
 <!-- colm end -->
 
+<!-- colm start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{__('messages.document_create_stamp_amount')}}: @{{obj.stampAmount || 0}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- colm end -->
+
 <!-- colm end -->
 <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
@@ -244,12 +258,12 @@
             <div class="doc_cards_lsts">
                 <ul>
                     <li>{{__('messages.document_create_Total_Without_Vat')}}: @{{getTotalWithoutVat()}} &euro;</li>
-
                 </ul>
             </div>
         </div>
     </div>
 </div>
+
 
 <!-- colm end -->
 <!-- colm start -->
@@ -264,6 +278,22 @@
         </div>
     </div>
 </div>
+
+<!-- colm end -->
+<!-- colm start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{__('messages.document_create_Total_to_paid')}}: @{{getTotalWithVatStamp()}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col"></div>
 
 
 <button type="submit" class="btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Save_Document')}}</button> &nbsp;
@@ -450,13 +480,12 @@
                <div class="row">
                   <div class="col-md-6 col-12">
                      <div class="form_group">
-                        <input type="hidden" id="docCustName">
-                        <input type="hidden" id="docCustorId">
+                       
                         {{-- <label class="form_label">{{__('messages.document_create_Row_Document_Doctor_Name')}}</label>
                         <div class="input_btn_group">
-                           <select class="form-control" ng-change="changeServices()" ng-model="obj.doctorId" id="doccCustId">
+                           <select class="form-control" ng-change="changeServices()" ng-model="p.doctor" id="doccCustId">
                            <option value=''>{{__('messages.document_create_Row_Document_Select_doctor')}} </option>
-                           <option ng-repeat="option in doctors" ng-value="option.id">@{{option.first_name}} @{{option.last_name}}</option>
+                           <option ng-repeat="option in doctors" ng-value="option">@{{option.first_name}} @{{option.last_name}}</option>
                            </select>
                         </div> --}}
                      </div>
@@ -478,16 +507,17 @@
                         <tbody>
                             <tr ng-repeat="p in obj.products" >
                                 <td>
-                                    <select ng-change="selectService(p,services)" ng-model="p.id">
+                                  
+                                    <select ng-model="p.services">
                                         <option ng-value="0">{{__('messages.document_create_Row_Document_Select_Services')}}</option>
-<option ng-repeat="option in services" ng-value="option.id" >@{{option.name}}</option>
+<option ng-repeat="option in services" ng-value="option.services" >@{{option.name}}</option>
                                     </select>
                                 </td>
                                
                                 <td>
-                                    <select ng-change="changeServices()" ng-model="obj.doctorId" id="doccCustId">
+                                    <select ng-change="changeServices(p)" ng-model="p.service" id="doccCustId">
                                         <option value=''>{{__('messages.document_create_Row_Document_Select_doctor')}} </option>
-                                        <option ng-repeat="option in doctors" ng-value="option.id">@{{option.first_name}} @{{option.last_name}}</option>
+                                        <option ng-repeat="option in p.services" ng-value="option">@{{option.first_name}} @{{option.last_name}}</option>
                                         </select>
                                 </td>
                                 <td>
@@ -549,7 +579,7 @@
              </div>
              <div class="doc_cards_head">
                 <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-                <span class="text">Stamp</span>
+                <span class="text">{{__('messages.document_create_Document_Stamp')}}</span>
              </div>
              <div class="document_edit_form">
                 <div class="row">
@@ -562,9 +592,9 @@
                      <div class="toolbar-button-group ml-auto">
                         <div class="col-md-6 col-12">
                             <div class="form_group">
-                               <label class="form_label">Stamp</label>
+                               <label class="form_label">{{__('messages.document_create_Document_Stamp')}}</label>
                                <div class="input-group">
-                               <input type="text" name="stamp" ng-model="obj.document_stamp"  id="stamp" value="">
+                               <input ng-model="obj.stamp" type="number" name="stamp" ng-model="obj.document_stamp"  id="stamp" value="">
                                </div>
                             </div>
                          </div>
@@ -575,7 +605,7 @@
              </div>
           </div>
           <div class="modal-footer">
-             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
+             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeStamp()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
           </div>
  
       </div>
@@ -598,7 +628,7 @@
              </div>
              <div class="doc_cards_head">
                 <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-                <span class="text">Insurance</span>
+                <span class="text">{{__('messages.document_create_Document_Insurance')}}</span>
              </div>
              <div class="document_edit_form">
                 <div class="row">
@@ -612,13 +642,11 @@
                         <div class="row">
                             <div class="col-md-6 col-6">
                                <div class="form_group">
-                                  <input type="hidden" id="docCustName" autocomplete="off">
-                                  <input type="hidden" id="docCustorId" autocomplete="off">
-                                  <label class="form_label">Select Insurance</label>
+                                  
+                                  <label class="form_label">{{__('messages.document_create_Document_Insurance_Select_Insurance')}}</label>
                                   <div class="input_btn_group">
-                                     <select class="form-control ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="">
-                                     <option value="select Payment Mode">select Insurance</option>
-                                     {{-- <!-- ngRepeat: option in payment_mode --><option ng-repeat="" ng-value="" class="" value="" selected="selected">Contanti</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:16">Bonifico</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:17">Assegno</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:18">Assegno Circolare</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:19">Contanti presso Tesoreria</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:20">Vaglia Cambiario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:21">Bollettino Bancario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:22">Carta di Pagamento</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:23">RID</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:24">RID Utenze</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:25">RID Veloce</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:26">RIBA</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:27">MAV</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:28">Quietanza Erario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:29">Giroconto su conti di contabilità speciale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:30">Domiciliazione Bancaria</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:31">Domiciliazione Postale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:32">Bollettino di c/c Postale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:33">SEPA Direct Debit</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:34">SEPA Direct Debit CORE</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:35">SEPA Direct Debit B2B</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:36">Trattenuta su somme già riscosse</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:37">PagoPA</option><!-- end ngRepeat: option in payment_mode --> --}}
+                                     <select class="form-control" ng-model="obj.insurance">
+                                     <option ng-repeat="option in insurances" ng-value="option.id" >@{{option.name}}</option>
                                      </select>
                                      
                                   </div>
@@ -628,15 +656,19 @@
                             </div>
           
                             <div class="col-md-6 col-6">
-                              <label class="form_label">Insurance Amount</label>
-                                  <input type="text" id="payment_date" name="payment_date">
+                              <label class="form_label">{{__('messages.document_create_Document_Insurance_Insurance_Amount')}}</label>
+                                  <input type="number" ng-model="obj.insurance_amount" id="payment_date" name="payment_date">
                             </div>
                         
           
                          </div>
-                        {{-- <div>
-                            <input type="checkbox" >
-                        </div> --}}
+                        <div class="col-md-6 col-6">
+                           <label>
+                             <input style="width: 20px;
+    height: 20px;
+    padding-left: 0;
+    margin-left: -15px;" type="checkbox" ng-model="obj.is_stamp"  > {{__('messages.document_create_Document_Insurance_Is_Stamp_Cover')}}</label>
+                        </div> 
                          
                       
                    </div>
@@ -645,7 +677,7 @@
              </div>
           </div>
           <div class="modal-footer">
-             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
+             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeInsurance()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
           </div>
  
       </div>
@@ -653,76 +685,6 @@
   </div>
 {{-- End Insurance model --}}
 
-{{-- Add customer modal --}}
-<div class="modal fade document_edit_modal" id="addcustomer" tabindex="-1" role="dialog" aria-labelledby="addcustomerModel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-          <div class="modal-body">
-             <span class="form_bg_icon">
-                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
-             </span>
-             <div class="modal-header">
-                <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-                </button>
-             </div>
-             <div class="doc_cards_head">
-                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
-                <span class="text">add customer</span>
-             </div>
-             <div class="document_edit_form">
-                <div class="row">
-                   <div class="col-md-6 col-12">
-                       
-                   </div>
- 
-                   <div class="col-lg-12">
-                     
-                     <div class="toolbar-button-group ml-auto">
-                        <div class="row">
-                            <div class="col-md-6 col-6">
-                               <div class="form_group">
-                                  <input type="hidden" id="docCustName" autocomplete="off">
-                                  <input type="hidden" id="docCustorId" autocomplete="off">
-                                  <label class="form_label">Payment Mode</label>
-                                  <div class="input_btn_group">
-                                     <select class="form-control ng-pristine ng-untouched ng-valid ng-not-empty" ng-model="">
-                                     <option value="select Payment Mode">select Payment Mode</option>
-                                     {{-- <!-- ngRepeat: option in payment_mode --><option ng-repeat="" ng-value="" class="" value="" selected="selected">Contanti</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:16">Bonifico</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:17">Assegno</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:18">Assegno Circolare</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:19">Contanti presso Tesoreria</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:20">Vaglia Cambiario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:21">Bollettino Bancario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:22">Carta di Pagamento</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:23">RID</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:24">RID Utenze</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:25">RID Veloce</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:26">RIBA</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:27">MAV</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:28">Quietanza Erario</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:29">Giroconto su conti di contabilità speciale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:30">Domiciliazione Bancaria</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:31">Domiciliazione Postale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:32">Bollettino di c/c Postale</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:33">SEPA Direct Debit</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:34">SEPA Direct Debit CORE</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:35">SEPA Direct Debit B2B</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:36">Trattenuta su somme già riscosse</option><!-- end ngRepeat: option in payment_mode --><option ng-repeat="option in payment_mode" ng-value="option" class="ng-binding ng-scope" value="object:37">PagoPA</option><!-- end ngRepeat: option in payment_mode --> --}}
-                                     </select>
-                                     
-                                  </div>
-                                  
-                               </div>
-                               
-                            </div>
-          
-                            <div class="col-md-6 col-6">
-                              <label class="form_label">Payment date</label>
-                                  <input type="text" id="payment_date" name="payment_date">
-                            </div>
-                        
-          
-                         </div>
-                        {{-- <div>
-                            <input type="checkbox" >
-                        </div> --}}
-                         
-                      
-                   </div>
-                   </div>
-                </div>
-             </div>
-          </div>
-          <div class="modal-footer">
-             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeProduct()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
-          </div>
- 
-      </div>
-    </div>
-  </div>
-{{-- End Add customer model --}}
 
   <!-- Modal Generic Info Model -->
 <div class="modal fade document_edit_modal" id="paymentModel" tabindex="-1" role="dialog" aria-labelledby="customerInfoModel" aria-hidden="true">
@@ -746,33 +708,24 @@
                <div class="row">
                   <div class="col-md-6 col-6">
                      <div class="form_group">
-                        <input type="hidden" id="docCustName">
-                        <input type="hidden" id="docCustorId">
                         <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_Mode')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-model="obj.payment_mode">
                            <option selected>{{__('messages.document_create_Document_Payment_Info_Select_Payment_Mode')}}</option>
                            <option ng-repeat="option in payment_mode" ng-value="option">@{{option.name}}</option>
                            </select>
-                           
                         </div>
-                        
                      </div>
-                     
                   </div>
-
                   <div class="col-md-6 col-6">
-                    <label class="form_label">Payment date</label>
-                        <input type="date" id="payment_date" name="payment_date">
+                    <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_date')}}</label>
+                        <input type="date" ng-model="obj.expiry_date" id="payment_date" name="payment_date">
                   </div>
-                  
-
                </div>
-               
             </div>
          </div>
          <div class="modal-footer">
-            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit">Save Payment Info{{__('messages.document_create_Document_Payment_Info_Save_Payment_Info')}}</button>
+            <button class="btn btn-modal-save doc_savebtn" ng-click="closePaymentModel()" type="submit"> {{__('messages.document_create_Document_Payment_Info_Save_Payment_Info')}}</button>
          </div>
 
      </div>
@@ -827,16 +780,18 @@ app.controller('personCtrl', function($scope,$http,$filter) {
  var parts =documentObj.document_create_date.split('-');
  var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
  $scope.obj.document_create_date = mydate;
+ $scope.obj.expiry_date = mydate;
  $scope.customers = JSON.parse('<?php echo json_encode($customers); ?>');
  $scope.doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
  $scope.vats = JSON.parse('<?php echo json_encode($vats); ?>')
  $scope.payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
+ $scope.insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
  $scope.services = [];
  $scope.obj.payment_mode = $scope.payment_mode[0];
 
  //$scope.obj.customer = $scope.customers[0];
  $scope.obj.doctorId = $scope.doctors[0].id;
- $scope.services = $scope.doctors[0].services;
+ $scope.services = $scope.doctors;
  $scope.genericInfoModel = function(){
     $("#genericInfoModel").modal('show');
  }
@@ -865,39 +820,30 @@ app.controller('personCtrl', function($scope,$http,$filter) {
  $scope.openModelInsurance = function(){
     $("#insuranceModel").modal('show');
  }
- $scope.openModeladdcustomer = function(){
-    $("#addcustomer").modal('show');
+
+ $scope.closeInsurance = function (){
+    $("#insuranceModel").modal('hide');
  }
 
- $scope.changeServices = function (){
-    for(let i =0; i < $scope.doctors.length; i++){
-        if($scope.doctors[i].id == $scope.obj.doctorId){
-            $scope.services = $scope.doctors[i].services;
-        }
+ 
+$scope.closePaymentModel = function (){
+    $("#paymentModel").modal('hide');
+}
+
+ $scope.changeServices = function (p){
+    if(p.service){
+        p.amount = p.service.amount;
+    p.percent = p.service.percent;
+    p.total_with_vat = p.service.amount;
+    } else {
+       p.amount = 0;
+       p.percent = 0;
+       p.total_with_vat = 0;
     }
+
  }
 
  $scope.selectService = function(p,s){
-    $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-console.log(p.id);
-    $.ajax({
-                    type: "post",
-                    url: "{{ route('document_doctor_service') }}",
-                    data: {
-                        'id': p.id
-                    },
-                    success: function(response) {
-                        console.log(response.data);
-                        p.doctors = response.data
-
-                  
-                    }
-
-                });
 
     for(let i = 0; i < s.length; i++){
         if(s[i].id == p.id){
@@ -906,6 +852,7 @@ console.log(p.id);
             p.amount = s[i].amount;
             p.percent = s[i].percent;
             p.total_with_vat = p.amount;
+            p.services = s[i].services;
         }
     }
  }
@@ -953,6 +900,9 @@ console.log(p.id);
         total += ($scope.obj.products[i].amount || 0);
     }
     $scope.obj.total = total;
+    if($scope.obj.total > 77.47){
+        $scope.obj.stampAmount = 2;
+    }
     return total.toFixed(2);
  }
 
@@ -967,6 +917,16 @@ console.log(p.id);
     return total.toFixed(2);
  }
 
+
+ $scope.getTotalWithVatStamp = function (){
+    let total = 0;
+    for(let i = 0; i < $scope.obj.products.length; i++){
+        total += ($scope.obj.products[i].total_with_vat || 0);
+    }
+    $scope.obj.total_with_vat_stamp = total + $scope.obj.stampAmount;
+    return (total + ($scope.obj.stampAmount || 0)).toFixed(2);
+ 
+ }
  $scope.gettotalVat = function (){
     let total = 0;
     for(let i = 0; i < $scope.obj.products.length; i++){
@@ -978,6 +938,10 @@ console.log(p.id);
 
  $scope.openDocumentPayment = function (){
     $("#paymentModel").modal('show');
+ }
+
+ $scope.closeStamp = function (){
+    $("#stampModel").modal('hide');
  }
 
  $scope.closeStampModel = function (){
@@ -1004,23 +968,23 @@ $scope.subMitDocument = function (){
         return;
     }
 
-    let isProduct = false;
-    for(let i = 0; i < $scope.obj.products.length; i++){
-        if($scope.obj.products[i].id){
-            isProduct = true;
-        }
-    }
+    // let isProduct = false;
+    // for(let i = 0; i < $scope.obj.products.length; i++){
+    //     if($scope.obj.products[i].id){
+    //         isProduct = true;
+    //     }
+    // }
 
-    if(!isProduct){
-        toastr.error("{{__('messages.document_create_document_service_is_required')}}");
-        return;
-    }
+    // if(!isProduct){
+    //     toastr.error("{{__('messages.document_create_document_service_is_required')}}");
+    //     return;
+    // }
 
     $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date,'yyyy-MM-dd');
     $.post("/admin/document-save", { "_token": "{{ csrf_token() }}",...$scope.obj}, function(result){
     result = JSON.parse(result);
     if(result.status){
-        window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
+       // window.location.href = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1"
     }
   });
 }

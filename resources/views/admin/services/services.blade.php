@@ -11,7 +11,7 @@
                         <div _ngcontent-fca-c138="" class="sec-inner">
                             <div _ngcontent-fca-c138="" class="header-toolbar d-lg-flex align-items-center">
                                 <div _ngcontent-fca-c138="" class="header-title">
-                                    <h2 _ngcontent-fca-c138="" class="title01">Prodotti e Servizi</h2>
+                                    <h2 _ngcontent-fca-c138="" class="title01">{{__('messages.services_Prodotti_e_Servizi')}}</h2>
                                 </div>
                                 <div _ngcontent-fca-c138="" class="product-services-toolbar ml-auto">
                                     <ul _ngcontent-fca-c138="" class="d-flex align-items-center flex-wrap">
@@ -66,20 +66,20 @@
                                         class="table table-bordered table-hover table-product-services">
                                         <thead _ngcontent-fca-c138="">
                                             <tr _ngcontent-fca-c138="">
-                                                <th _ngcontent-fca-c138="">Cod.</th>
-                                                <th _ngcontent-fca-c138="">Descrizione</th>
-                                                <th _ngcontent-fca-c138="">Categoria &gt; Sub. Cat.</th>
-                                                <th _ngcontent-fca-c138="">Media vendita</th>
-                                                <th _ngcontent-fca-c138="">Media acquisto</th>
-                                                <th _ngcontent-fca-c138="">U.m.</th>
-                                                <th _ngcontent-fca-c138="">Giacenza</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_code')}}</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_Descrizione')}}</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_Categoria')}} &gt; {{__('messages.services_sub')}}. {{__('messages.services_cat')}}.</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_Media_vendita')}}</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_Media_acquisto')}}</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_U_m')}}</th>
+                                                <th _ngcontent-fca-c138="">{{__('messages.services_Giacenza')}}</th>
                                             </tr>
                                         </thead>
                                         <tbody _ngcontent-fca-c138="">
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">asaSASA</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_asaSASA')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -98,7 +98,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">164,16</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 457,00
@@ -108,8 +108,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">FV - Farmaco per
-                                                        uso veterinario</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_FV-Farmaco_per_uso_veterinario')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -128,7 +127,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">18,74</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 145,00
@@ -138,8 +137,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">Gajendra verify
-                                                        item</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_Gajendra_verify_item')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -158,7 +156,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 600,00
@@ -168,8 +166,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">Jayendra New
-                                                        product Sync In Italy Site</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_Jayendra_New_product_Sync_In_Italy_Site')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -188,7 +185,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">789,33</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 916,00
@@ -198,7 +195,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">PRODUCT AV TS
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_PRODUCT_AV_TS')}}
                                                     </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
@@ -218,7 +215,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">10,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -227,7 +224,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">PRODUCT SP TS
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_PRODUCT_SP_TS')}}
                                                     </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
@@ -247,7 +244,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">33,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 36,00 </div>
@@ -256,7 +253,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">tesrtfgff</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_tesrtfgff')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -275,7 +272,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 13,00 </div>
@@ -284,8 +281,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">Testing movement
-                                                        product 2 22</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_Testing_movement_product')}} 2 22</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -304,7 +300,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 800,00
@@ -314,7 +310,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">TK - Ticket
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_TK_Ticket')}}
                                                     </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
@@ -334,7 +330,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -343,11 +339,10 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">tryujgi
-                                                        aggiornamento 13:46 </div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_tryujgi_aggiornamento')}} 13:46 </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> &gt; test y
+                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> &gt;{{__('messages.services_test_y')}}
                                                         <!---->
                                                         <!---->
                                                     </div>
@@ -364,7 +359,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -373,7 +368,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">vgg</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">vgg {{__('messages.services_vgg')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -392,7 +387,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -401,7 +396,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">vino aglianico
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_vino_aglianico')}}
                                                     </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
@@ -421,7 +416,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> -10,00
@@ -431,7 +426,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">wqeqweq</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_wqeqweq')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -450,7 +445,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">600,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -459,7 +454,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""></td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">wwe</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_wwe')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -478,7 +473,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">54,13</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -487,8 +482,7 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138=""> 123</td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">related to
-                                                        mobile delivery </div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_related_to_mobile_delivery')}} </div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138="" class="font-weight-medium">
@@ -507,7 +501,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">caratteristiche</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_caratteristiche')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -516,11 +510,11 @@
                                             <tr _ngcontent-fca-c138="" class="ng-star-inserted">
                                                 <td _ngcontent-fca-c138="">0089</td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">Devraj</div>
+                                                    <div _ngcontent-fca-c138="" class="lead-text-primary">{{__('messages.services_Devraj')}}</div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> BOVINI &gt;
-                                                        testonissimo
+                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> {{__('messages.services_BOVINI')}} &gt;
+                                                        {{__('messages.services_testonissimo')}}
                                                         <!---->
                                                         <!---->
                                                     </div>
@@ -537,7 +531,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">Kg</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_Kg')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -549,8 +543,7 @@
                                                     <div _ngcontent-fca-c138="" class="lead-text-primary"></div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 11 &gt; MIA
-                                                        SRL
+                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 11 &gt; {{__('messages.services_MIA_SRL')}}
                                                         <!---->
                                                         <!---->
                                                     </div>
@@ -567,7 +560,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">Nr</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_Nr')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -607,8 +600,7 @@
                                                     <div _ngcontent-fca-c138="" class="lead-text-primary"></div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 9 &gt; LUXURY
-                                                        PHARMA SRL
+                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 9 &gt; {{__('messages.services_LUXURY_PHARMA_SRL')}}
                                                         <!---->
                                                         <!---->
                                                     </div>
@@ -625,7 +617,7 @@
                                                             _ngcontent-fca-c138="">€</span><span
                                                             _ngcontent-fca-c138="">0,00</span></div>
                                                 </td>
-                                                <td _ngcontent-fca-c138="">Nr</td>
+                                                <td _ngcontent-fca-c138="">{{__('messages.services_Nr')}}</td>
                                                 <td _ngcontent-fca-c138="">
                                                     <div _ngcontent-fca-c138=""
                                                         class="d-flex align-items-center justify-content-end"> 0,00 </div>
@@ -637,8 +629,7 @@
                                                     <div _ngcontent-fca-c138="" class="lead-text-primary"></div>
                                                 </td>
                                                 <td _ngcontent-fca-c138="">
-                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 8 &gt; Etru
-                                                        Jewellery Srl
+                                                    <div _ngcontent-fca-c138="" class="font-weight-medium"> 8 &gt; {{__('messages.services_Etru_Jewellery_Srl')}}
                                                         <!---->
                                                         <!---->
                                                     </div>
@@ -735,7 +726,7 @@
                         <div _ngcontent-fca-c137="" class="column-md-4">
                             <div _ngcontent-fca-c137="" class="card-product-services">
                                 <div _ngcontent-fca-c137="" class="block-header d-flex">
-                                    <h3 _ngcontent-fca-c137="" class="px-0">Nuovo prodotto o servizio</h3>
+                                    <h3 _ngcontent-fca-c137="" class="px-0">{{__('messages.services_Nuovo_prodotto_o_servizio')}}</h3>
                                     <div _ngcontent-fca-c137="" class="ml-auto sec-details"><a _ngcontent-fca-c137=""
                                             href="javascript:void(0)" data-toggle="tooltip" data-placement="top"
                                             title="" data-original-title="Dettagli"><img _ngcontent-fca-c137=""
@@ -784,7 +775,7 @@
                                                                 class="row gutters-spacers two-col">
                                                                 <div _ngcontent-fca-c134="" class="col-md-6 form-group">
                                                                     <div _ngcontent-fca-c134="" class="filed-box"><label
-                                                                            _ngcontent-fca-c134="">Categoria prodotto <img
+                                                                            _ngcontent-fca-c134="">{{__('messages.services_Categoria_prodotto')}} <img
                                                                                 _ngcontent-fca-c134=""
                                                                                 src="/assets/new-design/category product_files/ic-plus-sm.svg"
                                                                                 alt="" class="link-cursor">
@@ -804,7 +795,7 @@
                                                                                         class="dropdown-toggle chosen-single chosen-default"
                                                                                         aria-expanded="false"><span
                                                                                             _ngcontent-fca-c93=""
-                                                                                            style="width: 92%;"> Seleziona
+                                                                                            style="width: 92%;"> {{__('messages.services_Seleziona')}}
                                                                                         </span>
                                                                                         <div _ngcontent-fca-c93=""><b
                                                                                                 _ngcontent-fca-c93=""></b>
@@ -820,7 +811,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">p-test</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_p_test')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -829,8 +820,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">new
-                                                                                                cat 12</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_New_cat')}} 12</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -884,7 +874,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">prova</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_prova')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -893,7 +883,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Devsd</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Devsd')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -902,7 +892,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">dddd</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_dddd')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -916,7 +906,7 @@
                                                                 </div>
                                                                 <div _ngcontent-fca-c134="" class="col-md-6 form-group">
                                                                     <div _ngcontent-fca-c134="" class="filed-box"><label
-                                                                            _ngcontent-fca-c134="">Sottocategoria <img
+                                                                            _ngcontent-fca-c134="">{{__('messages.services_Sottocategoria')}}<img
                                                                                 _ngcontent-fca-c134=""
                                                                                 src="/assets/new-design/category product_files/ic-plus-sm.svg"
                                                                                 alt="" class="link-cursor">
@@ -936,7 +926,7 @@
                                                                                         class="dropdown-toggle chosen-single chosen-default"
                                                                                         aria-expanded="false"><span
                                                                                             _ngcontent-fca-c93=""
-                                                                                            style="width: 92%;"> Seleziona
+                                                                                            style="width: 92%;"> {{__('messages.services_Seleziona')}}
                                                                                         </span>
                                                                                         <div _ngcontent-fca-c93=""><b
                                                                                                 _ngcontent-fca-c93=""></b>
@@ -958,8 +948,7 @@
                                                             </div>
                                                             <div _ngcontent-fca-c134=""
                                                                 class="row gutters-spacers three-col"><label
-                                                                    _ngcontent-fca-c134="" class="cust-label">Tipologia e
-                                                                    importi acquisto e vendita</label>
+                                                                    _ngcontent-fca-c134="" class="cust-label">{{__('messages.services_Tipologia_e_importi_acquisto_e_vendita')}}</label>
                                                                 <div _ngcontent-fca-c134=""
                                                                     class="col-md-6 form-group select-box-lg">
                                                                     <div _ngcontent-fca-c134="" class="filed-box">
@@ -977,8 +966,7 @@
                                                                                         class="dropdown-toggle chosen-single chosen-default"
                                                                                         aria-expanded="false"><span
                                                                                             _ngcontent-fca-c93=""
-                                                                                            style="width: 92%;"> Prodotto
-                                                                                            con magazzino </span>
+                                                                                            style="width: 92%;">{{__('messages.services_Prodotto_con_magazzino')}} </span>
                                                                                         <div _ngcontent-fca-c93=""><b
                                                                                                 _ngcontent-fca-c93=""></b>
                                                                                         </div><i _ngcontent-fca-c93=""
@@ -992,8 +980,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto
-                                                                                                con magazzino</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto_con_magazzino')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
@@ -1002,7 +989,7 @@
                                                                                             class="ng-star-inserted"><a
                                                                                                 _ngcontent-fca-c93=""
                                                                                                 href="javascript:void(0)"
-                                                                                                class="ng-star-inserted">Prodotto</a>
+                                                                                                class="ng-star-inserted">{{__('messages.services_Prodotto')}}</a>
                                                                                             <!---->
                                                                                             <!---->
                                                                                         </li>
