@@ -143,7 +143,7 @@
                 </a>
             </li>
             <li>
-                <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i> </span>
+                <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                   {{ __('messages.doctor_service') }}
                 </a>
              </li>

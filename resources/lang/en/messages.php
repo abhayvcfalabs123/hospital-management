@@ -286,4 +286,6 @@ return [
 'email_exist'=>'This email is already exists',
 'patient_info_create'=>'Patient created successfully',
 'Postal_code_must_be_number'=>'The postal code must be a number',
+'The_amount_field_must_be_numeric' =>'The amount must be a number',
+'The_percent_field_must_be_numeric'=>'The percent must be a number',
 ];

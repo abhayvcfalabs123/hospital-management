@@ -40,7 +40,7 @@
                  <div class="card-block">
                     <span class="img"> <img src="images/ic-balance.svg" alt=""> </span>
                     <div class="card-text">
-                       <h4>{{ __('messages.doctor') }}</h4>
+                       <h4>{{ __('messages.Doctor') }}</h4>
                        <p><span>{{ $doctorInfo }}</span></p>
                     </div>
                  </div>

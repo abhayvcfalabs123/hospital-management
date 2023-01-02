@@ -106,18 +106,18 @@ class DocumentController extends Controller
         $admin = Auth::user();
         $companyData = Company::select('last_type_of_document_loaded_id')->where('id', $admin->last_selected_company)->first();
         $documentTypes = DocumentType::get();
-        $documentsData = DB::select('SELECT 
-        d.id, 
-        d.customer_id, 
+        $documentsData = DB::select('SELECT
+        d.id,
+        d.customer_id,
         d.customer_name,
-        d.document_number, 
+        d.document_number,
         d.document_suffix,
         d.document_create_date,
         dt.*
       FROM documents as d
-      left JOIN documents_totals as dt 
+      left JOIN documents_totals as dt
       ON dt.Document_id = d.id
-      WHERE 
+      WHERE
       d.company_id = ' . $admin->last_selected_company . '
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
@@ -126,18 +126,18 @@ class DocumentController extends Controller
       LIMIT ' . $page . ', 30
       ');
 
-        $documentTotalByMonth = DB::select('SELECT 
+        $documentTotalByMonth = DB::select('SELECT
       SUM(dt.TotalToPaid-dt.TotalPaid) as total_to_paid,
       SUM(dt.TotalPaid) as total_paid,
       MONTH(d.document_create_date) as m,
       SUM((dt.TotalToPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_to_paid_per,
       SUM((dt.TotalPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_paid_per
-      
+
 
     FROM documents as d
-    left JOIN documents_totals as dt 
+    left JOIN documents_totals as dt
     ON dt.Document_id = d.id
-    WHERE 
+    WHERE
     d.company_id = ' . $admin->last_selected_company . '
     AND d.document_type = ' . $docId . '
 
@@ -153,17 +153,17 @@ class DocumentController extends Controller
 
 
 
-        $documentTotalCount = DB::select('SELECT 
-        COUNT(d.id) as total 
+        $documentTotalCount = DB::select('SELECT
+        COUNT(d.id) as total
       FROM documents as d
-  
-      WHERE 
+
+      WHERE
       d.company_id = ' . $admin->last_selected_company . '
       AND d.document_type = ' . $docId . '
       AND MONTH(d.document_create_date) = ' . $month . '
       AND YEAr(d.document_create_date) = ' . $year . '
       AND d.document_is_delete = 0
-      
+
       ');
 
         //dd($documentTotalCount);
@@ -191,11 +191,11 @@ ca.city,
 ca.state,
 ca.country,
 ca.zip
-      
-      from customers as c 
+
+      from customers as c
       LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
       WHERE c.companies_id = ' . $companyId . '
-      AND c.is_deleted = 0 
+      AND c.is_deleted = 0
     ');
         return $customers;
     }
@@ -210,19 +210,19 @@ ca.zip
         }
 
         $documentNumber = DB::select('
-        SELECT 
-  (max(document_number * 1) + 1) as number 
-FROM 
-  documents d1 
-WHERE 
+        SELECT
+  (max(document_number * 1) + 1) as number
+FROM
+  documents d1
+WHERE
   YEAR(d1.document_create_date) = YEAR(current_date())
   ' . $suffixCondition . '
    AND company_id = ' . $admin->last_selected_company . '
    AND document_type = ' . $docId . '
-  AND document_number > 0 
-  and document_number is not NULL 
-  AND document_is_delete = 0 
-ORDER BY 
+  AND document_number > 0
+  and document_number is not NULL
+  AND document_is_delete = 0
+ORDER BY
   d1.id
         ');
         $documentNumber = $documentNumber[0];
@@ -246,8 +246,8 @@ ORDER BY
     public function getDocumentProducts($documentId)
     {
         $documentProducts = DB::select('
-          SELECT 
-           id, 
+          SELECT
+           id,
            document_id,
            commision as percent,
            commision_type,
@@ -267,9 +267,9 @@ ORDER BY
            doctor_name,
            service_id,
            service_name
-            from document_products 
+            from document_products
            WHERE document_id = ' . $documentId . '
-                 
+
        ');
 
         return $documentProducts;
@@ -317,8 +317,8 @@ ORDER BY
     {
         $doctors = DB::select('
         SELECT s.id, c.name
-        from cml_doctor_services as s 
-        INNER JOIN categories as c 
+        from cml_doctor_services as s
+        INNER JOIN categories as c
         ON c.id = s.sub_specialization
         WHERE  s.deleted_at  is null
         ');
@@ -326,8 +326,8 @@ ORDER BY
         foreach ($doctors as $d) {
             $d->services = DB::select('
                     SELECT s.id, s.amount, s.percent,s.commision_type, c.first_name, c.last_name
-                    from cml_doctor_services as s 
-                    INNER JOIN doctor_info as c 
+                    from cml_doctor_services as s
+                    INNER JOIN doctor_info as c
                     ON c.id = s.doctor_id
                     WHERE s.id = ' . $d->id . '
                 ');
@@ -557,12 +557,12 @@ ORDER BY
 
         $id = $request->id;
 
-        $documentData = DB::select('SELECT d.*, dt.name as doc_name FROM documents as d 
+        $documentData = DB::select('SELECT d.*, dt.name as doc_name FROM documents as d
         INNER JOIN document_type as dt ON dt.id = d.document_type
         WHERE d.id = ' . $id . '
         ');
 
-        $documentPaymentsData = DB::select('SELECT pd.*, pm.name FROM document_payments as pd 
+        $documentPaymentsData = DB::select('SELECT pd.*, pm.name FROM document_payments as pd
           INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
           WHERE document_id = ' . $id . '
          ');
@@ -597,7 +597,12 @@ ORDER BY
 
         $validator = \Validator::make($request->all(), [
             'description' => 'required',
-        ]);
+            // 'postal_code' => 'numeric',
+        ],
+        // [
+        //     'postal_code.numeric' =>   __('messages.Postal_code_must_be_number'),
+        // ]
+    );
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()->all()]);
@@ -629,7 +634,7 @@ ORDER BY
 
         ]);
 
-   
+
         return response()->json([
             'status' => 200,
             'customer' => $this->getCustomers(1),

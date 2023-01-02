@@ -31,7 +31,7 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
-    'doctor_service' => 'servizio medico',
+    'doctor_service' => 'Servizio Medico',
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
     'first_name'=> 'Nome',
@@ -58,7 +58,7 @@ return [
     'country'=>'Paese',
     'esc_ei'=>'Codice SDI',
     's&u'=>'Salva e aggiorna',
-    'doctor_service'=> 'Specializzazione',
+    // 'doctor_service'=> 'Specializzazione',
     'add_doctor_service'=> 'Aggiungi specializzazione',
     'amount'=> 'Importo',
     'percent'=> 'Per cento',
@@ -79,9 +79,9 @@ return [
     'patient_info_update'=> 'Aggiornamento delle informazioni sul paziente riuscito',
     'patient_info_crete'=> 'Le informazioni sul paziente sono state create correttamente',
     'patient_info_delete'=> 'Informazioni sul paziente Eliminazione riuscita',
-    'Doctor_service_create'=> 'Doctor Service created successfully',
+    'Doctor_service_create'=> 'Servizio medico creato con successo',
     'Doctor_service_exist'=> 'Doctor Service Already Exist',
-    'Doctor_service_update'=> 'Doctor Service Update successfully',
+    'Doctor_service_update'=> 'Aggiornamento servizio medico riuscito',
     // 'Doctor_service_create'=> 'Doctor Service created successfully',
     'Doctor_service_Deleted'=> 'Doctor Service Deleted successfully',
     'doctor_service_doctor'=> 'Medico',
@@ -166,7 +166,7 @@ return [
     'document_ANNO'=>'ANNO',
     'customer'=> 'Cliente',
     'add_customer' =>'Aggiungi cliente',
-    'Doctor'=>'Doctor',
+    'Doctor'=>'Medico',
     'Doctor_service_Commision_Type'=>'Commision Type',
     'Doctor_service_Select_Commision'=>'Select Commision',
     'Doctor_service_Direct'=>'Direct',
@@ -284,8 +284,8 @@ return [
 'email_exist'=>'Questa email esiste già',
 'patient_info_create'=>'Paziente creato con successo',
 'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
-
-
+'The_amount_field_must_be_numeric'=> "L'importo deve essere un numero",
+'The_percent_field_must_be_numeric'=>'La percentuale deve essere un numero',
 
 
 
