@@ -1,4 +1,5 @@
 @extends('layout.master')
+<link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
 
 @section('title')
 {{ __('messages.patient_information') }} |  {{__('messages.title')}} 
@@ -312,37 +313,34 @@
             </div>
         </div>
     </div>
-    {{-- confirm delete pop modal --}}
-   <div class="modal fade center-modal" id="delete_confirm" >
-    <div class="modal-dialog modal-box-content">
-      <div class="modal-content sdf">
-        <div class="modal-header modal-head">
-          {{-- <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button> --}}
-          <h4 class="modal-title" ><b>{{__('messages.Confirm_Your_Action')}}</b></h4>
-        </div>
-        <div class="modal-body">
+   {{-- confirm delete pop modal --}}
 
-
-            <div class="box-body">
-              <div class="form-group">
-               <h6 class="confirm_message">{{__('messages.Are_You_Sure_You_Want_To_Delete_The_Selected_Item')}}</h6>
-
-              </div>
-            <div class="modal-footer confirm_delete_btn">
-             <button type="button" class="btn btn-default delete_ok">{{__('messages.Yes_I_m_Sure')}}</button> &nbsp;
-              <button type="button" class="btn btn-danger pull-left" data-dismiss="modal">{{__('messages.No_Cancel')}}</button>
-
-            </div>
-
-        </div>
-      </div>
+ <ngb-modal-window id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
+    <div role="document" class="modal-dialog modal-dialog-centered modal-sm" >
+    <div class="modal-content">
+    <div class="content-first confirmatin-modal confirmation_modal ng-star-inserted">
+    <div class="content-second ng-star-inserted">
+    <div class="modal-header">
+    <h4 id="exampleModalLongTitle" class="modal-title">{{__('messages.Confirm_Your_Action')}}</h4>
     </div>
-  </div>
-</div>
-
-{{-- end of confirm delete pop modal --}}
+    <div class="modal-body">
+    <p>{{__('messages.Are_You_Sure_You_Want_To_Delete_The_Selected_Item')}}</p>
+    </div>
+    <div class="modal-footer cust">
+    <div class="modal-footer-lead">
+    <button class="btn btn-light-green delete_ok">{{__('messages.Yes_I_m_Sure')}}</button><button class="btn btn-dark-blue no_cancel">{{__('messages.No_Cancel')}}</button>
+    </div>
+    </div>
+    </div>
+    <!----><!----><!---->
+    </div>
+    <!----><!----><!----><!----><!----><!---->
+    </div>
+    </div>
+    </ngb-modal-window>
+ 
+ 
+ {{-- end of confirm delete pop modal --}}
 
     <script>
         @if (Session::has('success'))
@@ -436,7 +434,10 @@
         //   Specialist delete
         $(document).on('click', '.patient_delete', function() {
             var id = $(this).val();
-
+            $('#delete_confirm').modal('show');
+            $('.no_cancel').click(function(){
+               $('#delete_confirm').modal('hide');
+            })
             $('#delete_confirm').modal('show');
             $('.delete_ok').click(function() {
                 $('#delete_confirm').modal('hide');

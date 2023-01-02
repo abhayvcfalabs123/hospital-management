@@ -78,6 +78,8 @@ return [
     'patient_info_create'=> 'Patient Information Create successfully',
     'patient_info_delete'=> 'Patient Information Delete successfully',
 
+    'Doctor_service_create'=> 'Doctor Service created successfully',
+
       //............Document.............//
     'document_title'=> 'title',
     'document_new_document'=>'new document',
@@ -180,6 +182,7 @@ return [
     'Doctor_service_Select_Commision'=>'Select Commision',
     'Doctor_service_Direct'=>'Direct',
     'Doctor_service_Percent'=>'percent',
+    'doctor_service_doctor'=> 'Doctor',
     'document_render_Fattura'=>'Fattura',
     'document_render_RIFUGIO_S_R_L'=>'RIFUGIO S.R.L.',
 
@@ -266,5 +269,18 @@ return [
     'services_Non_imponibili_a_seguito_di_dichiarazioni_d’intento'=>'Non imponibili - a seguito di dichiarazioni d’intento',
     
 
+//.....Error msg 
+'The_description_field_is_required'=>'The description field is required',
+'The_first_name_field_is_required'=>'The first name field is required',
+'The_last_name_field_is_required'=>'The last name field is required',
+'The_email_field_is_required'=>'The email field is required',
+'The_mobile_no_field_is_required'=>'The mobile no field is required',
+'The_gender_field_is_required'=>'The gender field is required',
+'The_specialization_field_is_required'=>'The specialization field is required',
 
+'The_doctor_field_is_required'=>'The doctor field is required',
+'The_doctor_service_field_is_required'=>'The doctor service field is required',
+'The_amount_field_is_required'=>'The amount field is required',
+'The_percent_field_is_required'=>'The percent field is required',
+'The_commision_type_field_is_required'=>'The commision type field is required',
 ];

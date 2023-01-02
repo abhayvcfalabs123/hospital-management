@@ -66,9 +66,19 @@ class DoctorController extends Controller
 
             'specialization' => 'required'
 
-        ],[
+        ], [
+            'first_name.required' =>  __('messages.The_first_name_field_is_required'),
+            'last_name.required' =>  __('messages.The_last_name_field_is_required'),
+            'email.required' =>  __('messages.The_email_field_is_required'),
+            'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
+            'gender.required' =>  __('messages.The_gender_field_is_required'),
+            'specialization.required' =>  __('messages.The_specialization_field_is_required'),
+        ],
+        [
             'email.unique' =>"This email is already exists",
-        ]);
+        ]
+       
+    );
             }
         //  dd($request->all());
         $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id],[

@@ -71,18 +71,11 @@ class PatientController extends Controller
         // dd($request->all());
         $request->validate([
             'description' => 'required',
-            // 'address' => 'required',
-            // 'postal_code' => 'required',
-            // 'city' => 'required',
-            // 'province' => 'required',
-            // 'email_pec' => 'required|email',
-            // 'es_code' => 'required',
-            // 'fiscal_code' => 'required',
-            // 'vat_number' => 'required',
-            // 'country' => 'required',
-
-        ]);
-// dd($request->all());
+        ],
+        [
+            'description.required' =>  __('messages.The_description_field_is_required'),
+        ]
+    );
         $customer = Customer::updateOrCreate(['id' => $request->patient_id],[
             'company_name' => $request->description,
             'email_pec' => $request->email_pec,
@@ -109,12 +102,12 @@ class PatientController extends Controller
                 // 'type' => 'admin',
 
                 ]);
-
+            
             if(!empty($request->patient_id)){
                 return redirect()->back()->with('success',__('messages.patient_info_update'));
 
             }else{
-                return redirect()->back()->with('success',__('messages.patient_info_update'));
+                return redirect()->back()->with('success',__('messages.patient_info_create'));
             }
     }
     /**
