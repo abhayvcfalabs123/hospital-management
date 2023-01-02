@@ -45,13 +45,13 @@
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                 
+
                                   <th>{{ __('messages.first_name') }}</th>
                                   <th>{{ __('messages.last_name') }}</th>
                                   <th>{{ __('messages.email') }}</th>
                                   <th>{{ __('messages.spe') }}</th>
                                   <th>{{ __('messages.mobile') }}</th>
-                                  
+
                                   <th>{{ __('messages.action') }}</th>
 
                                </tr>
@@ -61,7 +61,7 @@
                               @foreach($all_doctor as $all_doctors)
 
                               <tr id="edit" data-id={{ $all_doctors->id }}>
-                              
+
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->email}}</div></td>
@@ -76,7 +76,7 @@
                             </tbody>
                             @else
                             <tr ><td colspan="9"><div class="d-flex align-items-center justify-content-center"><p>{{ __('messages.No_records_found') }}</p></div></td></tr>
-                              
+
                             @endif
                          </table>
                          {!! $all_doctor->withQueryString()->links('pagination::bootstrap-5') !!}
