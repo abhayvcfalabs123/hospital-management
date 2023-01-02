@@ -11,10 +11,10 @@ return [
      'log_out' => 'Disconnettersi',
     'title' => 'Centro Medico Lucano',
     'No_records_found' => 'Nessuna registrazione',
-    'Confirm_Your_Action' => 'Confirm Your Action',
-    'Are_You_Sure_You_Want_To_Delete_The_Selected_Item' => 'Are You Sure You Want To Delete The Selected Item ?',
-    'Yes_I_m_Sure' => 'Yes I`m Sure ?',
-    'No_Cancel' => 'No Cancel',
+    // 'Confirm_Your_Action' => 'Confirm Your Action',
+    'Are_You_Sure_You_Want_To_Delete_The_Selected_Item' => "Sei sicuro di voler eliminare l'elemento selezionato?'",
+    'Yes_I_m_Sure' => 'Sì, sono sicuro?',
+    'No_Cancel' => 'Nessun Annulla',
     'Forget_Password_Email' => 'Forget Password Email',
     'Password_link' => 'You can reset password from bellow link',
 
@@ -23,7 +23,7 @@ return [
     'female' => 'Femmina',
     'specialization' => 'Specializzazione',
     'p&s'=> 'Seleziona',
-    'confirm_your_action'=> 'conferma la tua azione',
+    'Confirm_Your_Action'=> 'conferma la tua azione',
     'select_item_delete'=> 'sei sicuro di  voler eliminare la voce selezionata ?',
     'yes'=> 'si sono sicuro ?',
     'no'=> 'no annulla',
@@ -282,6 +282,8 @@ return [
 'The_percent_field_is_required'=>'Il campo percentuale è obbligatorio',
 'The_commision_type_field_is_required'=>'Il campo del tipo di commissione è obbligatorio',
 'email_exist'=>'Questa email esiste già',
+'patient_info_create'=>'Paziente creato con successo',
+'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
 
 
 

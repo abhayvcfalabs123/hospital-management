@@ -284,4 +284,6 @@ return [
 'The_percent_field_is_required'=>'The percent field is required',
 'The_commision_type_field_is_required'=>'The commision type field is required',
 'email_exist'=>'This email is already exists',
+'patient_info_create'=>'Patient created successfully',
+'Postal_code_must_be_number'=>'The postal code must be a number',
 ];

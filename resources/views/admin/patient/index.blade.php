@@ -2,7 +2,7 @@
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
 
 @section('title')
-{{ __('messages.patient_information') }} |  {{__('messages.title')}} 
+{{ __('messages.patient_information') }} |  {{__('messages.title')}}
 @endsection
 
 @section('content')
@@ -273,7 +273,7 @@
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
-                                                    name="vat_number" placeholder="{{ __('messages.vat_number') }}"
+                                                    name="vat_number" placeholder="{{ __('messages.vat_Number') }}"
                                                     value="{{ old('vat_number') }}">
                                                 @error('vat_number')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -338,8 +338,8 @@
     </div>
     </div>
     </ngb-modal-window>
- 
- 
+
+
  {{-- end of confirm delete pop modal --}}
 
     <script>
