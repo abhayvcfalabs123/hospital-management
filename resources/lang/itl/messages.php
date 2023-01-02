@@ -169,8 +169,8 @@ return [
     'Doctor'=>'Medico',
     'Doctor_service_Commision_Type'=>'Commision Type',
     'Doctor_service_Select_Commision'=>'Select Commision',
-    'Doctor_service_Direct'=>'Direct',
-    'Doctor_service_Percent'=>'percent',
+    'Doctor_service_Direct'=>'diretta',
+    'Doctor_service_Percent'=>'per cento',
     'document_render_Fattura'=>'Fattura',
     'document_render_RIFUGIO_S_R_L'=>'RIFUGIO S.R.L.',
 

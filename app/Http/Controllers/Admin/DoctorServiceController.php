@@ -120,7 +120,7 @@ class DoctorServiceController extends Controller
             return redirect()->back()->with('success', __ ('messages.Doctor_service_create'));
 
         }
-        return redirect()->back()->with('success', __ ('messages.Doctor_service_exist'));
+        return redirect()->back()->with('exist', __ ('messages.Doctor_service_exist'));
 
     }
 
