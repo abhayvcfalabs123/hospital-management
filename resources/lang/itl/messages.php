@@ -82,8 +82,9 @@ return [
     'Doctor_service_create'=> 'Doctor Service created successfully',
     'Doctor_service_exist'=> 'Doctor Service Already Exist',
     'Doctor_service_update'=> 'Doctor Service Update successfully',
-    'Doctor_service_create'=> 'Doctor Service created successfully',
+    // 'Doctor_service_create'=> 'Doctor Service created successfully',
     'Doctor_service_Deleted'=> 'Doctor Service Deleted successfully',
+    'doctor_service_doctor'=> 'Medico',
 
     //............Document.............//
     'document_title'=> 'DOCUMENTI',
@@ -264,8 +265,20 @@ return [
     'services_IVA_NO_RIT'=>'services_IVA_NO_RIT',
     'services_New'=>'New',
     
+//.....Error msg 
+'The_description_field_is_required'=>'Il campo descrizione è obbligatorio',
+'The_first_name_field_is_required'=>'Il campo del nome è obbligatorio',
+'The_last_name_field_is_required'=>'Il campo del cognome è obbligatorio',
+'The_email_field_is_required'=>'Il campo email è obbligatorio',
+'The_mobile_no_field_is_required'=>'Il cellulare non è obbligatorio',
+'The_gender_field_is_required'=>'Il campo sesso è obbligatorio',
+'The_specialization_field_is_required'=>'Il campo di specializzazione è obbligatorio',
 
-
+'The_doctor_field_is_required'=>'Il campo medico è obbligatorio',
+'The_doctor_service_field_is_required'=>'Il campo servizio medico è obbligatorio',
+'The_amount_field_is_required'=>'Il campo importo è obbligatorio',
+'The_percent_field_is_required'=>'Il campo percentuale è obbligatorio',
+'The_commision_type_field_is_required'=>'Il campo del tipo di commissione è obbligatorio',
 
 
 

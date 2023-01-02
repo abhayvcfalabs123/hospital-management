@@ -93,9 +93,15 @@ class DoctorServiceController extends Controller
         'amount'=>'required|numeric',
         'percent' => 'required|numeric',
         'commision_type' => 'required',
-
-
-    ]);
+       ],
+       [
+        'doctor.required' =>  __('messages.The_doctor_field_is_required'),
+        'doctor_service.required' =>  __('messages.The_doctor_service_field_is_required'),
+        'amount.required' =>  __('messages.The_amount_field_is_required'),
+        'percent.required' =>  __('messages.The_percent_field_is_required'),
+        'commision_type.required' =>  __('messages.The_commision_type_field_is_required'),
+    ],
+);
     if($request->doctor_id == null)
     {
         $all_service = DoctorService::where('doctor_id' , $request->doctor)->where('sub_specialization', $request->doctor_service)

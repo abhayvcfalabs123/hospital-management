@@ -11,11 +11,11 @@
          <div class="select-area">
             <form class="d-sms-inline-block">
                <div class="form-group m-0">
-                  {{--<select class="form-control changeLang">
+                  <select class="form-control changeLang">
                      <option selected>Language</option>
                      <option value="en" {{ session()->get('locale') == 'en' ? 'selected="selected"' : '' }}>English</option>
                      <option value="itl" {{ session()->get('locale') == 'itl' ? 'selected="selected"' : '' }}>italian</option>
-                  </select>--}}
+                  </select>
                </div>
             </form>
          </div>

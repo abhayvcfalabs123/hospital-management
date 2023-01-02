@@ -52,7 +52,11 @@ class SubspecialistController extends Controller
         $request->validate([
             // 'specialization_id' => 'required',
             'sub_specialization' => 'required',
-        ]);
+        ],
+        [
+            'sub_specialization.required' =>  __('messages.The_specialization_field_is_required'),
+        ],
+    );
         if(!empty($spe)){
             Category::where('id', $request->sub_specialist_id)
             ->update([
