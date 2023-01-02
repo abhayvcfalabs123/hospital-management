@@ -282,7 +282,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
     //   doctor delete
       $(document).on('click','.doctor_delete',function(){
-         
+
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('.no_cancel').click(function(){

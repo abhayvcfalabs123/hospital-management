@@ -17,7 +17,7 @@ return [
     'No_Cancel' => 'No Cancel',
     'Forget_Password_Email' => 'Forget Password Email',
     'Password_link' => 'You can reset password from bellow link',
-   
+
 
     'male' => 'Maschia',
     'female' => 'Femmina',
@@ -164,6 +164,8 @@ return [
     'document_create_Document_Stamp_Number'=>'Stamp Number',
     'document_create_Select_Customer'=>'Select Customer',
     'document_ANNO'=>'ANNO',
+    'customer'=> 'Cliente',
+    'add_customer' =>'Aggiungi cliente',
     'Doctor'=>'Doctor',
     'Doctor_service_Commision_Type'=>'Commision Type',
     'Doctor_service_Select_Commision'=>'Select Commision',
@@ -264,8 +266,8 @@ return [
     'services_Inversione_contabile_altri_casi'=>'Inversione contabile - altri_casi',
     'services_IVA_NO_RIT'=>'services_IVA_NO_RIT',
     'services_New'=>'New',
-    
-//.....Error msg 
+
+//.....Error msg
 'The_description_field_is_required'=>'Il campo descrizione è obbligatorio',
 'The_first_name_field_is_required'=>'Il campo del nome è obbligatorio',
 'The_last_name_field_is_required'=>'Il campo del cognome è obbligatorio',
@@ -279,7 +281,7 @@ return [
 'The_amount_field_is_required'=>'Il campo importo è obbligatorio',
 'The_percent_field_is_required'=>'Il campo percentuale è obbligatorio',
 'The_commision_type_field_is_required'=>'Il campo del tipo di commissione è obbligatorio',
-
+'email_exist'=>'Questa email esiste già',
 
 
 

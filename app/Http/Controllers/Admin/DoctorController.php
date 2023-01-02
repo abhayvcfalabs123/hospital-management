@@ -73,11 +73,13 @@ class DoctorController extends Controller
             'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
             'gender.required' =>  __('messages.The_gender_field_is_required'),
             'specialization.required' =>  __('messages.The_specialization_field_is_required'),
+            'email.unique' => __('messages.email_exist'),
+
         ],
-        [
-            'email.unique' =>"This email is already exists",
-        ]
-       
+        // [
+        //     'email.unique' => __('messages.email_exist'),
+        // ]
+
     );
             }
         //  dd($request->all());

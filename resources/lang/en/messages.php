@@ -267,9 +267,9 @@ return [
     'services_Non_imponibili_cessioni_verso_San_Marino'=>'Non imponibili cessioni verso San Marino',
     'services_Non_imponibili_operazioni_assimilate_alle_cessioni_all’esportazione'=>'Non imponibili - operazioni assimilate alle cessioni all’esportazione',
     'services_Non_imponibili_a_seguito_di_dichiarazioni_d’intento'=>'Non imponibili - a seguito di dichiarazioni d’intento',
-    
 
-//.....Error msg 
+
+//.....Error msg
 'The_description_field_is_required'=>'The description field is required',
 'The_first_name_field_is_required'=>'The first name field is required',
 'The_last_name_field_is_required'=>'The last name field is required',
@@ -283,4 +283,5 @@ return [
 'The_amount_field_is_required'=>'The amount field is required',
 'The_percent_field_is_required'=>'The percent field is required',
 'The_commision_type_field_is_required'=>'The commision type field is required',
+'email_exist'=>'This email is already exists',
 ];
