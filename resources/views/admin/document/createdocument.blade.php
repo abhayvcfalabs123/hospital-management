@@ -423,7 +423,7 @@
             "email":"",
             "fiscal_code":""
 
-        },   
+        },
         products:[{
             service_id: 0,
             doctor_id: 0,
@@ -442,12 +442,13 @@
             "name": "",
             "sdi_modality": "",
         },
+        "wallet_id": 0,
         "total_vat": 0,
         "total": 0,
         "total_with_vat": 0,
         "total_with_vat_stamp": 0,
         "stampAmount": 0,
-        "stamp": ""  
+        "stamp": ""
         };
 
         var customers = JSON.parse('<?php echo json_encode($customers); ?>');
@@ -455,6 +456,8 @@
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
         var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
+        var wallets = JSON.parse('<?php echo json_encode($wallets); ?>')
+
         var crfToken = '{{ csrf_token() }}';
 
         let err1 = "{{__('messages.document_create_document_number_is_required')}}";

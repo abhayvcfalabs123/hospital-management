@@ -124,17 +124,17 @@
                   {{ __('messages.patient_information') }}
                 </a>
                 </li>
-             <li>
+             {{-- <li>
                 <a href="{{route('doctor')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
                   {{ __('messages.doctor_info') }}
                 </a>
-             </li>
+             </li> --}}
 
-             <li>
+             {{-- <li>
                 <a href="{{route('sub-specialist')}}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
                   {{ __('messages.specialization') }}
                 </a>
-             </li>
+             </li> --}}
              <li>
                 <a href="{{route('document',[1,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
                   {{ __('messages.document') }}
@@ -142,11 +142,11 @@
                     {{ __('messages.document') }} --}}
                 </a>
             </li>
-            <li>
+            {{-- <li>
                 <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                   {{ __('messages.doctor_service') }}
                 </a>
-             </li>
+             </li> --}}
           {{--   <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
                    Mailing list

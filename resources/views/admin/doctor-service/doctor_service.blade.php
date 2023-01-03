@@ -60,7 +60,7 @@
                             <tbody>
                               @if (count($doctor_service) > 0)
                               @foreach ($doctor_service as $service )
-                              <tr id="edit" data-id={{ $service->id }}>
+                              <tr id="edit" data-id={{ $service->id }} style="cursor: pointer;">
 
                                 <td><div class="d-flex align-items-center justify-content-center">{{$service->first_name}}</div></td>
                                 <td><div class="d-flex align-items-center justify-content-center">{{$service->last_name}}</div></td>

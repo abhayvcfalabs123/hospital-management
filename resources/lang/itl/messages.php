@@ -6,7 +6,7 @@ return [
      //.......All view.............//
 
      'Email_necessaria' => 'Email necessaria',
-     'Reset_Yours_Password' => 'Reset Yours Password',
+     'Reset_Yours_Password' => 'Reimposta la tua password',
      'Reset_Password' => 'Reset Password',
      'log_out' => 'Disconnettersi',
     'title' => 'Centro Medico Lucano',
@@ -66,8 +66,8 @@ return [
     //.........msg ...............//
     //................ msg ...................//
     'login'=> 'Hai effettuato l`accesso con successo',
-    'password_reset_ink'=>'We have e-mailed your password reset link!',
-    'password_changed'=>'Your password has been changed!',
+    'password_reset_ink'=>'Abbiamo inviato via e-mail il link per reimpostare la password!',
+    'password_changed'=>'La tua password è stata modificata!',
     'sp_create'=> 'Specializzazione creata con successo',
     'sp_update'=> 'Aggiornamento della specializzazione riuscito',
     'sp_delete'=> 'Eliminazione della specializzazione riuscita',
@@ -125,8 +125,10 @@ return [
     'document_create_generic_info_Suffix'=>'Suffix',
     'document_create_generic_info_Save_Generic_Info'=>'Save Generic Info',
     'document_create_Customer_Info'=>'Customer Info',
+    'document_create_Generic_info'=>'Generic info',
     'document_create_Customer_Name'=>'Customer Name',
-    'document_create_Customer_Address'=>'Address',
+    'document_create_Customer_Details'=> 'Customer Details',
+    'document_create_Customer_Address'=>'Indirizzo',
     'document_create_Customer_State'=>'state',
     'document_create_Customer_Country'=>'Country',
     'document_create_Customer_City'=>'city',
@@ -144,22 +146,34 @@ return [
     'document_create_Row_Document_Select_vat'=>'Select vat',
     'document_create_Row_Document_Crea_row'=>'Crea row',
     'document_create_Row_Document_Save_Service_Info'=>'Save Service Info',
+    'document_create_Row_Document'=> 'Row Document',
+    'document_create_Payment'=> 'Payment',
     'document_create_Document_Payment_Info'=>'Document Payment Info',
     'document_create_Document_Payment_Info_Payment_Mode'=>'Payment Mode',
     'document_create_Document_Payment_Info_Select_Payment_Mode'=>'select Payment Mode',
     'document_create_Document_Payment_Info_Save_Payment_Info'=>'Save Payment Info',
     'document_create_document_number_is_required'=>'document_number_is_required',
     'document_create_document_create_is_required'=>'document_create_is_required',
-    'document_create_document_customer_is_required'=>'document_customer_is_required',
+    'document_create_document_customer_is_required'=>'document customer is required',
     'document_create_document_service_is_required'=>'document_service_is_required',
     'document_create_add_Customer_Info'=>'Add Customer',
     'document_create_Document_Payment_Info_Payment_date'=>'Payment date',
+    'document_create_Document_Payment_Info_Wallet'=>'Wallet',
+    'document_create_Document_Payment_Info_Select_Wallet'=>'Select Wallet',
+    'document_create_Company_name'=>'Company name',
+    'document_create_Select_stamp_number'=>'Select stamp number',
     'document_create_Document_Insurance'=>'Insurance',
+    'document_create_Select_insurance'=>'Select insurance',
     'document_create_Document_Insurance_Select_Insurance'=>'select Insurance',
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
-    'document_create_stamp_amount'=>'stamp Amount',
+    'document_create_Total_Vat'=> 'Total Vat',
+    'document_create_Total_With_Vat'=>'Total With Vat',
+    'document_create_stamp_amount'=>'Stamp Amount',
+    'document_create_Total_to_paid'=>'Total to paid',
+    'document_create_Total_Without_Vat'=>'Total Without Vat',
+    'document_create_Save_&_Continue_Document'=>'Save & Continue Document',
     'document_title_Patient'=>'Patient',
     'document_create_Document_Stamp_Number'=>'Stamp Number',
     'document_create_Select_Customer'=>'Select Customer',
@@ -286,11 +300,11 @@ return [
 'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
 'The_amount_field_must_be_numeric'=> "L'importo deve essere un numero",
 'The_percent_field_must_be_numeric'=>'La percentuale deve essere un numero',
-
-
-
-
-
-
+'valid_email_address' => "L'e-mail deve essere un indirizzo e-mail valido",
+'The_password_confirmation_does_not_match'=>'La conferma della password non corrisponde',
+'Incorrect_credientials'=>'Credenziali errate',
+'document_create_Save_Document'=>'Salva documento',
+'forget_password'=>'Dimenticare la password',
+'please_log_in'=>'Accedete, per favore',
 
 ];

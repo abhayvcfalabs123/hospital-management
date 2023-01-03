@@ -61,7 +61,7 @@
                               @if(count($all_doctor) > 0)
                               @foreach($all_doctor as $all_doctors)
 
-                              <tr id="edit" data-id={{ $all_doctors->id }}>
+                              <tr id="edit" data-id={{ $all_doctors->id }} style="cursor: pointer;">
 
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->first_name}}</div></td>
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->last_name}}</div></td>

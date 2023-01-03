@@ -10,6 +10,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.vats = vats
     $scope.payment_mode = payment_mode
     $scope.insurances = insurances
+    $scope.wallets = wallets
+
     $scope.services = [];
 
     if (!$scope.obj.id) {
@@ -64,7 +66,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
 
-    //Change Customer 
+    //Change Customer
     $scope.changeCustomer = function () {
         for (let i = 0; i < $scope.customers.length; i++) {
             if ($scope.obj.customer.id == $scope.customers[i].id) {
@@ -199,6 +201,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         return total.toFixed(2);
     }
 
+
     $scope.openDocumentPayment = function () {
         $("#paymentModel").modal('show');
     }
@@ -305,10 +308,10 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                             $scope.obj.customer.id =  result.customer_id;
                             $scope.changeCustomer();
                           });
-                      
+
                         $('#addCustomerModal').modal('hide');
                     }
-          
+
 
                 },
 

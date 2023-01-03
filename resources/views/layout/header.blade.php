@@ -37,8 +37,24 @@
                           <div class="dropdown-divider"></div> --}}
 
 
-                          <div class="dropdown-divider"></div>
-                          <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
+                          {{-- <div class="dropdown-divider"></div> --}}
+
+
+                             <a href="{{route('doctor')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
+                                {{ __('messages.doctor_info') }}
+                              </a>
+                             <div class="dropdown-divider"></div>
+
+                             <a href="{{route('sub-specialist')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
+                                {{ __('messages.specialization') }}
+                              </a>
+                             <div class="dropdown-divider"></div>
+
+                             <a href="{{route('doctor-service')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
+                                {{ __('messages.doctor_service') }}
+                              </a>
+                             <div class="dropdown-divider"></div>
+                             <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
                              </a>
                        </div>
                     </div>

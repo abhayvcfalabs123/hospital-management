@@ -1206,7 +1206,7 @@
             transform: translateY(100%);
         }
         .reset_btn{
-            margin-left: 75px!important;
+            margin-left: 110px!important;
             margin-top: -30px!important;
         }
     </style>
@@ -1237,13 +1237,13 @@
                             <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="animate-text">
                                 <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="container-text__wrapper">
                                     <h1 _ngcontent-tgk-c99="" _ngcontent-c3="" class="image-container-title">
-                                       Forget Password</h1>
+                                        {{ __('messages.forget_password') }}</h1>
 
                                 </div>
                             </div>
                             <div _ngcontent-tgk-c99=""><a _ngcontent-tgk-c99="" _ngcontent-c3=""
                                     class="image-container-btn white--btn--hover" href="{{url('/')}}"><span _ngcontent-tgk-c99=""
-                                        _ngcontent-c3="">Please Log In</span></a></div>
+                                        _ngcontent-c3="">{{ __('messages.please_log_in') }}</span></a></div>
                         </div>
                     </section><a _ngcontent-tgk-c99="" _ngcontent-c3="" href="/login">
                         <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="page-logo page-logo_auth"><img
@@ -1254,7 +1254,7 @@
                     <section _ngcontent-tgk-c99="" _ngcontent-c3="" class="login__content registration__content">
                         <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="content-wrapper">
                             <h6 _ngcontent-tgk-c99="" _ngcontent-c3="" class="login__content-title">
-                               Forget Password</h6>
+                                {{ __('messages.forget_password') }}</h6>
                            <br _ngcontent-tgk-c99="">
                                 @if (Session::has('message'))
                          <div class="alert alert-success" role="alert">
@@ -1272,7 +1272,7 @@
                                             <input _ngcontent-tgk-c99=""
                                             _ngcontent-c3="" type="email" formcontrolname="reminder_email"
                                             class="myinput login__form-input ng-untouched ng-pristine ng-invalid"
-                                            placeholder="Email" id="email_address" name="email">
+                                            placeholder=" {{ __('messages.email') }}" id="email_address" name="email">
                                         <p _ngcontent-tgk-c99="" _ngcontent-c7="" class="error__text" hidden="">
                                             {{ __('messages.Email_necessaria') }} </p>
                                             @if ($errors->has('email'))

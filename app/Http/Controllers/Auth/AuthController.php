@@ -26,6 +26,8 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email:rfc,dns',
             'password' => 'required',
+        ],[
+            'email.email'=> __('messages.valid_email_address'),
         ]);
 
         $credentials = $request->only('email', 'password');
@@ -43,7 +45,7 @@ class AuthController extends Controller
 
         }
 
-        return redirect("/")->with('error','Incorrect Credientials');
+        return redirect("/")->with('error',__('messages.Incorrect_credientials'));
     }
 
     public function logout() {

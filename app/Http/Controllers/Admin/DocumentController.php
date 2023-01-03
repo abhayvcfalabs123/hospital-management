@@ -239,8 +239,9 @@ ORDER BY
         $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
         $payment_mode = DB::select('SELECT * FROM payment_mode');
 
-
-        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
+        $wallets =DB::table('wallet_items')->where('delete_status','0')->get();
+        // dd($wallets);
+        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
     }
 
     public function getDocumentProducts($documentId)
@@ -309,7 +310,8 @@ ORDER BY
             $productList = $this->getDocumentProducts($document->id);
             $payment = $this->getDocumentPayment($document->id);
             $insu = $this->getDocumentInsurance($document->id);
-            return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
+            $wallets =DB::table('wallet_items')->where('delete_status','0')->get();
+            return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
         }
     }
 
@@ -337,7 +339,7 @@ ORDER BY
     }
     public function documentSave(Request $request)
     {
-
+// dd($request->wallet_id);
 
         $admin = Auth::user();
         $request->validate([
@@ -413,7 +415,7 @@ ORDER BY
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
             "expire_date" => $request->expiry_date,
-            "wallet_id" => null,
+            "wallet_id" => $request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -447,6 +449,7 @@ ORDER BY
 
     function documentUpdate(Request $request)
     {
+        // dd($request->wallet_id);
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
@@ -520,7 +523,7 @@ ORDER BY
 
         DB::table('document_payments')->where(["document_id" => $dcuId])->update([
             "expire_date" => $request->expiry_date,
-            "wallet_id" => null,
+            "wallet_id" => $request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',

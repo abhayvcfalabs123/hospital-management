@@ -92,31 +92,31 @@
                                     @if (count($patient) > 0)
                                         <tbody>
                                             @foreach ($patient as $patients)
-                                                <tr id="edit" data-id={{ $patients->id }}>
+                                                <tr id="edit" data-id={{ $patients->id }} style="cursor: pointer;">
 
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->company_name }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->address_line_1 }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->zip }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->city }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->state }}</div>
                                                     </td>
 
 
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->recipient_code }}</div>
                                                     </td>
