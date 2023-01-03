@@ -46,7 +46,7 @@
                          <table class="table table-bordered table-hover table-product-services">
                             <thead>
                                <tr>
-                                 
+
                                   <th>{{ __('messages.first_name') }}</th>
                                   <th>{{ __('messages.last_name') }}</th>
                                   <th>{{ __('messages.Service') }}</th>
@@ -60,8 +60,8 @@
                             <tbody>
                               @if (count($doctor_service) > 0)
                               @foreach ($doctor_service as $service )
-                              <tr id="edit" data-id={{ $service->id }}>
-                                
+                              <tr id="edit" data-id={{ $service->id }} style="cursor: pointer;">
+
                                 <td><div class="d-flex align-items-center justify-content-center">{{$service->first_name}}</div></td>
                                 <td><div class="d-flex align-items-center justify-content-center">{{$service->last_name}}</div></td>
                                 <td><div class="d-flex align-items-center justify-content-center">{{$service->name}}</div></td>
@@ -116,7 +116,7 @@
                                <select class="selectpicker select-custom common-select" id="doctor" name="doctor"
                                   title="{{ __('messages.doctor_service_doctor') }}">
                                   @foreach($all_doctor as $doctor)
-                                  <option value="{{$doctor->id}}" {{ old('doctor') == $doctor->id ? 'selected' : '' }}>{{$doctor->first_name.' '.$doctor->last_name}}</option>
+                                  <option value="{{$doctor->id}}" >{{$doctor->first_name.' '.$doctor->last_name}}</option>
                                   @endforeach
 
 
@@ -142,13 +142,13 @@
                             </div>
                          </div>
                      </div>
-                    
+
 
                        <div class="row">
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.amount') }}</label>
-                               <input class="form-control" type="text" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="{{ old('amount') }}">
+                               <input class="form-control" type="text" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="">
                                @error('amount')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -161,9 +161,9 @@
                               <label>{{__('messages.Doctor_service_Commision_Type')}}</label>
                               <select class="selectpicker select-custom common-select" id="commision_type" name="commision_type"
                               title="{{__('messages.Doctor_service_Commision_Type')}}">
-                              <option value="">{{__('messages.Doctor_service_Select_Commision')}}</option>
-                              <option value="1"{{ old('commision_type') == "1" ? 'selected' : '' }}>{{__('messages.Doctor_service_Direct')}}</option>
-                              <option value="2"{{ old('commision_type') == "2" ? 'selected' : '' }}>{{__('messages.Doctor_service_Percent')}}</option>
+                              {{-- <option value="">{{__('messages.Doctor_service_Select_Commision')}}</option> --}}
+                              <option value="1">{{__('messages.Doctor_service_Direct')}}</option>
+                              <option value="2">{{__('messages.Doctor_service_Percent')}}</option>
 
 
                            </select>
@@ -177,7 +177,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.percent') }}</label>
-                               <input class="form-control" type="text" id="percent" name="percent" placeholder="{{ __('messages.percent') }}"  value="{{ old('percent') }}">
+                               <input class="form-control" type="text" id="percent" name="percent" placeholder="{{ __('messages.percent') }}"  value="">
                                @error('percent')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -346,7 +346,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                    jQuery('select[name=commision_type]').val(response.data.commision_type);
                 //    jQuery('select[name=doctor_services]').val(response.data.sub_specialization);
                   var service = $('#doctor_services').append('<option value="' + response.data.categories_id + '">' + response.data.name + '</option>');
-                  
+
                   jQuery('.selectpicker').selectpicker('refresh');
 
                }
@@ -363,6 +363,15 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
        "progressBar" : true
     }
           toastr.success("{{ session('success') }}");
+    @endif
+
+    @if(Session::has('exist'))
+    toastr.options =
+    {
+       "closeButton" : true,
+       "progressBar" : true
+    }
+          toastr.error("{{ session('exist') }}");
     @endif
 
 

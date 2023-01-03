@@ -71,9 +71,11 @@ class PatientController extends Controller
         // dd($request->all());
         $request->validate([
             'description' => 'required',
+            'postal_code' => 'numeric',
         ],
         [
             'description.required' =>  __('messages.The_description_field_is_required'),
+            'postal_code.numeric' =>   __('messages.Postal_code_must_be_number'),
         ]
     );
         $customer = Customer::updateOrCreate(['id' => $request->patient_id],[
@@ -102,7 +104,7 @@ class PatientController extends Controller
                 // 'type' => 'admin',
 
                 ]);
-            
+
             if(!empty($request->patient_id)){
                 return redirect()->back()->with('success',__('messages.patient_info_update'));
 

@@ -98,8 +98,8 @@
                                 <input type="hidden" name="sub_specialist_id" id="sub_specialist_id" value="{{old ('sub_specialist_id') }}">
                                 <label>{{ __('messages.specialization') }}</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
-                                   title="specialization">
-                                   <option value="" >{{ __('messages.p&s') }}</option>
+                                   title="{{__('messages.specialization')}}">
+                                   {{-- <option value="" >{{ __('messages.p&s') }}</option> --}}
                                    @foreach($all_specialization as $specialist)
                                    <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                    @endforeach
@@ -110,7 +110,7 @@
                              </div>
                             <div class="filed-box">
                                 <label> {{ __('messages.s_d&s') }}</label>
-                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="{{ __('messages.doctor_service') }}" value="{{old ('sub_specialization') }}">
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="{{ __('messages.s_d&s') }}" value="{{old ('sub_specialization') }}">
                               @error('sub_specialization')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror
@@ -130,7 +130,7 @@
           </div>
        </div>
     </div>
-   
+
      {{-- confirm delete pop modal --}}
 
  <ngb-modal-window id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">

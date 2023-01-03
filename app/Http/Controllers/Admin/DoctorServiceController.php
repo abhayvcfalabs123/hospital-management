@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Category;
 use App\Models\DoctorService;
-use DB; 
+use DB;
 
 class DoctorServiceController extends Controller
 {
@@ -98,7 +98,9 @@ class DoctorServiceController extends Controller
         'doctor.required' =>  __('messages.The_doctor_field_is_required'),
         'doctor_service.required' =>  __('messages.The_doctor_service_field_is_required'),
         'amount.required' =>  __('messages.The_amount_field_is_required'),
+        'amount.numeric' => __('messages.The_amount_field_must_be_numeric'),
         'percent.required' =>  __('messages.The_percent_field_is_required'),
+        'percent.numeric' => __('messages.The_percent_field_must_be_numeric'),
         'commision_type.required' =>  __('messages.The_commision_type_field_is_required'),
     ],
 );
@@ -118,7 +120,7 @@ class DoctorServiceController extends Controller
             return redirect()->back()->with('success', __ ('messages.Doctor_service_create'));
 
         }
-        return redirect()->back()->with('success', __ ('messages.Doctor_service_exist'));
+        return redirect()->back()->with('exist', __ ('messages.Doctor_service_exist'));
 
     }
 

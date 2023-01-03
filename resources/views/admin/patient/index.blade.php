@@ -2,7 +2,7 @@
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
 
 @section('title')
-{{ __('messages.patient_information') }} |  {{__('messages.title')}} 
+{{ __('messages.patient_information') }} |  {{__('messages.title')}}
 @endsection
 
 @section('content')
@@ -92,31 +92,31 @@
                                     @if (count($patient) > 0)
                                         <tbody>
                                             @foreach ($patient as $patients)
-                                                <tr id="edit" data-id={{ $patients->id }}>
+                                                <tr id="edit" data-id={{ $patients->id }} style="cursor: pointer;">
 
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->company_name }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->address_line_1 }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->zip }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->city }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->state }}</div>
                                                     </td>
 
 
-                                                    <td>
+                                                    <td id="edit">
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->recipient_code }}</div>
                                                     </td>
@@ -273,7 +273,7 @@
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
-                                                    name="vat_number" placeholder="{{ __('messages.vat_number') }}"
+                                                    name="vat_number" placeholder="{{ __('messages.vat_Number') }}"
                                                     value="{{ old('vat_number') }}">
                                                 @error('vat_number')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -338,8 +338,8 @@
     </div>
     </div>
     </ngb-modal-window>
- 
- 
+
+
  {{-- end of confirm delete pop modal --}}
 
     <script>

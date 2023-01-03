@@ -125,6 +125,7 @@ return [
     'document_create_Select_doctor_and_service'=> 'Select doctor and service',
     'document_create_services_selected '=> 'services selected ',
     'document_create_Payment'=> 'Payment',
+    'document_create_Select_insurance'=>'Select insurance',
     'document_create_Select_payment_mode'=> 'Select payment mode',
     'document_create_Total_Vat'=> 'Total Vat',
     'document_create_Total_Without_Vat'=>'Total Without Vat',
@@ -172,7 +173,7 @@ return [
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
-    'document_create_stamp_amount'=>'stamp Amount',
+    'document_create_stamp_amount'=>'Stamp Amount',
     'document_create_Total_to_paid'=>'Total to paid',
     'document_title_Patient'=>'Patient',
     'document_create_Select_Customer'=>'Select Customer',
@@ -268,9 +269,9 @@ return [
     'services_Non_imponibili_cessioni_verso_San_Marino'=>'Non imponibili cessioni verso San Marino',
     'services_Non_imponibili_operazioni_assimilate_alle_cessioni_all’esportazione'=>'Non imponibili - operazioni assimilate alle cessioni all’esportazione',
     'services_Non_imponibili_a_seguito_di_dichiarazioni_d’intento'=>'Non imponibili - a seguito di dichiarazioni d’intento',
-    
 
-//.....Error msg 
+
+//.....Error msg
 'The_description_field_is_required'=>'The description field is required',
 'The_first_name_field_is_required'=>'The first name field is required',
 'The_last_name_field_is_required'=>'The last name field is required',
@@ -311,4 +312,14 @@ return [
 'invoice_Total'=>'Total',
 'invoice_Designer_identity'=>'Designer identity',
 'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
+'email_exist'=>'This email is already exists',
+'patient_info_create'=>'Patient created successfully',
+'Postal_code_must_be_number'=>'The postal code must be a number',
+'The_amount_field_must_be_numeric' =>'The amount must be a number',
+'The_percent_field_must_be_numeric'=>'The percent must be a number',
+'valid_email_address'=>'The email must be a valid email address',
+'The_password_confirmation_does_not_match'=>'The password confirmation does not match',
+'Incorrect_credientials'=>'Incorrect Credientials',
+'forget_password'=>'Forget Password',
+'please_log_in'=>'Please Log In',
 ];

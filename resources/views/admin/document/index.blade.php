@@ -129,7 +129,7 @@
                         </thead>
                         <tbody>
                            @foreach($documentsData as $d)
-                           <tr class="active div documentRow" data-id="{{$d->id}}">
+                           <tr class="active div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                               <td>
@@ -153,13 +153,13 @@
                            @endif
                         </tbody>
                      </table>
-                     
 
-                    
+
+
 @if($documentTotalCount[0]->total > 30)
                            <nav aria-label="Page navigation example">
   <ul class="pagination">
- 
+
 
 
     @php
@@ -182,7 +182,7 @@
             </div>
          </div>
          <div class="column-3" id="docSidebar" style="height: 100%; ">
-            
+
          </div>
 
       </div>
@@ -213,8 +213,8 @@
          </div>
          </div>
          </ngb-modal-window>
-      
-      
+
+
       {{-- end of confirm delete pop modal --}}
 
 
@@ -264,16 +264,16 @@ $(document).on('click', '.document_delete', function() {
       let id = $(this).attr("data-id");
       getADetails(id);
     });
-         /*******************************************/ 
-     
+         /*******************************************/
+
          @if(count($documentsData) > 0)
          getADetails({{$documentsData[0]->id}});
          @endif
    })
-   
+
 
    function getADetails(id){
-      
+
          $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
@@ -288,7 +288,7 @@ $(document).on('click', '.document_delete', function() {
            }
          });
    }
-   
+
 
 </script>
 <script>
@@ -303,7 +303,7 @@ $(document).on('click', '.document_delete', function() {
 
 
   </script>
-  
 
-  
+
+
 @endsection

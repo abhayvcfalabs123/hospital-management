@@ -6,24 +6,24 @@ return [
      //.......All view.............//
 
      'Email_necessaria' => 'Email necessaria',
-     'Reset_Yours_Password' => 'Reset Yours Password',
+     'Reset_Yours_Password' => 'Reimposta la tua password',
      'Reset_Password' => 'Reset Password',
      'log_out' => 'Disconnettersi',
     'title' => 'Centro Medico Lucano',
     'No_records_found' => 'Nessuna registrazione',
-    'Confirm_Your_Action' => 'Confirm Your Action',
-    'Are_You_Sure_You_Want_To_Delete_The_Selected_Item' => 'Are You Sure You Want To Delete The Selected Item ?',
-    'Yes_I_m_Sure' => 'Yes I`m Sure ?',
-    'No_Cancel' => 'No Cancel',
+    // 'Confirm_Your_Action' => 'Confirm Your Action',
+    'Are_You_Sure_You_Want_To_Delete_The_Selected_Item' => "Sei sicuro di voler eliminare l'elemento selezionato?'",
+    'Yes_I_m_Sure' => 'Sì, sono sicuro?',
+    'No_Cancel' => 'Nessun Annulla',
     'Forget_Password_Email' => 'Forget Password Email',
     'Password_link' => 'You can reset password from bellow link',
-   
+
 
     'male' => 'Maschia',
     'female' => 'Femmina',
     'specialization' => 'Specializzazione',
     'p&s'=> 'Seleziona',
-    'confirm_your_action'=> 'conferma la tua azione',
+    'Confirm_Your_Action'=> 'conferma la tua azione',
     'select_item_delete'=> 'sei sicuro di  voler eliminare la voce selezionata ?',
     'yes'=> 'si sono sicuro ?',
     'no'=> 'no annulla',
@@ -31,7 +31,11 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
+<<<<<<< HEAD
     'doctor_service' =>'servizio medico',
+=======
+    'doctor_service' => 'Servizio Medico',
+>>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
     'first_name'=> 'Nome',
@@ -58,6 +62,10 @@ return [
     'country'=>'Paese',
     'esc_ei'=>'Codice SDI',
     's&u'=>'Salva e aggiorna',
+<<<<<<< HEAD
+=======
+    // 'doctor_service'=> 'Specializzazione',
+>>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'add_doctor_service'=> 'Aggiungi specializzazione',
     'amount'=> 'Importo',
     'percent'=> 'Per cento',
@@ -65,8 +73,8 @@ return [
     //.........msg ...............//
     //................ msg ...................//
     'login'=> 'Hai effettuato l`accesso con successo',
-    'password_reset_ink'=>'We have e-mailed your password reset link!',
-    'password_changed'=>'Your password has been changed!',
+    'password_reset_ink'=>'Abbiamo inviato via e-mail il link per reimpostare la password!',
+    'password_changed'=>'La tua password è stata modificata!',
     'sp_create'=> 'Specializzazione creata con successo',
     'sp_update'=> 'Aggiornamento della specializzazione riuscito',
     'sp_delete'=> 'Eliminazione della specializzazione riuscita',
@@ -78,9 +86,9 @@ return [
     'patient_info_update'=> 'Aggiornamento delle informazioni sul paziente riuscito',
     'patient_info_crete'=> 'Le informazioni sul paziente sono state create correttamente',
     'patient_info_delete'=> 'Informazioni sul paziente Eliminazione riuscita',
-    'Doctor_service_create'=> 'Doctor Service created successfully',
+    'Doctor_service_create'=> 'Servizio medico creato con successo',
     'Doctor_service_exist'=> 'Doctor Service Already Exist',
-    'Doctor_service_update'=> 'Doctor Service Update successfully',
+    'Doctor_service_update'=> 'Aggiornamento servizio medico riuscito',
     // 'Doctor_service_create'=> 'Doctor Service created successfully',
     'Doctor_service_Deleted'=> 'Doctor Service Deleted successfully',
     'doctor_service_doctor'=> 'Medico',
@@ -124,8 +132,10 @@ return [
     'document_create_generic_info_Suffix'=>'Suffix',
     'document_create_generic_info_Save_Generic_Info'=>'Save Generic Info',
     'document_create_Customer_Info'=>'Customer Info',
+    'document_create_Generic_info'=>'Generic info',
     'document_create_Customer_Name'=>'Customer Name',
-    'document_create_Customer_Address'=>'Address',
+    'document_create_Customer_Details'=> 'Customer Details',
+    'document_create_Customer_Address'=>'Indirizzo',
     'document_create_Customer_State'=>'state',
     'document_create_Customer_Country'=>'Country',
     'document_create_Customer_City'=>'city',
@@ -143,32 +153,50 @@ return [
     'document_create_Row_Document_Select_vat'=>'Select vat',
     'document_create_Row_Document_Crea_row'=>'Crea row',
     'document_create_Row_Document_Save_Service_Info'=>'Save Service Info',
+    'document_create_Row_Document'=> 'Row Document',
+    'document_create_Payment'=> 'Payment',
     'document_create_Document_Payment_Info'=>'Document Payment Info',
     'document_create_Document_Payment_Info_Payment_Mode'=>'Payment Mode',
     'document_create_Document_Payment_Info_Select_Payment_Mode'=>'select Payment Mode',
     'document_create_Document_Payment_Info_Save_Payment_Info'=>'Save Payment Info',
     'document_create_document_number_is_required'=>'document_number_is_required',
     'document_create_document_create_is_required'=>'document_create_is_required',
-    'document_create_document_customer_is_required'=>'document_customer_is_required',
+    'document_create_document_customer_is_required'=>'document customer is required',
     'document_create_document_service_is_required'=>'document_service_is_required',
     'document_create_add_Customer_Info'=>'Add Customer',
     'document_create_Document_Payment_Info_Payment_date'=>'Payment date',
+    'document_create_Document_Payment_Info_Wallet'=>'Wallet',
+    'document_create_Document_Payment_Info_Select_Wallet'=>'Select Wallet',
+    'document_create_Company_name'=>'Company name',
+    'document_create_Select_stamp_number'=>'Select stamp number',
     'document_create_Document_Insurance'=>'Insurance',
+    'document_create_Select_insurance'=>'Select insurance',
     'document_create_Document_Insurance_Select_Insurance'=>'select Insurance',
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
+<<<<<<< HEAD
     'document_create_stamp_amount'=>'stamp Amount',
     'document_create_Select_insurance'=>'Select insurance',
+=======
+    'document_create_Total_Vat'=> 'Total Vat',
+    'document_create_Total_With_Vat'=>'Total With Vat',
+    'document_create_stamp_amount'=>'Stamp Amount',
+    'document_create_Total_to_paid'=>'Total to paid',
+    'document_create_Total_Without_Vat'=>'Total Without Vat',
+    'document_create_Save_&_Continue_Document'=>'Save & Continue Document',
+>>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'document_title_Patient'=>'Patient',
     'document_create_Document_Stamp_Number'=>'Stamp Number',
     'document_create_Select_Customer'=>'Select Customer',
     'document_ANNO'=>'ANNO',
-    'Doctor'=>'Doctor',
+    'customer'=> 'Cliente',
+    'add_customer' =>'Aggiungi cliente',
+    'Doctor'=>'Medico',
     'Doctor_service_Commision_Type'=>'Commision Type',
     'Doctor_service_Select_Commision'=>'Select Commision',
-    'Doctor_service_Direct'=>'Direct',
-    'Doctor_service_Percent'=>'percent',
+    'Doctor_service_Direct'=>'diretta',
+    'Doctor_service_Percent'=>'per cento',
     'document_render_Fattura'=>'Fattura',
     'document_render_RIFUGIO_S_R_L'=>'RIFUGIO S.R.L.',
 
@@ -264,8 +292,8 @@ return [
     'services_Inversione_contabile_altri_casi'=>'Inversione contabile - altri_casi',
     'services_IVA_NO_RIT'=>'services_IVA_NO_RIT',
     'services_New'=>'New',
-    
-//.....Error msg 
+
+//.....Error msg
 'The_description_field_is_required'=>'Il campo descrizione è obbligatorio',
 'The_first_name_field_is_required'=>'Il campo del nome è obbligatorio',
 'The_last_name_field_is_required'=>'Il campo del cognome è obbligatorio',
@@ -315,5 +343,16 @@ return [
 
 
 
+'email_exist'=>'Questa email esiste già',
+'patient_info_create'=>'Paziente creato con successo',
+'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
+'The_amount_field_must_be_numeric'=> "L'importo deve essere un numero",
+'The_percent_field_must_be_numeric'=>'La percentuale deve essere un numero',
+'valid_email_address' => "L'e-mail deve essere un indirizzo e-mail valido",
+'The_password_confirmation_does_not_match'=>'La conferma della password non corrisponde',
+'Incorrect_credientials'=>'Credenziali errate',
+'document_create_Save_Document'=>'Salva documento',
+'forget_password'=>'Dimenticare la password',
+'please_log_in'=>'Accedete, per favore',
 
 ];
