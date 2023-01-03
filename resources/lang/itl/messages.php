@@ -31,11 +31,8 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
-<<<<<<< HEAD
     'doctor_service' =>'servizio medico',
-=======
     'doctor_service' => 'Servizio Medico',
->>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
     'first_name'=> 'Nome',
@@ -62,10 +59,7 @@ return [
     'country'=>'Paese',
     'esc_ei'=>'Codice SDI',
     's&u'=>'Salva e aggiorna',
-<<<<<<< HEAD
-=======
     // 'doctor_service'=> 'Specializzazione',
->>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'add_doctor_service'=> 'Aggiungi specializzazione',
     'amount'=> 'Importo',
     'percent'=> 'Per cento',
@@ -175,17 +169,14 @@ return [
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
-<<<<<<< HEAD
     'document_create_stamp_amount'=>'stamp Amount',
     'document_create_Select_insurance'=>'Select insurance',
-=======
     'document_create_Total_Vat'=> 'Total Vat',
     'document_create_Total_With_Vat'=>'Total With Vat',
     'document_create_stamp_amount'=>'Stamp Amount',
     'document_create_Total_to_paid'=>'Total to paid',
     'document_create_Total_Without_Vat'=>'Total Without Vat',
     'document_create_Save_&_Continue_Document'=>'Save & Continue Document',
->>>>>>> cb5e8614be6289c09e2437b39e08e65042a471f9
     'document_title_Patient'=>'Patient',
     'document_create_Document_Stamp_Number'=>'Stamp Number',
     'document_create_Select_Customer'=>'Select Customer',
