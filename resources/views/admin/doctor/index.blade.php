@@ -207,7 +207,7 @@
 
     {{-- confirm delete pop modal --}}
 
- <ngb-modal-window id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
+ <div style="display:none !important;" id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
    <div role="document" class="modal-dialog modal-dialog-centered modal-sm" >
    <div class="modal-content">
    <div class="content-first confirmatin-modal confirmation_modal ng-star-inserted">
@@ -229,7 +229,7 @@
    <!----><!----><!----><!----><!----><!---->
    </div>
    </div>
-   </ngb-modal-window>
+</div>
 
 
 {{-- end of confirm delete pop modal --}}
@@ -286,6 +286,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('.no_cancel').click(function(){
+               $('#delete_confirm').css('display','none');
                $('#delete_confirm').modal('hide');
             })
 
