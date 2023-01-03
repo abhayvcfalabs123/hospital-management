@@ -31,6 +31,7 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
+    'doctor_service' =>'servizio medico',
     'doctor_service' => 'Servizio Medico',
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
@@ -168,6 +169,8 @@ return [
     'document_create_Document_Insurance_Insurance_Amount'=>'Insurance Amount',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Is Stamp Cover',
     'document_create_Document_Stamp'=>'stamp',
+    'document_create_stamp_amount'=>'stamp Amount',
+    'document_create_Select_insurance'=>'Select insurance',
     'document_create_Total_Vat'=> 'Total Vat',
     'document_create_Total_With_Vat'=>'Total With Vat',
     'document_create_stamp_amount'=>'Stamp Amount',
@@ -295,6 +298,42 @@ return [
 'The_amount_field_is_required'=>'Il campo importo è obbligatorio',
 'The_percent_field_is_required'=>'Il campo percentuale è obbligatorio',
 'The_commision_type_field_is_required'=>'Il campo del tipo di commissione è obbligatorio',
+
+//...................invoice........
+'invoice'=>'invoice',
+'invoice_Document_Name_and_Number'=>'Document Name and Number',
+'invoice_Date_of_invoice'=>'Date of invoice',
+'invoice_Company_Infomation'=>' Company Infomation',
+'invoice_Name'=>' Name',
+'invoice_Sub_title'=>'Sub title',
+'invoice_Website'=>'Website',
+'invoice_Payment_Mode'=>'Payment Mode',
+'invoice_Customer_information'=>'Customer information',
+'invoice_Address'=>'Address',
+'invoice_City'=>'City',
+'invoice_State'=>'State',
+'invoice_Zip'=>'Zip',
+'invoice_ORDER_SUMMARY'=>'ORDER SUMMARY',
+'invoice_DOCTOR'=>'invoice_DOCTOR',
+'invoice_SERVICE'=>'SERVICE',
+'invoice_PRICE'=>'PRICE',
+'invoice_SUBTOTAL'=>'SUBTOTAL',
+'invoice_Amount_paid_from_customer'=>'Amount paid from customer',
+'invoice_Without_vat'=>'Without vat',
+'invoice_Amount_paid_from_insurance'=>'Amount paid from insurance',
+'invoice_Total'=>'Total',
+'invoice_Designer_identity'=>'Designer identity',
+'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
+
+
+
+
+
+
+
+
+
+
 'email_exist'=>'Questa email esiste già',
 'patient_info_create'=>'Paziente creato con successo',
 'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
