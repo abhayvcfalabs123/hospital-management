@@ -1,0 +1,115 @@
+body{margin-top:20px;
+    background:#eee;
+    }
+    
+    .invoice {
+        padding: 30px;
+    }
+    
+    .invoice h2 {
+        margin-top: 0px;
+        line-height: 0.8em;
+    }
+    
+    .invoice .small {
+        font-weight: 300;
+    }
+    
+    .invoice hr {
+        margin-top: 10px;
+        border-color: #ddd;
+    }
+    
+    .invoice .table tr.line {
+        border-bottom: 1px solid #ccc;
+    }
+    
+    .invoice .table td {
+        border: none;
+    }
+    
+    .invoice .identity {
+        margin-top: 10px;
+        font-size: 1.1em;
+        font-weight: 300;
+    }
+    
+    .invoice .identity strong {
+        font-weight: 600;
+    }
+    
+    
+    .grid {
+        position: relative;
+        width: 100%;
+        background: #fff;
+        color: #666666;
+        border-radius: 2px;
+        margin-bottom: 25px;
+        box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    * {
+        box-sizing: border-box;
+      }
+      
+      .clearfix::after {
+        content: "";
+        clear: both;
+        display: table;
+      }
+      .left{
+          float:left;
+      }
+      .right{
+          float: right;
+      }
+      .payment-table-wr {
+          width: 90%;
+          margin: 0 auto;
+      }
+      .left.table-top-left-wr {
+          width: 70%;
+      }
+      .right.table-top-right-wr {
+          width: 30%;
+          text-align: right;
+      }
+      .left.note-wr ,.left.dettagii-wr{
+          font-weight: bold;
+          text-transform: uppercase;
+          width: 15%	;
+      }
+      .right.note-blank-wr {
+          width: 80%;
+      }
+      .left.dettagii-wr p,.left.note-wr p{
+          transform: rotate(270deg);
+      }
+      .clearfix.bottom-table-last-sec {
+          padding-top: 40px;
+      }
+      .clearfix.bottom-table-left-sec {
+          padding: 15px 0px;
+      }
+      .left.note-quota-wr {
+          width: 35%;
+      }
+      .left.payment-table-bottom-left-wr {
+          width: 70%;
+      }
+      .right.payment-table-bottom-right-wr {
+          width: 30%;
+      }
+      .left.note-saldo-wr {
+          width: 35%;
+      }
+      .right-bottom-right-sec.right {
+          width: 50%;
+          text-align: right;
+      }
+      .right-bottom-left-sec.left {
+          width: 50%;
+      }
+      .right-bottom-left-sec.left p:last-child ,.right-bottom-right-sec.right p:last-child{
+          font-weight: bold;
+      }

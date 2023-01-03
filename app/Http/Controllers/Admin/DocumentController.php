@@ -7,9 +7,18 @@ use App\Models\Company;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DocumentType;
+use App\Models\Documents;
+use App\Models\DocumentPayment;
+use App\Models\PaymentMode;
+use App\Models\DocumentsTotal;
+use App\Models\DocumentInsurances;
+use App\Models\DocumentProduct;
+use App\Models\DoctorInfo;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use PDF;
 
 class DocumentController extends Controller
 {
@@ -638,6 +647,88 @@ ORDER BY
 
         ]);
 
+    }
+
+    public function document_invoice(Request $request,$id){
+
+        $document = Documents::where('id',$id)->first();
+        $company = Company::where('id',$document->company_id)->first();
+        $cutomer = Customer::where('id',$document->customer_id)->first();
+        $document_payments = DocumentPayment::where('document_id',$id)->first();
+        $payment_mode = PaymentMode::where('id',$document_payments->payment_mode_id)->first();
+        $documentstatol = DocumentsTotal::where('document_id',$id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
+        $documentproduct = DocumentProduct::where('document_id',$id)->get();
+        $amountproduct = DocumentProduct::where('document_id',$id)->first();
+        // $doctor = DoctorInfo::where('id',$documentproduct->doctor_id)->first();
+        // $doctorservice = Category::where('id',$doctor->specialization_id)->first();
+        
+    //  dd($documentproduct);
+        
+
+        
+        $document_type = DocumentType::where('id',$document->document_type)->first();
+        $data = [
+            'document' =>  $document,
+            'company' =>$company,
+            'cutomer' => $cutomer,
+            'document_payments' => $document_payments,
+            'payment_mode' =>$payment_mode,
+            'document_type' =>$document_type,
+            'documentstatol' =>$documentstatol,
+            'documentinsurance' =>$documentinsurance,
+            'documentproduct' =>$documentproduct,
+            'amountproduct' =>$amountproduct,
+            
+        ];
+        $pdf = PDF::loadView('admin.invoice', $data);
+    
+        return $pdf->download('invoice.pdf');
+  
+            //  return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+    }
+    public function createPDF($id)
+    {
+        //  dd($id);
+
+        $document = Documents::where('id',$id)->first();
+        $company = Company::where('id',$document->company_id)->first();
+        $cutomer = Customer::where('id',$document->customer_id)->first();
+        $document_payments = DocumentPayment::where('document_id',$id)->first();
+        $payment_mode = PaymentMode::where('id',$document_payments->payment_mode_id)->first();
+        $documentstatol = DocumentsTotal::where('document_id',$id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
+        $document_type = DocumentType::where('id',$document->document_type)->first();
+        $documentproduct = DocumentProduct::where('document_id',$id)->get();
+        $amountproduct = DocumentProduct::where('document_id',$id)->first();
+        $data = [
+            'document' =>  $document,
+            'company' =>$company,
+            'cutomer' => $cutomer,
+            'document_payments' => $document_payments,
+            'payment_mode' =>$payment_mode,
+            'document_type' =>$document_type,
+            'documentstatol' =>$documentstatol,
+            'documentinsurance' =>$documentinsurance,
+            'documentproduct' =>$documentproduct,
+            'amountproduct' =>$amountproduct,
+        ];
+            $pdf = PDF::loadView('admin.invoice', $data);
+    
+        return $pdf->download('invoice.pdf');
+            // $html = view()->make('admin/invoice',$data)->render();
+
+            // $filename = 'invoice.pdf';
+            // $pdf = new TCPDF;
+            // $pdf::SetTitle('Hello World');
+            // $pdf::AddPage();
+            // $pdf::writeHTML($html, true, false, true, false, '');
+            // $pdf::Output(public_path($filename), 'F');
+
+            // return response()->download(public_path($filename));
+          
+            // return $pdf->stream('document.pdf');
+         
     }
 
 }
