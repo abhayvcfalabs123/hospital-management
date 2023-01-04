@@ -3,7 +3,7 @@
                <!-- header toolbar start -->
                <div class="header-toolbar d-lg-flex align-items-center">
                   <div class="header-title">
-                     <h2 class="title01" >{{__('messages.document_create_Edit_Documenti')}}- {{$documentTypes->name}}</h2>
+                     <h2 class="title01" >{{__('messages.document_create_Edit_Documenti')}}-{{$documentTypes->name}}</h2>
                   </div>
 
                </div>
@@ -423,13 +423,14 @@
             "phone1":"{{$document-> customer_phone}}",
             "email":"{{$document-> customer_email}}",
             "fiscal_code":"{{$document-> customer_fiscal_code}}"
-        },   
+        },
         products:<?php echo json_encode($productList);?>,
         "expiry_date": '<?php echo date('d-m-Y',strtotime($payment->expire_date)) ?>',
         "payment_mode": {
             "id": {{$payment->payment_mode_id}},
             "name": "",
         },
+        "wallet_id": 0,
         "total_vat": 0,
         "total": 0,
         "total_with_vat": 0,
@@ -452,6 +453,7 @@
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
         var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
+        var wallets = JSON.parse('<?php echo json_encode($wallets); ?>')
         var crfToken = '{{ csrf_token() }}';
 
         let err1 = "{{__('messages.document_create_document_number_is_required')}}";

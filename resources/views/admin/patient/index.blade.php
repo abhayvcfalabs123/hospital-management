@@ -55,6 +55,7 @@
                             background: #f6f6f6;
                             color:black;
                         ">
+                                    <thead>
                                         <tr>
 
                                             <th>
@@ -92,9 +93,10 @@
                                     @if (count($patient) > 0)
                                         <tbody>
                                             @foreach ($patient as $patients)
-                                                <tr id="edit" data-id={{ $patients->id }}>
 
-                                                    <td>
+                                                <tr class="edit" data-id={{ $patients->id }}  style="cursor: pointer;">
+
+                                                    <td >
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->company_name }}</div>
                                                     </td>
@@ -137,9 +139,11 @@
                                                                     title="Delete"></i></button></div>
                                                     </td>
                                                 </tr>
+
                                             @endforeach
                                         </tbody>
                                     @else
+                                    <tbody>
                                         <tr>
                                             <td colspan="12">
                                                 <div class="d-flex align-items-center justify-content-center">
@@ -147,7 +151,9 @@
                                                 </div>
                                             </td>
                                         </tr>
+                                    </tbody>
                                     @endif
+
                                 </table>
                                 {!! $patient->withQueryString()->links('pagination::bootstrap-5') !!}
                             </div>
@@ -315,7 +321,7 @@
     </div>
    {{-- confirm delete pop modal --}}
 
- <ngb-modal-window id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
+ <div id="delete_confirm" style="display:none !important;" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
     <div role="document" class="modal-dialog modal-dialog-centered modal-sm" >
     <div class="modal-content">
     <div class="content-first confirmatin-modal confirmation_modal ng-star-inserted">
@@ -332,12 +338,12 @@
     </div>
     </div>
     </div>
-    <!----><!----><!---->
+
     </div>
-    <!----><!----><!----><!----><!----><!---->
+
     </div>
     </div>
-    </ngb-modal-window>
+</div>
 
 
  {{-- end of confirm delete pop modal --}}
@@ -399,7 +405,8 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            $(document).on('click', '#edit', function() {
+            $(document).on('click', '.edit', function(e) {
+                e.preventDefault();
                 var id = $(this).attr("data-id");
 
                 $.ajax({
@@ -436,6 +443,7 @@
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('.no_cancel').click(function(){
+               $('#delete_confirm').css('display','none');
                $('#delete_confirm').modal('hide');
             })
             $('#delete_confirm').modal('show');

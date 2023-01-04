@@ -76,6 +76,30 @@
                                        <button style="width: 100%; background-color:white" type="button" data-id={{ $documentData[0]->id }}  value={{ $documentData[0]->id}}  class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
                                     <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </button>
                                  </div>
+                                 <div class="button-box custom_color">
+                                    <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}" >
+                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">invoice</a>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <br>
+                        <div class="footer-item">
+                           <div class="button-group-top">
+                              <div class="button-group-row d-flex align-items-center">
+                                 <!-- <div class="button-box custom_color">
+                                    <a class="btn-duplicate">
+                                        <img src="/admin/images/ic-duplicate.svg" alt=""> Duplica </a>
+                                    </div>
+                                    <div class="button-box custom_color">
+                                    <a class="btn-print">
+                                        <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
+                                    </div> -->
+                                 {{-- <div class="button-box custom_color">
+                                    <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}"  target="_blank">
+                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">invoice</a>
+                                 </div> --}}
+                                  
                               </div>
                            </div>
                         </div>

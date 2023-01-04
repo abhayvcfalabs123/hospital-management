@@ -129,7 +129,7 @@
                         </thead>
                         <tbody>
                            @foreach($documentsData as $d)
-                           <tr class="active div documentRow" data-id="{{$d->id}}">
+                           <tr class="active div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                               <td>
@@ -153,13 +153,13 @@
                            @endif
                         </tbody>
                      </table>
-                     
 
-                    
+
+
 @if($documentTotalCount[0]->total > 30)
                            <nav aria-label="Page navigation example">
   <ul class="pagination">
- 
+
 
 
     @php
@@ -182,7 +182,7 @@
             </div>
          </div>
          <div class="column-3" id="docSidebar" style="height: 100%; ">
-            
+
          </div>
 
       </div>
@@ -190,7 +190,7 @@
 </div>
       {{-- confirm delete pop modal --}}
 
-      <ngb-modal-window id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
+      <div style="display:none !important;" id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
          <div role="document" class="modal-dialog modal-dialog-centered modal-sm" >
          <div class="modal-content">
          <div class="content-first confirmatin-modal confirmation_modal ng-star-inserted">
@@ -212,9 +212,9 @@
          <!----><!----><!----><!----><!----><!---->
          </div>
          </div>
-         </ngb-modal-window>
-      
-      
+        </div>
+
+
       {{-- end of confirm delete pop modal --}}
 
 
@@ -224,6 +224,7 @@ $(document).on('click', '.document_delete', function() {
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('.no_cancel').click(function(){
+               $('#delete_confirm').css('display','none');
                $('#delete_confirm').modal('hide');
             })
             // console.log(id);
@@ -264,16 +265,16 @@ $(document).on('click', '.document_delete', function() {
       let id = $(this).attr("data-id");
       getADetails(id);
     });
-         /*******************************************/ 
-     
+         /*******************************************/
+
          @if(count($documentsData) > 0)
          getADetails({{$documentsData[0]->id}});
          @endif
    })
-   
+
 
    function getADetails(id){
-      
+
          $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
@@ -288,7 +289,7 @@ $(document).on('click', '.document_delete', function() {
            }
          });
    }
-   
+
 
 </script>
 <script>
@@ -303,7 +304,7 @@ $(document).on('click', '.document_delete', function() {
 
 
   </script>
-  
 
-  
+
+
 @endsection

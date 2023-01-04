@@ -6,7 +6,7 @@ return [
      //.......All view.............//
 
      'Email_necessaria' => 'Email necessaria',
-     'Reset_Yours_Password' => 'Reset Yours Password',
+     'Reset_Yours_Password' => 'Reimposta la tua password',
      'Reset_Password' => 'Reset Password',
      'log_out' => 'Disconnettersi',
     'title' => 'Centro Medico Lucano',
@@ -31,6 +31,7 @@ return [
     's_no'=> 'S.No',
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
+    'doctor_service' =>'servizio medico',
     'doctor_service' => 'Servizio Medico',
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
@@ -66,8 +67,8 @@ return [
     //.........msg ...............//
     //................ msg ...................//
     'login'=> 'Hai effettuato l`accesso con successo',
-    'password_reset_ink'=>'We have e-mailed your password reset link!',
-    'password_changed'=>'Your password has been changed!',
+    'password_reset_ink'=>'Abbiamo inviato via e-mail il link per reimpostare la password!',
+    'password_changed'=>'La tua password è stata modificata!',
     'sp_create'=> 'Specializzazione creata con successo',
     'sp_update'=> 'Aggiornamento della specializzazione riuscito',
     'sp_delete'=> 'Eliminazione della specializzazione riuscita',
@@ -136,14 +137,18 @@ return [
     'document_create_Row_Document_Doctor_Name'=>'Doctor Name',
     'document_create_Row_Document_Select_doctor'=>'Select doctor',
     'document_create_Row_Document_Service_Name'=>'Service Name',
-    'document_create_Row_Document_Price'=>'Price',
+    'document_create_Row_Document_Price'=>'Prezzo',
     'document_create_Row_Document_Commision'=>'Commision',
     'document_create_Row_Document_Vat'=>'Vat',
-    'document_create_Row_Document_Total'=>'Total',
+    'document_create_Row_Document_Total'=>'Totale',
     'document_create_Row_Document_Select_Services'=>'Select Services',
     'document_create_Row_Document_Select_vat'=>'Select vat',
-    'document_create_Row_Document_Crea_row'=>'Crea row',
+    'document_create_Row_Document_Crea_row'=>'Create row',
     'document_create_Row_Document_Save_Service_Info'=>'Save Service Info',
+    'document_create_Row_Document'=> 'Row Document',
+    'document_create_Select_doctor_and_service'=> 'Select doctor and service',
+    'document_create_services_selected '=> 'Services selected ',
+    'document_create_Payment'=> 'Payment',
     'document_create_Document_Payment_Info'=>'Document Payment Info',
     'document_create_Document_Payment_Info_Payment_Mode'=>'Modalità di pagamento',
     'document_create_Document_Payment_Info_Select_Payment_Mode'=>'Seleziona modalità di pagamento',
@@ -168,12 +173,16 @@ return [
     'add_customer' =>'Aggiungi cliente',
     'Doctor'=>'Medico',
     'Doctor_service_Commision_Type'=>'Commision Type',
+    'document_create_Generic_info_Type'=>'Type',
     'Doctor_service_Select_Commision'=>'Select Commision',
     'Doctor_service_Direct'=>'diretta',
     'Doctor_service_Percent'=>'per cento',
     'document_render_Fattura'=>'Fattura',
     'document_render_RIFUGIO_S_R_L'=>'RIFUGIO S.R.L.',
-
+    'document_create_Edit_Documenti'=>'Edit Documenti',
+    'document_create_1_insurance_selected'=>'insurance selected',
+    'document_create_Update_Document'=>'Update Document',
+    'document_create_Update_&_Continue_Document'=>'Update & Continue document',
     'services_Prodotti_e_Servizi'=>'Prodotti e Servizi.',
     'services_code'=>'services code.',
     'services_Descrizione'=>'Descrizione',
@@ -281,16 +290,52 @@ return [
 'The_amount_field_is_required'=>'Il campo importo è obbligatorio',
 'The_percent_field_is_required'=>'Il campo percentuale è obbligatorio',
 'The_commision_type_field_is_required'=>'Il campo del tipo di commissione è obbligatorio',
+
+//...................invoice........
+'invoice'=>'invoice',
+'invoice_Document_Name_and_Number'=>'Document Name and Number',
+'invoice_Date_of_invoice'=>'Date of invoice',
+'invoice_Company_Infomation'=>' Company Infomation',
+'invoice_Name'=>' Name',
+'invoice_Sub_title'=>'Sub title',
+'invoice_Website'=>'Website',
+'invoice_Payment_Mode'=>'Payment Mode',
+'invoice_Customer_information'=>'Customer information',
+'invoice_Address'=>'Address',
+'invoice_City'=>'City',
+'invoice_State'=>'Stato',
+'invoice_Zip'=>'Zip',
+'invoice_ORDER_SUMMARY'=>'ORDER SUMMARY',
+'invoice_DOCTOR'=>'invoice_DOCTOR',
+'invoice_SERVICE'=>'SERVICE',
+'invoice_PRICE'=>'PRICE',
+'invoice_SUBTOTAL'=>'SUBTOTAL',
+'invoice_Amount_paid_from_customer'=>'Amount paid from customer',
+'invoice_Without_vat'=>'Without vat',
+'invoice_Amount_paid_from_insurance'=>'Amount paid from insurance',
+'invoice_Total'=>'Total',
+'invoice_Designer_identity'=>'Designer identity',
+'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
+
+
+
+
+
+
+
+
+
+
 'email_exist'=>'Questa email esiste già',
 'patient_info_create'=>'Paziente creato con successo',
 'Postal_code_must_be_number'=>'Il codice postale deve essere un numero',
 'The_amount_field_must_be_numeric'=> "L'importo deve essere un numero",
 'The_percent_field_must_be_numeric'=>'La percentuale deve essere un numero',
-
-
-
-
-
-
+'valid_email_address' => "L'e-mail deve essere un indirizzo e-mail valido",
+'The_password_confirmation_does_not_match'=>'La conferma della password non corrisponde',
+'Incorrect_credientials'=>'Credenziali errate',
+'document_create_Save_Document'=>'Salva documento',
+'forget_password'=>'Dimenticare la password',
+'please_log_in'=>'Accedete, per favore',
 
 ];

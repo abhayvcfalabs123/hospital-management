@@ -33,7 +33,9 @@ class ForgotPasswordController extends Controller
       {
 
           $request->validate([
-              'email' => 'required|email|exists:auth',
+              'email' => 'required|email:rfc,dns|exists:auth',
+          ],[
+            'email.email'=> __('messages.valid_email_address'),
           ]);
 
           $token = Str::random(64);
@@ -71,6 +73,8 @@ class ForgotPasswordController extends Controller
             //   'email' => 'required|email|exists:users',
               'password' => 'required|string|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|confirmed',
               'password_confirmation' => 'required'
+          ],[
+            'password.confirmed' =>  __('messages.The_password_confirmation_does_not_match'),
           ]);
 
           $updatePassword = DB::table('password_resets')

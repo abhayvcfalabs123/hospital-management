@@ -7,9 +7,18 @@ use App\Models\Company;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DocumentType;
+use App\Models\Documents;
+use App\Models\DocumentPayment;
+use App\Models\PaymentMode;
+use App\Models\DocumentsTotal;
+use App\Models\DocumentInsurances;
+use App\Models\DocumentProduct;
+use App\Models\DoctorInfo;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use PDF;
 
 class DocumentController extends Controller
 {
@@ -239,8 +248,9 @@ ORDER BY
         $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
         $payment_mode = DB::select('SELECT * FROM payment_mode');
 
-
-        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
+        $wallets =DB::table('wallet_items')->where('delete_status','0')->get();
+        // dd($wallets);
+        return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
     }
 
     public function getDocumentProducts($documentId)
@@ -309,7 +319,8 @@ ORDER BY
             $productList = $this->getDocumentProducts($document->id);
             $payment = $this->getDocumentPayment($document->id);
             $insu = $this->getDocumentInsurance($document->id);
-            return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances'));
+            $wallets =DB::table('wallet_items')->where('delete_status','0')->get();
+            return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
         }
     }
 
@@ -337,7 +348,7 @@ ORDER BY
     }
     public function documentSave(Request $request)
     {
-
+// dd($request->wallet_id);
 
         $admin = Auth::user();
         $request->validate([
@@ -413,7 +424,7 @@ ORDER BY
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
             "expire_date" => $request->expiry_date,
-            "wallet_id" => null,
+            "wallet_id" => $request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -447,6 +458,7 @@ ORDER BY
 
     function documentUpdate(Request $request)
     {
+        // dd($request->wallet_id);
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
@@ -520,7 +532,7 @@ ORDER BY
 
         DB::table('document_payments')->where(["document_id" => $dcuId])->update([
             "expire_date" => $request->expiry_date,
-            "wallet_id" => null,
+            "wallet_id" => $request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -643,6 +655,88 @@ ORDER BY
 
         ]);
 
+    }
+
+    public function document_invoice(Request $request,$id){
+
+        $document = Documents::where('id',$id)->first();
+        $company = Company::where('id',$document->company_id)->first();
+        $cutomer = Customer::where('id',$document->customer_id)->first();
+        $document_payments = DocumentPayment::where('document_id',$id)->first();
+        $payment_mode = PaymentMode::where('id',$document_payments->payment_mode_id)->first();
+        $documentstatol = DocumentsTotal::where('document_id',$id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
+        $documentproduct = DocumentProduct::where('document_id',$id)->get();
+        $amountproduct = DocumentProduct::where('document_id',$id)->first();
+        // $doctor = DoctorInfo::where('id',$documentproduct->doctor_id)->first();
+        // $doctorservice = Category::where('id',$doctor->specialization_id)->first();
+        
+    //  dd($documentproduct);
+        
+
+        
+        $document_type = DocumentType::where('id',$document->document_type)->first();
+        $data = [
+            'document' =>  $document,
+            'company' =>$company,
+            'cutomer' => $cutomer,
+            'document_payments' => $document_payments,
+            'payment_mode' =>$payment_mode,
+            'document_type' =>$document_type,
+            'documentstatol' =>$documentstatol,
+            'documentinsurance' =>$documentinsurance,
+            'documentproduct' =>$documentproduct,
+            'amountproduct' =>$amountproduct,
+            
+        ];
+        $pdf = PDF::loadView('admin.invoice', $data);
+    
+        return $pdf->download('invoice.pdf');
+  
+            //  return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+    }
+    public function createPDF($id)
+    {
+        //  dd($id);
+
+        $document = Documents::where('id',$id)->first();
+        $company = Company::where('id',$document->company_id)->first();
+        $cutomer = Customer::where('id',$document->customer_id)->first();
+        $document_payments = DocumentPayment::where('document_id',$id)->first();
+        $payment_mode = PaymentMode::where('id',$document_payments->payment_mode_id)->first();
+        $documentstatol = DocumentsTotal::where('document_id',$id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
+        $document_type = DocumentType::where('id',$document->document_type)->first();
+        $documentproduct = DocumentProduct::where('document_id',$id)->get();
+        $amountproduct = DocumentProduct::where('document_id',$id)->first();
+        $data = [
+            'document' =>  $document,
+            'company' =>$company,
+            'cutomer' => $cutomer,
+            'document_payments' => $document_payments,
+            'payment_mode' =>$payment_mode,
+            'document_type' =>$document_type,
+            'documentstatol' =>$documentstatol,
+            'documentinsurance' =>$documentinsurance,
+            'documentproduct' =>$documentproduct,
+            'amountproduct' =>$amountproduct,
+        ];
+            $pdf = PDF::loadView('admin.invoice', $data);
+    
+        return $pdf->download('invoice.pdf');
+            // $html = view()->make('admin/invoice',$data)->render();
+
+            // $filename = 'invoice.pdf';
+            // $pdf = new TCPDF;
+            // $pdf::SetTitle('Hello World');
+            // $pdf::AddPage();
+            // $pdf::writeHTML($html, true, false, true, false, '');
+            // $pdf::Output(public_path($filename), 'F');
+
+            // return response()->download(public_path($filename));
+          
+            // return $pdf->stream('document.pdf');
+         
     }
 
 }
