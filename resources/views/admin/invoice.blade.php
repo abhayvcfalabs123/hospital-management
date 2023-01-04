@@ -157,7 +157,7 @@
                                        <td style="padding: 10px;">{{ $amountproduct->total_vat ?? ''}}</td>
                                     </tr>
                                     <tr>
-                                       <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= {{  $documentinsurance->amount  }}</td>
+                                       <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= {{  $documentinsurance->amount ?? ' '  }}</td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
