@@ -222,13 +222,44 @@
 <div class="col-md-9"></div>
 
 <!-- colm end -->
+<!-- colm  Without vat 0 start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{ __('messages.document_create_Total_Without_Vat_0') }}: @{{ obj.totalWithoutVat1 }}
+                        &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm Without vat 0  end -->
+
+<!-- colm  Without vat 1 start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{ __('messages.document_create_Total_With_Vat_1') }}: @{{ obj.totalWithoutVat0 }}
+                        &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm Without vat 1  end -->
 <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>{{__('messages.document_create_Total_Vat')}}: @{{gettotalVat()}} &euro;</li>
+                    <li>{{ __('messages.document_create_Total_Vat') }}: @{{ (obj.totalvat1 + obj.totalvat0).toFixed(2) }} &euro;</li>
                 </ul>
             </div>
         </div>
@@ -237,66 +268,73 @@
 <!-- colm end -->
 
 <!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+<div class="col-lg-3 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>{{__('messages.document_create_stamp_amount')}}: @{{obj.stampAmount || 0}} &euro;</li>
+                    <li>{{ __('messages.document_create_stamp_amount') }}: @{{ (obj.stampAmount || 0).toFixed(2) }} &euro;
+                    </li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 <!-- colm end -->
-
-<!-- colm end -->
-<!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+<!-- colm   Total Coveredfrom Insurance start -->
+<div class="col-lg-3 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>{{__('messages.document_create_Total_Without_Vat')}}: @{{getTotalWithoutVat()}} &euro;</li>
+                    <li> Total Coveredfrom Insurance: @{{ (obj.insurance_amount || 0).toFixed(2) }} &euro;</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 
+<!-- colm  Total Coveredfrom Insurance end -->
 
 <!-- colm end -->
-<!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+
+
+<!-- colm total Document start -->
+<div class="col-lg-3 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>{{__('messages.document_create_Total_With_Vat')}}: @{{getTotalWithVat()}} &euro;</li>
+                    <li>Total Document: @{{ (obj.total_document || 0).toFixed(2) }} &euro;</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 
-<!-- colm end -->
-<!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+<!-- colm total topay end -->
+
+<!-- colm total topay start -->
+<div class="col-lg-3 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
             <div class="doc_cards_lsts">
                 <ul>
-                    <li>{{__('messages.document_create_Total_to_paid')}}: @{{getTotalWithVatStamp()}} &euro;</li>
+                    <li>Total Topay: @{{ (obj.total_to_pay|| 0).toFixed(2)  }} &euro;</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
+
+<!-- colm total topay end -->
+
 
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col"></div>
 
 
-<button type="submit" class="btn-save w-25" ng-click="subMitDocument()">{{__('messages.document_create_Update_Document')}}</button> &nbsp;
+<button type="submit" class="btn-save w-25" ng-click="subMitDocument()" style="
+margin-left: -101px;">{{__('messages.document_create_Update_Document')}}</button> &nbsp;
 <button type="submit" class="btn-save btn-save w-25" ng-click="subMitDocument(1)">{{__('messages.document_create_Update_&_Continue_Document')}}</button>
 
 </section>
@@ -402,7 +440,22 @@
     $(function(){
         $("#dhaboard").show();
     })
-    const documentObj = {
+
+    var customers = JSON.parse('<?php echo json_encode($customers); ?>');
+        var doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
+        var vats = JSON.parse('<?php echo json_encode($vats); ?>')
+        var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
+        var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
+        var wallets = JSON.parse('<?php echo json_encode($wallets); ?>')
+        var crfToken = '{{ csrf_token() }}';
+
+        let err1 = "{{__('messages.document_create_document_number_is_required')}}";
+        let err2 = "{{__('messages.document_create_document_create_is_required')}}";
+        let err3 = "{{__('messages.document_create_document_customer_is_required')}}";
+        let hrefCode = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1";
+
+
+    var documentObj = {
         id: {{$document->id}},
         type: '{{$documentTypes->name}}',
         document_type_id: {{ $documentTypes-> id}},
@@ -430,7 +483,7 @@
             "id": {{$payment->payment_mode_id}},
             "name": "",
         },
-        "wallet_id": 0,
+        "wallet_id": {{$payment->wallet_id}},
         "total_vat": 0,
         "total": 0,
         "total_with_vat": 0,
@@ -440,26 +493,24 @@
         @if($insu && isset($insu->id))
         "insurance_id": Number('{{$insu->id}}'),
         "insurance_amount": Number('{{$insu->amount}}'),
-        "is_stamp" : Number('{{$insu->is_stamp_covered}}')
+        "is_stamp" : {{$insu->is_stamp_covered? true: false}},
         @endif
+        "stampAmount": 0,
+            "stamp": "",
+            "totalvat1": 0,
+            "totalvat0": 0,
+            "totalWithoutVat1": 0,
+            "totalWithoutVat0": 0,
+            "total_with_vat":0,
+            "total_document": 0,
+            "total_to_pay": 0,
         };
 
         documentObj.products = (documentObj.products || []).map(item=>{
             item.amount = Number(item.amount);
             return item;
         })
-        var customers = JSON.parse('<?php echo json_encode($customers); ?>');
-        var doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
-        var vats = JSON.parse('<?php echo json_encode($vats); ?>')
-        var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
-        var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
-        var wallets = JSON.parse('<?php echo json_encode($wallets); ?>')
-        var crfToken = '{{ csrf_token() }}';
 
-        let err1 = "{{__('messages.document_create_document_number_is_required')}}";
-        let err2 = "{{__('messages.document_create_document_create_is_required')}}";
-        let err3 = "{{__('messages.document_create_document_customer_is_required')}}";
-        let hrefCode = "/admin/document/{{$documentTypes-> id}}/{{date('m')}}/{{date('Y')}}/1";
 </script>
 
 <script src="/admin/js/document.js"></script>
