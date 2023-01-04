@@ -75,6 +75,7 @@ class ForgotPasswordController extends Controller
               'password_confirmation' => 'required'
           ],[
             'password.confirmed' =>  __('messages.The_password_confirmation_does_not_match'),
+            'password.min'=> __('messages.The_password_must_be_at_least_8_characters'),
           ]);
 
           $updatePassword = DB::table('password_resets')

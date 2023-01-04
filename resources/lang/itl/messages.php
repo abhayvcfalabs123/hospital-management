@@ -316,7 +316,7 @@ return [
 'invoice_Total'=>'Total',
 'invoice_Designer_identity'=>'Designer identity',
 'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
-
+'document_create_Document_Payment_Info_Wallet'=>'Wallet',
 
 
 
@@ -337,5 +337,8 @@ return [
 'document_create_Save_Document'=>'Salva documento',
 'forget_password'=>'Dimenticare la password',
 'please_log_in'=>'Accedete, per favore',
-
+'Reset_password'=>'Resetta la password',
+'New_password'=>'Nuova password',
+'Confirm_password'=>'Conferma password',
+'The_password_must_be_at_least_8_characters'=>'La password deve essere di almeno 8 caratteri',
 ];
