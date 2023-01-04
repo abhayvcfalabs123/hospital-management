@@ -160,7 +160,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.getTotalWithoutVat = function () {
-        let total = 0;
+        let total = 1;
         for (let i = 0; i < $scope.obj.products.length; i++) {
             total += (Number($scope.obj.products[i].amount) || 0);
         }
@@ -170,6 +170,53 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         }
         return total.toFixed(2);
     }
+
+    $scope.vatObj = function (id) {
+        let obj = {};
+        for(let i =0; i < $scope.vats.length; i++){
+            if(id==$scope.vats[i].id){
+                obj = $scope.vats[i];
+            }
+        }
+        return obj;
+    }
+    $scope.getTotalWthoutType = function (type = 0) {
+        $scope.obj.totalvat1 = 0;
+        $scope.obj.totalvat0 = 0;
+        $scope.obj.totalWithoutVat1 = 0;
+        $scope.obj.totalWithoutVat0 = 0;
+        $scope.obj.vatObj = 0;
+        for (let i = 0; i < $scope.obj.products.length; i++) {
+            let vatObj = $scope.vatObj($scope.obj.products[i].vat);
+
+            if(vatObj.pension_fund === type){
+                if(type == 0){
+                    $scope.obj.totalWithoutVat1 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
+                    $scope.obj.totalvat1 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+
+                } else {
+                    $scope.obj.totalWithoutVat0 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
+                    $scope.obj.totalvat0 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+
+                }
+
+            }
+
+
+        }
+        if(type == 0){
+            return $scope.obj.totalvat1.toFixed(2);
+        }else{
+            return $scope.obj.totalvat0.toFixed(2);
+        }
+        // $scope.obj.total = total;
+        // if ($scope.obj.total > 77.47) {
+        //     $scope.obj.stampAmount = 2;
+        // }
+        // return total.toFixed(2);
+    }
+
+
 
     $scope.getTotalWithVat = function () {
         let total = 0;
