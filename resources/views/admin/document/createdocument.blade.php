@@ -221,6 +221,35 @@
 <div class="col-md-9"></div>
 
 <!-- colm end -->
+<!-- colm  Without vat 0 start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{__('messages.document_create_Total_Without_Vat')}} - 0: @{{getTotalWthoutType(1)}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm Without vat 0  end -->
+
+<!-- colm  Without vat 1 start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>{{__('messages.document_create_Total_With_Vat')}} - 1: @{{getTotalWthoutType(0)}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm Without vat 1  end -->
 <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
@@ -248,9 +277,53 @@
     </div>
 </div>
 <!-- colm end -->
+<!-- colm   Total Coveredfrom Insurance start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>  Total Coveredfrom Insurance: @{{getTotalWithVat()}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm  Total Coveredfrom Insurance end -->
 
 <!-- colm end -->
-<!-- colm start -->
+<!-- colm total topay start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>Total Topay: @{{getTotalWithVat()}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm total topay end -->
+
+<!-- colm total Document start -->
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col">
+    <div class="documents_total_card">
+        <div class="doc_cards_body">
+            <div class="doc_cards_lsts">
+                <ul>
+                    <li>Total Document: @{{getTotalWithVat()}} &euro;</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- colm total topay end -->
+<!-- colm end -->
+{{-- <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
@@ -264,8 +337,8 @@
 </div>
 
 
-<!-- colm end -->
-<!-- colm start -->
+<!-- colm end --> --}}
+{{-- <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
         <div class="doc_cards_body">
@@ -278,7 +351,7 @@
     </div>
 </div>
 
-<!-- colm end -->
+<!-- colm end --> --}}
 <!-- colm start -->
 <div class="col-lg-4 col-md-6 col-12 doc_cards_col">
     <div class="documents_total_card">
