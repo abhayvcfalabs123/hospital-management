@@ -337,5 +337,5 @@ return [
 'document_create_Save_Document'=>'Salva documento',
 'forget_password'=>'Dimenticare la password',
 'please_log_in'=>'Accedete, per favore',
-
+'document_create_Payment'=> 'Pagamento',
 ];
