@@ -19,21 +19,21 @@
              <div class="document_edit_form">
                 <div class="row">
                    <div class="col-md-6 col-12">
-                       
+
                    </div>
- 
+
                    <div class="col-lg-12">
-                     
+
                      <div class="toolbar-button-group ml-auto">
                         <div class="col-md-6 col-12">
                             <div class="form_group">
                                <label class="form_label">{{__('messages.document_create_Document_Stamp')}}</label>
                                <div class="input-group">
-                               <input ng-model="obj.stamp" type="number" name="stamp"  id="stamp" value="">
+                               <input ng-model="stampObj.stamp" type="number" name="stamp"  id="stamp" value="">
                                </div>
                             </div>
                          </div>
-                      
+
                    </div>
                    </div>
                 </div>
@@ -42,7 +42,7 @@
           <div class="modal-footer">
              <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeStamp()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
           </div>
- 
+
       </div>
     </div>
   </div>

@@ -5,7 +5,7 @@
         <!-- header toolbar start -->
         <div class="header-toolbar d-lg-flex align-items-center">
             <div class="header-title">
-                <h2 class="title01">{{ __('messages.document_create_New_Documenti') }} - {{ $documentTypes->name }}</h2>
+                <h2 class="title01">{{ __('messages.document_create_New_Documenti') }}- {{ $documentTypes->name }}</h2>
             </div>
 
         </div>
@@ -400,7 +400,7 @@
                                         <label class="form_label">
                                             {{ __('messages.document_create_generic_info_Document_Type') }}*</label>
                                         <div class="input_btn_group">
-                                            <input type="text" name="" ng-model="obj.type" readonly
+                                            <input type="text" name="" ng-model="genericInfoObj.type" readonly
                                                 id="documentType">
 
                                         </div>
@@ -411,7 +411,7 @@
                                         <label
                                             class="form_label">{{ __('messages.document_create_generic_info_Date') }}*</label>
                                         <div class="input_btn_group">
-                                            <input type="date" name="documentDate" ng-model="obj.document_create_date"
+                                            <input type="date" name="documentDate" ng-model="genericInfoObj.document_create_date"
                                                 id="documentDate">
 
                                         </div>
@@ -422,7 +422,7 @@
                                         <label
                                             class="form_label">{{ __('messages.document_create_generic_info_Number') }}*</label>
                                         <div class="input-group">
-                                            <input type="number" name="documentNumber" ng-model="obj.document_number"
+                                            <input type="number" name="documentNumber" ng-model="genericInfoObj.document_number"
                                                 id="documentNumber" value="">
                                         </div>
                                     </div>
@@ -432,7 +432,7 @@
                                         <label
                                             class="form_label">{{ __('messages.document_create_generic_info_Suffix') }}</label>
                                         <div class="input-group">
-                                            <input type="text" name="documentSuffix" ng-model="obj.document_suffix"
+                                            <input type="text" name="documentSuffix" ng-model="genericInfoObj.document_suffix"
                                                 id="documentSuffix" value="">
                                         </div>
                                     </div>

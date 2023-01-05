@@ -22,7 +22,7 @@
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_Mode')}}</label>
                         <div class="input_btn_group">
-                           <select class="form-control" ng-model="obj.payment_mode">
+                           <select class="form-control" ng-model="paymentObj.payment_mode">
                            <option selected>{{__('messages.document_create_Document_Payment_Info_Select_Payment_Mode')}}</option>
                            <option ng-repeat="option in payment_mode" ng-value="option">@{{option.name}}</option>
                            </select>
@@ -31,7 +31,7 @@
                   </div>
                   <div class="col-md-6 col-6">
                     <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_date')}}</label>
-                        <input type="date" ng-model="obj.expiry_date" id="payment_date" name="payment_date">
+                        <input type="date" ng-model="paymentObj.expiry_date" id="payment_date" name="payment_date">
                   </div>
                </div>
 
@@ -40,7 +40,7 @@
                     <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Wallet')}}</label>
                         <div class="input_btn_group">
-                           <select class="form-control" ng-model="obj.wallet_id">
+                           <select class="form-control" ng-model="paymentObj.wallet_id">
                                <option selected ng-value="0"> {{__('messages.document_create_Document_Payment_Info_Select_Wallet')}}</option>
                            <option ng-repeat="option in wallets" ng-value="option.id">@{{option.payment}}</option>
                            </select>
