@@ -14,11 +14,11 @@
             </div>
 
             <div style="display: inline-flex;">
-            <div class="doc_cards_head ">
+            <div class="doc_cards_head " style="width: 193px !important">
                <span class="icon"><img src="/admin/images/documents/info.svg" alt="icon"></span>
                <span class="text"> {{__('messages.document_create_Customer_Info')}}</span>
             </div>
-            <div class="card-category-product-footer d-flex" style="height:25px; margin-left:470px;">
+            <div class="card-category-product-footer d-flex" style="height:25px; margin-left:395px;">
                 <a href="" class="btn-new-subcategory ml-auto" id="addCustomer">
                    <img src="{{asset('admin/images/ic-new-category.svg')}}" alt=""> {{ __('messages.document_create_add_Customer_Info') }}
                 </a>
