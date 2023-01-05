@@ -32,7 +32,6 @@ return [
     'dashboard' => 'Pannello',
     'patient' => 'Paziente',
     'doctor_service' =>'servizio medico',
-    'doctor_service' => 'Servizio Medico',
     'doctor_info'=> 'Gestione Dottori',
     'add_d'=> 'Aggiungi Dottore',
     'first_name'=> 'Nome',
@@ -120,6 +119,7 @@ return [
     'document_Elimina'=>'Elimina',
     'document_create_New_Documenti'=>'Nuovo documento',
     'document_create_Document_Add_edit_Model'=>'Seleziona un paziente o creane uno nuovo',
+    'document_create_Generic_info'=>'Generic info',
     'document_create_generic_info_Document_Type'=>'Documento',
     'document_create_generic_info_Date'=>'Data',
     'document_create_generic_info_Number'=>'Numero',
@@ -140,6 +140,12 @@ return [
     'document_create_Row_Document_Price'=>'Prezzo',
     'document_create_Row_Document_Commision'=>'Commision',
     'document_create_Row_Document_Vat'=>'Vat',
+    'document_create_Total_Without_Vat'=>'Total Without Vat',
+    'document_create_Total_With_Vat'=>'Total With Vat',
+    'document_create_Total_Vat'=> 'Total Vat',
+    'Total_covered_from_insurance'=>'Totale coperto da assicurazione',
+    'Total_topay'=>'Topay totale',
+    'Total_document'=>'Documento totale',
     'document_create_Row_Document_Total'=>'Totale',
     'document_create_Row_Document_Select_Services'=>'Select Services',
     'document_create_Row_Document_Select_vat'=>'Select vat',
@@ -317,13 +323,6 @@ return [
 'invoice_Designer_identity'=>'Designer identity',
 'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
 'document_create_Document_Payment_Info_Wallet'=>'Wallet',
-
-
-
-
-
-
-
 
 
 'email_exist'=>'Questa email esiste già',
