@@ -30,7 +30,7 @@
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Name')}}</label>
                         <div class="input_btn_group">
-                           <select class="form-control" ng-change="changeCustomer()" ng-model="obj.customer.id">
+                           <select class="form-control" ng-change="changeCustomer()" ng-model="customerInfoObj.id">
                             <option ng-value="0" selected>{{__('messages.document_create_Select_Customer')}}</option>
                            <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
                            </select>
@@ -41,35 +41,35 @@
                   <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Address')}}</label>
-                        <input type="text" ng-model="obj.customer.address_line_1" id="doccCustAddress">
+                        <input type="text" ng-model="customerInfoObj.address_line_1" id="doccCustAddress">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_State')}}</label>
-                        <input type="text" ng-model="obj.customer.state" id="doccCustState">
+                        <input type="text" ng-model="customerInfoObj.state" id="doccCustState">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Country')}}</label>
-                        <input type="text" ng-model="obj.customer.country" id="doccCustCountry">
+                        <input type="text" ng-model="customerInfoObj.country" id="doccCustCountry">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_City')}}</label>
-                        <input type="text" ng-model="obj.customer.city" id="doccCustCity">
+                        <input type="text" ng-model="customerInfoObj.city" id="doccCustCity">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Zip')}}</label>
-                        <input type="text" ng-model="obj.customer.zip" id="doccCustZip">
+                        <input type="text" ng-model="customerInfoObj.zip" id="doccCustZip">
                      </div>
                    </div>
                </div>

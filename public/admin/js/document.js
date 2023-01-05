@@ -2,7 +2,36 @@ var app = angular.module('myApp', []);
 app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.obj = documentObj;
-    console.log($scope.obj);
+
+    $scope.genericInfoObj = {
+        type: '',
+        document_number: null,
+        document_suffix: '',
+        document_create_date: null
+    };
+    $scope.customerInfoObj = {
+        id: null,
+        address_line_1: '',
+        state: '',
+        country: '',
+        city: '',
+        zip: ''
+    };
+    $scope.paymentObj = {
+        wallet_id: null,
+        expiry_date: null,
+        payment_mode: null
+    }
+    $scope.insuranceObj = {
+        insurance_id: null,
+        insurance_amount: null,
+        is_stamp: null
+    }
+    $scope.productArray = [];
+    $scope.stampObj = {
+        stamp: null
+    };
+
     var parts = documentObj.document_create_date.split('-');
     var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
     $scope.obj.document_create_date = mydate;
@@ -30,53 +59,86 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.services = $scope.doctors;
     $scope.genericInfoModel = function () {
+        $scope.genericInfoObj.type = $scope.obj.type;
+        $scope.genericInfoObj.document_number = $scope.obj.document_number;
+        $scope.genericInfoObj.document_suffix = $scope.obj.document_suffix;
+        $scope.genericInfoObj.document_create_date = $scope.obj.document_create_date;
         $("#genericInfoModel").modal('show');
     }
 
     $scope.genericInfoModelClose = function () {
+        $scope.obj.type = $scope.genericInfoObj.type;
+        $scope.obj.document_number = $scope.genericInfoObj.document_number;
+        $scope.obj.document_suffix = $scope.genericInfoObj.document_suffix;
+        $scope.obj.document_create_date = $scope.genericInfoObj.document_create_date;
         $("#genericInfoModel").modal('hide');
     }
 
     $scope.openCustomer = function () {
+        $scope.customerInfoObj.id = $scope.obj.customer.id;
+        $scope.customerInfoObj.address_line_1 = $scope.obj.customer.address_line_1;
+        $scope.customerInfoObj.country = $scope.obj.customer.country;
+        $scope.customerInfoObj.state = $scope.obj.customer.state;
+        $scope.customerInfoObj.city = $scope.obj.customer.city;
+        $scope.customerInfoObj.zip = $scope.obj.customer.zip;
         $("#customerInfoModel").modal('show');
     }
 
     $scope.closeModel = function () {
+        $scope.obj.customer.id = $scope.customerInfoObj.id;
+        $scope.obj.customer.address_line_1 = $scope.customerInfoObj.address_line_1;
+        $scope.obj.customer.country = $scope.customerInfoObj.country;
+        $scope.obj.customer.state = $scope.customerInfoObj.state;
+        $scope.obj.customer.city = $scope.customerInfoObj.city;
+        $scope.obj.customer.zip = $scope.customerInfoObj.zip;
         $("#customerInfoModel").modal('hide');
+
     }
     $scope.openModeladdcustomer = function () {
         $("#addcustomer").modal('hide');
     }
 
     $scope.openModelProduct = function () {
+        $scope.productArray = [];
+        $scope.productArray = $scope.obj.products
         $("#productModel").modal('show');
     }
     $scope.openModelStamp = function () {
+        $scope.stampObj.stamp = $scope.obj.stamp;
         $("#stampModel").modal('show');
     }
     $scope.openModelInsurance = function () {
+        $scope.insuranceObj.insurance_id = $scope.obj.insurance_id;
+        $scope.insuranceObj.insurance_amount = $scope.obj.insurance_amount;
+        $scope.insuranceObj.is_stamp = $scope.obj.is_stamp;
         $("#insuranceModel").modal('show');
     }
 
     $scope.closeInsurance = function () {
+        $scope.obj.insurance_id = $scope.insuranceObj.insurance_id;
+        $scope.obj.insurance_amount = $scope.insuranceObj.insurance_amount;
+        $scope.obj.is_stamp = $scope.insuranceObj.is_stamp;
         $("#insuranceModel").modal('hide');
     }
 
 
     $scope.closePaymentModel = function () {
+        $scope.obj.payment_mode = $scope.paymentObj.payment_mode;
+        $scope.obj.expiry_date = $scope.paymentObj.expiry_date;
+        $scope.obj.wallet_id = $scope.paymentObj.wallet_id;
         $("#paymentModel").modal('hide');
     }
 
 
 
     //Change Customer
-    $scope.changeCustomer = function () {
-        for (let i = 0; i < $scope.customers.length; i++) {
-            if ($scope.obj.customer.id == $scope.customers[i].id) {
-                $scope.obj.customer = $scope.customers[i];
-                break;
+    $scope.changeCustomer = function (e) {
+            for (let i = 0; i < $scope.customers.length; i++) {
+                if ($scope.customerInfoObj.id == $scope.customers[i].id) {
+                    $scope.customerInfoObj = {...$scope.customers[i]};
+                    break;
+                }
             }
-        }
     }
 
     $scope.getAllServices = function (serviceId) {
@@ -145,7 +207,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     // All Calculations
 
     $scope.applyCalculations = function (){
-        
+
         $scope.getTotalWthoutType(0);
         $scope.getTotalWthoutType(1);
         $scope.obj.total_with_vat = $scope.obj.totalWithoutVat1 + $scope.obj.totalvat1 +  $scope.obj.totalWithoutVat0 + $scope.obj.totalvat0;
@@ -206,6 +268,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.closeProduct = function () {
+        $scope.obj.products = [];
+        $scope.obj.products = $scope.productArray;
         $("#productModel").modal('hide');
     }
     $scope.closeStamp = function () {
@@ -235,10 +299,14 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
 
     $scope.openDocumentPayment = function () {
+        $scope.paymentObj.payment_mode = $scope.obj.payment_mode;
+        $scope.paymentObj.expiry_date = $scope.obj.expiry_date;
+        $scope.paymentObj.wallet_id = $scope.obj.wallet_id;
         $("#paymentModel").modal('show');
     }
 
     $scope.closeStamp = function () {
+        $scope.obj.stamp = $scope.stampObj.stamp;
         $("#stampModel").modal('hide');
     }
 

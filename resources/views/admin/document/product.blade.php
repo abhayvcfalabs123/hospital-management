@@ -17,7 +17,7 @@
             </div>
             <div class="document_edit_form">
                <div class="row">
-                  
+
 
                   <div class="col-lg-12">
                     <table class="table table-response table-bordered">
@@ -32,15 +32,15 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr ng-repeat="p in obj.products" >
+                            <tr ng-repeat="p in productArray" >
                                 <td>
-                                  
+
                                     <select ng-model="p.service_id">
                                         <option ng-value="0">{{__('messages.document_create_Row_Document_Select_Services')}}</option>
 <option ng-repeat="option in services" ng-value="option.id" >@{{option.name}}</option>
                                     </select>
                                 </td>
-                               
+
                                 <td>
                                     <select ng-change="changeDoctor(p)" ng-model="p.doctor_id" id="doccCustId">
                                         <option ng-value='0'>{{__('messages.document_create_Row_Document_Select_doctor')}} </option>
@@ -48,10 +48,10 @@
                                         </select>
                                 </td>
                                 <td>
-                                   
+
                                 <input type="number" ng-change="changeVat(p.vat,p)" ng-model="p.amount">
                                 </td>
-                               
+
                                 <td>
                                 <select ng-change="changeVat(p.vat,p)" ng-model="p.vat">
                                     <option ng-value="0">{{__('messages.document_create_Row_Document_Select_vat')}}</option>
