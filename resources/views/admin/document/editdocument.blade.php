@@ -154,7 +154,7 @@
     </div>
 </div>
 <!-- colm start -->
-<div class="col-lg-4 col-md-6 col-12 doc_cards_col" ng-if="obj.total > 77.47">
+<div class="col-lg-4 col-md-6 col-12 doc_cards_col" ng-if="obj.stampAmount > 0">
     <div class="documents_cards">
         <div class="doc_cards_head">
             <span class="icon"><img src="/admin/images/documents/document.svg" alt="icon"></span>
@@ -491,12 +491,11 @@ margin-left: -101px;">{{__('messages.document_create_Update_Document')}}</button
         "stampAmount": 0,
         "stamp": Number('{{$document-> stamp}}') ,
         @if($insu && isset($insu->id))
-        "insurance_id": Number('{{$insu->id}}'),
+        "insurance_id": Number('{{$insu->insurance_id}}'),
         "insurance_amount": Number('{{$insu->amount}}'),
         "is_stamp" : {{$insu->is_stamp_covered? true: false}},
         @endif
         "stampAmount": 0,
-            "stamp": "",
             "totalvat1": 0,
             "totalvat0": 0,
             "totalWithoutVat1": 0,

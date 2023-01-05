@@ -320,6 +320,7 @@ ORDER BY
             $payment = $this->getDocumentPayment($document->id);
             $insu = $this->getDocumentInsurance($document->id);
             $wallets =DB::table('wallet_items')->where('delete_status','0')->get();
+            // dd($document);
             return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
         }
     }

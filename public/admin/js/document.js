@@ -2,7 +2,7 @@ var app = angular.module('myApp', []);
 app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.obj = documentObj;
-
+    console.log($scope.obj);
     var parts = documentObj.document_create_date.split('-');
     var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
     $scope.obj.document_create_date = mydate;
@@ -145,6 +145,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     // All Calculations
 
     $scope.applyCalculations = function (){
+        
         $scope.getTotalWthoutType(0);
         $scope.getTotalWthoutType(1);
         $scope.obj.total_with_vat = $scope.obj.totalWithoutVat1 + $scope.obj.totalvat1 +  $scope.obj.totalWithoutVat0 + $scope.obj.totalvat0;
@@ -159,6 +160,12 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         if($scope.obj.is_stamp){
             $scope.obj.total_to_pay = $scope.obj.total_to_pay - ($scope.obj.stampAmount || 0);
         }
+
+        $scope.$apply(function(){
+            $scope.obj.total_to_pay =  $scope.obj.total_to_pay;
+            $scope.obj.total_document =  $scope.obj.total_document;
+            $scope.obj.totalWithoutVat1 =  $scope.obj.totalWithoutVat1;
+        })
 
 
     }
