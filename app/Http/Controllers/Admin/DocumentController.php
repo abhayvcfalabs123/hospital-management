@@ -19,6 +19,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
+ 
 
 
 class DocumentController extends Controller
@@ -678,7 +679,7 @@ ORDER BY
     }
 
     public function document_invoice(Request $request,$id){
-
+        
         $document = Documents::where('id',$id)->first();
         $company = Company::where('id',$document->company_id)->first();
         $cutomer = Customer::where('id',$document->customer_id)->first();
@@ -688,7 +689,8 @@ ORDER BY
         $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
         $documentproduct = DocumentProduct::where('document_id',$id)->get();
         $amountproduct = DocumentProduct::where('document_id',$id)->first();
-        // $doctor = DoctorInfo::where('id',$documentproduct->doctor_id)->first();
+        $invoicehtml = DB::table('invoice_html')->first();
+        // dd($invoicehtml);
         // $doctorservice = Category::where('id',$doctor->specialization_id)->first();
 
     //  dd($documentproduct);
@@ -709,11 +711,13 @@ ORDER BY
             'amountproduct' =>$amountproduct,
 
         ];
-        $pdf = PDF::loadView('admin.invoice', $data);
+       
+        //  $pdf = PDF::loadView('admin.invoice', $data);
+        // // //  $pdf = PDF::loadView($invoicehtml, $data);
+        
+        // return $pdf->download('invoice.pdf');
 
-        return $pdf->download('invoice.pdf');
-
-            //  return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+               return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
     public function createPDF($id)
     {

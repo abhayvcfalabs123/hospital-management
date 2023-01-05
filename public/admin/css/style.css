@@ -3112,3 +3112,8 @@ a{
 
 
 
+
+
+.hide{
+    display: none !important;
+}

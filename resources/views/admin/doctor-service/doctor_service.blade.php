@@ -4,7 +4,6 @@
 {{ __('messages.doctor_service') }} | {{__('messages.title')}}
 @endsection
 @section('content')
-
     <div class="dashaboard-inner">
        <div class="sec-product-and-services">
           <div class="gutter-product-services">
@@ -113,7 +112,7 @@
                         <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.doctor_service_doctor') }}</label>
-                               <select class="selectpicker select-custom common-select" id="doctor" name="doctor"
+                               <select  required class="selectpicker select-custom common-select" id="doctor" name="doctor"
                                   title="{{ __('messages.doctor_service_doctor') }}">
                                   @foreach($all_doctor as $doctor)
                                   <option value="{{$doctor->id}}" >{{$doctor->first_name.' '.$doctor->last_name}}</option>
@@ -130,7 +129,7 @@
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.doctor_service') }}</label>
-                               <select class="selectpicker select-custom common-select" id="doctor_services" name="doctor_service"
+                               <select required class="selectpicker select-custom common-select" id="doctor_services" name="doctor_service"
                                   title="{{ __('messages.doctor_service') }}">
 
 
@@ -148,7 +147,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.amount') }}</label>
-                               <input class="form-control" type="text" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="">
+                               <input class="form-control" required type="number" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="">
                                @error('amount')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -159,7 +158,7 @@
                         <div class="col-12 form-group">
                            <div class="filed-box">
                               <label>{{__('messages.Doctor_service_Commision_Type')}}</label>
-                              <select class="selectpicker select-custom common-select" id="commision_type" name="commision_type"
+                              <select required class="selectpicker select-custom common-select" id="commision_type" name="commision_type"
                               title="{{__('messages.Doctor_service_Commision_Type')}}">
                               {{-- <option value="">{{__('messages.Doctor_service_Select_Commision')}}</option> --}}
                               <option value="1">{{__('messages.Doctor_service_Direct')}}</option>
@@ -177,7 +176,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.percent') }}</label>
-                               <input class="form-control" type="text" id="percent" name="percent" placeholder="{{ __('messages.percent') }}"  value="">
+                               <input required class="form-control" type="number" id="percent" name="percent" placeholder="{{ __('messages.percent') }}"  value="">
                                @error('percent')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -288,31 +287,40 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
     //   select doctor code
     $(document).on('change',"#doctor",function() {
-        var id = $(this).val();
+      var id = $(this).val();
+       callUserSpecilization(id, function(){})
+    });
+
+    function callUserSpecilization(id, callback) {
+      
     //   console(id);
       $.ajax({
                type:"post",
                url:"{{ route('select-doctor-services') }}",
                data : {'id' : id},
                success:function(response){
-                //    console.log(response.data.name);
-                   console.log(response);
+                   $('#doctor_services').html('');
                    $.each(response.data, function (index,value) {
+                    
                     $('#doctor_services').append('<option value="' + value.id + '">' + value.name + '</option>');
                     jQuery('.selectpicker').selectpicker('refresh');
                    });
 
+                   callback()
+
                 }
             });
-    });
+    }
 
     //   doctor service delete
       $(document).on('click','.doctor_service_delete',function(){
             var id = $(this).val();
             $('#delete_confirm').modal('show');
+            $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
-               $('#delete_confirm').css('display','none');
                $('#delete_confirm').modal('hide');
+               $('#delete_confirm').addClass('hide');
+            
             })
             $('#delete_confirm').modal('show');
             $('.delete_ok').click(function(){
@@ -342,16 +350,20 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                data : {'id' : id},
                success:function(response){
                    console.log(response.data.commision_type);
-
-                   $('input[name="doctor_id"]').val(response.data.id);
+                   $('select[name=doctor]').val(response.data.doctor_id).change();
+                   callUserSpecilization(response.data.doctor_id, function (){
+                     $('input[name="doctor_id"]').val(response.data.id);
+                   
                    $('input[name="amount"]').val(response.data.amount);
                    $('input[name="percent"]').val(response.data.percent);
-                   jQuery('select[name=doctor]').val(response.data.doctor_id);
-                   jQuery('select[name=commision_type]').val(response.data.commision_type);
-                //    jQuery('select[name=doctor_services]').val(response.data.sub_specialization);
-                  var service = $('#doctor_services').append('<option value="' + response.data.categories_id + '">' + response.data.name + '</option>');
-
-                  jQuery('.selectpicker').selectpicker('refresh');
+                
+                   
+                   $('select[name=commision_type]').val(response.data.commision_type);
+                   $('select[name=doctor_service]').val(response.data.sub_specialization).change();
+                   });
+                 
+                
+                 
 
                }
             });

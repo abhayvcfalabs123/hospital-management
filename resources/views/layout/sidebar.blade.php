@@ -1,3 +1,8 @@
+<?php
+  $admin = Auth::user();
+  $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')->where('id', $admin->last_selected_company)->first();
+?>
+
 <div class="app-sidebar sidebar-left">
     <div class="closeIcn">
        <div class="mob-select-area d-block align-items-center">
@@ -136,7 +141,7 @@
                 </a>
              </li> --}}
              <li>
-                <a href="{{route('document',[1,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
+                <a href="{{route('document',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
                   {{ __('messages.document') }}
                 {{-- <a href="{{route('document',[1,1,2022,1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
                     {{ __('messages.document') }} --}}

@@ -63,7 +63,7 @@
                      <div>
                         <ul class="d-flex">
                            @foreach($monthTotal as $m)
-                           <li class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
+                           <li onClick="window.location.href =  `{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
                                  class="text-pag div">
                               {{$m['m']==1? __('messages.document_month_jan'):''}}
@@ -100,13 +100,13 @@
                            <li class="columnyear">
                               <span class="text-pag">{{ __('messages.document_ANNO') }}</span>
                               <select id="yearId">
+                                 <option <?php if(Request::segment(5)==2028) echo 'selected' ; ?> value="2028">2028</option>
+                                 <option <?php if(Request::segment(5)==2027) echo 'selected' ; ?> value="2027">2027</option>
+                                 <option <?php if(Request::segment(5)==2026) echo 'selected' ; ?> value="2026">2026</option>
+                                 <option <?php if(Request::segment(5)==2025) echo 'selected' ; ?> value="2025">2025</option>
                                  <option <?php if(Request::segment(5)==2024) echo 'selected' ; ?> value="2024">2024</option>
                                  <option <?php if(Request::segment(5)==2023) echo 'selected' ; ?> value="2023">2023</option>
                                  <option <?php if(Request::segment(5)==2022) echo 'selected' ; ?> value="2022">2022</option>
-                                 <option <?php if(Request::segment(5)==2021) echo 'selected' ; ?> value="2021">2021</option>
-                                 <option <?php if(Request::segment(5)==2020) echo 'selected' ; ?> value="2020">2020</option>
-                                 <option <?php if(Request::segment(5)==2019) echo 'selected' ; ?> value="2019">2019</option>
-                                 <option <?php if(Request::segment(5)==2018) echo 'selected' ; ?> value="2018">2018</option>
                               </select>
                            </li>
                         </ul>
@@ -223,8 +223,9 @@
 $(document).on('click', '.document_delete', function() {
             var id = $(this).val();
             $('#delete_confirm').modal('show');
+            $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
-               $('#delete_confirm').css('display','none');
+               $('#delete_confirm').addClass('hide');
                $('#delete_confirm').modal('hide');
             })
             // console.log(id);

@@ -179,7 +179,7 @@
                                             <input type="hidden" name="patient_id" id="patient_id" value="">
                                             <label>{{ __('messages.description') }}</label>
                                             <input class="form-control" name="description" id="description"
-                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}">
+                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}" required>
                                             @error('description')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -202,11 +202,11 @@
                                 </div>
 
                                 <div class="row gutters-spacers two-col">
-                                    <div class="col-md-6 form-group">
+                                    <div class="col-md-4 form-group">
                                         <div class="filed-box">
                                             <label>{{ __('messages.postal_code') }}</label>
-                                            <input class="form-control" type="text" id="postal_code"
-                                                name="postal_code" placeholder="{{ __('messages.postal_code') }}"
+                                            <input class="form-control" type="number" id="postal_code"
+                                                name="postal_code" required placeholder="{{ __('messages.postal_code') }}"
                                                 value="{{ old('postal_code') }}">
                                             @error('postal_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -214,7 +214,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6 form-group">
+                                    <div class="col-md-4 form-group">
                                         <div class="filed-box">
                                             <label>{{ __('messages.city') }}</label>
                                             <input class="form-control" type="text" id="city" name="city"
@@ -224,14 +224,28 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    <div class="row gutters-spacers two-col">
-                                        <div class="col-md-6 form-group">
+                                    
+                                        <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.province') }}</label>
                                                 <input class="form-control" type="text" id="province"
                                                     name="province" placeholder="{{ __('messages.province') }}"
                                                     value="{{ old('province') }}">
                                                 @error('province')
+                                                    <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row gutters-spacers two-col">
+                                        <div class="col-6 form-group">
+                                            <div class="filed-box">
+    
+                                                <label>{{ __('messages.esc_ei') }}</label>
+                                                <input class="form-control" name="es_code" id="es_code"
+                                                    value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
+                                                @error('es_code')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
                                             </div>
@@ -247,22 +261,9 @@
                                                 @enderror
                                             </div>
                                         </div>
-
                                     </div>
-
-                                    <div class="col-12 form-group">
-                                        <div class="filed-box">
-
-                                            <label>{{ __('messages.esc_ei') }}</label>
-                                            <input class="form-control" name="es_code" id="es_code"
-                                                value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
-                                            @error('es_code')
-                                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                    </div>
-
-                                    <div class="col-12 form-group">
+                                    <div class="row gutters-spacers two-col">
+                                    <div class="col-4 form-group">
                                         <div class="filed-box">
 
                                             <label>{{ __('messages.fiscal_Code') }}</label>
@@ -273,9 +274,8 @@
                                             @enderror
                                         </div>
                                     </div>
-
-                                    <div class="row gutters-spacers two-col">
-                                        <div class="col-md-6 form-group">
+                                    
+                                        <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
@@ -287,7 +287,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-6 form-group">
+                                        <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.country') }}(IT)</label>
                                                 <input class="form-control" type="text" id="country" name="country"
@@ -359,21 +359,19 @@
     </script>
 
 
-    <script>
+<script>
         // $(document).ready(function(){
-
-        //     if ($("#form").length > 0) {
         //         $("#form").validate({
         //          rules: {
-        //             name: {
+        //             description: {
         //                   required: true,
         //                },
         //             },
         //             messages: {
-        //               name: {required: "Please enter name"},
+        //                 description: {required: "Please enter name"},
         //             },
         //         });
-        //     }
+
         //     });
 
 
@@ -446,13 +444,16 @@
         $(document).on('click', '.patient_delete', function() {
             var id = $(this).val();
             $('#delete_confirm').modal('show');
+            $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
-               $('#delete_confirm').css('display','none');
+                $('#delete_confirm').addClass('hide');
                $('#delete_confirm').modal('hide');
+              
             })
             $('#delete_confirm').modal('show');
             $('.delete_ok').click(function() {
                 $('#delete_confirm').modal('hide');
+             
                 $.ajax({
                     type: "post",
                     url: "{{ route('patient_delete') }}",

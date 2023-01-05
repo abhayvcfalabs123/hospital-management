@@ -77,7 +77,7 @@
                               <table style="width: 100%; border-collapse: collapse; border:none;">
                                  <thead>
                                     <tr>
-                                       <td style="font-weight: 600; color: #000000;padding: 10px;font-weight: 600;">#</td>
+                                       
                                        <td style="font-weight: 600; color: #000000;padding: 10px;font-weight: 600;">{{__('messages.invoice_DOCTOR')}}</td>
                                        <td style="font-weight: 600; color: #000000;padding: 10px;font-weight: 600;">{{__('messages.invoice_SERVICE')}}</td>
                                        <td style="font-weight: 600; color: #000000;padding: 10px;font-weight: 600;">{{__('messages.invoice_PRICE')}}</td>
@@ -85,16 +85,25 @@
                                     </tr>
                                  </thead>
                                  <tbody>
+                                    @if(count($documentproduct) ==  0)
+                                       <tr>
+                                          
+                                          <td></td>
+                                          <td></td>
+                                          <td></td>
+                                          <td></td>
+                                       </tr>
+                                    @endif
+                                    @foreach ($documentproduct as $item)
                                     <tr>
-										@foreach ($documentproduct as $item)
-                                       <td style="padding: 10px;background: #f5f5f5;">1</td>
+                                       
                                        <td style="color:#000000; font-size: 15px;padding: 10px;background: #f5f5f5;">
-                                          <strong>{{ $item->doctor_name}}</strong>
+                                          <strong>{{ $item->doctor_name??''}}</strong>
                                           <p style="margin: 0; line-height: 22px;"> </p>
                                        </td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->service_name }}</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->price }}</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->total }}</td>
+                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->service_name ??'' }}</td>
+                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->price ?? '' }}</td>
+                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->total ?? '0' }}</td>
                                     </tr>
 									@endforeach
                                     {{-- <tr>

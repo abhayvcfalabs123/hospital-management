@@ -49,7 +49,7 @@ class PatientController extends Controller
          $patient = CustomerAddress::join('customers', 'customers.id', '=', 'customer_address.customer_id')
          ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
          ->where('customers.is_deleted', '0')
-         ->where('customer_address.is_deleted', '0')
+         //->where('customer_address.is_deleted', '0')
          ->paginate(10);
         //  dd($patient);
  }

@@ -285,9 +285,10 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
             var id = $(this).val();
             $('#delete_confirm').modal('show');
+            $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
-               $('#delete_confirm').css('display','none');
                $('#delete_confirm').modal('hide');
+               $('#delete_confirm').addClass('hide');
             })
 
             $('.delete_ok').click(function(){
