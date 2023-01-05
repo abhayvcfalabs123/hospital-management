@@ -5,7 +5,7 @@
         <!-- header toolbar start -->
         <div class="header-toolbar d-lg-flex align-items-center">
             <div class="header-title">
-                <h2 class="title01">{{ __('messages.document_create_New_Documenti') }}- {{ $documentTypes->name }}</h2>
+                <h2 class="title01">{{ __('messages.document_create_New_Documenti') }} - {{ $documentTypes->name }}</h2>
             </div>
 
         </div>

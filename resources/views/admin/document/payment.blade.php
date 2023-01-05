@@ -41,9 +41,10 @@
                         <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Wallet')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-model="obj.wallet_id">
-                           <option selected ng-value="0"> {{__('messages.document_create_Document_Payment_Info_Select_Wallet')}}</option>
+                               <option selected ng-value="0"> {{__('messages.document_create_Document_Payment_Info_Select_Wallet')}}</option>
                            <option ng-repeat="option in wallets" ng-value="option.id">@{{option.payment}}</option>
                            </select>
+
                         </div>
                      </div>
                 </div>

@@ -348,7 +348,7 @@ ORDER BY
     }
     public function documentSave(Request $request)
     {
-//  dd($request->all());
+//  dd($request->wallet_id['id']);
 
         $admin = Auth::user();
         $request->validate([
@@ -424,7 +424,8 @@ ORDER BY
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
             "expire_date" => $request->expiry_date,
-            "wallet_id" => $request->wallet_id,
+            "wallet_id" => $request->wallet_id?$request->wallet_id:null,
+            // "wallet_id" => $request->wallet_id['id'],
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -458,12 +459,18 @@ ORDER BY
 
     function documentUpdate(Request $request)
     {
-        // dd($request->wallet_id);
+
+
+        // $wallet = isset($request->wallet_id);
+
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
             'document_create_date' => 'required',
             'document_number' => 'required'
+
+
+
         ]);
 
 
@@ -532,7 +539,9 @@ ORDER BY
 
         DB::table('document_payments')->where(["document_id" => $dcuId])->update([
             "expire_date" => $request->expiry_date,
-            "wallet_id" => $request->wallet_id,
+            // "wallet_id" =>$wallet ? $request->wallet_id:null,
+            // "wallet_id" =>(empty($request->wallet_id)) ? null : $$request->wallet_id,
+            "wallet_id" =>$request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
