@@ -48,12 +48,18 @@
 
 
                          </div>
-                        <div class="col-md-6 col-6">
-                           <label>
-                             <input style="width: 20px;
-    height: 20px;
-    padding-left: 0;
-    margin-left: -15px;" type="checkbox" ng-model="insuranceObj.is_stamp"  >{{__('messages.document_create_Document_Insurance_Is_Stamp_Cover')}}</label>
+                        <div class="col-md-6 col-6" style="
+                        display: flex;
+                    ">
+
+                              <div>
+                             <input style="width: 20px;height: 20px;padding-left: 0;margin-left: -15px;" type="checkbox" ng-model="insuranceObj.is_stamp" ng-checked="obj.is_stamp?2:0" >
+                              </div>
+                             <div style="
+                             margin-left: 8px;
+                         ">
+                             {{__('messages.document_create_Document_Insurance_Is_Stamp_Cover')}}
+                             </div>
                         </div>
 
 

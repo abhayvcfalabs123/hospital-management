@@ -29,7 +29,7 @@
                             <div class="form_group">
                                <label class="form_label">{{__('messages.document_create_Document_Stamp')}}</label>
                                <div class="input-group">
-                               <input ng-model="stampObj.stamp" type="number" name="stamp"  id="stamp" value="">
+                               <input ng-model="stampObj.stamp" type="number" name="stamp"  id="stamp" >
                                </div>
                             </div>
                          </div>

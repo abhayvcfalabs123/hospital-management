@@ -322,4 +322,9 @@ return [
 'Incorrect_credientials'=>'Incorrect Credientials',
 'forget_password'=>'Forget Password',
 'please_log_in'=>'Please Log In',
+'Reset_password'=>'Reset Password',
+'New_password'=>'New Password',
+'Confirm_password'=>'Confirm Password',
+'The_password_must_be_at_least_8_characters'=>'The password must be at least 8 characters',
+'document_create_Document_Payment_Info_Wallet'=>'Wallet',
 ];
