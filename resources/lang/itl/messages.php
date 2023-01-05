@@ -336,13 +336,7 @@ return [
 'document_create_Save_Document'=>'Salva documento',
 'forget_password'=>'Dimenticare la password',
 'please_log_in'=>'Accedete, per favore',
-<<<<<<< HEAD
-'Reset_password'=>'Resetta la password',
-'New_password'=>'Nuova password',
-'Confirm_password'=>'Conferma password',
-'The_password_must_be_at_least_8_characters'=>'La password deve essere di almeno 8 caratteri',
-=======
 'document_create_Payment'=> 'Pagamento',
 'document_create_Generic_info'=>'Informazioni generiche',
->>>>>>> 35d906b4fcce37f544a3be5cf35696deb7a80649
 ];
+
