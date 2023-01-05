@@ -11,6 +11,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     };
     $scope.customerInfoObj = {
         id: null,
+        company_name:'',
         address_line_1: '',
         state: '',
         country: '',
@@ -76,6 +77,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.openCustomer = function () {
         $scope.customerInfoObj.id = $scope.obj.customer.id;
+        $scope.customerInfoObj.company_name = $scope.obj.customer.company_name;
         $scope.customerInfoObj.address_line_1 = $scope.obj.customer.address_line_1;
         $scope.customerInfoObj.country = $scope.obj.customer.country;
         $scope.customerInfoObj.state = $scope.obj.customer.state;
@@ -86,6 +88,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.closeModel = function () {
         $scope.obj.customer.id = $scope.customerInfoObj.id;
+        $scope.obj.customer.company_name = $scope.customerInfoObj.company_name;
         $scope.obj.customer.address_line_1 = $scope.customerInfoObj.address_line_1;
         $scope.obj.customer.country = $scope.customerInfoObj.country;
         $scope.obj.customer.state = $scope.customerInfoObj.state;
