@@ -338,4 +338,5 @@ return [
 'forget_password'=>'Dimenticare la password',
 'please_log_in'=>'Accedete, per favore',
 'document_create_Payment'=> 'Pagamento',
+'document_create_Generic_info'=>'Informazioni generiche',
 ];
