@@ -348,7 +348,7 @@ ORDER BY
     }
     public function documentSave(Request $request)
     {
-// dd($request->wallet_id);
+//  dd($request->wallet_id['id']);
 
         $admin = Auth::user();
         $request->validate([
@@ -424,7 +424,8 @@ ORDER BY
         DB::table('document_payments')->insert([
             "document_id" => $dcuId,
             "expire_date" => $request->expiry_date,
-            "wallet_id" => $request->wallet_id,
+            "wallet_id" => $request->wallet_id?$request->wallet_id:null,
+            // "wallet_id" => $request->wallet_id['id'],
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -458,12 +459,18 @@ ORDER BY
 
     function documentUpdate(Request $request)
     {
-        // dd($request->wallet_id);
+
+
+        // $wallet = isset($request->wallet_id);
+
         $admin = Auth::user();
         $request->validate([
             'document_type_id' => 'required',
             'document_create_date' => 'required',
             'document_number' => 'required'
+
+
+
         ]);
 
 
@@ -532,7 +539,9 @@ ORDER BY
 
         DB::table('document_payments')->where(["document_id" => $dcuId])->update([
             "expire_date" => $request->expiry_date,
-            "wallet_id" => $request->wallet_id,
+            // "wallet_id" =>$wallet ? $request->wallet_id:null,
+            // "wallet_id" =>(empty($request->wallet_id)) ? null : $$request->wallet_id,
+            "wallet_id" =>$request->wallet_id,
             "wallet_coordinate" => null,
             "payment_mode_id" => $request->payment_mode['id'],
             "payment_refference" => '',
@@ -670,11 +679,11 @@ ORDER BY
         $amountproduct = DocumentProduct::where('document_id',$id)->first();
         // $doctor = DoctorInfo::where('id',$documentproduct->doctor_id)->first();
         // $doctorservice = Category::where('id',$doctor->specialization_id)->first();
-        
-    //  dd($documentproduct);
-        
 
-        
+    //  dd($documentproduct);
+
+
+
         $document_type = DocumentType::where('id',$document->document_type)->first();
         $data = [
             'document' =>  $document,
@@ -687,12 +696,12 @@ ORDER BY
             'documentinsurance' =>$documentinsurance,
             'documentproduct' =>$documentproduct,
             'amountproduct' =>$amountproduct,
-            
+
         ];
         $pdf = PDF::loadView('admin.invoice', $data);
-    
+
         return $pdf->download('invoice.pdf');
-  
+
             //  return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
     public function createPDF($id)
@@ -722,7 +731,7 @@ ORDER BY
             'amountproduct' =>$amountproduct,
         ];
             $pdf = PDF::loadView('admin.invoice', $data);
-    
+
         return $pdf->download('invoice.pdf');
             // $html = view()->make('admin/invoice',$data)->render();
 
@@ -734,9 +743,9 @@ ORDER BY
             // $pdf::Output(public_path($filename), 'F');
 
             // return response()->download(public_path($filename));
-          
+
             // return $pdf->stream('document.pdf');
-         
+
     }
 
 }

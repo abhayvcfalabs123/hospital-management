@@ -31,7 +31,7 @@
                         <label class="form_label">{{__('messages.document_create_Customer_Name')}}</label>
                         <div class="input_btn_group">
                            <select class="form-control" ng-change="changeCustomer()" ng-model="obj.customer.id">
-                            <option ng-value="0">{{__('messages.document_create_Select_Customer')}}</otion>
+                            <option ng-value="0">{{__('messages.document_create_Select_Customer')}}</option>
                            <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
                            </select>
                         </div>

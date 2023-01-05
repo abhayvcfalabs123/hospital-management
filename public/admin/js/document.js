@@ -1,6 +1,8 @@
 var app = angular.module('myApp', []);
 app.controller('personCtrl', function ($scope, $http, $filter) {
+
     $scope.obj = documentObj;
+
     var parts = documentObj.document_create_date.split('-');
     var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
     $scope.obj.document_create_date = mydate;
@@ -66,11 +68,11 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
 
+
     //Change Customer
     $scope.changeCustomer = function () {
         for (let i = 0; i < $scope.customers.length; i++) {
             if ($scope.obj.customer.id == $scope.customers[i].id) {
-
                 $scope.obj.customer = $scope.customers[i];
                 break;
             }
@@ -90,7 +92,6 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.changeDoctor = function (p) {
         let priceObj = { amount: 0, percent: 0, total_with_vat: 0, commision_type: 0, doctor_name: '' };
-
         for (let i = 0; i < $scope.services.length; i++) {
             if (p.service_id == $scope.services[i].id) {
                 let obj;
@@ -108,17 +109,62 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
             }
         }
-
         p.amount = priceObj.amount;
         p.percent = priceObj.percent;
         p.total_with_vat = priceObj.amount;
         p.commision_type = priceObj.commision_type;
         p.doctor_name = priceObj.first_name + ' ' + priceObj.last_name;
+    }
+
+    $scope.getTotalWthoutType = function (type = 0) {
+        if(type == 0){
+            $scope.obj.totalWithoutVat1 = 0;
+            $scope.obj.totalvat1 = 0;
+        } else{
+            $scope.obj.totalvat0 = 0;
+            $scope.obj.totalWithoutVat0 = 0;
+        }
+        for (let i = 0; i < $scope.obj.products.length; i++) {
+            let vatObj = $scope.vatObj($scope.obj.products[i].vat);
+            if(vatObj.pension_fund == type){
+                if(type == 0){
+                    $scope.obj.totalWithoutVat1 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
+                    $scope.obj.totalvat1 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+                } else {
+                    $scope.obj.totalWithoutVat0 = ($scope.obj.totalWithoutVat0 || 0) + Number($scope.obj.products[i].amount)
+                    $scope.obj.totalvat0 = ( $scope.obj.totalvat0 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+                }
+            }
+        }
+        if(type == 0){
+            return $scope.obj.totalWithoutVat1.toFixed(2);
+        }else{
+            return $scope.obj.totalWithoutVat0.toFixed(2);
+        }
+    }
+    // All Calculations
+
+    $scope.applyCalculations = function (){
+        $scope.getTotalWthoutType(0);
+        $scope.getTotalWthoutType(1);
+        $scope.obj.total_with_vat = $scope.obj.totalWithoutVat1 + $scope.obj.totalvat1 +  $scope.obj.totalWithoutVat0 + $scope.obj.totalvat0;
+        if($scope.obj.total_with_vat > 77.47){
+            $scope.obj.stampAmount = 2;
+        } else {
+            $scope.obj.stampAmount = 0;
+        }
+
+        $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
+        $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
+        if($scope.obj.is_stamp){
+            $scope.obj.total_to_pay = $scope.obj.total_to_pay - ($scope.obj.stampAmount || 0);
+        }
 
 
     }
-
-
+    setInterval(function(){
+        $scope.applyCalculations();
+    },10)
 
     $scope.addRow = function () {
         $scope.obj.products.push({
@@ -127,7 +173,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             id: 0,
             name: '',
             percent: 0,
-            vat: 0,
+            vat: 144,
             amount: 0,
             total_vat: 0,
             total_with_vat: 0,
@@ -159,17 +205,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $("#stampModel").modal('hide');
     }
 
-    $scope.getTotalWithoutVat = function () {
-        let total = 1;
-        for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += (Number($scope.obj.products[i].amount) || 0);
-        }
-        $scope.obj.total = total;
-        if ($scope.obj.total > 77.47) {
-            $scope.obj.stampAmount = 2;
-        }
-        return total.toFixed(2);
-    }
+
 
     $scope.vatObj = function (id) {
         let obj = {};
@@ -180,73 +216,15 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         }
         return obj;
     }
-    $scope.getTotalWthoutType = function (type = 0) {
-        $scope.obj.totalvat1 = 0;
-        $scope.obj.totalvat0 = 0;
-        $scope.obj.totalWithoutVat1 = 0;
-        $scope.obj.totalWithoutVat0 = 0;
-        $scope.obj.vatObj = 0;
-        for (let i = 0; i < $scope.obj.products.length; i++) {
-            let vatObj = $scope.vatObj($scope.obj.products[i].vat);
-
-            if(vatObj.pension_fund === type){
-                if(type == 0){
-                    $scope.obj.totalWithoutVat1 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
-                    $scope.obj.totalvat1 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
-
-                } else {
-                    $scope.obj.totalWithoutVat0 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
-                    $scope.obj.totalvat0 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
-
-                }
-
-            }
-
-
-        }
-        if(type == 0){
-            return $scope.obj.totalvat1.toFixed(2);
-        }else{
-            return $scope.obj.totalvat0.toFixed(2);
-        }
-        // $scope.obj.total = total;
-        // if ($scope.obj.total > 77.47) {
-        //     $scope.obj.stampAmount = 2;
-        // }
-        // return total.toFixed(2);
-    }
 
 
 
-    $scope.getTotalWithVat = function () {
-        let total = 0;
-        for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += (Number($scope.obj.products[i].total_with_vat) || 0);
-        }
-
-        $scope.obj.total_with_vat = total;
-
-        return total.toFixed(2);
-    }
 
 
-    $scope.getTotalWithVatStamp = function () {
-        let total = 0;
-        for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += (Number($scope.obj.products[i].total_with_vat) || 0);
-        }
-        $scope.obj.total_with_vat_stamp = total + $scope.obj.stampAmount;
-        return (total + ($scope.obj.stampAmount || 0)).toFixed(2);
 
-    }
-    $scope.gettotalVat = function () {
-        let total = 0;
-        for (let i = 0; i < $scope.obj.products.length; i++) {
-            total += (Number($scope.obj.products[i].total_vat) || 0);
-        }
-        $scope.obj.total_vat = total;
-        return total.toFixed(2);
-    }
+
+
+
 
 
     $scope.openDocumentPayment = function () {
