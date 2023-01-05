@@ -263,7 +263,11 @@ $(document).on('click', '.document_delete', function() {
 
    $(".documentRow").click(function (e) {
       let id = $(this).attr("data-id");
+      $("tr").click(function(){
+                   $(this).addClass("selected").siblings().removeClass("selected");
+                })
       getADetails(id);
+
     });
          /*******************************************/
 

@@ -308,6 +308,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
         //  edit doctor
          $(document).on('click','#edit',function(){
             var id = $(this).attr('data-id');
+            $("tr").click(function(){
+                   $(this).addClass("selected").siblings().removeClass("selected");
+                })
             $.ajax({
                type:"post",
                url:"{{ route('edit-doctor') }}",

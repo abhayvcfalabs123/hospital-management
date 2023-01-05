@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use PDF;
 
+
 class DocumentController extends Controller
 {
     public function index(Request $request, $docId, $month, $year, $page)
@@ -126,6 +127,7 @@ class DocumentController extends Controller
       FROM documents as d
       left JOIN documents_totals as dt
       ON dt.Document_id = d.id
+
       WHERE
       d.company_id = ' . $admin->last_selected_company . '
       AND d.document_type = ' . $docId . '
@@ -134,6 +136,14 @@ class DocumentController extends Controller
       AND d.document_is_delete = 0
       LIMIT ' . $page . ', 30
       ');
+
+    //   foreach ($documentsData as $item)
+    //   {
+    //     $wallet_data[] = DB::table('document_payments')->where('document_id',$item->id)->first();
+
+    //   }
+
+    //   dd($wallet_data);
 
         $documentTotalByMonth = DB::select('SELECT
       SUM(dt.TotalToPaid-dt.TotalPaid) as total_to_paid,
