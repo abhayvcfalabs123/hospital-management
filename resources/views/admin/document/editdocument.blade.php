@@ -429,6 +429,10 @@ margin-left: -101px;">{{__('messages.document_create_Update_Document')}}</button
 @include('admin.document.payment')
 <!-- Insurance Model Balde End -->
 
+<!-- Create create_customer Model Balde -->
+@include('admin.document.create_customer')
+<!-- Create create_customer Model Balde End -->
+
 
 
 
