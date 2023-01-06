@@ -567,14 +567,21 @@ ORDER BY
         ]);
 
         if ($request->insurance_id) {
-            DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->updateOrInsert([
+            DB::table('cml_document_insurances')->updateOrInsert([
                 'insurance_id' => $request->insurance_id,
                 'document_id' => $dcuId,
-                'amount' => ($request->insurance_amount || 0),
-                'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
-                'created_at' => date('Y-m-d H:i:s'),
-                'updated_at' => date('Y-m-d H:i:s')
-            ]);
+                // 'amount' => ($request->insurance_amount || 0),
+                // 'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
+                // 'created_at' => date('Y-m-d H:i:s'),
+                // 'updated_at' => date('Y-m-d H:i:s')
+            ],
+        [
+            'amount' => $request->insurance_amount ?? '0',
+            'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
+            'created_at' => date('Y-m-d H:i:s'),
+            'updated_at' => date('Y-m-d H:i:s')
+        ]
+    );
         } else {
             DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
         }
