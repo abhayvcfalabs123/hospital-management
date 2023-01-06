@@ -155,6 +155,8 @@ return [
     'document_create_Select_doctor_and_service'=> 'Seleziona prestazioni',
     'document_create_services_selected '=> 'Services selected ',
     'document_create_Payment'=> 'Payment',
+    'document_create_Company_name'=>'Company_name',
+    'document_create_Select_stamp_number'=>'Select stamp number',
     'document_create_Document_Payment_Info'=>'Document Payment Info',
     'document_create_Document_Payment_Info_Payment_Mode'=>'Modalità di pagamento',
     'document_create_Document_Payment_Info_Select_Payment_Mode'=>'Seleziona modalità di pagamento',
