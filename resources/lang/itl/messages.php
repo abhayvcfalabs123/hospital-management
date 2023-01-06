@@ -341,5 +341,8 @@ return [
 'document_create_Generic_info_Date'=>'Data',
 'document_create_Generic_info_Number'=>'Numero',
 'document_create_Generic_info_Numeration'=>'Numerazione',
+'document_create_Total_Without_Vat_0'=>'Total Without Vat 0',
+'document_create_Total_With_Vat_1'=>'Total With Vat 1',
+'document_create_Document_Payment_Info_Select_Wallet'=>'Select Wallet',
 ];
 
