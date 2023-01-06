@@ -98,7 +98,7 @@
                                 <input type="hidden" name="sub_specialist_id" id="sub_specialist_id" value="{{old ('sub_specialist_id') }}">
                                 <label>{{ __('messages.specialization') }}</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
-                                   title="{{__('messages.specialization')}}">
+                                   title="{{__('messages.specialization')}}" required>
                                    {{-- <option value="" >{{ __('messages.p&s') }}</option> --}}
                                    @foreach($all_specialization as $specialist)
                                    <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
@@ -110,7 +110,7 @@
                              </div>
                             <div class="filed-box">
                                 <label> {{ __('messages.s_d&s') }}</label>
-                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="{{ __('messages.s_d&s') }}" value="{{old ('sub_specialization') }}">
+                                <input class="form-control" name="sub_specialization" id="sub_specialization" value="{{ old('sub_specialization') }}" placeholder="{{ __('messages.s_d&s') }}" value="{{old ('sub_specialization') }}" required>
                               @error('sub_specialization')
                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                               @enderror

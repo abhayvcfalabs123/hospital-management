@@ -20,16 +20,13 @@
       <style type="text/css"></style>
    </head>
    <body>
-	{{-- <a href="{{url('admin/Document/pdf/'.$document->id)}}" >
-        <button class="btn"><i class="fa fa-download" id="download_btn"></i> Download File</button>
-	</a> --}}
          <div class="grid_invoice_design">
             <div class="container" style="max-width: 1100px; margin: 0 auto;">
                   <table style="width: 100%; border-collapse: collapse; border:1px solid #e6e6e6;">
                      <tbody>
                         <tr>
                            <td style="border:none; padding: 25px 15px 0px;" colspan="2">
-                             <img src="{{ asset('admin/images/main_logo.png') }}" alt="logo" height="35">
+                             <img src="{{ public_path('admin/images/main_logo.png') }}" alt="logo" height="35">
                            </td>
                         </tr>
                         <tr>
@@ -102,30 +99,15 @@
                                           <p style="margin: 0; line-height: 22px;"> </p>
                                        </td>
                                        <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->service_name ??'' }}</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->price ?? '' }}</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">{{ $item->total ?? '0' }}</td>
+                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">
+                                          <?php $price = number_format((float)$item->price, 2, '.', ''); ?>
+                                          {{ $price ?? '' }}</td>
+                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">
+                                          <?php $total = number_format((float)$item->total, 2, '.', ''); ?>
+                                          {{ $total ?? '0' }}</td>
                                     </tr>
 									@endforeach
-                                    {{-- <tr>
-                                       <td style="padding: 10px;background: #ffffff;">1</td>
-                                       <td style="color:#000000; font-size: 15px;padding: 10px;background: #ffffff;">
-                                          <strong>Template Design</strong>
-                                          <p style="margin: 0; line-height: 22px;">A website template is a pre-designed webpage, or set of webpages, that anyone can modify with their own content and images to setup a website.</p>
-                                       </td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #ffffff;">15</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #ffffff;">$75</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #ffffff;">$1,125.00</td>
-                                    </tr>
-                                    <tr>
-                                       <td style="padding: 10px;background: #f5f5f5;">1</td>
-                                       <td style="color:#000000; font-size: 15px;padding: 10px;background: #f5f5f5;">
-                                          <strong>Template Design</strong>
-                                          <p style="margin: 0; line-height: 22px;">A website template is a pre-designed webpage, or set of webpages, that anyone can modify with their own content and images to setup a website.</p>
-                                       </td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">15</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">$75</td>
-                                       <td style="padding: 10px;color:#000000; font-size: 15px;background: #f5f5f5;">$1,125.00</td>
-                                    </tr> --}}
+                                   
                                  </tbody>
                               </table>
                            </td>
@@ -155,18 +137,31 @@
                                        <th style="padding: 10px;font-weight: 600;"></th>
                                        <th style="padding: 10px;font-weight: 600;"></th>
                                        <td style="padding: 10px; ">{{__('messages.invoice_Without_vat')}}</td>
-                                       <td style="padding: 10px; ">{{ $amountproduct->total_withoutvat ?? ''}}</td>
+                                       <td style="padding: 10px; ">
+                                          <?php $totalWithoutvat = number_format((float)$amountproduct->total_withoutvat, 2, '.', ''); ?>
+                                          {{ $totalWithoutvat ?? ''}}</td>
                                     </tr>
                                  </thead>
                                  <tbody>
                                     <tr>
-                                       <td style="padding: 10px;">{{__('messages.invoice_Amount_paid_from_customer')}} = {{ $documentstatol->TotalDocument ?? ''}}</td>
+                                       <td style="padding: 10px;">{{__('messages.invoice_Amount_paid_from_customer')}} = 
+                                          @if ($documentstatol == null)
+                                           <?php echo '0'; ?>
+                                           @else
+                                           <?php $totalDocument = number_format((float)$documentstatol->TotalDocument, 2, '.', ''); ?>
+                                           {{ $totalDocument}}
+                                          @endif
+                                          </td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;">Vat</td>
-                                       <td style="padding: 10px;">{{ $amountproduct->total_vat ?? ''}}</td>
+                                       <td style="padding: 10px;">
+                                          <?php $totalvat = number_format((float)$amountproduct->total_vat, 2, '.', ''); ?>
+                                          {{ $totalvat ?? ''}}</td>
                                     </tr>
                                     <tr>
-                                       <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= {{  $documentinsurance->amount ?? ' '  }}</td>
+                                       <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= 
+                                          <?php $amount_inc = number_format((float) $documentinsurance->amount, 2, '.', ''); ?>
+                                          {{  $amount_inc ?? ' '  }}</td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
@@ -177,7 +172,9 @@
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"><strong>{{__('messages.invoice_Total')}}</strong></td>
-                                       <td style="padding: 10px;"><strong>{{  $amountproduct->total ?? ''}}</strong></td>
+                                       <td style="padding: 10px;"><strong>
+                                          <?php $amount_Total = number_format((float)  $amountproduct->total, 2, '.', ''); ?>
+                                          {{  $amount_Total ?? ''}}</strong></td>
                                     </tr>
                                  </tfoot>
                               </table>
@@ -187,8 +184,8 @@
                         <tr>
                            <td></td>
                            <td style="padding: 10px 15px; text-align: right;">
-                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;">{{__('messages.invoice_Designer_identity')}}</p>
-                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;font-weight: 600;padding: 0;">{{__('messages.invoice_Jeffrey_Williams')}}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"> </p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;font-weight: 600;padding: 0;"> </p>
                            </td>
                         </tr>
                      </tbody>

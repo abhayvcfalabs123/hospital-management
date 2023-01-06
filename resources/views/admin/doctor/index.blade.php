@@ -103,7 +103,7 @@
                           <div class="col-md-6 form-group">
                              <div class="filed-box">
                                 <label>{{ __('messages.first_name') }}</label>
-                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}">
+                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}" required>
                                 @error('first_name')
                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                 @enderror
@@ -113,7 +113,7 @@
                           <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.last_name') }}</label>
-                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="{{ __('messages.last_name') }}"  value="{{ old('last_name') }}">
+                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="{{ __('messages.last_name') }}"  value="{{ old('last_name') }}" required>
                                @error('last_name')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -126,7 +126,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.email') }}</label>
-                               <input class="form-control" type="email" id="email" name="email" placeholder="{{ __('messages.email') }}"  value="{{ old('email') }}">
+                               <input class="form-control" type="email" id="email" name="email" placeholder="{{ __('messages.email') }}"  value="{{ old('email') }}" required>
                                @error('email')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -138,7 +138,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.mobile') }}</label>
-                               <input class="form-control" type="text" id="mobile_no" name="mobile_no" placeholder="{{ __('messages.mobile') }}"  value="{{ old('mobile_no') }}">
+                               <input class="form-control" type="number" id="mobile_no" name="mobile_no" placeholder="{{ __('messages.mobile') }}"  value="{{ old('mobile_no') }}"required>
                                @error('mobile_no')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -161,7 +161,7 @@
                             <div class="filed-box">
                                <label>{{ __('messages.gender') }}</label>
                                <select class="selectpicker select-custom common-select" id="gender" name="gender"
-                                  title="{{ __('messages.gender') }}">
+                                  title="{{ __('messages.gender') }}" required>
                                   <option value="male" {{ old('gender') == "male" ? 'selected' : '' }}>{{ __('messages.male') }}</option>
                                   <option value="female" {{ old('gender') == "female" ? 'selected' : '' }}>{{ __('messages.female') }}</option>
                                </select>
@@ -175,7 +175,7 @@
                             <div class="filed-box">
                                <label>{{ __('messages.spe') }}</label>
                                <select class="selectpicker select-custom common-select" id="specialization" name="specialization"
-                                  title="{{ __('messages.spe') }}">
+                                  title="{{ __('messages.spe') }}" required>
                                   @foreach($all_specialization as $specialist)
                                   <option value="{{$specialist->id}}" {{ old('specialization') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
                                   @endforeach

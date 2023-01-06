@@ -171,6 +171,9 @@ return [
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Bollo coperto',
     'document_create_Document_Stamp'=>'Bollo',
     'document_create_stamp_amount'=>'Bollo',
+    'document_create_Total_Coveredfrom_Insurance'=>'Total Coveredfrom Insurance',
+    'document_create_Total_Document'=>'Total Document',
+    'document_create_Total_Topay'=>'Total Topay',
     'document_title_Patient'=>'Paziente',
     'document_create_Document_Stamp_Number'=>'Numero bollo',
     'document_create_Select_Customer'=>'Seleziona paziente',
@@ -320,8 +323,7 @@ return [
 'invoice_Without_vat'=>'Without vat',
 'invoice_Amount_paid_from_insurance'=>'Amount paid from insurance',
 'invoice_Total'=>'Total',
-'invoice_Designer_identity'=>'Designer identity',
-'invoice_Jeffrey_Williams'=>'Jeffrey Williams',
+
 'document_create_Document_Payment_Info_Wallet'=>'Wallet',
 
 

@@ -712,7 +712,7 @@ ORDER BY
         
         return $pdf->download('invoice.pdf');
 
-            //    return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+                // return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
     public function createPDF($id)
     {

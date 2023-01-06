@@ -314,7 +314,7 @@
                         <div class="doc_cards_body">
                             <div class="doc_cards_lsts">
                                 <ul>
-                                    <li> Total Coveredfrom Insurance: @{{ (obj.insurance_amount || 0).toFixed(2) }} &euro;</li>
+                                    <li> {{ __('messages.document_create_Total_Coveredfrom_Insurance') }}: @{{ (obj.insurance_amount || 0).toFixed(2) }} &euro;</li>
                                 </ul>
                             </div>
                         </div>
@@ -333,7 +333,7 @@
                         <div class="doc_cards_body">
                             <div class="doc_cards_lsts">
                                 <ul>
-                                    <li>Total Document:  @{{ (obj.total_document || 0).toFixed(2) }} &euro;</li>
+                                    <li> {{ __('messages.document_create_Total_Document') }}:  @{{ (obj.total_document || 0).toFixed(2) }} &euro;</li>
                                 </ul>
                             </div>
                         </div>
@@ -349,7 +349,7 @@
                         <div class="doc_cards_body">
                             <div class="doc_cards_lsts">
                                 <ul>
-                                    <li>Total Topay: @{{ (obj.total_to_pay|| 0).toFixed(2)  }} &euro;</li>
+                                    <li>{{ __('messages.document_create_Total_Topay') }}: @{{ (obj.total_to_pay|| 0).toFixed(2)  }} &euro;</li>
                                 </ul>
                             </div>
                         </div>
