@@ -317,7 +317,7 @@ return [
 'invoice_State'=>'Provincia',
 'invoice_Zip'=>'CAP',
 'invoice_ORDER_SUMMARY'=>'SERVIZI',
-'invoice_DOCTOR'=>'Nedico',
+'invoice_DOCTOR'=>'Medico',
 'invoice_SERVICE'=>'SERVICE',
 'invoice_PRICE'=>'PRICE',
 'invoice_SUBTOTAL'=>'SUBTOTAL',
