@@ -24,7 +24,7 @@
                                  <div class="col-12">
                                     <div class="row">
                                        <table class="table table-bordered text-center">
-                                          <thead>
+                                          <thead style="background-color: #f6f6f6">
                                              <tr>
                                                 <th>{{__('messages.document_table_Data')}}</th>
                                                 <th>{{__('messages.document_Modalità')}}</th>

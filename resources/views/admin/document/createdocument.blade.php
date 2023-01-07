@@ -219,7 +219,7 @@
                         </div>
                         <div class="doc_cards_body">
                             <p class="text" ng-if="!obj.insurance_id">
-                                {{ __('messages.document_create_Select_insurance') }}</p>
+                                {{ __('messages.document_create_1_insurance_selected') }}</p>
                             <p class="text" ng-if="obj.insurance_id">@{{ obj.products.length }}
                                 {{ __('messages.document_create_1_insurance_selected') }}</p> <button type="button"
                                 class="action_icons" ng-click="openModelInsurance()">

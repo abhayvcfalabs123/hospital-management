@@ -3,7 +3,7 @@
   $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')->where('id', $admin->last_selected_company)->first();
 ?>
 
-<div class="app-sidebar sidebar-left">
+<div class="app-sidebar sidebar-left" style="line-height: 0px !important">
     <div class="closeIcn">
        <div class="mob-select-area d-block align-items-center">
           <select class="form-control">

@@ -135,6 +135,7 @@ class DocumentController extends Controller
       AND MONTH(d.document_create_date) = ' . $month . '
       AND YEAr(d.document_create_date) = ' . $year . '
       AND d.document_is_delete = 0
+      ORDER BY d.id DESC
       LIMIT ' . $page . ', 30
       ');
 

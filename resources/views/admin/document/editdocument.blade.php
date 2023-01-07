@@ -66,8 +66,8 @@
                             <span class="text"
                                 ng-if="!obj.customer.id">{{ __('messages.document_create_Customer_Info') }}</span>
                             <span class="text" ng-if="obj.customer.id">
-                                <p>{{ __('messages.document_create_Company_name') }}: @{{ obj.customer.company_name }}</p>
-                                <p>{{ __('messages.document_create_Address') }}: @{{ obj.customer.address_line_1 }} <br>
+                                <p>{{ __('messages.document_create_Customer_Name') }}: @{{ obj.customer.company_name }}</p>
+                                <p>{{ __('messages.document_create_Customer_Address') }}: @{{ obj.customer.address_line_1 }} <br>
                                     @{{ obj.customer.start }} @{{ obj.customer.city }} @{{ obj.customer.country }}
                                     @{{ obj.customer.zip }}
                                 </p>

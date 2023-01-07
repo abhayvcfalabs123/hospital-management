@@ -64,7 +64,7 @@
                         <ul class="d-flex">
                            @foreach($monthTotal as $m)
                            <li onClick="window.location.href =  `{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
-                              <a href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
+                              <a  style="padding-bottom: 25px" href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
                                  class="text-pag div">
                               {{$m['m']==1? __('messages.document_month_jan'):''}}
                               {{$m['m']==2? __('messages.document_month_feb'):''}}
