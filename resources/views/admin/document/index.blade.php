@@ -221,8 +221,8 @@
 <script>
 
 $(document).on('click', '.document_delete', function() {
-            var id = $("#document_id").data("id") 
-            // var id = $(this).val();
+          
+            var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
