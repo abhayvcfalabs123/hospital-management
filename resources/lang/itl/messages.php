@@ -195,6 +195,8 @@ return [
     'document_create_1_insurance_selected'=>'Assicurazione selezionata',
     'document_create_Update_Document'=>'Salva e chiudi',
     'document_create_Update_&_Continue_Document'=>'Salva e rimani',
+    'document_create_Fiscal_code'=>'Fiscal code',
+    'document_create_Vat'=>'Vat',
     'services_Prodotti_e_Servizi'=>'Prodotti e Servizi.',
     'services_code'=>'services code.',
     'services_Descrizione'=>'Descrizione',
