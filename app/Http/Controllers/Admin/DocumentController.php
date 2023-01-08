@@ -14,6 +14,7 @@ use App\Models\DocumentsTotal;
 use App\Models\DocumentInsurances;
 use App\Models\DocumentProduct;
 use App\Models\DoctorInfo;
+use App\Models\CompanyAddress;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -691,6 +692,7 @@ ORDER BY
 
         $document = Documents::where('id',$id)->first();
         $company = Company::where('id',$document->company_id)->first();
+        $companyaddress = CompanyAddress::where('company_id',$company->id)->first();
         $cutomer = Customer::where('id',$document->customer_id)->first();
         $document_payments = DocumentPayment::where('document_id',$id)->first();
         $payment_mode = PaymentMode::where('id',$document_payments->payment_mode_id)->first();
@@ -698,7 +700,6 @@ ORDER BY
         $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
         $documentproduct = DocumentProduct::where('document_id',$id)->get();
         $amountproduct = DocumentProduct::where('document_id',$id)->first();
-// dd($documentproduct);
         foreach($documentproduct as $item){
             $total[] = $item->total;
             $vat[] = $item->vat;
@@ -723,14 +724,15 @@ ORDER BY
             'totalvalue' =>$totalvalue,
             'totalvat' =>$totalvat,
             'wthoutvat' =>$wthoutvat,
+            'companyaddress' =>$companyaddress,
 
         ];
 
-         $pdf = PDF::loadView('admin.invoice', $data);
+        //  $pdf = PDF::loadView('admin.invoice', $data);
 
-        return $pdf->download('invoice.pdf');
+        // return $pdf->download('invoice.pdf');
 
-                //    return view('admin.invoice',compact('wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+                    return view('admin.invoice',compact('companyaddress','wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
     public function createPDF($id)
     {

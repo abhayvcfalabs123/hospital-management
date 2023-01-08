@@ -47,9 +47,13 @@
                         <tr>
                            <td style="border:none; padding: 10px 15px; vertical-align: top;" valign="top">
                              <h5 style="margin: 0;font-size: 16px;color:#666666;font-weight: 600;margin-bottom: 4px;">{{__('messages.invoice_Company_Infomation')}}:</h5>
-                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Name')}}:</span> {{ $company->name ?? ''}}</p>
-                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Sub_title')}}:</span>{{ $company->subtitle ?? '' }}</p>
-                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;v"><span>{{__('messages.invoice_Website')}}:</span> <a href="#" style="text-decoration: none; color:#666666;">{{ $company->website ?? ''}}</a></p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Name')}} : </span> {{ $company->name ?? ''}}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Sub_title')}} : </span>{{ $company->subtitle ?? '' }}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_address')}} : </span>{{ $companyaddress->address_line_2 ?? '' }}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_city')}} : </span>{{ $companyaddress->city ?? '' }}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_state')}} : </span>{{ $companyaddress->state ?? '' }}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_zip')}} : </span>{{ $companyaddress->zip ?? '' }}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;v"><span>{{__('messages.invoice_Website')}} : </span> <a href="#" style="text-decoration: none; color:#666666;">{{ $company->website ?? ''}}</a></p>
                               <h5 style="font-size: 16px;color:#666666;font-weight: 600;margin-bottom: 4px; margin-top: 10px;">{{__('messages.invoice_Payment_Mode')}}:</h5>
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;">{{$payment_mode->name ?? ''}}</p>
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;">{{ $payment_mode->sdi_modality ?? ''}}</p>

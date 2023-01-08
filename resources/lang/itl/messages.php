@@ -330,6 +330,10 @@ return [
 'invoice_Amount_paid_from_insurance'=>'Amount paid from insurance',
 'invoice_Total'=>'Total',
 'invoice_Vat'=>'vat',
+'invoice_address'=>'Address',
+'invoice_city'=>'City',
+'invoice_state'=>'State',
+'invoice_zip'=>'Zip',
 
 'document_create_Document_Payment_Info_Wallet'=>'Wallet',
 
