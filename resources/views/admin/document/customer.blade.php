@@ -72,6 +72,19 @@
                         <input type="text" ng-model="customerInfoObj.zip" id="doccCustZip">
                      </div>
                    </div>
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Fiscal_code')}}</label>
+                        <input type="text" ng-model="customerInfoObj.fiscal_code" id="doccCustCity">
+                     </div>
+                   </div>
+ 
+                   <div class="col-md-6 col-12">
+                     <div class="form_group">
+                        <label class="form_label">{{__('messages.document_create_Vat')}}</label>
+                        <input type="text" ng-model="customerInfoObj.vat_number" id="doccCustZip">
+                     </div>
+                   </div>
                </div>
             </div>
          </div>

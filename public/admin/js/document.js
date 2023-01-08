@@ -83,6 +83,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.customerInfoObj.state = $scope.obj.customer.state;
         $scope.customerInfoObj.city = $scope.obj.customer.city;
         $scope.customerInfoObj.zip = $scope.obj.customer.zip;
+        $scope.customerInfoObj.fiscal_code = $scope.obj.customer.fiscal_code;
+        $scope.customerInfoObj.vat_number = $scope.obj.customer.vat_number;
         $("#customerInfoModel").modal('show');
     }
 
@@ -94,6 +96,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.customer.state = $scope.customerInfoObj.state;
         $scope.obj.customer.city = $scope.customerInfoObj.city;
         $scope.obj.customer.zip = $scope.customerInfoObj.zip;
+        $scope.obj.customer.fiscal_code = $scope.customerInfoObj.fiscal_code;
+        $scope.obj.customer.vat_number = $scope.customerInfoObj.vat_number;
         $("#customerInfoModel").modal('hide');
 
     }

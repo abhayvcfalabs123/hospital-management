@@ -18,8 +18,8 @@
                   </div>
                   <div class="product-services-toolbar ml-auto">
                      <ul class="d-flex align-items-center flex-wrap">
-                        <li> <a href="" class="btn-services btn-create-page"><img
-                                 src="images/ic-new-product.svg" alt="">{{ __('messages.a_s&s') }}</a>
+                        <li> <button type="button"  class="btn-services btn-create-page create_specialization"  ><img
+                                 src="images/ic-new-product.svg" alt="">{{ __('messages.a_s&s') }}</button>
                         </li>
 
                      </ul>
@@ -68,9 +68,9 @@
                                  @endforeach
                               </div>
                               <div class="card-category-product-footer d-flex">
-                                 <a href="" class="btn-new-subcategory ml-auto">
+                                 <button type="button" class="btn-new-subcategory ml-auto specialist " value={{ $item->id }}   data-id={{ $item->id }}>
                                     <img src="images/ic-new-category.svg" alt=""> {{ __('messages.a_s&s') }}
-                                 </a>
+                                 </button>
                               </div>
                            </div>
                         </div>
@@ -98,7 +98,7 @@
                                 <input type="hidden" name="sub_specialist_id" id="sub_specialist_id" value="{{old ('sub_specialist_id') }}">
                                 <label>{{ __('messages.specialization') }}</label>
                                 <select class="selectpicker select-custom common-select" id="specialization_id" name="specialization_id"
-                                   title="{{__('messages.specialization')}}" required>
+                                   title="{{__('messages.specialization')}}" >
                                    {{-- <option value="" >{{ __('messages.p&s') }}</option> --}}
                                    @foreach($all_specialization as $specialist)
                                    <option value="{{$specialist->id}}" {{ old('specialization_id') == $specialist->id ? 'selected' : '' }}>{{$specialist->name}}</option>
@@ -269,6 +269,36 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
                   });
             });
+
+
+
+             /*------------------------------------------
+    --------------------------------------------
+    Click to sub specialist Button
+    --------------------------------------------
+    --------------------------------------------*/
+         $(document).on('click','.specialist',function(){
+            var id = $(this).attr("data-id");
+            // alert(id);
+            jQuery('select[name=specialization_id]').val(id);
+            jQuery('.selectpicker').selectpicker('refresh');
+
+
+
+});
+
+/*------------------------------------------
+    --------------------------------------------
+    Click to create specialization Button
+    --------------------------------------------
+    --------------------------------------------*/
+
+            $(document).on('click','.create_specialization',function(){
+
+               $('.special').css({'display':'none'});
+ 
+         });
+
      /*------------------------------------------
     --------------------------------------------
     Click to Edit Button
@@ -301,7 +331,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 
             </script>
-
+ 
 
          <script>
 

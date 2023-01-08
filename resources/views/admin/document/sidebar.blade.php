@@ -42,9 +42,30 @@
                                                 <td>{{date('d.m.Y',strtotime($d->expire_date))}}</td>
                                                 <td>{{$d->name}}</td>
                                                 <td>{{$d->amount}} &euro;</td>
-                                                <td><i class="custom_pointer">
-                                 <img placement="top" src="/admin/images/ic-warning-red.svg">
-                                 </i></td>
+                                                <td><ul class="d-flex align-items-center justify-content-center table-btn-group">
+                                                   {{-- <li>
+                                                      <a href="">
+                                                        <i class="custom_pointer">
+                                                            <img placement="top" src="/admin/images/ic-warning-red.svg">
+                                                            </i>
+                                                      </a>
+                                                   </li> --}}
+                                                   <li>
+                                                    <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}" >
+                                                        <img src="/admin/images/ic-pdf-sm.svg" alt=""></a>
+                                                   </li>
+                                                   <li>
+                                                    <a id="document_id" href="#" data-id="{{ $documentData[0]->id }}" class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
+                                                       <img src={{asset("/admin/images/document_delete_btn.svg")}} alt=""> </a>
+                                                  </li>
+                                                   <li>
+                                                    <a class="btn-modify" href="{{url('admin/document_edit/'.$documentData[0]->id) }}">
+                                                        <img src={{asset("/admin/images/document_edit.svg")}} alt="">  </a>
+                                                   </li>
+
+
+                                                </ul>
+                                                  </td>
                                              </tr>
                                              @endforeach
                                          
@@ -66,20 +87,20 @@
                                     <a class="btn-print">
                                         <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
                                     </div> -->
-                                 <div class="button-box custom_color">
+                                 {{-- <div class="button-box custom_color">
                                     <a class="btn-modify" href="{{url('admin/document_edit/'.$documentData[0]->id) }}">
                                     <img src="/admin/images/ic-modify.svg" alt="">{{__('messages.document_Modifica')}} </a>
                                  </div>
-                                 <div class="btn-box-middle">
+                                 <div class="btn-box-middle"> --}}
                                     {{-- <a href="{{url('admin/document_delete/'.$documentData[0]->id) }}" class="btn-remove custom_pointer"  style="color: #e84655;" >
                                     <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </a> --}}
-                                       <button style="width: 100%; background-color:white" type="button" data-id={{ $documentData[0]->id }}  value={{ $documentData[0]->id}}  class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
+                                       {{-- <button style="width: 100%; background-color:white" type="button" data-id={{ $documentData[0]->id }}  value={{ $documentData[0]->id}}  class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
                                     <img src="/admin/images/ic-remove.svg" alt="">{{__('messages.document_Elimina')}} </button>
-                                 </div>
-                                 <div class="button-box custom_color">
+                                 </div> --}}
+                                 {{-- <div class="button-box custom_color">
                                     <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}" >
-                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">invoice</a>
-                                 </div>
+                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">{{__('messages.invoice')}}</a>
+                                 </div> --}}
                               </div>
                            </div>
                         </div>

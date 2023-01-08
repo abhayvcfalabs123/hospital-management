@@ -698,8 +698,15 @@ ORDER BY
         $documentinsurance = DocumentInsurances::where('document_id',$id)->first();
         $documentproduct = DocumentProduct::where('document_id',$id)->get();
         $amountproduct = DocumentProduct::where('document_id',$id)->first();
-
-
+// dd($documentproduct);
+        foreach($documentproduct as $item){
+            $total[] = $item->total;
+            $vat[] = $item->vat;
+            $wthoutvats[] = $item->total_withoutvat;
+        }
+        $totalvalue = array_sum($total);
+        $totalvat = array_sum($vat);
+        $wthoutvat = array_sum($wthoutvats);
 
         $document_type = DocumentType::where('id',$document->document_type)->first();
         $data = [
@@ -713,6 +720,9 @@ ORDER BY
             'documentinsurance' =>$documentinsurance,
             'documentproduct' =>$documentproduct,
             'amountproduct' =>$amountproduct,
+            'totalvalue' =>$totalvalue,
+            'totalvat' =>$totalvat,
+            'wthoutvat' =>$wthoutvat,
 
         ];
 
@@ -720,7 +730,7 @@ ORDER BY
 
         return $pdf->download('invoice.pdf');
 
-                //   return view('admin.invoice',compact('amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+                //    return view('admin.invoice',compact('wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
     public function createPDF($id)
     {

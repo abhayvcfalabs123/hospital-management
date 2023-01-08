@@ -60,8 +60,8 @@ class DoctorController extends Controller
         $request->validate([
             'first_name' => 'required',
             'last_name' => 'required',
-            'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
-            'mobile_no' => 'required|numeric',
+            // 'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
+            // 'mobile_no' => 'required|numeric',
             'gender' => 'required',
 
             'specialization' => 'required'
@@ -69,8 +69,8 @@ class DoctorController extends Controller
         ], [
             'first_name.required' =>  __('messages.The_first_name_field_is_required'),
             'last_name.required' =>  __('messages.The_last_name_field_is_required'),
-            'email.required' =>  __('messages.The_email_field_is_required'),
-            'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
+            // 'email.required' =>  __('messages.The_email_field_is_required'),
+            // 'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
             'gender.required' =>  __('messages.The_gender_field_is_required'),
             'specialization.required' =>  __('messages.The_specialization_field_is_required'),
             'email.unique' => __('messages.email_exist'),
@@ -87,8 +87,8 @@ class DoctorController extends Controller
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'gender' => $request->gender,
-            'email' => $request->email,
-            'mobile_no' => $request->mobile_no,
+            'email' => $request->email ?? '',
+            'mobile_no' => $request->mobile_no ?? '',
             'license_no' => $request->license_no ?? '',
             'specialization_id' => $request->specialization,
             ]);

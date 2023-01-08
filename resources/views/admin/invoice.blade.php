@@ -37,7 +37,7 @@
                            </td>
                            <td style="border:none; padding: 10px 15px; border-bottom:1px solid #e6e6e6;text-align: right;">
                              <h3 style="margin: 0; font-size: 18px;color:#666666;font-weight: 600;">{{__('messages.invoice_Date_of_invoice')}}</h3>
-                             <p style="margin-top: 0px; margin-bottom: 0;padding: 0;">{{ $document->document_create_date ?? '' }}</p>
+                             <p style="margin-top: 0px; margin-bottom: 0;padding: 0;">{{ date('d-m-Y', strtotime( $document->document_create_date)) ?? '' }}</p>
                            </td>
                         </tr>
                         <tr>
@@ -137,11 +137,11 @@
                                        <th style="padding: 10px;font-weight: 600;"></th>
                                        <th style="padding: 10px;font-weight: 600;"></th>
                                        <td style="padding: 10px; ">{{__('messages.invoice_Without_vat')}}</td>
-                                       <td style="padding: 10px; ">
+                                       <td style="padding: 10px; text-align:right ">
                                           @if ($amountproduct == null)
                                           <?php echo '0'; ?>
                                           @else
-                                          <?php $totalWithoutvat = number_format((float)$amountproduct->total_withoutvat, 2, '.', ''); ?>
+                                          <?php $totalWithoutvat = number_format((float)$wthoutvat, 2, '.', ''); ?>
                                           {{ $totalWithoutvat ?? ''}}</td>
                                            @endif
                                     </tr>
@@ -157,13 +157,13 @@
                                           @endif
                                           </td>
                                        <td style="padding: 10px;"></td>
-                                       <td style="padding: 10px;">Vat</td>
-                                       <td style="padding: 10px;">
+                                       <td style="padding: 10px; ">{{__('messages.invoice_Vat')}}</td>
+                                       <td style="padding: 10px; text-align:right ">
                                           @if ($amountproduct == null)
                                           <?php echo '0'; ?>
                                           @else
-                                          <?php $totalvat = number_format((float)$amountproduct->total_vat, 2, '.', ''); ?>
-                                          {{ $totalvat ?? ''}}
+                                          <?php $totalvats = number_format((float)$totalvat, 2, '.', ''); ?>
+                                          {{ $totalvats ?? ''}}
                                           @endif
                                        </td>
                                     </tr>
@@ -186,11 +186,11 @@
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"><strong>{{__('messages.invoice_Total')}}</strong></td>
-                                       <td style="padding: 10px;"><strong>
+                                       <td style="padding: 10px; text-align:right "><strong>
                                           @if ($amountproduct == null)
                                           <?php echo '0'; ?>
                                           @else
-                                          <?php $amount_Total = number_format((float)  $amountproduct->total, 2, '.', ''); ?>
+                                          <?php $amount_Total = number_format((float) $totalvalue, 2, '.', ''); ?>
                                           {{  $amount_Total ?? ''}}
                                           @endif
                                        </strong></td>

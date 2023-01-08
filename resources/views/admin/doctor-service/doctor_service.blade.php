@@ -273,6 +273,8 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 
 });
+
+
       /*------------------------------------------
     --------------------------------------------
     Click to Edit Button
