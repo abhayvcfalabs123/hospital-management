@@ -18,7 +18,7 @@
                   </div>
                   <div class="product-services-toolbar ml-auto">
                      <ul class="d-flex align-items-center flex-wrap">
-                        <li> <button type="button"  class="btn-services btn-create-page create_specialization"  ><img
+                        <li> <button type="button"  class="btn-services btn-create-page"  ><img
                                  src="images/ic-new-product.svg" alt="">{{ __('messages.a_s&s') }}</button>
                         </li>
 
