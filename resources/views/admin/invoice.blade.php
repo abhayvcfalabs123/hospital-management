@@ -153,18 +153,15 @@
                                  <tbody>
                                     <tr>
                                        <td style="padding: 10px;">{{__('messages.invoice_Amount_paid_from_customer')}} = 
-                                          @if ($documentstatol == null)
-                                           <?php echo '0'; ?>
-                                           @else
-                                           <?php $totalDocument = number_format((float)$documentstatol->TotalDocument, 2, '.', ''); ?>
-                                           {{ $totalDocument}}
-                                          @endif
+                                         
+                                           {{ $customerPaid}}
+                                         
                                           </td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px; ">{{__('messages.invoice_Vat')}}</td>
                                        <td style="padding: 10px; text-align:right ">
                                           @if ($amountproduct == null)
-                                          <?php echo '0'; ?>
+                                          <?php echo '0.00'; ?>
                                           @else
                                           <?php $totalvats = number_format((float)$totalvat, 2, '.', ''); ?>
                                           {{ $totalvats ?? ''}}
@@ -174,7 +171,7 @@
                                     <tr>
                                        <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= 
                                           @if ($documentinsurance == null)
-                                          <?php echo '0'; ?>
+                                          <?php echo '0.00'; ?>
                                           @else
                                           <?php $amount_inc = number_format((float) $documentinsurance->amount, 2, '.', ''); ?>
                                           {{  $amount_inc ?? ' '  }}
@@ -191,10 +188,10 @@
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"><strong>{{__('messages.invoice_Total')}}</strong></td>
                                        <td style="padding: 10px; text-align:right "><strong>
-                                          @if ($amountproduct == null)
+                                          @if ($amountproduct == null) 
                                           <?php echo '0'; ?>
                                           @else
-                                          <?php $amount_Total = number_format((float) $totalvalue, 2, '.', ''); ?>
+                                          <?php $amount_Total = number_format((float) $totalDocument, 2, '.', ''); ?>
                                           {{  $amount_Total ?? ''}}
                                           @endif
                                        </strong></td>

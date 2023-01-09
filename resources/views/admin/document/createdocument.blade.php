@@ -509,7 +509,7 @@
                 doctor_id: 0,
                 name: '',
                 percent: 0,
-                vat: 144,
+                vat: 35,
                 amount: 0,
                 total_vat: 0,
                 total_with_vat: 0,
@@ -537,8 +537,12 @@
             "insurance_amount":0,
             "is_stamp":false
         };
+        
+        
 
-        var customers = JSON.parse('<?php echo json_encode($customers); ?>');
+        var customers = JSON.parse(`<?php echo str_replace("'","", json_encode($customers)); ?>`);
+        
+        
         var doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
@@ -553,6 +557,7 @@
 
         let hrefCode = "/admin/document/{{ $documentTypes->id }}/{{ date('m') }}/{{ date('Y') }}/1";
     </script>
+    
 
     <script src="/admin/js/document.js"></script>
 @endsection

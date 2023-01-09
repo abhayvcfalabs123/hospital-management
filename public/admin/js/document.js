@@ -249,7 +249,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             id: 0,
             name: '',
             percent: 0,
-            vat: 144,
+            vat: 35,
             amount: 0,
             total_vat: 0,
             total_with_vat: 0,

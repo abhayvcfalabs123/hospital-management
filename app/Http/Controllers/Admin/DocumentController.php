@@ -389,7 +389,7 @@ ORDER BY
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => (float) ($request->total_with_vat_stamp),
+            'document_amount' => (float) ($request->total_to_pay),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -447,7 +447,7 @@ ORDER BY
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => (float) ($request->total_with_vat_stamp),
+            "amount" => (float) ($request->total_to_pay),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
@@ -506,7 +506,7 @@ ORDER BY
             'document_create_date' => $request->document_create_date,
             'document_number' => $request->document_number,
             'document_suffix' => $request->document_suffix,
-            'document_amount' => (float) ($request->total_with_vat_stamp),
+            'document_amount' => (float) ($request->total_to_pay),
             'document_type' => $request->document_type_id,
             'customer_recipient_code' => '',
             'sdi_trans_format' => '',
@@ -564,7 +564,7 @@ ORDER BY
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => (float) ($request->total_with_vat_stamp),
+            "amount" => (float) ($request->total_to_pay),
             "coordinate" => '',
             'updated_at' => date('Y-m-d H:i:s')
         ]);
@@ -702,12 +702,30 @@ ORDER BY
         $amountproduct = DocumentProduct::where('document_id',$id)->first();
         foreach($documentproduct as $item){
             $total[] = $item->total;
-            $vat[] = $item->vat;
+            $vat[] = $item->total_vat;
             $wthoutvats[] = $item->total_withoutvat;
         }
         $totalvalue = array_sum($total);
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
+        
+        if($totalvalue > 77.47) {
+        $totalDocument = 2 + $totalvalue;
+        $customerPaid = $totalDocument;
+         if($documentinsurance && $documentinsurance->amount){
+           $customerPaid = $customerPaid - $documentinsurance->amount;
+         if($documentinsurance->is_stamp_covered){
+               $customerPaid = $customerPaid - 2;
+         }
+         }
+        } else {
+        $totalDocument = $totalvalue;
+        $customerPaid = $totalvalue;
+        if($documentinsurance && $documentinsurance->amount){
+           $totalDocument = $totalDocument - $documentinsurance->amount;
+        }
+        }
+         
 
         $document_type = DocumentType::where('id',$document->document_type)->first();
         $data = [
@@ -725,6 +743,8 @@ ORDER BY
             'totalvat' =>$totalvat,
             'wthoutvat' =>$wthoutvat,
             'companyaddress' =>$companyaddress,
+            'totalDocument' => number_format($totalDocument,2,"."),
+            'customerPaid' => number_format($customerPaid,2,".")
 
         ];
 

@@ -486,7 +486,7 @@ margin-left: -101px;">{{ __('messages.document_create_Update_Document') }}</butt
             $("#dhaboard").show();
         })
 
-        var customers = JSON.parse('<?php echo json_encode($customers); ?>');
+        var customers = JSON.parse(`<?php echo str_replace("'","", json_encode($customers)); ?>`);
         var doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
         var vats = JSON.parse('<?php echo json_encode($vats); ?>')
         var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
