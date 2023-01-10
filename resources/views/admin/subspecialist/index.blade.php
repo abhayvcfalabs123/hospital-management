@@ -84,7 +84,7 @@
 
                   </div>
                </div>
-               <div class="column-md-4">
+               <div class="column-md-4" style="max-height:250px !important">
                   <div class="card-product-services">
                      <div class="block-header d-flex">
                         <h3 class="px-0">{{ __('messages.s&s') }}</h3>
@@ -252,6 +252,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             $('.no_cancel').click(function(){
                $('#delete_confirm').modal('hide');
                $('#delete_confirm').addClass('hide');
+               window.location.reload();
             })
                  
                   $('.delete_ok').click(function(){
