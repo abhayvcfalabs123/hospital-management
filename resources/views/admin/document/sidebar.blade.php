@@ -43,29 +43,13 @@
                                                 <td>{{$d->name}}</td>
                                                 <td>{{$d->amount}} &euro;</td>
                                                 <td>
-                                                   {{-- <ul class="d-flex align-items-center justify-content-center table-btn-group"> --}}
-                                                   {{-- <li> --}}
-                                                      <a href="">
+                                                  
+                                                      <a href="javascript:void(0)" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.document_payment_list_paid_icon_tooltip')}}">
                                                         <i class="custom_pointer">
-                                                            <img placement="top" src="/admin/images/ic-warning-red.svg">
+                                                            <img placement="top" src="/admin/images/ic-check-progress.svg">
                                                             </i>
                                                       </a>
-                                                   {{-- </li>
-                                                   <li>
-                                                    <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}" >
-                                                        <img src="/admin/images/ic-pdf-sm.svg" alt=""></a>
-                                                   </li>
-                                                   <li>
-                                                    <a id="document_id" href="#" data-id="{{ $documentData[0]->id }}" class="btn-remove custom_pointer document_delete"  style="color: #e84655;" >
-                                                       <img src={{asset("/admin/images/document_delete_btn.svg")}} alt=""> </a>
-                                                  </li>
-                                                   <li>
-                                                    <a class="btn-modify" href="{{url('admin/document_edit/'.$documentData[0]->id) }}">
-                                                        <img src={{asset("/admin/images/document_edit.svg")}} alt="">  </a>
-                                                   </li> --}}
-
-
-                                                {{-- </ul> --}}
+                                                  
                                                   </td>
                                              </tr>
                                              @endforeach
@@ -100,8 +84,14 @@
                                  </div>
                                  <div class="button-box custom_color">
                                     <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}" >
-                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">{{__('messages.invoice')}}</a>
+                                    <img src="/admin/images/ic-print.svg" alt="">{{__('messages.invoice')}}</a>
                                  </div>
+
+                                 <div class="button-box custom_color">
+                                    <a class="btn-modify" onClick="printInvoice({{$documentData[0]->id}})" href="javascript:void(0)" >
+                                    <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_invoice_print')}}</a>
+                                 </div>
+
                               </div>
                            </div>
                         </div>
@@ -119,7 +109,7 @@
                                     </div> -->
                                  {{-- <div class="button-box custom_color">
                                     <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}"  target="_blank">
-                                    <img src="/admin/images/ic-pdf-sm.svg" alt="">invoice</a>
+                                    <img src="/admin/images/ic-print.svg" alt="">invoice</a>
                                  </div> --}}
                                   
                               </div>
@@ -129,3 +119,23 @@
                   </div>
                </div>
             </div>
+   
+
+            <script type="text/javascript">
+               $(function () {
+                  $('[data-toggle="tooltip"]').tooltip()
+               })
+
+               function printInvoice(invoiceId){
+                  $.get('/admin/document/print/'+invoiceId,  
+                     function (data, textStatus, jqXHR) { 
+                       
+                        w = window.open(window.location.href,'', "width=0,height=0");
+                        w.document.open();
+                        w.document.write(data);
+                        w.document.write(data);
+                        
+                       
+                  });
+               }
+            </script>

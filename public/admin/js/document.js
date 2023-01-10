@@ -2,6 +2,10 @@ var app = angular.module('myApp', []);
 app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.obj = documentObj;
+    $scope.filterNumber = function () {
+     $scope.stampObj.stamp = $scope.stampObj.stamp.replace(/\D/g, '');
+    }
+
 
     $scope.genericInfoObj = {
         type: '',
@@ -11,7 +15,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     };
     $scope.customerInfoObj = {
         id: null,
-        company_name:'',
+        company_name: '',
         address_line_1: '',
         state: '',
         country: '',
@@ -140,12 +144,12 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     //Change Customer
     $scope.changeCustomer = function (e) {
-            for (let i = 0; i < $scope.customers.length; i++) {
-                if ($scope.customerInfoObj.id == $scope.customers[i].id) {
-                    $scope.customerInfoObj = {...$scope.customers[i]};
-                    break;
-                }
+        for (let i = 0; i < $scope.customers.length; i++) {
+            if ($scope.customerInfoObj.id == $scope.customers[i].id) {
+                $scope.customerInfoObj = { ...$scope.customers[i] };
+                break;
             }
+        }
     }
 
     $scope.getAllServices = function (serviceId) {
@@ -186,39 +190,39 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.getTotalWthoutType = function (type = 0) {
-        if(type == 0){
+        if (type == 0) {
             $scope.obj.totalWithoutVat1 = 0;
             $scope.obj.totalvat1 = 0;
-        } else{
+        } else {
             $scope.obj.totalvat0 = 0;
             $scope.obj.totalWithoutVat0 = 0;
         }
         for (let i = 0; i < $scope.obj.products.length; i++) {
             let vatObj = $scope.vatObj($scope.obj.products[i].vat);
-            if(vatObj.pension_fund == type){
-                if(type == 0){
+            if (vatObj.pension_fund == type) {
+                if (type == 0) {
                     $scope.obj.totalWithoutVat1 = ($scope.obj.totalWithoutVat1 || 0) + Number($scope.obj.products[i].amount)
-                    $scope.obj.totalvat1 = ( $scope.obj.totalvat1 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+                    $scope.obj.totalvat1 = ($scope.obj.totalvat1) + (Number($scope.obj.products[i].amount) * Number(vatObj.value)) / 100;
                 } else {
                     $scope.obj.totalWithoutVat0 = ($scope.obj.totalWithoutVat0 || 0) + Number($scope.obj.products[i].amount)
-                    $scope.obj.totalvat0 = ( $scope.obj.totalvat0 ) + (Number($scope.obj.products[i].amount) * Number(vatObj.value))/100;
+                    $scope.obj.totalvat0 = ($scope.obj.totalvat0) + (Number($scope.obj.products[i].amount) * Number(vatObj.value)) / 100;
                 }
             }
         }
-        if(type == 0){
+        if (type == 0) {
             return $scope.obj.totalWithoutVat1.toFixed(2);
-        }else{
+        } else {
             return $scope.obj.totalWithoutVat0.toFixed(2);
         }
     }
     // All Calculations
 
-    $scope.applyCalculations = function (){
+    $scope.applyCalculations = function () {
 
         $scope.getTotalWthoutType(0);
         $scope.getTotalWthoutType(1);
-        $scope.obj.total_with_vat = $scope.obj.totalWithoutVat1 + $scope.obj.totalvat1 +  $scope.obj.totalWithoutVat0 + $scope.obj.totalvat0;
-        if($scope.obj.total_with_vat > 77.47){
+        $scope.obj.total_with_vat = $scope.obj.totalWithoutVat1 + $scope.obj.totalvat1 + $scope.obj.totalWithoutVat0 + $scope.obj.totalvat0;
+        if ($scope.obj.total_with_vat > 77.47) {
             $scope.obj.stampAmount = 2;
         } else {
             $scope.obj.stampAmount = 0;
@@ -226,21 +230,21 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
         $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
         $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
-        if($scope.obj.is_stamp){
+        if ($scope.obj.is_stamp) {
             $scope.obj.total_to_pay = $scope.obj.total_to_pay - ($scope.obj.stampAmount || 0);
         }
 
-        $scope.$apply(function(){
-            $scope.obj.total_to_pay =  $scope.obj.total_to_pay;
-            $scope.obj.total_document =  $scope.obj.total_document;
-            $scope.obj.totalWithoutVat1 =  $scope.obj.totalWithoutVat1;
+        $scope.$apply(function () {
+            $scope.obj.total_to_pay = $scope.obj.total_to_pay;
+            $scope.obj.total_document = $scope.obj.total_document;
+            $scope.obj.totalWithoutVat1 = $scope.obj.totalWithoutVat1;
         })
 
 
     }
-    setInterval(function(){
+    setInterval(function () {
         $scope.applyCalculations();
-    },10)
+    }, 10)
 
     $scope.addRow = function () {
         $scope.obj.products.push({
@@ -287,8 +291,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.vatObj = function (id) {
         let obj = {};
-        for(let i =0; i < $scope.vats.length; i++){
-            if(id==$scope.vats[i].id){
+        for (let i = 0; i < $scope.vats.length; i++) {
+            if (id == $scope.vats[i].id) {
                 obj = $scope.vats[i];
             }
         }
@@ -410,11 +414,11 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     }
                     else {
                         toastr.success(result.success);
-                        $scope.$apply(function() {
-                            $scope.customers =  result.customer;
-                            $scope.obj.customer.id =  result.customer_id;
+                        $scope.$apply(function () {
+                            $scope.customers = result.customer;
+                            $scope.obj.customer.id = result.customer_id;
                             $scope.changeCustomer();
-                          });
+                        });
 
                         $('#addCustomerModal').modal('hide');
                     }

@@ -100,7 +100,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('document_invoice/{id}', [DocumentController::class, 'document_invoice'])->name('document_invoice');
 
         Route::get('/Document/pdf/{id}', [DocumentController::class, 'createPDF'])->name('pdf');
+        Route::get('/document/print/{id}', [DocumentController::class, 'printPDF'])->name('print');
 
+        
         Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
 
     }

@@ -63,6 +63,7 @@
                      <div>
                         <ul class="d-flex">
                            @foreach($monthTotal as $m)
+                          
                            <li onClick="window.location.href =  `{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a  style="padding-bottom: 25px" href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
                                  class="text-pag div">
@@ -87,10 +88,10 @@
                                  @endif
                                  @if(($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
                                  <div class="btn-two-color progress div">
-                                    <div role="progressbar" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
+                                    <div role="progressbar" placement="top" data-toggle="tooltip" title="{{number_format($m['total_paid'],2)}} {{__('messages.document_month_paid')}}" aria-valuemin="0"
                                        aria-valuemax="100" class="green-border progress-bar" style="width: {{$m['total_paid_per']}}%;">
                                     </div>
-                                    <div role="progressbar" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
+                                    <div role="progressbar" data-toggle="tooltip" title="{{number_format($m['total_to_paid'],2)}} {{__('messages.document_month_to_paid')}}" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
                                        aria-valuemax="100" class="red-border progress-bar" style="width: {{$m['total_to_paid_per']}}%;"></div>
                                  </div>
                                  @endif
@@ -138,8 +139,8 @@
                               <td>{{$d->TotalToPaid}} €</td>
                               <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid-$d->TotalPaid}} € </td>
                               <td class="text-center div">
-                                 <i class="custom_pointer">
-                                 <img placement="top" src="/admin/images/ic-warning-red.svg">
+                                 <i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.document_list_paid_icon_tooltip')}}">
+                                 <img  src="/admin/images/ic-check-progress.svg">
                                  </i>
                               </td>
                               <td class="text-center div">
