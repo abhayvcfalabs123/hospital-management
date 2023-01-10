@@ -37,8 +37,7 @@
                                                 <input class="form-control" type="text" value="{{ $search }}"
                                                     id="search" name="search">
                                                 <button class="btn-search">
-                                                    <img src="images/ic-search.svg" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Search" alt="">
+                                                    <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="Search" alt="">
                                                 </button>
                                             </div>
                                         </div>
@@ -135,8 +134,8 @@
                                                             <button type="button" class="btn btn-default patient_delete"
                                                                 value={{ $patients->id }} data-id={{ $patients->id }}><i
                                                                     class="fa fa-trash-o" style="color: red"
-                                                                    data-bs-toggle="tooltip" data-bs-placement="top"
-                                                                    title="Delete"></i></button></div>
+                                                                    data-toggle="tooltip" data-placement="top" title="Delete"></i></button></div>
+
                                                     </td>
                                                 </tr>
 
@@ -147,7 +146,7 @@
                                         <tr>
                                             <td colspan="12">
                                                 <div class="d-flex align-items-center justify-content-center">
-                                                    <p>{{ __('messages.No_records_found') }}</p>
+                                                    <p style="margin-top:0.5rem !important; margin-bottom:0.5rem !important">{{ __('messages.No_records_found') }}</p>
                                                 </div>
                                             </td>
                                         </tr>
@@ -161,7 +160,7 @@
 
                     </div>
                 </div>
-                <div class="column-md-4">
+                <div class="column-md-4" style="max-height:445px !important">
                     <div class="card-product-services">
                         <div class="block-header d-flex">
                             <h3 class="px-0">{{ __('messages.patient_information') }}</h3>
@@ -179,7 +178,7 @@
                                             <input type="hidden" name="patient_id" id="patient_id" value="">
                                             <label>{{ __('messages.description') }}</label>
                                             <input class="form-control" name="description" id="description"
-                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}" required>
+                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}" required >
                                             @error('description')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -224,7 +223,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    
+
                                         <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.province') }}</label>
@@ -241,7 +240,7 @@
                                     <div class="row gutters-spacers two-col">
                                         <div class="col-6 form-group">
                                             <div class="filed-box">
-    
+
                                                 <label>{{ __('messages.esc_ei') }}</label>
                                                 <input class="form-control" name="es_code" id="es_code"
                                                     value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
@@ -274,7 +273,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                    
+
                                         <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
@@ -407,9 +406,9 @@
                 e.preventDefault();
                 var id = $(this).attr("data-id");
 
-                $("tr").click(function(){
+                // $("tr").click(function(){
                    $(this).addClass("selected").siblings().removeClass("selected");
-                })
+                // })
 
                 $.ajax({
                     type: "post",
@@ -446,14 +445,15 @@
             $('#delete_confirm').modal('show');
             $('#delete_confirm').removeClass('hide');
             $('.no_cancel').click(function(){
+                $('#delete_confirm').modal('hide');
                 $('#delete_confirm').addClass('hide');
-               $('#delete_confirm').modal('hide');
-              
+                window.location.reload();
+
             })
-            $('#delete_confirm').modal('show');
+            // $('#delete_confirm').modal('show');
             $('.delete_ok').click(function() {
                 $('#delete_confirm').modal('hide');
-             
+
                 $.ajax({
                     type: "post",
                     url: "{{ route('patient_delete') }}",
