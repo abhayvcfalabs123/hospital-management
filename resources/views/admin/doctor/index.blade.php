@@ -86,7 +86,7 @@
 
                 </div>
              </div>
-             <div class="column-md-4">
+             <div class="column-md-4"style="max-height:445px !important">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
                        <h3 class="px-0">{{ __('messages.doctor_info') }}</h3>
@@ -103,7 +103,7 @@
                           <div class="col-md-6 form-group">
                              <div class="filed-box">
                                 <label>{{ __('messages.first_name') }}</label>
-                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}" required>
+                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}" required >
                                 @error('first_name')
                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                 @enderror
@@ -309,9 +309,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
         //  edit doctor
          $(document).on('click','#edit',function(){
             var id = $(this).attr('data-id');
-            $("tr").click(function(){
+            // $("tr").click(function(){
                    $(this).addClass("selected").siblings().removeClass("selected");
-                })
+               //  })
             $.ajax({
                type:"post",
                url:"{{ route('edit-doctor') }}",

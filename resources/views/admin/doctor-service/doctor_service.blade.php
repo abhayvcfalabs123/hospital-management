@@ -83,7 +83,7 @@
                             <tr>
                                 <td colspan="12">
                                     <div class="d-flex align-items-center justify-content-center">
-                                        <p>{{ __('messages.No_records_found') }}</p>
+                                        <p style="margin-top:0.5rem !important; margin-bottom:0.5rem !important">{{ __('messages.No_records_found') }}</p>
                                     </div>
                                 </td>
                             </tr>
@@ -96,7 +96,7 @@
 
                 </div>
              </div>
-             <div class="column-md-4">
+             <div class="column-md-4" style="max-height:380px !important">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
                        <h3 class="px-0">{{ __('messages.doctor_service') }}</h3>
@@ -147,7 +147,7 @@
                          <div class="col-12 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.amount') }}</label>
-                               <input class="form-control" required type="number" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="">
+                               <input class="form-control" required type="number" id="amount" name="amount" placeholder="{{ __('messages.amount') }}"  value="" >
                                @error('amount')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -322,6 +322,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             $('.no_cancel').click(function(){
                $('#delete_confirm').modal('hide');
                $('#delete_confirm').addClass('hide');
+               window.location.reload();
             
             })
             $('#delete_confirm').modal('show');
@@ -343,9 +344,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
         //  edit doctor
          $(document).on('click','#edit',function(){
             var id = $(this).attr('data-id');
-            $("tr").click(function(){
+            // $("tr").click(function(){
                    $(this).addClass("selected").siblings().removeClass("selected");
-                })
+               //  })
             $.ajax({
                type:"post",
                url:"{{ route('doctor_service_edit') }}",

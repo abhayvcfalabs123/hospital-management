@@ -29,7 +29,7 @@
                  <div class="user-img">
                     <div class="dropdown">
                        <span class="ic-avatar d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
-                          <img src={{ asset("admin/images/icon-user.svg") }} data-bs-toggle="tooltip" data-bs-placement="top" title="Profile" alt="">
+                          <img src={{ asset("admin/images/icon-user.svg") }} data-toggle="tooltip" data-placement="top" title="Profile" alt="">
                        </span>
                        <div class="dropdown-menu dropdown-menu-right">
                           {{-- <a href="#" class="dropdown-item"><i class="fa fa-user" aria-hidden="true"></i> My
@@ -40,22 +40,22 @@
                           {{-- <div class="dropdown-divider"></div> --}}
 
 
-                             <a href="{{route('doctor')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
-                                {{ __('messages.doctor_info') }}
-                              </a>
-                             <div class="dropdown-divider"></div>
+                          <a href="{{route('doctor')}}" class="dropdown-item {{ Request::routeIs('doctor') ? 'active' : '' }}" ><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
+                           {{ __('messages.doctor_info') }}
+                         </a>
+                         <div class="dropdown-divider"></div>
 
-                             <a href="{{route('sub-specialist')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
-                                {{ __('messages.specialization') }}
-                              </a>
-                             <div class="dropdown-divider"></div>
+                        <a href="{{route('sub-specialist')}}" class="dropdown-item {{ Request::routeIs('sub-specialist') ? 'active' : '' }}"><span class="fa_icon"><i class="fa-solid fa-syringe"></i></span>
+                           {{ __('messages.specialization') }}
+                         </a>
+                         <div class="dropdown-divider"></div>
 
-                             <a href="{{route('doctor-service')}}" class="dropdown-item"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
-                                {{ __('messages.doctor_service') }}
-                              </a>
-                             <div class="dropdown-divider"></div>
-                             <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
-                             </a>
+                        <a href="{{route('doctor-service')}}" class="dropdown-item {{ Request::routeIs('doctor-service') ? 'active' : '' }}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
+                           {{ __('messages.doctor_service') }}
+                         </a>
+                         <div class="dropdown-divider"></div>
+                        <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
+                        </a>
                        </div>
                     </div>
                  </div>
