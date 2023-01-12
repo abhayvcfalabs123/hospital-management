@@ -716,25 +716,19 @@ ORDER BY
         $totalvalue = array_sum($total);
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
-
-        if ($totalvalue > 77.47) {
-            $totalDocument = 2 + $totalvalue;
-            $customerPaid = $totalDocument;
-            if ($documentinsurance && $documentinsurance->amount) {
-                $customerPaid = $customerPaid - $documentinsurance->amount;
-                if ($documentinsurance->is_stamp_covered) {
-                    $customerPaid = $customerPaid - 2;
-                }
-            }
+        $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
+        $customerPaid = $documentinsurance->amount??0;
+        
+        $insuranceAmount = $totalvalue - $customerPaid;
+        
+        if (!$documentinsurance->is_stamp_covered) {
+            $customerPaid = $customerPaid + 2;
         } else {
-            $totalDocument = $totalvalue;
-            $customerPaid = $totalvalue;
-            if ($documentinsurance && $documentinsurance->amount) {
-                $totalDocument = $totalDocument - $documentinsurance->amount;
-            }
+            $insuranceAmount = $insuranceAmount + 2;
         }
 
 
+        $insuranceAmount = number_format($insuranceAmount, 2, ".");
         $document_type = DocumentType::where('id', $document->document_type)->first();
         $data = [
             'document' => $document,
@@ -752,9 +746,10 @@ ORDER BY
             'wthoutvat' => $wthoutvat,
             'companyaddress' => $companyaddress,
             'totalDocument' => number_format($totalDocument, 2, "."),
-            'customerPaid' => number_format($customerPaid, 2, ".")
-
+            'customerPaid' => number_format($customerPaid, 2, "."),
+            'insuranceAmount'=> $insuranceAmount
         ];
+
 
         $pdf = PDF::loadView('admin.invoice', $data);
 

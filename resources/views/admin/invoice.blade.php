@@ -170,12 +170,7 @@
                                     </tr>
                                     <tr>
                                        <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= 
-                                          @if ($documentinsurance == null)
-                                          <?php echo '0.00'; ?>
-                                          @else
-                                          <?php $amount_inc = number_format((float) $documentinsurance->amount, 2, '.', ''); ?>
-                                          {{  $amount_inc ?? ' '  }}
-                                          @endif
+                                          {{$insuranceAmount}}
                                        </td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
