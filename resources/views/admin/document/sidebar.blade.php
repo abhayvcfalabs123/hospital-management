@@ -134,6 +134,13 @@
                         w.document.open();
                         w.document.write(data);
                         w.document.write(data);
+                        <?php 
+                        if(count($ensu) && $ensu[0]->insurance_id){
+                           ?>
+w.document.write(data);
+                           <?php
+                        }
+                        ?>
                         
                        
                   });

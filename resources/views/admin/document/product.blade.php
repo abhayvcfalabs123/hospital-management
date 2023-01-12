@@ -1,4 +1,4 @@
-<div class="modal fade document_edit_modal" id="productModel" tabindex="-1" role="dialog" aria-labelledby="productModel" aria-hidden="true">
+<div class="modal fade document_edit_modal" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
      <div class="modal-content">
          <div class="modal-body">
@@ -35,14 +35,14 @@
                             <tr ng-repeat="p in productArray" >
                                 <td>
 
-                                    <select ng-model="p.service_id">
-                                        <option ng-value="0">{{__('messages.document_create_Row_Document_Select_Services')}}</option>
+                                    <select select2="" ng-model="p.service_id">
+                                        <option  ng-value="0">{{__('messages.document_create_Row_Document_Select_Services')}}</option>
 <option ng-repeat="option in services" ng-value="option.id" >@{{option.name}}</option>
                                     </select>
                                 </td>
 
                                 <td>
-                                    <select ng-change="changeDoctor(p)" ng-model="p.doctor_id" id="doccCustId">
+                                    <select select2="" ng-change="changeDoctor(p)" ng-model="p.doctor_id" id="doccCustId">
                                         <option ng-value='0'>{{__('messages.document_create_Row_Document_Select_doctor')}} </option>
                                         <option ng-repeat="option in getAllServices(p.service_id)" ng-value="option.id">@{{option.first_name}} @{{option.last_name}}</option>
                                         </select>

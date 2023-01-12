@@ -1,5 +1,5 @@
 {{-- add customer model --}}
-        <div class="modal fade document_edit_modal" id="addCustomerModal" tabindex="-1" role="dialog" aria-labelledby="addCustomerModal"
+        <div class="modal fade document_edit_modal" id="addCustomerModal"  role="dialog" aria-labelledby="addCustomerModal"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content" >
@@ -137,7 +137,7 @@
 
 
                                             <div class="form-group">
-                                                <button type="submit" id="saveBtn" class="btn-save w-100">
+                                                <button type="submit" id="saveCustBtn" class="btn-save w-100">
                                                     {{ __('messages.s&u') }}
                                                 </button>
                                             </div>

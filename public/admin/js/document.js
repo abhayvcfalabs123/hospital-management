@@ -11,7 +11,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         type: '',
         document_number: null,
         document_suffix: '',
-        document_create_date: null
+        document_create_date: null,
+        document_note:''
     };
     $scope.customerInfoObj = {
         id: null,
@@ -68,6 +69,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.genericInfoObj.document_number = $scope.obj.document_number;
         $scope.genericInfoObj.document_suffix = $scope.obj.document_suffix;
         $scope.genericInfoObj.document_create_date = $scope.obj.document_create_date;
+        $scope.genericInfoObj.document_note = $scope.obj.document_note;
         $("#genericInfoModel").modal('show');
     }
 
@@ -76,6 +78,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.document_number = $scope.genericInfoObj.document_number;
         $scope.obj.document_suffix = $scope.genericInfoObj.document_suffix;
         $scope.obj.document_create_date = $scope.genericInfoObj.document_create_date;
+        $scope.obj.document_note = $scope.genericInfoObj.document_note;
         $("#genericInfoModel").modal('hide');
     }
 
@@ -111,7 +114,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.openModelProduct = function () {
         $scope.productArray = [];
-        $scope.productArray = $scope.obj.products
+        $scope.productArray = JSON.parse(JSON.stringify($scope.obj.products));
         $("#productModel").modal('show');
     }
     $scope.openModelStamp = function () {
@@ -247,7 +250,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }, 10)
 
     $scope.addRow = function () {
-        $scope.obj.products.push({
+        $scope.productArray.push({
             service_id: 0,
             doctor_id: 0,
             id: 0,
@@ -263,7 +266,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.removeIndex = function (i) {
-        $scope.obj.products.splice(i, 1)
+        $scope.productArray.splice(i, 1)
     }
 
     $scope.changeVat = function (vat, p) {
@@ -280,7 +283,13 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.closeProduct = function () {
         $scope.obj.products = [];
-        $scope.obj.products = $scope.productArray;
+        let obj = [];
+        for(let i = 0; i < $scope.productArray.length; i++){
+            if($scope.productArray[i].service_id){
+                obj.push($scope.productArray[i]);
+            }
+        }
+        $scope.obj.products = JSON.parse(JSON.stringify(obj));
         $("#productModel").modal('hide');
     }
     $scope.closeStamp = function () {
@@ -383,7 +392,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $('#addCustomer').click(function (e) {
         e.preventDefault();
         $('#addCustomerModal').modal('show');
-        $('#saveBtn').click(function () {
+        $('#saveCustBtn').on('click',function () {
             $.ajax({
                 type: "post",
                 url: "/admin/document_add_customer",
@@ -416,10 +425,9 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                         toastr.success(result.success);
                         $scope.$apply(function () {
                             $scope.customers = result.customer;
-                            $scope.obj.customer.id = result.customer_id;
+                            $scope.customerInfoObj.id = result.customer_id;
                             $scope.changeCustomer();
                         });
-
                         $('#addCustomerModal').modal('hide');
                     }
 
@@ -431,3 +439,45 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     })
 });
+
+
+app.directive("select2", function($timeout, $parse) {
+    return {
+      restrict: 'AC',
+      require: 'ngModel',
+      link: function(scope, element, attrs) {
+        console.log(attrs);
+        $timeout(function() {
+          element.select2();
+          element.select2Initialized = true;
+        });
+  
+        var refreshSelect = function() {
+          if (!element.select2Initialized) return;
+          $timeout(function() {
+            element.trigger('change');
+          });
+        };
+        
+        var recreateSelect = function () {
+          if (!element.select2Initialized) return;
+          $timeout(function() {
+            element.select2('destroy');
+            element.select2();
+          });
+        };
+  
+        scope.$watch(attrs.ngModel, refreshSelect);
+  
+        if (attrs.ngOptions) {
+          var list = attrs.ngOptions.match(/ in ([^ ]*)/)[1];
+          // watch for option list change
+          scope.$watch(list, recreateSelect);
+        }
+  
+        if (attrs.ngDisabled) {
+          scope.$watch(attrs.ngDisabled, refreshSelect);
+        }
+      }
+    };
+  });

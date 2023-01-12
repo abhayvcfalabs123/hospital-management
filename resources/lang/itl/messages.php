@@ -357,5 +357,10 @@ return [
 'document_create_Total_Without_Vat_0'=>'Non imponibile',
 'document_create_Total_With_Vat_1'=>'Imponibile',
 'document_create_Document_Payment_Info_Select_Wallet'=>'Seleziona conto',
+'document_month_paid'=>'Da pagare',
+'document_month_to_paid'=>'Pagato',
+'document_list_paid_icon_tooltip'=>'Pagato',
+'document_payment_list_paid_icon_tooltip' => 'Pagamenti',
+'document_invoice_print'=>'Stampa'
 ];
 

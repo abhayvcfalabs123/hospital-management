@@ -400,7 +400,8 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s'),
             'is_stamp' => $request->stamp ? 1 : 0,
             'stamp' => $request->stamp,
-            'opposite_document_accept' => 0
+            'opposite_document_accept' => 0,
+            'document_notes'=>$request->document_note
         ]);
 
         $dcuId = DB::getPdo()->lastInsertId();
@@ -516,7 +517,8 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s'),
             'is_stamp' => $request->stamp ? 1 : 0,
             'stamp' => $request->stamp,
-            'opposite_document_accept' => 0
+            'opposite_document_accept' => 0,
+            'document_notes'=>$request->document_note
         ]);
 
         $dcuId = $request->id;
@@ -610,8 +612,10 @@ ORDER BY
           INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
           WHERE document_id = ' . $id . '
          ');
+
+        $ensu = DB::select('SELECT * FROM cml_document_insurances WHERE document_id = ' . $id);
         //   dd($documentData[0]->id);
-        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData'));
+        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData','ensu'));
 
     }
 
