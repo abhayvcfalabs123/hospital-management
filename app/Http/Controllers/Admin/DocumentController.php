@@ -204,7 +204,7 @@ class DocumentController extends Controller
     function getCustomers($companyId)
     {
         $customers = DB::select('
-      SELECT c.id, c.company_name,
+      SELECT c.is_signed_privacy, c.id, c.company_name,
       c.fiscal_code, c.vat_number,
       c.phone1,c.email,
       ca.address_line_1,
@@ -320,7 +320,9 @@ ORDER BY
     {
         $admin = Auth::user();
         $companyData = Company::select('default_numeration')->where('id', $admin->last_selected_company)->first();
-        $document = DB::select('SELECT * FROM documents where id=' . $docId);
+        $document = DB::select('SELECT documents.* , customers.is_signed_privacy
+        FROM documents LEFT JOIN customers ON customers.id = documents.customer_id
+         where documents.id=' . $docId);
         if (count($document)) {
             $document = $document[0];
             $documentTypes = DocumentType::where(array("id" => $document->document_type))->first();
@@ -371,6 +373,8 @@ ORDER BY
             'document_number' => 'required'
         ]);
 
+       
+
 
         DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
@@ -406,6 +410,14 @@ ORDER BY
         ]);
 
         $dcuId = DB::getPdo()->lastInsertId();
+
+        //if($request->is_signed_privacy){
+            DB::table('customers')->where([
+                'id'=>$request->customer['id']
+            ])->update([
+                'is_signed_privacy'=>$request->is_signed_privacy=='true'?1:0
+            ]);
+       // }
 
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {
@@ -543,6 +555,12 @@ ORDER BY
 
         $dcuId = $request->id;
         DB::table('document_products')->where(['document_id' => $dcuId])->delete();
+
+        DB::table('customers')->where([
+            'id'=>$request->customer['id']
+        ])->update([
+            'is_signed_privacy'=>$request->is_signed_privacy=='true'?1:0
+        ]);
 
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {

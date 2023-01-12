@@ -119,7 +119,7 @@
 
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
-                                                            {{ $patients->recipient_code }}</div>
+                                                            {{ $patients->fiscal_code }}</div>
                                                     </td>
                                                     {{-- <td>
                                                         <div class="d-flex align-items-center justify-content-center">

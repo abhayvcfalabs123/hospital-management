@@ -125,7 +125,7 @@
                               <th>{{__('messages.document_table_Totale')}}</th>
                               <th>{{__('messages.document_Da_pagare')}}</th>
                               <th>{{__('messages.document_table_Stato')}}</th>
-                              <th>{{__('messages.document_table_SDI')}}</th>
+                              <!-- <th>{{__('messages.document_table_SDI')}}</th> -->
                            </tr>
                         </thead>
                         <tbody>
@@ -145,8 +145,8 @@
                                  <img  src="/admin/images/ic-check-progress.svg">
                                  </i>
                               </td>
-                              <td class="text-center div">
-                              </td>
+                              <!-- <td class="text-center div">
+                              </td> -->
                            </tr>
                            <?php $index++; ?>
                            @endforeach

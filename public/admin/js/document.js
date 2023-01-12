@@ -92,6 +92,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.customerInfoObj.zip = $scope.obj.customer.zip;
         $scope.customerInfoObj.fiscal_code = $scope.obj.customer.fiscal_code;
         $scope.customerInfoObj.vat_number = $scope.obj.customer.vat_number;
+        $scope.customerInfoObj.is_signed_privacy = $scope.obj.customer.is_signed_privacy ? true : false;
         $("#customerInfoModel").modal('show');
     }
 
@@ -105,6 +106,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.customer.zip = $scope.customerInfoObj.zip;
         $scope.obj.customer.fiscal_code = $scope.customerInfoObj.fiscal_code;
         $scope.obj.customer.vat_number = $scope.customerInfoObj.vat_number;
+        $scope.obj.is_signed_privacy = $scope.customerInfoObj.is_signed_privacy ? true : false;
         $("#customerInfoModel").modal('hide');
 
     }
@@ -112,11 +114,30 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $("#addcustomer").modal('hide');
     }
 
+    $scope.downloadPrivacy = function (type) {
+        if (!$scope.customerInfoObj.id) {
+            toastr.error(err3);
+            return;
+        }
+    }
+
     $scope.openModelProduct = function () {
         $scope.productArray = [];
         $scope.productArray = JSON.parse(JSON.stringify($scope.obj.products));
         $("#productModel").modal('show');
     }
+
+    $scope.getNameInsu = function (id) {
+        let txt = '';
+        for (let i = 0; i < $scope.insurances.length; i++) {
+            if ($scope.insurances[i].id == id) {
+                txt = $scope.insurances[i].name;
+                break;
+            }
+        }
+        return txt;
+    }
+
     $scope.openModelStamp = function () {
         $scope.stampObj.stamp = $scope.obj.stamp;
         $("#stampModel").modal('show');
@@ -150,6 +171,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         for (let i = 0; i < $scope.customers.length; i++) {
             if ($scope.customerInfoObj.id == $scope.customers[i].id) {
                 $scope.customerInfoObj = { ...$scope.customers[i] };
+                $scope.customerInfoObj.is_signed_privacy = $scope.customerInfoObj.is_signed_privacy ? true : false;
                 break;
             }
         }
@@ -233,15 +255,15 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
         $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
         //  $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
-       if(!$scope.obj.insurance_amount){
-        $scope.obj.insurance_amount = $scope.obj.total_with_vat;
-       }
+        if (!$scope.obj.insurance_amount) {
+            $scope.obj.insurance_amount = $scope.obj.total_with_vat;
+        }
         $scope.obj.total_to_pay = ($scope.obj.insurance_amount || 0);
-        
+
         if (!$scope.obj.is_stamp) {
             $scope.obj.total_to_pay = $scope.obj.total_to_pay + ($scope.obj.stampAmount || 0);
         }
-        $scope.obj.pay_from_insuarnce = $scope.obj.total_document-$scope.obj.total_to_pay;
+        $scope.obj.pay_from_insuarnce = $scope.obj.total_document - $scope.obj.total_to_pay;
 
         $scope.$apply(function () {
             $scope.obj.total_to_pay = $scope.obj.total_to_pay;

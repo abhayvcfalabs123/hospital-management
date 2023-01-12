@@ -75,8 +75,8 @@
                 "vat_number": "",
                 "phone1": "",
                 "email": "",
-                "fiscal_code": ""
-
+                "fiscal_code": "",
+                "is_signed_privacy":0
             },
             products: [{
                 service_id: 0,

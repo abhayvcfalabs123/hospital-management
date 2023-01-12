@@ -214,7 +214,7 @@
                             <p class="text" ng-if="!obj.insurance_id">
                                 {{ __('messages.document_create_1_insurance_selected') }}</p>
                             <p class="text" ng-if="obj.insurance_id">
-                                {{ __('messages.document_create_1_insurance_selected') }}</p> <button type="button"
+                                @{{getNameInsu(obj.insurance_id)}}</p> <button type="button"
                                 class="action_icons" ng-click="openModelInsurance()">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226"
                                     viewBox="0 0 17.226 17.226">
