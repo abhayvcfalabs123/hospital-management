@@ -108,7 +108,7 @@
             "total_with_vat": 0,
             "total_with_vat_stamp": 0,
             "stampAmount": 0,
-            "stamp": Number('{{ $document->stamp }}'),
+            "stamp": '{{ $document->stamp }}',
             @if ($insu && isset($insu->id))
                 "insurance_id": Number('{{ $insu->insurance_id }}'),
                 "insurance_amount": Number('{{ $insu->amount }}'),
