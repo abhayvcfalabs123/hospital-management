@@ -407,7 +407,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 </style>
 
-
+<!-- <script>
+   $("#doctor").select2();
+</script> -->
 
 @endsection
 

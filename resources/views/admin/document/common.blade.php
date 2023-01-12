@@ -213,7 +213,7 @@
                         <div class="doc_cards_body">
                             <p class="text" ng-if="!obj.insurance_id">
                                 {{ __('messages.document_create_1_insurance_selected') }}</p>
-                            <p class="text" ng-if="obj.insurance_id">@{{ obj.products.length }}
+                            <p class="text" ng-if="obj.insurance_id">
                                 {{ __('messages.document_create_1_insurance_selected') }}</p> <button type="button"
                                 class="action_icons" ng-click="openModelInsurance()">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="17.226" height="17.226"
@@ -307,7 +307,7 @@
                         <div class="doc_cards_body">
                             <div class="doc_cards_lsts">
                                 <ul>
-                                    <li> {{ __('messages.document_create_Total_Coveredfrom_Insurance') }}: @{{ (obj.insurance_amount || 0).toFixed(2) }} &euro;</li>
+                                    <li> {{ __('messages.document_create_Total_Coveredfrom_Insurance') }}: @{{ (obj.pay_from_insuarnce || 0).toFixed(2) }} &euro;</li>
                                 </ul>
                             </div>
                         </div>

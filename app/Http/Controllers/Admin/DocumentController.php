@@ -400,8 +400,9 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s'),
             'is_stamp' => $request->stamp ? 1 : 0,
             'stamp' => $request->stamp,
+            'stamp_amount' => $request->stampAmount,
             'opposite_document_accept' => 0,
-            'document_notes'=>$request->document_note
+            'document_notes' => $request->document_note
         ]);
 
         $dcuId = DB::getPdo()->lastInsertId();
@@ -454,20 +455,21 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        if ($request->insurance_id) {
-            DB::table('cml_document_insurances')->insert([
-                'document_id' => $dcuId,
-                'insurance_id' => $request->insurance_id,
-                // 'amount' => ($request->insurance_amount || 0),
-                'amount' => $request->insurance_amount ?? '',
-                'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
+        DB::table('cml_document_insurances')->updateOrInsert(
+            [
+                'document_id' => $dcuId
+            ],
+            [
+                'insurance_id' => $request->insurance_id ?? null,
+                'amount' => $request->insurance_amount ?? 0,
+                'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
-            ]);
-        }
+            ]
+        );
 
 
-        // DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
@@ -517,8 +519,9 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s'),
             'is_stamp' => $request->stamp ? 1 : 0,
             'stamp' => $request->stamp,
+            'stamp_amount' => $request->stampAmount,
             'opposite_document_accept' => 0,
-            'document_notes'=>$request->document_note
+            'document_notes' => $request->document_note
         ]);
 
         $dcuId = $request->id;
@@ -571,28 +574,25 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        if ($request->insurance_id) {
-            DB::table('cml_document_insurances')->updateOrInsert(
-                [
-                    'insurance_id' => $request->insurance_id,
-                    'document_id' => $dcuId,
-                    // 'amount' => ($request->insurance_amount || 0),
-                    // 'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
-                    // 'created_at' => date('Y-m-d H:i:s'),
-                    // 'updated_at' => date('Y-m-d H:i:s')
-                ],
-                [
-                    'amount' => $request->insurance_amount ?? '',
-                    'is_stamp_covered' => ($request->is_stamp ? 1 : 0),
-                    'created_at' => date('Y-m-d H:i:s'),
-                    'updated_at' => date('Y-m-d H:i:s')
-                ]
-            );
-        } else {
-            DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
-        }
+        //if ($request->insurance_id) {
 
-        //    DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
+        DB::table('cml_document_insurances')->updateOrInsert(
+            [
+                'document_id' => $dcuId
+            ],
+            [
+                'insurance_id' => $request->insurance_id ?? null,
+                'amount' => $request->insurance_amount ?? 0,
+                'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]
+        );
+        // } else {
+        //     DB::table('cml_document_insurances')->where(['document_id' => $dcuId])->delete();
+        // }
+
+        DB::select('CALL `documents_totals_update`(' . $dcuId . ', ' . $admin->last_selected_company . ')');
         return json_encode(array('status' => true, "id" => $dcuId));
 
     }
@@ -615,7 +615,7 @@ ORDER BY
 
         $ensu = DB::select('SELECT * FROM cml_document_insurances WHERE document_id = ' . $id);
         //   dd($documentData[0]->id);
-        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData','ensu'));
+        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData', 'ensu'));
 
     }
 
@@ -826,25 +826,19 @@ ORDER BY
         $totalvalue = array_sum($total);
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
-
-        if ($totalvalue > 77.47) {
-            $totalDocument = 2 + $totalvalue;
-            $customerPaid = $totalDocument;
-            if ($documentinsurance && $documentinsurance->amount) {
-                $customerPaid = $customerPaid - $documentinsurance->amount;
-                if ($documentinsurance->is_stamp_covered) {
-                    $customerPaid = $customerPaid - 2;
-                }
-            }
+        $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
+        $customerPaid = $documentinsurance->amount??0;
+        
+        $insuranceAmount = $totalvalue - $customerPaid;
+        
+        if (!$documentinsurance->is_stamp_covered) {
+            $customerPaid = $customerPaid + 2;
         } else {
-            $totalDocument = $totalvalue;
-            $customerPaid = $totalvalue;
-            if ($documentinsurance && $documentinsurance->amount) {
-                $totalDocument = $totalDocument - $documentinsurance->amount;
-            }
+            $insuranceAmount = $insuranceAmount + 2;
         }
 
-       
+
+        $insuranceAmount = number_format($insuranceAmount, 2, ".");
         $document_type = DocumentType::where('id', $document->document_type)->first();
         $data = [
             'document' => $document,
@@ -862,15 +856,31 @@ ORDER BY
             'wthoutvat' => $wthoutvat,
             'companyaddress' => $companyaddress,
             'totalDocument' => number_format($totalDocument, 2, "."),
-            'customerPaid' => number_format($customerPaid, 2, ".")
+            'customerPaid' => number_format($customerPaid, 2, "."),
+            'insuranceAmount'=> $insuranceAmount
         ];
 
-      
 
-        return view('admin.newinvoice', compact('companyaddress', 
-        'wthoutvat', 'totalvat', 'totalvalue', 
-        'amountproduct', 'documentproduct', 'documentinsurance',
-         'company', 'document_type', 'cutomer', 'document', 'payment_mode', 'documentstatol','totalDocument','customerPaid'));
+
+        return view('admin.newinvoice', compact(
+            'companyaddress',
+            'wthoutvat',
+            'totalvat',
+            'totalvalue',
+            'amountproduct',
+            'documentproduct',
+            'documentinsurance',
+            'company',
+            'document_type',
+            'cutomer',
+            'document',
+            'payment_mode',
+            'documentstatol',
+            'totalDocument',
+            'customerPaid',
+            'insuranceAmount'
+        )
+        );
 
 
 

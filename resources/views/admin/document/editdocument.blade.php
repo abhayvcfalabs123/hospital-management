@@ -112,7 +112,7 @@
             @if ($insu && isset($insu->id))
                 "insurance_id": Number('{{ $insu->insurance_id }}'),
                 "insurance_amount": Number('{{ $insu->amount }}'),
-                "is_stamp": {{ $insu->is_stamp_covered ? true : false }},
+                "is_stamp": {{ $insu->is_stamp_covered ? 'true' : 'false' }},
             @endif
             "stampAmount": 0,
             "totalvat1": 0,

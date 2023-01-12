@@ -96,7 +96,7 @@
                 "name": "",
                 "sdi_modality": "",
             },
-            "wallet_id": 0,
+            "wallet_id": 2,
             "total_vat": 0,
 
             "stampAmount": 0,

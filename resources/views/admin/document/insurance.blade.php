@@ -43,7 +43,7 @@
 
                             <div class="col-md-6 col-6">
                               <label class="form_label">{{__('messages.document_create_Document_Insurance_Insurance_Amount')}}</label>
-                                  <input type="number" ng-model="insuranceObj.insurance_amount" id="payment_date" name="payment_date">
+                                  <input ng-disabled="!insuranceObj.insurance_id"  type="number" ng-model="insuranceObj.insurance_amount" id="payment_date" name="payment_date">
                             </div>
 
 
@@ -53,7 +53,7 @@
                     ">
 
                               <div>
-                             <input style="width: 20px;height: 20px;padding-left: 0;margin-left: -15px;" type="checkbox" ng-model="insuranceObj.is_stamp" ng-checked="obj.is_stamp?2:0" >
+                             <input ng-disabled="!insuranceObj.insurance_id" style="width: 20px;height: 20px;padding-left: 0;margin-left: -15px;" type="checkbox" ng-model="insuranceObj.is_stamp" ng-checked="obj.is_stamp?true:false" >
                               </div>
                              <div style="
                              margin-left: 8px;
