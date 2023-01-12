@@ -32,7 +32,7 @@
                                <div class="search-filed position-relative">
                                   <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
-                                     <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
+                                     <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="Search" alt="">
                                   </button>
                                </div>
                             </div>
@@ -70,7 +70,7 @@
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
 
                               <td class="text-center">
-                                 <div class="d-flex align-items-center justify-content-center"><button type="button"  data-bs-toggle="tooltip" data-bs-placement="top" title="Delete" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button"  data-toggle="tooltip" data-placement="top" title="Delete" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
                            </td>
                            </tr>
                            @endforeach

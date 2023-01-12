@@ -73,8 +73,7 @@
                                         <button type="button" class="btn btn-default doctor_service_delete"
                                             value={{ $service->id }} data-id={{ $service->id }}><i
                                                 class="fa fa-trash-o" style="color: red"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                title="Delete"></i></button></div>
+                                                data-toggle="tooltip" data-placement="top" title="Delete"></i></button></div>
                                 </td>
                              </tr>
                               @endforeach
