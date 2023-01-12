@@ -116,7 +116,7 @@
                </div>
                <div class="documents-table-wrapper">
                   <div class="table-responsive">
-                     <table class="table table-bordered table-hover table-documents">
+                     <table id="tab1" class="table table-bordered table-hover table-documents">
                         <thead>
                            <tr>
                               <th>{{__('messages.document_table_Numero')}}</th>
@@ -129,8 +129,10 @@
                            </tr>
                         </thead>
                         <tbody>
+                           <?php $index = 0; ?>
                            @foreach($documentsData as $d)
-                           <tr class="active div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
+                           
+                           <tr class="{{$index==0?'selected':''}} div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                               <td>
@@ -146,6 +148,7 @@
                               <td class="text-center div">
                               </td>
                            </tr>
+                           <?php $index++; ?>
                            @endforeach
                            @if(count($documentsData) == 0)
                            <tr class="active div">
@@ -266,9 +269,10 @@ $(document).on('click', '.document_delete', function() {
 
    $(".documentRow").click(function (e) {
       let id = $(this).attr("data-id");
-      $("tr").click(function(){
-                   $(this).addClass("selected").siblings().removeClass("selected");
-                })
+
+         $('#tab1 tr').removeClass("selected");
+                   $(this).addClass("selected");
+
       getADetails(id);
 
     });

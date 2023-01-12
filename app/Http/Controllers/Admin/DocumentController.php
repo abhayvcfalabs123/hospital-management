@@ -455,6 +455,23 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
+        $payId = $dcuId = DB::getPdo()->lastInsertId();
+
+        DB::table('document_payment_transactions')->insert([
+            'company_id' => $admin->last_selected_company,
+            'user_id' => $admin->id,
+            "customer_id" => $request->customer['id'],
+            "document_id" => $dcuId,
+            "document_payment_id"=>$payId,
+            "payment_date" =>  $request->expiry_date,
+            "wallet_id" => $request->wallet_id ? $request->wallet_id : null,
+            "payment_mode_id" => $request->payment_mode['id'],
+            "amount" => (float) ($request->total_to_pay),
+            'created_at' => date('Y-m-d H:i:s'),
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+
+
         DB::table('cml_document_insurances')->updateOrInsert(
             [
                 'document_id' => $dcuId
@@ -571,6 +588,18 @@ ORDER BY
             "status" => 1,
             "amount" => (float) ($request->total_to_pay),
             "coordinate" => '',
+            'updated_at' => date('Y-m-d H:i:s')
+        ]);
+
+        DB::table('document_payment_transactions')->where(["document_id" => $dcuId])->update([
+            'company_id' => $admin->last_selected_company,
+            'user_id' => $admin->id,
+            "customer_id" => $request->customer['id'],
+            "document_id" => $dcuId,
+            "payment_date" =>  $request->expiry_date,
+            "wallet_id" => $request->wallet_id ? $request->wallet_id : null,
+            "payment_mode_id" => $request->payment_mode['id'],
+            "amount" => (float) ($request->total_to_pay),
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
