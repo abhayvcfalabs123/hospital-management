@@ -119,6 +119,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             toastr.error(err3);
             return;
         }
+
+        window.location.href = '/admin/document/privacy-print?id='+$scope.customerInfoObj.id;
     }
 
     $scope.openModelProduct = function () {

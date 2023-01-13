@@ -94,27 +94,20 @@
 
                               </div>
                            </div>
-                        </div>
-                        <br>
-                        <div class="footer-item">
-                           <div class="button-group-top">
+                           <div class="button-group-top declartion-btn" style="margin-top: 10px">
                               <div class="button-group-row d-flex align-items-center">
-                                 <!-- <div class="button-box custom_color">
-                                    <a class="btn-duplicate">
-                                        <img src="/admin/images/ic-duplicate.svg" alt=""> Duplica </a>
-                                    </div>
-                                    <div class="button-box custom_color">
-                                    <a class="btn-print">
-                                        <img src="/admin/images/ic-print.svg" alt=""> Stampa </a>
-                                    </div> -->
-                                 {{-- <div class="button-box custom_color">
-                                    <a class="btn-modify" href="{{url('admin/document_invoice/'.$documentData[0]->id) }}"  target="_blank">
-                                    <img src="/admin/images/ic-print.svg" alt="">invoice</a>
-                                 </div> --}}
-                                  
+                                
+                                 <div class="button-box custom_color">
+                                    <a class="btn-modify" data-toggle="modal" data-target="#productModel"
+ href="javascript:void(0)" >
+                                    <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_declaration_print')}}</a>
+                                 </div>
+
                               </div>
                            </div>
                         </div>
+                        
+                       
                      </div>
                   </div>
                </div>
@@ -145,4 +138,48 @@ w.document.write(data);
                        
                   });
                }
+
+               $("#saveCustInfo").click(function(){
+                  window.location.href = "/admin/document/dec-print?txt="+$("#txtVal").val();
+               })
+
+              
             </script>
+
+
+
+
+
+
+<div class="modal fade document_edit_modal" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+         <div class="modal-body">
+            <span class="form_bg_icon">
+               <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
+            </span>
+            <div class="modal-header">
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_print_declaration_Model')}}</h5>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+      
+            <div class="document_edit_form">
+               <div class="row">
+                  <div class="col-lg-12">
+                     <textarea style="height: 242px;" id="txtVal" class="form-control">Il Sig. {{$documentData[0]->customer_name}} Codice Fiscale {{$documentData[0]->customer_fiscal_code}}, si è recato oggi
+dalle ore 9:00 alle ore 11:00 presso la nostra Struttura Sanitaria per effettuare
+accertamenti clinici.</textarea>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="modal-footer">
+            <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo"  type="submit">{{__('messages.document_download_declaration_form')}}</button>
+         </div>
+     </div>
+   </div>
+ </div>
+
+

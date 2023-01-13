@@ -1,10 +1,11 @@
 
 <style>
-    span.select2-container,.select2-container--default .select2-selection--single{
+    .pt span.select2-container,.select2-container--default .select2-selection--single{
         width:155px !important;
     }
 </style>
-<div class="modal fade document_edit_modal" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
+
+<div class="modal fade document_edit_modal pt" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
      <div class="modal-content">
          <div class="modal-body">

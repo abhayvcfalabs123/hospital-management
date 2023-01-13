@@ -928,4 +928,40 @@ ORDER BY
 
     }
 
+
+    function printDecPDF(Request $request){
+        $data = ["txt"=>$request->txt];
+        $pdf = PDF::loadView('admin.declaration',$data);
+        return $pdf->download('declaration.pdf');
+
+       // return view('admin.declaration', $data);
+    }
+
+    function printPrivacyPDF(Request $request){
+        $customer  = DB::select('
+        SELECT c.is_signed_privacy, c.id, c.company_name,
+        c.fiscal_code, c.vat_number,
+        c.phone1,c.email,
+        ca.address_line_1,
+  ca.address_line_2,
+  ca.city,
+  ca.state,
+  ca.country,
+  ca.zip
+  
+        from customers as c
+        LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
+        WHERE c.companies_id = ' . 1 . '
+        AND c.is_deleted = 0
+        AND c.id = '.$request->id.'
+      ');
+        //dd($customer);
+        $data = ["txt"=>$request->id, 'c'=>$customer[0]];
+        $pdf = PDF::loadView('admin.privacy',$data);
+        return $pdf->download('privacy.pdf');
+
+        //return view('admin.privacy', $data);
+    }
+
+    
 }
