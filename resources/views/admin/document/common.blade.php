@@ -19,7 +19,7 @@
                                     <li>{{ __('messages.document_create_Generic_info_Numeration') }}: <span
                                             ng-bind="obj.document_suffix"></span></li>
 
-                                    <li>{{ __('messages.document_create_Generic_info_note') }}: <span
+                                    <li>{{ __('messages.document_create_Generic_info_note') }} : <span style="overflow-wrap: break-word;"
                                             ng-bind="obj.document_note"></span></li>
                                 </ul>
                             </div>

@@ -68,8 +68,8 @@
                                         <label
                                             class="form_label">{{ __('messages.document_create_generic_info_textarea_note') }}</label>
                                         <div class="input-group">
-                                            <input type="text" name="document_note" ng-model="genericInfoObj.document_note"
-                                                id="document_note" value="">
+                                            <textarea class="form-control" name="document_note" ng-model="genericInfoObj.document_note"
+                                                id="document_note" value=""></textarea>
                                         </div>
                                     </div>
                                 </div>

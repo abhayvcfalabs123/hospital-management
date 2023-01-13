@@ -374,6 +374,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.subMitDocument = function (isStay) {
+        toastr.remove();
         if (!$scope.obj.document_number) {
             toastr.error(err1);
             return;
