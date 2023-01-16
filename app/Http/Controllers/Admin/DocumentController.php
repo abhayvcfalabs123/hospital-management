@@ -797,10 +797,13 @@ ORDER BY
             'insuranceAmount'=> $insuranceAmount
         ];
 
-
         $pdf = PDF::loadView('admin.invoice', $data);
-
         return $pdf->download('invoice.pdf');
+
+        // $pdf = PDF::loadView('admin.invoice', $data);
+        // // $pdf->set_paper(array('A4','portrait',900,800));
+
+        // return $pdf->download('invoice.pdf');
 
         // return view('admin.invoice',compact('companyaddress','wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
