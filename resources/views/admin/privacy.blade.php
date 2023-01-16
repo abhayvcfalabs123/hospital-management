@@ -8,14 +8,7 @@
       <meta name="author" content="" />
       <meta name="description" content="" />
       <link rel="shortcut icon" type="image/icon" href="">
-      <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/jquery-ui/jquery-ui.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/fontawesome/css/all.css" rel="stylesheet">
-      <link href="assets/css/font.css" rel="stylesheet">
-      <link href="assets/css/style.css?ver=1.5" rel="stylesheet">
-      <link href="assets/css/responsive.css?ver=1.5" rel="stylesheet">
+
 
       <style>
 		.logo-wr a{
@@ -81,7 +74,12 @@
 <header>
 	<div class="logo-wr">
 		<a href="#">
-            <img src="{{ public_path('admin/images/main_logo.png') }}">
+			@if($type==2)
+			<img src="{{ asset('admin/images/main_logo.png') }}">
+			@else
+			<img src="{{ public_path('admin/images/main_logo.png') }}">
+			@endif
+          
          </a>
 	</div>
 </header>
@@ -118,6 +116,26 @@ residente a {{$c->city?? ''}} in {{$c->address_line_1??''}} {{$c->zip??''}} {{$c
 		<p style="font-weight: 400;padding: 5px 0px 20px 50px;border-top: 1px solid black;margin-top: 35px;">Via Gerhard Rohlfs, 5 – 85050 Tito Scalo (PZ) Tel. / Fax 0971485316 – info@centromedicolucano.it - P. Iva e C. F. 01749550768</p>
 	</div>
 </section>
+
+
+<script>
+
+          
+
+            setTimeout(() => {
+            //    let height = $($(".grid_invoice_design")[0]).height();
+            // let extraHeight = height%1000;
+            // if(extraHeight){
+            //    $('.extDiv').height(1000-extraHeight);
+            // }
+               window.print();
+               window.close();
+            }, 200);
+            
+      
+           
+         </script>
+
 
 </body>
 </html>

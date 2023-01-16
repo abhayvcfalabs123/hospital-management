@@ -115,12 +115,22 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     }
 
     $scope.downloadPrivacy = function (type) {
+
+
         if (!$scope.customerInfoObj.id) {
             toastr.error(err3);
             return;
         }
 
-        window.location.href = '/admin/document/privacy-print?id='+$scope.customerInfoObj.id;
+        if (type == 1) {
+            window.location.href = '/admin/document/print-download?id=' + $scope.customerInfoObj.id;
+        } else {
+
+            ;
+            window.open('/admin/document/privacy-print?id=' + $scope.customerInfoObj.id, '', "width=0,height=0");
+
+        }
+
     }
 
     $scope.openModelProduct = function () {
