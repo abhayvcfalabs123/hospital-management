@@ -817,7 +817,7 @@ ORDER BY
         $document_payments = DocumentPayment::where('document_id', $id)->first();
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-        $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
         $document_type = DocumentType::where('id', $document->document_type)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
@@ -860,7 +860,7 @@ ORDER BY
         $document_payments = DocumentPayment::where('document_id', $id)->first();
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-        $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         foreach ($documentproduct as $item) {
@@ -959,12 +959,41 @@ ORDER BY
         AND c.id = '.$request->id.'
       ');
         //dd($customer);
-        $data = ["txt"=>$request->id, 'c'=>$customer[0]];
+        $data = ["txt"=>$request->id, 'c'=>$customer[0],"type"=>2];
         $pdf = PDF::loadView('admin.privacy',$data);
-        return $pdf->download('privacy.pdf');
+        // return $pdf->stream('privacy.pdf');
 
-        //return view('admin.privacy', $data);
+        return view('admin.privacy', $data);
     }
+
+
+// download privacy
+
+function downloadPrivacyPDF(Request $request){
+    $customer  = DB::select('
+    SELECT c.is_signed_privacy, c.id, c.company_name,
+    c.fiscal_code, c.vat_number,
+    c.phone1,c.email,
+    ca.address_line_1,
+ca.address_line_2,
+ca.city,
+ca.state,
+ca.country,
+ca.zip
+
+    from customers as c
+    LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
+    WHERE c.companies_id = ' . 1 . '
+    AND c.is_deleted = 0
+    AND c.id = '.$request->id.'
+  ');
+    //dd($customer);
+    $data = ["txt"=>$request->id, 'c'=>$customer[0],"type"=>1];
+    $pdf = PDF::loadView('admin.privacy',$data);
+    return $pdf->download('privacy.pdf');
+
+    //return view('admin.privacy', $data);
+}
 
     
 }
