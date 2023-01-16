@@ -8,14 +8,7 @@
       <meta name="author" content="" />
       <meta name="description" content="" />
       <link rel="shortcut icon" type="image/icon" href="">
-      <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/jquery-ui/jquery-ui.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/fontawesome/css/all.css" rel="stylesheet">
-      <link href="assets/css/font.css" rel="stylesheet">
-      <link href="assets/css/style.css?ver=1.5" rel="stylesheet">
-      <link href="assets/css/responsive.css?ver=1.5" rel="stylesheet">
+
 
       <style>
 		.logo-wr a{

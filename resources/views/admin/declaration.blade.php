@@ -7,20 +7,11 @@
       <meta name="author" content="" />
       <meta name="description" content="" />
       <link rel="shortcut icon" type="image/icon" href="">
-      <link href="assets/css/bootstrap.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/jquery-ui/jquery-ui.min.css" rel="stylesheet">
-      <!--jquery ui -->
-      <link href="assets/fontawesome/css/all.css" rel="stylesheet">
-      <link href="assets/css/font.css" rel="stylesheet">
-      <link href="assets/css/style.css?ver=1.5" rel="stylesheet">
-      <link href="assets/css/responsive.css?ver=1.5" rel="stylesheet">
-      <style type="text/css"></style>
 
   </head>
   <body >
     <div title="header">
-        <div class="declaration-header-wr" style="border-bottom:1px solid #00000014; display:flex;justify-content: space-between; padding-bottom:20px; margin-bottom:10px;">
+        <div class="declaration-header-wr" style="display:flex;justify-content: space-between; padding-bottom:20px; margin-bottom:10px;">
             <div class="declaration-headerlogo-wr">
                 <img src="{{ public_path('admin/images/main_logo.png') }}">
                 <div class="declaration-header-heading-wr" style="text-align:center;">
