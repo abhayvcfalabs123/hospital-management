@@ -138,7 +138,9 @@ table{background-color:transparent;}
 			
 		<table class="table table-striped"><tbody>
 	<tr><td colspan="0"></td><td class="text-right"><strong>Base imponibile </strong></td><td class="text-right">€ {{ $totalWithoutvat ?? ''}}</td></tr>
-		<tr><td colspan="0"></td><td class="text-right"><strong>Imposta BOLLO</strong></td><td class="text-right">€ {{ $document->stamp ?? ''}}</td></tr>
+		<tr><td colspan="0"></td><td class="text-right"><strong>Imposta BOLLO</strong> <br>
+<span style="font-size: 12px"> Numero : {{ $document->stamp ?? ''}}</span></td>
+			<td class="text-right">€ {{ $document->stamp_amount ?? ''}}</td></tr>
 		
 		 <?php if($insuranceAmount > 0){?>
 		<tr><td colspan="0"></td><td class="text-right"><strong>Quota a carico di {{$documentinsurance->name ??''}} </strong></td><td class="text-right">€ {{$insuranceAmount}}</td></tr>
