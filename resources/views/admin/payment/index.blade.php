@@ -30,10 +30,10 @@
             <div class="payments-header">
                 <ul class="d-flex">
                     @foreach ($monthTotal as $m)
-                        <li onClick="window.location.href =  `{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if (Request::segment(4) == $m['m']) {
+                        <li onClick="window.location.href =  `{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1 ,Request::segment(7)])}}` " class="columnheader <?php if (Request::segment(4) == $m['m']) {
                             echo 'active';
                         } ?>">
-                            <a style="padding-bottom: 25px" href="{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}" class="text-pag div">
+                            <a style="padding-bottom: 25px" href="{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1,Request::segment(7)])}}" class="text-pag div">
                                 {{ $m['m'] == 1 ? __('messages.payment_month_jan') : '' }}
                                 {{ $m['m'] == 2 ? __('messages.payment_month_feb') : '' }}
                                 {{ $m['m'] == 3 ? __('messages.payment_month_march') : '' }}
@@ -80,7 +80,7 @@
                 <ul class="d-flex">
                   
                                 @for($x =1; $x <= $d; $x++)
-                              <a style="padding-bottom: 25px; width:46px" href="{{route('payment', [Request::segment(3), Request::segment(4),Request::segment(5),$x ])}}" class="text-pag div">
+                              <a style="padding-bottom: 25px; width:46px" href="{{route('payment', [Request::segment(3), Request::segment(4),Request::segment(5),$x ,Request::segment(7)])}}" class="text-pag div">
 
                                 <li style="min-height: 50px!important" class="columnheader <?php if (Request::segment(6) == $x) { echo 'active';} ?>">
                              {{ $x }}
@@ -101,12 +101,18 @@
 
         <div class="payments-table" style="margin-top:-45px">
 
-            <select class="js-example-basic-single" name="state">
-                <option value="AL">Alabama</option>
-                  ...
-                <option value="WY">Wyoming</option>
+            <select class="js-example-basic-single" name="doctor"  data-toggle="tooltip" data-placement="top" title="search">
+                <option value="AL">{{__('messages.payment_select_doctor')}}</option>
+                @foreach($doctor as $doc)
+                    <option value="{{$doc->id }}">
+                         {{$doc->doctor_name }}
+                        </option>
+                </a>
+                  @endforeach
               </select>
+            
             <div class="table-responsive">
+                <br>
                 <table class="table table-payments">
                     <thead>
                         <tr>
@@ -116,26 +122,26 @@
                             <th>{{__('messages.payment_table_Totale')}}</th>
                             <th>{{__('messages.payment_Da_pagare')}}</th>
                             <th>{{__('messages.payment_table_Stato')}}</th>
-                            <th>{{__('messages.payment_table_SDI')}}</th>
+                            {{-- <th>{{__('messages.payment_table_SDI')}}</th> --}}
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="doc_table">
                      @foreach($documentsData as $d)
                      <tr class="active div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
-                        <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
-                        <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
-                        <td>
+                        <td > {{$d->document_number}} / {{$d->document_suffix}}</td>
+                        <td >{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
+                        <td >
                            <a class="doc_customer_custom">{{$d->customer_name}}</a>
                         </td>
                         <td>{{$d->TotalToPaid}} €</td>
                         <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid-$d->TotalPaid}} € </td>
-                        <td class="text-center div">
+                        <td class="text-center div"> 
                            <i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.payment_list_paid_icon_tooltip')}}">
                            <img  src="/admin/images/ic-check-progress.svg">
                            </i>
                         </td>
-                        <td class="text-center div">
-                        </td>
+                        {{-- <td class="text-center div">
+                        </td> --}}
                      </tr>
                      @endforeach
                      @if(count($documentsData) == 0)
@@ -155,7 +161,55 @@
     </div>
  
    <script>
+    
     $(function () {
+
+        $(document).ready(function() {
+    $('.js-example-basic-single').select2();
+});
+
+
+$('.js-example-basic-single').change(function() {
+    var doctor_id = $(this).val();
+    var month = '{{ \Request::segment(4)}}';
+    var year = '{{ \Request::segment(5)}}';
+    var day = '{{ \Request::segment(6)}}';
+    $.ajax({
+                    type: "post",
+                    url: "{{ route('document-search') }}",
+                    data: {
+                        "_token": "{{ csrf_token() }}",
+                        'id': doctor_id,
+                        'month':month,
+                        'year':year,
+                        'day':day,
+                    },
+                    success: function(response) {
+                        console.log(response.data);
+                        $('.doc_table').html('');
+                    $.each( response.data, function( key, value ) {
+                        var html = '<tr>';
+                        html += '<td>'+value.document_number+'/'+value.document_suffix+'</td>';
+                        html += '<td>'+value.document_create_date+'</td>';
+                        html += '<td>'+value.customer_name+'</td>';
+                        html += '<td>'+value.TotalToPaid+' €'+'</td>';
+                        html += '<td>'+'0'+' '+' €'+'</td>';
+                        html +=  '<td class="text-center div"><i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.payment_list_paid_icon_tooltip')}}"><img  src="/admin/images/ic-check-progress.svg"></i></td>';
+                        // html += '<td>'+' '+'</td></tr>';
+                       
+                        // html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default doctor_service_delete"  value='+response.doctor_service_filter[0].id+'  data-id='+response.doctor_service_filter[0].id +' ><i class="fa fa-trash-o" style="color: red" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"></i></button></div></td></tr>';
+                        $('.doc_table').prepend(html);
+                        // $('#add_details')[0].reset();
+                    });
+                    }
+
+                });
+
+
+
+});
+
+
 
        $("#yearId").change(function (e) {
            let year = $("#yearId").val();
@@ -165,6 +219,8 @@
    let date = {{ Request:: segment(6)}}
    window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}`;
        })
+
+  
 
    $(".paymentRow").click(function (e) {
       let id = $(this).attr("data-id");
@@ -180,11 +236,11 @@
          getADetails({{$documentsData[0]->id}});
          @endif
    })
-
-   // In your Javascript (external .js resource or <script> tag)
-$(document).ready(function() {
-    $('.js-example-basic-single').select2();
-});
-
+   
    </script>
+<style>
+   
+    </style>
+
+ 
 @endsection

@@ -194,21 +194,21 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
          //   var search = $('#search').val();
          //    alert(search);
          // });
-
-           if ($("#registerUserForm").length > 0)
-                 {
+ 
+               
                 $("#form").validate({
                  rules: {
-                    specialization: {
+                  sub_specialization: {
                           required: true,
-                          maxlength: 100,
                        },
                     },
                     messages: {
-                      specialization: {required: "Please enter specialization"},
+                     sub_specialization: {
+                        required: "{{__('messages.sub_specialization_validation_specialization')}}"
+                     },
                     },
                 });
-              }
+              
             });
 
               /*------------------------------------------

@@ -106,6 +106,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
         
         Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
         Route::get('payment/{docId}/{month}/{year}/{date}', [PaymentController::class, 'index'])->name('payment');
+        Route::post('document_search', [PaymentController::class, 'documentsearch'])->name('document-search');
     }
     );
 });

@@ -86,7 +86,7 @@
 
                 </div>
              </div>
-             <div class="column-md-4"style="max-height:445px !important">
+             <div class="column-md-4"style="max-height:500px !important">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
                        <h3 class="px-0">{{ __('messages.doctor_info') }}</h3>
@@ -103,7 +103,7 @@
                           <div class="col-md-6 form-group">
                              <div class="filed-box">
                                 <label>{{ __('messages.first_name') }}</label>
-                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}" required >
+                                <input class="form-control" type="text" id="first_name" name="first_name" placeholder="{{ __('messages.first_name') }}"  value="{{ old('first_name') }}" >
                                 @error('first_name')
                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                 @enderror
@@ -113,7 +113,7 @@
                           <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.last_name') }}</label>
-                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="{{ __('messages.last_name') }}"  value="{{ old('last_name') }}" required>
+                               <input class="form-control" type="text" id="last_name" name="last_name" placeholder="{{ __('messages.last_name') }}"  value="{{ old('last_name') }}">
                                @error('last_name')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
@@ -237,12 +237,58 @@
 
   <script>
 
+$(document).ready(function(){
+                $("#form").validate({
+                 rules: {
+                  first_name: {
+                          required: true,
+                       },
+                  last_name:{
+                     required: true,
+                  },
+                  gender:{
+                     required:true,
+                  },
+                  specialization:{
+                     required:true,
+                  },
+                   
 
+                    },
+                    messages: {
+                     first_name:{
+                        required: "{{__('messages.Doctore_validation_firstname')}}",
+                        },
+                     last_name:{
+                     required: "{{__('messages.Doctore_validation_lastname')}}",
+                     },
+                     gender:{
+                     required: "{{__('messages.Doctore_validation_gender')}}",
+                     },
+                     specialization:{
+                     required: "{{__('messages.Doctore_validation_specialization')}}",
+                     },
+                        
+                    },
+                  errorPlacement: function(error, element) {
+               if (element.attr("name") == "gender" || element.attr("name") == "specialization" ){
+                  error.insertAfter($(element).parent());
+               } else {
+                  error.insertAfter(element);
+               }
+               },
+                });
+             
+                
+                
+            });
 
 
 
      // paginate tooltip
      $(document).ready(function() {
+
+      
 
 $('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
 $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
@@ -337,6 +383,8 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             });
          });
       });
+
+      
 
 </script>
 <script>

@@ -6,13 +6,14 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use App\Models\Documents;
+use App\Models\DocumentProduct;
  
 
 
 class PaymentController extends Controller
 {
     public function index(Request $request, $docId, $month, $year, $date){
-        
+   
         $monthTotal = array(
             1 => array(
                 "total_to_paid" => 0,
@@ -100,8 +101,10 @@ class PaymentController extends Controller
             )
 
         );
-        $search = $request->search;
+        
         $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
+        $doctor = DocumentProduct::get();
+       
         if(!empty($request->search)){
         $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)->where('customer_name','LIKE', '%'. $request->search. '%')->paginate(5);
         }else{
@@ -109,6 +112,18 @@ class PaymentController extends Controller
         }
 
      
-        return view('admin.payment.index',compact('monthTotal','documentsData','d','search'));
+        return view('admin.payment.index',compact('monthTotal','documentsData','d','doctor'));
+    }
+
+    public function documentsearch(Request $request)
+    {
+        $date = $request->year.'-'.$request->month.'-'.$request->day;
+        $id = $request->id;
+        $doctor = DocumentProduct::where('id',$id)->first();
+        $documentsData = Documents::where('id',$doctor->product_id)->where('document_create_date',$date)->get();
+        return response()->json([
+            'status'=> 200,
+            'data'=>$documentsData
+        ]);
     }
 }
