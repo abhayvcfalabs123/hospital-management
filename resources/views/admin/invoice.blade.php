@@ -106,13 +106,14 @@ table{background-color:transparent;}
 	<table class="table table-striped"><thead>
 	<tr class="line"><td><strong></strong></td>
 		<td class="text-center"><strong>SERVIZI E PRESTAZIONI</strong></td>
-		
+		<td>Nr.</td>
 		<td class="text-right"><strong>IMPORTO</strong></td></tr></thead><tbody>
 		
 			 @foreach ($documentproduct as $item)
 
 	<tr><td> </td>
-		<td><strong>Prestazione</strong><br>{{ $item->service_name ??'' }}</td>
+		<td>{{ $item->service_name ??'' }}</td>
+		<td>$item->quantity </td>
 		 <?php $total = number_format((float)$item->total, 2, '.', ''); ?>
 		<td class="text-right">€ {{ $total ?? '0.00' }}</td>
 	</tr>

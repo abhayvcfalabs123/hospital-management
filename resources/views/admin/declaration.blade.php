@@ -13,7 +13,7 @@
     <div title="header">
         <div class="declaration-header-wr" style="display:flex;justify-content: space-between; padding-bottom:20px; margin-bottom:10px;">
             <div class="declaration-headerlogo-wr">
-                <img src="{{ public_path('admin/images/main_logo.png') }}">
+                <img src="https://cml.paciolo.cloud/admin/images/main_logo.png">
                 <div class="declaration-header-heading-wr" style="text-align:center;">
                     <h3>{{__('messages.document_declaration_pdf_title')}}</h3>
                 </div>
@@ -30,7 +30,7 @@
     </div>
    
     <div title="footer">
-          <img src="{{ public_path('admin/images/pdf_footer.png') }}"  style="width: 100%;position: absolute;bottom: 0;left: 0;">
+          <img src="https://cml.paciolo.cloud/admin/images/pdf_footer.png"  style="width: 100%;position: absolute;bottom: 0;left: 0;">
     </div>
   </body>
 </html>

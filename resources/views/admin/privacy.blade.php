@@ -77,7 +77,7 @@
 			@if($type==2)
 			<img src="{{ asset('admin/images/main_logo.png') }}">
 			@else
-			<img src="{{ public_path('admin/images/main_logo.png') }}">
+			<img src="https://cml.paciolo.cloud/admin/images/main_logo.png">
 			@endif
           
          </a>
