@@ -106,13 +106,14 @@ table{background-color:transparent;}
 	<table class="table table-striped"><thead>
 	<tr class="line"><td><strong></strong></td>
 		<td class="text-center"><strong>SERVIZI E PRESTAZIONI</strong></td>
-		
+		<td>Nr.</td>
 		<td class="text-right"><strong>IMPORTO</strong></td></tr></thead><tbody>
 		
 			 @foreach ($documentproduct as $item)
 
 	<tr><td> </td>
-		<td><strong>Prestazione</strong><br>{{ $item->service_name ??'' }}</td>
+		<td>{{ $item->service_name ??'' }}</td>
+		<td>$item->quantity </td>
 		 <?php $total = number_format((float)$item->total, 2, '.', ''); ?>
 		<td class="text-right">€ {{ $total ?? '0.00' }}</td>
 	</tr>
@@ -138,7 +139,9 @@ table{background-color:transparent;}
 			
 		<table class="table table-striped"><tbody>
 	<tr><td colspan="0"></td><td class="text-right"><strong>Base imponibile </strong></td><td class="text-right">€ {{ $totalWithoutvat ?? ''}}</td></tr>
-		<tr><td colspan="0"></td><td class="text-right"><strong>Imposta BOLLO</strong></td><td class="text-right">€ {{ $document->stamp ?? ''}}</td></tr>
+		<tr><td colspan="0"></td><td class="text-right"><strong>Imposta BOLLO</strong> <br>
+<span style="font-size: 12px"> Numero : {{ $document->stamp ?? ''}}</span></td>
+			<td class="text-right">€ {{ $document->stamp_amount ?? ''}}</td></tr>
 		
 		 <?php if($insuranceAmount > 0){?>
 		<tr><td colspan="0"></td><td class="text-right"><strong>Quota a carico di {{$documentinsurance->name ??''}} </strong></td><td class="text-right">€ {{$insuranceAmount}}</td></tr>

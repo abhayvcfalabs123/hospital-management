@@ -174,8 +174,8 @@ return [
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Bollo coperto',
     'document_create_Document_Stamp'=>'Bollo',
     'document_create_stamp_amount'=>'Bollo',
-    'document_create_Total_Coveredfrom_Insurance'=>'Totale coperto dall\'assicuraizone',
-    'document_create_Total_Document'=>'Totale Documentp',
+    'document_create_Total_Coveredfrom_Insurance'=>'A carico dell\'assicurazione',
+    'document_create_Total_Document'=>'Totale Documento',
     'document_create_Total_Topay'=>'Totale Da Pagare',
     'document_title_Patient'=>'Paziente',
     'document_create_Document_Stamp_Number'=>'Numero bollo',
@@ -365,9 +365,14 @@ return [
 'document_create_Generic_info_note' => 'Note',
 'document_create_generic_info_textarea_note' => 'Note',
 'document_create_and_more_services' => 'More Services',
-'document_create_Row_Document_Save_insuarnce_Info' => 'Salva assicurazione',
+'document_create_Row_Document_Save_insuarnce_Info' => 'Salva prestazioni',
 'document_customer_privacy_sign' => 'Privacy Firmata',
 'document_customer_privacy_print' => 'Stampa privacy',
-'document_customer_privacy_download' => 'Scarica privacy'
+'document_customer_privacy_download' => 'Scarica privacy',
+'document_create_print_declaration_Model' => 'Compilazione giustificativo',
+'document_download_declaration_form' => 'Scarica Giustificativo',
+'document_declaration_print' => 'Giustificativo',
+'document_declaration_pdf_hello_dear' => 'Si dichiara',
+'document_declaration_pdf_date' => 'Data'
 ];
 
