@@ -77,7 +77,7 @@ table{background-color:transparent;}
 </style>
  </head>
    <body>
-<div class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6"> <img src="https://cml.paciolo.cloud/admin/images/main_logo.png" alt="" height="60"></div>
+<div style="page-break-after: always;" class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6"> <img src="https://cml.paciolo.cloud/admin/images/main_logo.png" alt="" height="60"></div>
 	<div class="col-xs-6" style="text-align: right"> 
 	<address> <strong>CENTRO MEDICO LUCANO S.R.L. </strong><br> 85050 Tito (PZ) - Via Gerhard Rohlfs, 5 <br> 
 		Tel. 0971 485316 <br> Cod.Fis. 01749550768 P.IVA 01749550768 <br>  </address>
@@ -152,4 +152,23 @@ table{background-color:transparent;}
 	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
 
  </body>
+
+ <script>
+
+          
+
+setTimeout(() => {
+//    let height = $($(".grid_invoice_design")[0]).height();
+// let extraHeight = height%1000;
+// if(extraHeight){
+//    $('.extDiv').height(1000-extraHeight);
+// }
+   window.print();
+   window.close();
+}, 200);
+
+
+
+</script>
+
 </html>

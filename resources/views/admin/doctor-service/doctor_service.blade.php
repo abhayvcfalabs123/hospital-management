@@ -22,7 +22,49 @@
                       </div>
 
                    </div>
-                   <div class="sec-filter-search">
+
+                   <div class="row mb-3">
+                     <div class="col-4">
+                     <form action="{{ route('doctor-service') }}" method="get">
+                         <div class="search-area">
+                            <div class="form-group m-0">
+                               <div class="search-filed position-relative">
+                                  <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
+                                  <button class="btn-search">
+                                     <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
+                                  </button>
+                               </div>
+                            </div>
+                         </div>
+                        </form>
+
+                     </div>
+                     <!-- <div class="col-4">
+                     <select  class="doctor_search" id="doctor_search" name="doctor_search"
+                                  title="{{ __('messages.doctor_service_doctor') }}">
+                                  <option value="" >Select Service</option>
+                                  @foreach($all_services_sub as $service)
+                                  <option value="{{$service->id}}" >{{$service->name}}</option>
+                                  @endforeach
+
+
+                               </select>
+
+                     </div> -->
+                     <!-- <div class="col-4">
+                     <select  required class="service_search" id="doctors" name="doctors"
+                                  title="{{ __('messages.doctor_service_doctor') }}">
+                                  <option value="" >Select doctor</option>
+                                  @foreach($all_doctor as $doctor)
+                                  <option value="{{$doctor->id}}" >{{$doctor->first_name.' '.$doctor->last_name}}</option>
+                                  @endforeach
+
+
+                               </select>
+                     </div> -->
+                   </div>
+
+                   <!-- <div class="sec-filter-search">
                       <div class="d-md-flex align-items-center">
 
                          <form action="{{ route('doctor-service') }}" method="get">
@@ -38,7 +80,7 @@
                          </div>
                         </form>
                       </div>
-                   </div>
+                   </div> -->
 
                    <div class="product-services-table-wrapper">
                       <div class="table-responsive">
@@ -73,7 +115,8 @@
                                         <button type="button" class="btn btn-default doctor_service_delete"
                                             value={{ $service->id }} data-id={{ $service->id }}><i
                                                 class="fa fa-trash-o" style="color: red"
-                                                data-toggle="tooltip" data-placement="top" title="Delete"></i></button></div>
+                                                data-bs-toggle="tooltip" data-bs-placement="top"
+                                                title="Delete"></i></button></div>
                                 </td>
                              </tr>
                               @endforeach
@@ -111,7 +154,7 @@
                         <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.doctor_service_doctor') }}</label>
-                               <select  required class="selectpicker select-custom common-select" id="doctor" name="doctor"
+                               <select  required class="dc_edits" id="doctor" name="doctor"
                                   title="{{ __('messages.doctor_service_doctor') }}">
                                   @foreach($all_doctor as $doctor)
                                   <option value="{{$doctor->id}}" >{{$doctor->first_name.' '.$doctor->last_name}}</option>
@@ -128,8 +171,9 @@
                          <div class="col-md-6 form-group">
                             <div class="filed-box">
                                <label>{{ __('messages.doctor_service') }}</label>
-                               <select required class="selectpicker select-custom common-select" id="doctor_services" name="doctor_service"
+                               <select required class="edit_doctor_service" id="doctor_services" name="doctor_service"
                                   title="{{ __('messages.doctor_service') }}">
+                                  <option value="" >Select Service</option>
 
 
 
@@ -265,7 +309,7 @@
 
      // paginate tooltip
      $(document).ready(function() {
-
+   
 $('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
 $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
 
@@ -280,6 +324,11 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
     --------------------------------------------
     --------------------------------------------*/
     $(document).ready(function(){
+     
+      $(".doctor_search").select2();
+       $(".edit_doctor_service").select2();
+        $(".dc_edits").select2();
+
       $.ajaxSetup({
          headers: {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -408,9 +457,25 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 </style>
 
-<!-- <script>
-   $("#doctor").select2();
-</script> -->
+<script>
+
+   
+   $(document).ready(function(){
+      $(".service_search").select2();
+      $('.service_search').on("change", function(e) { 
+         console.log($(this).val());
+         // alert($(this).val());
+      });
+   });
+
+   $(document).ready(function(){
+      $(".doctor_search").select2();
+      $('.doctor_search').on("change", function(e) { 
+         console.log($(this).val());
+         // alert($(this).val());
+      });
+   });
+</script>
 
 @endsection
 

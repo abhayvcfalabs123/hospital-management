@@ -4845,3 +4845,12 @@ a.declartion-btn .button-box.custom_color .btn-modify.btn-stampa {
     padding: 5px 10px;
     margin: 0 auto;
 }
+
+.card-product-services .filed-box .select2-container {
+    width: 100% !important;
+}
+
+
+.select2-container{
+    width: 100% !important;
+}

@@ -907,7 +907,7 @@ ORDER BY
 
 
 
-        return view('admin.newinvoice', compact(
+        return view('admin.invoice', compact(
             'companyaddress',
             'wthoutvat',
             'totalvat',

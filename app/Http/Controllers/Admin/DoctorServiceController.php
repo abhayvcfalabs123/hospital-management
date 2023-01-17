@@ -22,7 +22,7 @@ class DoctorServiceController extends Controller
     {
         $i = 1;
         $all_doctor = DoctorInfo::all();
-
+        $all_services_sub = Category::select('categories.name','categories.id')->get(); 
         if(!empty($request->search)){
 
             $doctor_service = DB::table('cml_doctor_services')
@@ -36,7 +36,7 @@ class DoctorServiceController extends Controller
                 ->orWhere('cml_doctor_services.percent','LIKE', '%'. $request->search. '%');
             })
             ->wherenull('cml_doctor_services.deleted_at')
-            ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name')
+            ->select('cml_doctor_services.*','doctor_info.first_name'   ,'doctor_info.last_name','categories.name')
             ->paginate(10);
 
         }else{
@@ -52,7 +52,7 @@ class DoctorServiceController extends Controller
 
 
 // dd($doctor_service);
-        return view('admin.doctor-service.doctor_service',['i'=> $i,'all_doctor'=>$all_doctor, 'doctor_service'=>$doctor_service, 'search'=>$request->search]);
+        return view('admin.doctor-service.doctor_service',['i'=> $i,'all_doctor'=>$all_doctor, 'doctor_service'=>$doctor_service,'all_services_sub'=>$all_services_sub, 'search'=>$request->search]);
     }
 
      /**
@@ -65,11 +65,16 @@ class DoctorServiceController extends Controller
 
     public function selectDoctorService(Request $request)
     {
-        $doctor = DoctorInfo::where('id', $request->id)->first();
-        $doctor_services = Category::where('id', $doctor->specialization_id)
-        ->first();
-        $doctor_services_sub = Category::where('parent_id', $doctor_services->id)
-        ->get();
+
+        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get(); 
+
+        // dd($doctor_services_sub);
+        // $doctor = DoctorInfo::where('id', $request->id)->first();
+        // $doctor_services = Category::where('id', $doctor->specialization_id)
+        // ->first();
+        // $doctor_services_sub = Category::where('parent_id', $doctor_services->id)
+        // ->get();
+
        return response()->json([
         'status' => 200,
         'data' => $doctor_services_sub
