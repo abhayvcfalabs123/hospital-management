@@ -94,7 +94,8 @@
                 "vat_number": "{{ $document->customer_vat_number }}",
                 "phone1": "{{ $document->customer_phone }}",
                 "email": "{{ $document->customer_email }}",
-                "fiscal_code": "{{ $document->customer_fiscal_code }}"
+                "fiscal_code": "{{ $document->customer_fiscal_code }}",
+                "is_signed_privacy" : {{ $document->is_signed_privacy?'true':'false' }}
             },
             products: <?php echo json_encode($productList); ?>,
             "expiry_date": '<?php echo date('d-m-Y', strtotime($payment->expire_date)); ?>',
@@ -108,11 +109,11 @@
             "total_with_vat": 0,
             "total_with_vat_stamp": 0,
             "stampAmount": 0,
-            "stamp": Number('{{ $document->stamp }}'),
+            "stamp": '{{ $document->stamp }}',
             @if ($insu && isset($insu->id))
                 "insurance_id": Number('{{ $insu->insurance_id }}'),
                 "insurance_amount": Number('{{ $insu->amount }}'),
-                "is_stamp": {{ $insu->is_stamp_covered ? true : false }},
+                "is_stamp": {{ $insu->is_stamp_covered ? 'true' : 'false' }},
             @endif
             "stampAmount": 0,
             "totalvat1": 0,

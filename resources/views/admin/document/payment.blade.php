@@ -22,7 +22,7 @@
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Document_Payment_Info_Payment_Mode')}}</label>
                         <div class="input_btn_group">
-                           <select class="form-control" ng-model="paymentObj.payment_mode">
+                           <select ng-change="changeWallet()" class="form-control" ng-model="paymentObj.payment_mode">
                            <option selected>{{__('messages.document_create_Document_Payment_Info_Select_Payment_Mode')}}</option>
                            <option ng-repeat="option in payment_mode" ng-value="option">@{{option.name}}</option>
                            </select>

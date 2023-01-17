@@ -53,6 +53,7 @@ class PatientController extends Controller
          ->paginate(10);
         //  dd($patient);
  }
+        //dd($patient);
         return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
 
         // return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);

@@ -170,7 +170,7 @@ return [
     'document_create_Document_Payment_Info_Payment_date'=>'Data pagamento',
     'document_create_Document_Insurance'=>'Assicurazione',
     'document_create_Document_Insurance_Select_Insurance'=>'Seleziona Assicurazione',
-    'document_create_Document_Insurance_Insurance_Amount'=>'Assicurazione importo',
+    'document_create_Document_Insurance_Insurance_Amount'=>'Franchigia Paziente',
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Bollo coperto',
     'document_create_Document_Stamp'=>'Bollo',
     'document_create_stamp_amount'=>'Bollo',
@@ -361,6 +361,13 @@ return [
 'document_month_to_paid'=>'Pagato',
 'document_list_paid_icon_tooltip'=>'Pagato',
 'document_payment_list_paid_icon_tooltip' => 'Pagamenti',
-'document_invoice_print'=>'Stampa'
+'document_invoice_print'=>'Stampa',
+'document_create_Generic_info_note' => 'Note',
+'document_create_generic_info_textarea_note' => 'Note',
+'document_create_and_more_services' => 'More Services',
+'document_create_Row_Document_Save_insuarnce_Info' => 'Salva assicurazione',
+'document_customer_privacy_sign' => 'Privacy Firmata',
+'document_customer_privacy_print' => 'Stampa privacy',
+'document_customer_privacy_download' => 'Scarica privacy'
 ];
 

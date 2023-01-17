@@ -1,4 +1,11 @@
-<div class="modal fade document_edit_modal" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
+
+<style>
+    .pt span.select2-container,.select2-container--default .select2-selection--single{
+        width:155px !important;
+    }
+</style>
+
+<div class="modal fade document_edit_modal pt" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
      <div class="modal-content">
          <div class="modal-body">
@@ -23,8 +30,8 @@
                     <table class="table table-response table-bordered">
                         <thead>
                             <tr>
-                                <th width="20%">{{__('messages.document_create_Row_Document_Service_Name')}}</th>
-                                <th  width="20%">{{__('messages.document_create_Row_Document_Doctor_Name')}}</th>
+                                <th style="width:20%">{{__('messages.document_create_Row_Document_Service_Name')}}</th>
+                                <th style="width:20%">{{__('messages.document_create_Row_Document_Doctor_Name')}}</th>
                                 <th>{{__('messages.document_create_Row_Document_Price')}}</th>
                                 <th>{{__('messages.document_create_Row_Document_Vat')}}</th>
                                 <th>{{__('messages.document_create_Row_Document_Total')}} </th>
@@ -62,8 +69,8 @@
 
                                 <input ng-model="p.total_with_vat">
                                 </td>
-                                <td>
-                                    <a href="javascript:void(0)" ng-click="removeIndex($index)" ng-if="$index > 0">
+                                <td style="vertical-align: middle;">
+                                    <a href="javascript:void(0)"  ng-click="removeIndex($index)" ng-if="$index > 0">
                                     <i class="fa fa-trash-o" style="color: red"></i>
                                     </a>
                                 </td>

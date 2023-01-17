@@ -361,7 +361,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                 
                    
                    $('select[name=commision_type]').val(response.data.commision_type);
-                   $('select[name=doctor_service]').val(response.data.sub_specialization).change();
+                 setTimeout(() => {
+                  $('select[name=doctor_service]').val(response.data.sub_specialization).change();
+                 }, 1000);
                    });
                  
                 
@@ -406,7 +408,9 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 </style>
 
-
+<!-- <script>
+   $("#doctor").select2();
+</script> -->
 
 @endsection
 

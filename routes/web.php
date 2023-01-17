@@ -103,6 +103,11 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('/Document/pdf/{id}', [DocumentController::class, 'createPDF'])->name('pdf');
         Route::get('/document/print/{id}', [DocumentController::class, 'printPDF'])->name('print');
 
+        Route::get('/document/dec-print', [DocumentController::class, 'printDecPDF'])->name('dec-print');
+        
+        Route::get('/document/privacy-print', [DocumentController::class, 'printPrivacyPDF'])->name('privacy-print');
+
+        Route::get('/document/print-download', [DocumentController::class, 'downloadPrivacyPDF'])->name('print-download');
         
         Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
         Route::get('payment/{docId}/{month}/{year}/{date}', [PaymentController::class, 'index'])->name('payment');

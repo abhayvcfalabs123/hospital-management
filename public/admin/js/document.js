@@ -3,7 +3,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
     $scope.obj = documentObj;
     $scope.filterNumber = function () {
-     $scope.stampObj.stamp = $scope.stampObj.stamp.replace(/\D/g, '');
+        $scope.stampObj.stamp = $scope.stampObj.stamp.replace(/\D/g, '');
     }
 
 
@@ -12,7 +12,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         document_number: null,
         document_suffix: '',
         document_create_date: null,
-        document_note:''
+        document_note: ''
     };
     $scope.customerInfoObj = {
         id: null,
@@ -92,6 +92,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.customerInfoObj.zip = $scope.obj.customer.zip;
         $scope.customerInfoObj.fiscal_code = $scope.obj.customer.fiscal_code;
         $scope.customerInfoObj.vat_number = $scope.obj.customer.vat_number;
+        $scope.customerInfoObj.is_signed_privacy = $scope.obj.customer.is_signed_privacy ? true : false;
         $("#customerInfoModel").modal('show');
     }
 
@@ -105,6 +106,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.customer.zip = $scope.customerInfoObj.zip;
         $scope.obj.customer.fiscal_code = $scope.customerInfoObj.fiscal_code;
         $scope.obj.customer.vat_number = $scope.customerInfoObj.vat_number;
+        $scope.obj.is_signed_privacy = $scope.customerInfoObj.is_signed_privacy ? true : false;
         $("#customerInfoModel").modal('hide');
 
     }
@@ -112,11 +114,42 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $("#addcustomer").modal('hide');
     }
 
+    $scope.downloadPrivacy = function (type) {
+
+
+        if (!$scope.customerInfoObj.id) {
+            toastr.error(err3);
+            return;
+        }
+
+        if (type == 1) {
+            window.location.href = '/admin/document/print-download?id=' + $scope.customerInfoObj.id;
+        } else {
+
+            ;
+            window.open('/admin/document/privacy-print?id=' + $scope.customerInfoObj.id, '', "width=0,height=0");
+
+        }
+
+    }
+
     $scope.openModelProduct = function () {
         $scope.productArray = [];
         $scope.productArray = JSON.parse(JSON.stringify($scope.obj.products));
         $("#productModel").modal('show');
     }
+
+    $scope.getNameInsu = function (id) {
+        let txt = '';
+        for (let i = 0; i < $scope.insurances.length; i++) {
+            if ($scope.insurances[i].id == id) {
+                txt = $scope.insurances[i].name;
+                break;
+            }
+        }
+        return txt;
+    }
+
     $scope.openModelStamp = function () {
         $scope.stampObj.stamp = $scope.obj.stamp;
         $("#stampModel").modal('show');
@@ -150,6 +183,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         for (let i = 0; i < $scope.customers.length; i++) {
             if ($scope.customerInfoObj.id == $scope.customers[i].id) {
                 $scope.customerInfoObj = { ...$scope.customers[i] };
+                $scope.customerInfoObj.is_signed_privacy = $scope.customerInfoObj.is_signed_privacy ? true : false;
                 break;
             }
         }
@@ -232,10 +266,16 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         }
 
         $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
-        $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
-        if ($scope.obj.is_stamp) {
-            $scope.obj.total_to_pay = $scope.obj.total_to_pay - ($scope.obj.stampAmount || 0);
+        //  $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
+        if (!$scope.obj.insurance_amount) {
+            $scope.obj.insurance_amount = $scope.obj.total_with_vat;
         }
+        $scope.obj.total_to_pay = ($scope.obj.insurance_amount || 0);
+
+        if (!$scope.obj.is_stamp) {
+            $scope.obj.total_to_pay = $scope.obj.total_to_pay + ($scope.obj.stampAmount || 0);
+        }
+        $scope.obj.pay_from_insuarnce = $scope.obj.total_document - $scope.obj.total_to_pay;
 
         $scope.$apply(function () {
             $scope.obj.total_to_pay = $scope.obj.total_to_pay;
@@ -284,8 +324,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.closeProduct = function () {
         $scope.obj.products = [];
         let obj = [];
-        for(let i = 0; i < $scope.productArray.length; i++){
-            if($scope.productArray[i].service_id){
+        for (let i = 0; i < $scope.productArray.length; i++) {
+            if ($scope.productArray[i].service_id) {
                 obj.push($scope.productArray[i]);
             }
         }
@@ -337,8 +377,16 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $("#insuranceModel").modal('hide');
     }
 
+    $scope.changeWallet = function () {
+        if ($scope.paymentObj.payment_mode.id == 3) {
+            $scope.paymentObj.wallet_id = 2;
+        } else {
+            $scope.paymentObj.wallet_id = 1;
+        }
+    }
 
     $scope.subMitDocument = function (isStay) {
+        toastr.remove();
         if (!$scope.obj.document_number) {
             toastr.error(err1);
             return;
@@ -392,92 +440,101 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $('#addCustomer').click(function (e) {
         e.preventDefault();
         $('#addCustomerModal').modal('show');
-        $('#saveCustBtn').on('click',function () {
-            $.ajax({
-                type: "post",
-                url: "/admin/document_add_customer",
-                data: {
-                    'description': $("input[name='description']").val(),
-                    'address': $('#address').val(),
-                    'postal_code': $('#postal_code').val(),
-                    'city': $('#city').val(),
-                    'province': $('#province').val(),
-                    'es_code': $('#es_code').val(),
-                    'email_pec': $('#email_pec').val(),
-                    'fiscal_code': $('#fiscal_code').val(),
-                    'vat_number': $('#vat_number').val(),
-                    'country': $('#country').val(),
-                },
-                success: function (result) {
-                    toastr.options = {
-                        "closeButton": true,
-                        "newestOnTop": true,
-                        "positionClass": "toast-top-right"
-                    };
-
-                    if (result.errors) {
-
-                        jQuery('.alert-danger').show();
-                        jQuery('.alert-danger').append(result.errors[0]);
-
-                    }
-                    else {
-                        toastr.success(result.success);
-                        $scope.$apply(function () {
-                            $scope.customers = result.customer;
-                            $scope.customerInfoObj.id = result.customer_id;
-                            $scope.changeCustomer();
-                        });
-                        $('#addCustomerModal').modal('hide');
-                    }
-
-
-                },
-
-            });
-        });
-
     })
-});
+    $('#saveCustBtn').on('click', function () {
+        $.ajax({
+            type: "post",
+            url: "/admin/document_add_customer",
+            data: {
+                'description': $("input[name='description']").val(),
+                'address': $('#address').val(),
+                'postal_code': $('#postal_code').val(),
+                'city': $('#city').val(),
+                'province': $('#province').val(),
+                'es_code': $('#es_code').val(),
+                'email_pec': $('#email_pec').val(),
+                'fiscal_code': $('#fiscal_code').val(),
+                'vat_number': $('#vat_number').val(),
+                'country': $('#country').val(),
+            },
+            success: function (result) {
+                toastr.options = {
+                    "closeButton": true,
+                    "newestOnTop": true,
+                    "positionClass": "toast-top-right"
+                };
+
+                if (result.errors) {
+                    jQuery('.alert-danger').show();
+                    jQuery('.alert-danger').append(result.errors[0]);
+                }
+                else {
+                    $("input[name='description']").val('')
+                    $('#address').val('')
+                    $('#postal_code').val('')
+                    $('#city').val('')
+                    $('#province').val('')
+                    $('#es_code').val('')
+                    $('#email_pec').val('')
+                    $('#fiscal_code').val('')
+                    $('#vat_number').val('')
+                    $('#country').val('')
+                    toastr.success(result.success);
+                    $scope.$apply(function () {
+                        $scope.customers = result.customer;
+                        $scope.customerInfoObj.id = result.customer_id;
+                        $scope.changeCustomer();
+                    });
+                    $('#addCustomerModal').modal('hide');
+                }
 
 
-app.directive("select2", function($timeout, $parse) {
-    return {
-      restrict: 'AC',
-      require: 'ngModel',
-      link: function(scope, element, attrs) {
-        console.log(attrs);
-        $timeout(function() {
-          element.select2();
-          element.select2Initialized = true;
+            },
+
         });
-  
-        var refreshSelect = function() {
-          if (!element.select2Initialized) return;
-          $timeout(function() {
-            element.trigger('change');
-          });
-        };
-        
-        var recreateSelect = function () {
-          if (!element.select2Initialized) return;
-          $timeout(function() {
-            element.select2('destroy');
-            element.select2();
-          });
-        };
-  
-        scope.$watch(attrs.ngModel, refreshSelect);
-  
-        if (attrs.ngOptions) {
-          var list = attrs.ngOptions.match(/ in ([^ ]*)/)[1];
-          // watch for option list change
-          scope.$watch(list, recreateSelect);
+    });
+
+})
+
+
+
+app.directive("select2", function ($timeout, $parse) {
+    return {
+        restrict: 'AC',
+        require: 'ngModel',
+        link: function (scope, element, attrs) {
+            console.log(attrs);
+            $timeout(function () {
+                element.select2();
+                element.select2Initialized = true;
+            });
+
+            var refreshSelect = function () {
+                if (!element.select2Initialized) return;
+                $timeout(function () {
+                    element.trigger('change');
+                });
+            };
+
+            var recreateSelect = function () {
+                if (!element.select2Initialized) return;
+                $timeout(function () {
+                    element.select2('destroy');
+                    element.select2();
+                });
+            };
+
+            scope.$watch(attrs.ngModel, refreshSelect);
+
+            if (attrs.ngOptions) {
+                var list = attrs.ngOptions.match(/ in ([^ ]*)/)[1];
+                // watch for option list change
+                scope.$watch(list, recreateSelect);
+            }
+
+            if (attrs.ngDisabled) {
+                scope.$watch(attrs.ngDisabled, refreshSelect);
+            }
         }
-  
-        if (attrs.ngDisabled) {
-          scope.$watch(attrs.ngDisabled, refreshSelect);
-        }
-      }
     };
-  });
+});

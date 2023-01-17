@@ -1,4 +1,35 @@
 <!-- Modal Generic Info Model -->
+<style>
+   .button-box [class*="btn-"] {
+    border-radius: 2px;
+    background-image: linear-gradient(90deg, #246fbc 0%, #2f9bc3 100%);
+    display: flex;
+    width: 100%;
+    color: #fff;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    font-size: 13px;
+    margin: 0px;
+}
+input[type="checkbox"] {
+    width: 25px;
+    margin-left: 10px;
+    height: 20px;
+}
+.button-box {
+    padding: 0;
+    -ms-flex-preferred-size: 0;
+    flex-basis: auto;
+    -webkit-box-flex: unset;
+    -ms-flex-positive: 1;
+    flex-grow: unset;
+    max-width: 100%;
+    margin-left: 20px;
+}
+</style>
+
 <div class="modal fade document_edit_modal" id="customerInfoModel" role="dialog" aria-labelledby="customerInfoModel" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
      <div class="modal-content">
@@ -22,7 +53,7 @@
                 <a href="javascript:void(0)" class="btn-new-subcategory ml-auto" id="addCustomer">
                    <img src="{{asset('admin/images/ic-new-category.svg')}}" alt=""> {{ __('messages.document_create_add_Customer_Info') }}
                 </a>
-             </div>
+             </div> 
             </div>
             <div class="document_edit_form">
                <div class="row">
@@ -86,6 +117,33 @@
                         <input type="text" ng-model="customerInfoObj.vat_number" id="doccCustZip">
                      </div>
                    </div>
+
+                   <div class="col-md-12 col-12">
+                     <div class="form_group" style="display:flex;" >
+                        <label class="form_label">{{__('messages.document_customer_privacy_sign')}}
+                          
+                        </label> 
+
+                        <input  type="checkbox" value="true" name="is_signed_privacy" ng-model="customerInfoObj.is_signed_privacy" >
+
+                        <div class="button-box custom_color">
+                                    <a class="btn-modify" ng-click="downloadPrivacy(1)"  href="javascript:void(0)">
+                                      <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_customer_privacy_download')}}
+                                    </a>
+
+                                  
+                        </div>
+
+                        <div class="button-box custom_color">
+                                   
+                                    <a class="btn-modify" ng-click="downloadPrivacy(2)"  href="javascript:void(0)">
+                                      <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_customer_privacy_print')}}
+                                    </a>
+                        </div>
+                     </div>
+                   </div>
+
+
                </div>
             </div>
          </div>

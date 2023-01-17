@@ -75,8 +75,8 @@
                 "vat_number": "",
                 "phone1": "",
                 "email": "",
-                "fiscal_code": ""
-
+                "fiscal_code": "",
+                "is_signed_privacy":0
             },
             products: [{
                 service_id: 0,
@@ -96,7 +96,7 @@
                 "name": "",
                 "sdi_modality": "",
             },
-            "wallet_id": 0,
+            "wallet_id": 2,
             "total_vat": 0,
 
             "stampAmount": 0,

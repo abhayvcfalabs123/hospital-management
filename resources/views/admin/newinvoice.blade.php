@@ -52,6 +52,9 @@ $src = 'data: '.mime_content_type($img_file).';base64,'.$imgData;
                            <td style="border:none; padding: 10px 15px;text-align: right;vertical-align: top;" valign="top">
                              <h5 style="margin: 0;font-size: 16px;color:#666666;font-weight: 600;margin-bottom: 4px;">{{__('messages.invoice_Customer_information')}}:</h5>
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Name')}}:</span>{{ $document->customer_name ?? ''}}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_pdf_fiscal_code')}}:</span>{{ $document->customer_fiscal_code ?? ''}}</p>
+                              <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_pdf_vat_number')}}:</span>{{ $document->customer_vat_number ?? ''}}</p>
+                              
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_Address')}}:</span> {{ $document->customer_address ?? ''}}</p>
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_City')}}:</span>{{ $document->customer_city ?? '' }}</p>
                               <p style="margin: 0; color:#666666;font-size: 15px; line-height: 22px;padding: 0;"><span>{{__('messages.invoice_State')}}:</span>{{$document->customer_state ?? ''}}</p>
@@ -161,12 +164,10 @@ $src = 'data: '.mime_content_type($img_file).';base64,'.$imgData;
                                     </tr>
                                     <tr>
                                        <td style="padding: 10px;"> {{__('messages.invoice_Amount_paid_from_insurance')}}= 
-                                          @if ($documentinsurance == null)
-                                          <?php echo '0.00'; ?>
-                                          @else
-                                          <?php $amount_inc = number_format((float) $documentinsurance->amount, 2, '.', ''); ?>
-                                          {{  $amount_inc ?? ' '  }}
-                                          @endif
+                                         
+                                         
+                                          {{  $insuranceAmount }}
+                                         
                                        </td>
                                        <td style="padding: 10px;"></td>
                                        <td style="padding: 10px;"></td>
