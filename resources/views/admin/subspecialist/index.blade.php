@@ -55,8 +55,8 @@
                                  </div>
                                  <div class="card-category-action ml-auto">
                                     <ul class="d-flex align-items-center">
-                                       <li><button type="button" id="edit" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
-                                       <li><button type="button" class="btn btn-default subspecialist_delete" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
+                                       <li><button type="button" id="edit" data-toggle="tooltip" data-placement="top" title="Edit" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
+                                       <li><button type="button" class="btn btn-default subspecialist_delete" data-toggle="tooltip" data-placement="top" title="Delete" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
                                     </ul>
                                  </div>
                               </div>
@@ -194,21 +194,21 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
          //   var search = $('#search').val();
          //    alert(search);
          // });
-
-           if ($("#registerUserForm").length > 0)
-                 {
+ 
+               
                 $("#form").validate({
                  rules: {
-                    specialization: {
+                  sub_specialization: {
                           required: true,
-                          maxlength: 100,
                        },
                     },
                     messages: {
-                      specialization: {required: "Please enter specialization"},
+                     sub_specialization: {
+                        required: "{{__('messages.sub_specialization_validation_specialization')}}"
+                     },
                     },
                 });
-              }
+              
             });
 
               /*------------------------------------------

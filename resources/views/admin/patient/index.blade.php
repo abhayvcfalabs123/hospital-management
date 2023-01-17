@@ -160,7 +160,7 @@
 
                     </div>
                 </div>
-                <div class="column-md-4" style="max-height:445px !important">
+                <div class="column-md-4" style="max-height:500px !important">
                     <div class="card-product-services">
                         <div class="block-header d-flex">
                             <h3 class="px-0">{{ __('messages.patient_information') }}</h3>
@@ -178,7 +178,7 @@
                                             <input type="hidden" name="patient_id" id="patient_id" value="">
                                             <label>{{ __('messages.description') }}</label>
                                             <input class="form-control" name="description" id="description"
-                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}" required >
+                                                value="{{ old('description') }}" placeholder="{{ __('messages.description') }}" >
                                             @error('description')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                             @enderror
@@ -205,7 +205,7 @@
                                         <div class="filed-box">
                                             <label>{{ __('messages.postal_code') }}</label>
                                             <input class="form-control" type="number" id="postal_code"
-                                                name="postal_code" required placeholder="{{ __('messages.postal_code') }}"
+                                                name="postal_code"  placeholder="{{ __('messages.postal_code') }}"
                                                 value="{{ old('postal_code') }}">
                                             @error('postal_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -359,19 +359,28 @@
 
 
 <script>
-        // $(document).ready(function(){
-        //         $("#form").validate({
-        //          rules: {
-        //             description: {
-        //                   required: true,
-        //                },
-        //             },
-        //             messages: {
-        //                 description: {required: "Please enter name"},
-        //             },
-        //         });
+        $(document).ready(function(){
+                $("#form").validate({
+                 rules: {
+                    description: {
+                          required: true,
+                       },
+                    postal_code:{
+                        required: true,
+                    }
 
-        //     });
+                    },
+                    messages: {
+                        description:{
+                        required: "{{__('messages.patient_validation_description')}}",
+                        },
+                        postal_code:{
+                        required: "{{__('messages.patient_validation_postal_code')}}",
+                        }
+                    },
+                });
+
+            });
 
 
         // paginate tooltip

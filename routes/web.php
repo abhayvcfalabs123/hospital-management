@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\SubspecialistController;
 use App\Http\Controllers\Admin\DoctorServiceController;
 use App\Http\Controllers\Admin\DocumentController;
+use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\LangController;
 
 
@@ -109,7 +110,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('/document/print-download', [DocumentController::class, 'downloadPrivacyPDF'])->name('print-download');
         
         Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
-
+        Route::get('payment/{docId}/{month}/{year}/{date}', [PaymentController::class, 'index'])->name('payment');
+        Route::post('document_search', [PaymentController::class, 'documentsearch'])->name('document-search');
     }
     );
 });

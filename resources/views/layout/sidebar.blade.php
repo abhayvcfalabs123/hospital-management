@@ -147,11 +147,11 @@
                     {{ __('messages.document') }} --}}
                 </a>
             </li>
-            {{-- <li>
-                <a href="{{route('doctor-service')}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
-                  {{ __('messages.doctor_service') }}
+            <li>
+                <a href="{{route('payment',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
+                  {{ __('messages.payment') }}
                 </a>
-             </li> --}}
+             </li>
           {{--   <li>
                 <a href=""><span><img src={{asset ("admin/images/ic-menu-8.svg") }}> </span>
                    Mailing list

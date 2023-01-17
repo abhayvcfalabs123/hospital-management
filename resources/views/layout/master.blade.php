@@ -14,7 +14,7 @@
     <link rel="stylesheet" href={{asset("admin/css/font-awesome.min.css") }}>
     <link rel="stylesheet" href={{asset("admin/css/style.css") }}>
     <link rel="stylesheet" href={{asset("admin/css/custom.css") }}>
- 
+    <link href={{asset("admin/css/select2.css") }} rel="stylesheet" />
 
 
     <link rel="stylesheet" href={{ asset("admin/css/responsive.css") }}>
@@ -35,6 +35,7 @@
 
     {{-- font awesome icon cdn --}}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
     <title>@yield('title')</title>
 </head>
 
@@ -64,6 +65,8 @@
    <script src={{asset("admin/js/bootstrap.min.js") }}></script>
    <script src={{asset("admin/js/bootstrap-select.min.js") }}></script>
    <script src={{asset("admin/js/custom.js") }}></script>
+   <script src={{asset("admin/js/select2.js") }}></script>
+   <script src={{asset("admin/js/validation.js") }}></script>
    <script>
 
    $(function () {

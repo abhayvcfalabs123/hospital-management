@@ -5,7 +5,7 @@
             <a href=""><img class="header_logo" width="200" src={{asset("admin/images/main_logo.png")}}  alt=""></a>
         </div>
         <div class="mobile-nav">
-            <img src={{asset("admin/images/icon-toggle.svg") }} data-bs-toggle="tooltip" data-bs-placement="top" title="Sidebar" alt="">
+            <img src={{asset("admin/images/icon-toggle.svg") }}  data-toggle="tooltip" data-placement="top" title="Sidebar" alt="">
         </div>
         <div class="navbar-full d-flex align-items-center">
          <div class="select-area">
