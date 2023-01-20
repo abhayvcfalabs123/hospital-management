@@ -1,5 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
+<style>
+    .select2-dropdown{
+        width: 350px!important;
+    }
+    .select2-selection{
+        width: 350px!important;
+    }
+    .select2-selection__arrow{
+        margin-right: 1080px!important;
+    }
+</style>
 @section('title')
     {{__('messages.Payment_title')}} | {{ __('messages.title') }}
 @endsection
@@ -92,7 +103,7 @@
                         </select>
                     </li>
                 </ul>
-                <ul class="d-flex">
+                <ul class="d-flex" style="margin-top: 20px">
 
                                 @for($x =1; $x <= $d; $x++)
                               <a style="padding-bottom: 25px; width:46px" href="{{route('payment', [Request::segment(3), Request::segment(4),Request::segment(5),$x ,Request::segment(7)])}}" class="text-pag div">
@@ -120,7 +131,7 @@
                 <option value="AL">{{__('messages.payment_select_doctor')}}</option>
                 @foreach($doctor as $doc)
                     <option value="{{$doc->id }}">
-                         {{$doc->doctor_name }}
+                         {{$doc->first_name." ".$doc->last_name }}
                         </option>
                 </a>
                   @endforeach
@@ -220,18 +231,18 @@ $('.js-example-basic-single').change(function() {
                         console.log(response.data);
                         $('.doc_table').html('');
                     $.each( response.data, function( key, value ) {
+                        var total = value.TotalToPaid-value.TotalPaid;
                         var html = '<tr>';
                         html += '<td>'+value.document_number+'/'+value.document_suffix+'</td>';
                         html += '<td>'+value.document_create_date+'</td>';
                         html += '<td>'+value.customer_name+'</td>';
+                        html += '<td>'+value.doctor_names+'</td>';
                         html += '<td>'+value.TotalToPaid+' €'+'</td>';
-                        html += '<td>'+'0'+' '+' €'+'</td>';
+                        html += '<td>'+total+' '+' €'+'</td>';
                         html +=  '<td class="text-center div"><i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.payment_list_paid_icon_tooltip')}}"><img  src="/admin/images/ic-check-progress.svg"></i></td>';
-                        // html += '<td>'+' '+'</td></tr>';
 
-                        // html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default doctor_service_delete"  value='+response.doctor_service_filter[0].id+'  data-id='+response.doctor_service_filter[0].id +' ><i class="fa fa-trash-o" style="color: red" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"></i></button></div></td></tr>';
                         $('.doc_table').prepend(html);
-                        // $('#add_details')[0].reset();
+
                     });
                     }
 
@@ -268,6 +279,23 @@ $('.js-example-basic-single').change(function() {
          getADetails({{$documentsData[0]->id}});
          @endif
    })
+
+   function getADetails(id){
+
+$.ajaxSetup({
+   headers: {
+       'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
+   }
+});
+$.ajax({
+  url: '/admin/document_detail/'+id,
+  type: 'get',
+  success: function(response){
+    $("#docSidebar").html(response);
+    $("#docSidebar").show();
+  }
+});
+}
 
    </script>
 <style>

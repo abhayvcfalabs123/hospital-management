@@ -147,8 +147,9 @@
                     {{ __('messages.document') }} --}}
                 </a>
             </li>
+
             <li>
-                <a href="{{route('payment',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
+                <a href="{{route('payment',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),date('d')])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                   {{ __('messages.payment') }}
                 </a>
              </li>

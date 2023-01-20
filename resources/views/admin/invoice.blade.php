@@ -74,41 +74,59 @@ table{background-color:transparent;}
 .invoice .identity strong{font-weight:600;}
 .grid{position:relative;width:100%;background:#fff;color:#666666;border-radius:2px;margin-bottom:25px;box-shadow:0px 1px 4px rgba(0, 0, 0, 0.1);}
 
+@page {
+                margin: 40px 25px;
+            }
+.footer {
+                position: fixed;
+                bottom: 0px;
+                left: 0px;
+                right: 0px;
+                height: 50px;
+
+                /** Extra personal styles **/
+                /* background-color: #03a9f4;
+                color: white;
+                text-align: center;
+                line-height: 35px; */
+            }
 </style>
  </head>
    <body>
-<div style="page-break-after: always;" class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6"> <img src="https://cml.paciolo.cloud/admin/images/main_logo.png" alt="" height="60"></div>
-	<div class="col-xs-6" style="text-align: right"> 
-	<address> <strong>CENTRO MEDICO LUCANO S.R.L. </strong><br> 85050 Tito (PZ) - Via Gerhard Rohlfs, 5 <br> 
+<div style="page-break-after: always;" class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6">
+    {{-- <img src="https://cml.paciolo.cloud/admin/images/main_logo.png" alt="" height="60"> --}}
+</div>
+	<div class="col-xs-6" style="text-align: right">
+	<address> <strong>CENTRO MEDICO LUCANO S.R.L. </strong><br> 85050 Tito (PZ) - Via Gerhard Rohlfs, 5 <br>
 		Tel. 0971 485316 <br> Cod.Fis. 01749550768 P.IVA 01749550768 <br>  </address>
 	</div>
-	
+
 	</div> <br><div class="row"><div class="col-xs-12">
   <h2>{{$document_type->name ?? ''}} n°  {{$document->document_number  ?? ''}}<br>
   </h2>
 </div></div></div><hr><div class="row"><div class="col-xs-6">
   <address> <strong>Data:</strong>
 	<br> {{ date('d-m-Y', strtotime( $document->document_create_date)) ?? '' }}<br>
-	  <strong>Pagamento:</strong><br> {{$payment_mode->name ?? ''}}<br> 
+	  <strong>Pagamento:</strong><br> {{$payment_mode->name ?? ''}}<br>
  </address>
-	
-	
+
+
 </div><div class="col-xs-6 text-right"> <address> <strong>Paziente:</strong>
 	<br>{{ $document->customer_name ?? ''}}<br>
-	{{ $document->customer_address ?? '' }}<br> 
+	{{ $document->customer_address ?? '' }}<br>
 	{{ $document->customer_zip ?? '' }} {{ $document->customer_city ?? '' }} ( {{ $document->customer_state ?? '' }} )<br>
 	<strong>{{ $document->customer_fiscal_code ?? ''}} {{ $document->customer_vat_number ?? ''}} </strong>
-	
+
 	</address></div></div>
-	
+
 	<div class="row"><div class="col-md-12"><h3 class="text-center"></h3>
-	
+
 	<table class="table table-striped"><thead>
 	<tr class="line"><td><strong></strong></td>
 		<td class="text-center"><strong>SERVIZI E PRESTAZIONI</strong></td>
 		<td>Nr.</td>
 		<td class="text-right"><strong>IMPORTO</strong></td></tr></thead><tbody>
-		
+
 			 @foreach ($documentproduct as $item)
 
 	<tr><td> </td>
@@ -117,48 +135,58 @@ table{background-color:transparent;}
 		 <?php $total = number_format((float)$item->total, 2, '.', ''); ?>
 		<td class="text-right">€ {{ $total ?? '0.00' }}</td>
 	</tr>
-	@endforeach	
-		
+	@endforeach
+
 		<tr><td></td><td></td>
 	<td class="text-right"></td></tr>
 		</tbody></table>
-		
+
 		<div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
-		
+
 		<div class="col-xs-6">
 		<table class="table">
 			<?php if($document->document_notes) { ?>
 			<tr><td>Note : </td></tr>
 			<tr><td>{{ $document->document_notes?? '' }}</td></tr>
 			<?php } ?>
-			
+
 			</table>
 		</div>
-		
+
 		<div class="col-xs-6 text-right">
-			
+
 		<table class="table table-striped"><tbody>
 	<tr><td colspan="0"></td><td class="text-right"><strong>Base imponibile </strong></td><td class="text-right">€ {{ $totalWithoutvat ?? ''}}</td></tr>
 		<tr><td colspan="0"></td><td class="text-right"><strong>Imposta BOLLO</strong> <br>
 <span style="font-size: 12px"> Numero : {{ $document->stamp ?? ''}}</span></td>
 			<td class="text-right">€ {{ $document->stamp_amount ?? ''}}</td></tr>
-		
+
 		 <?php if($insuranceAmount > 0){?>
 		<tr><td colspan="0"></td><td class="text-right"><strong>Quota a carico di {{$documentinsurance->name ??''}} </strong></td><td class="text-right">€ {{$insuranceAmount}}</td></tr>
 		<?php } ?>
-		
+
 		<tr><td colspan="0"></td><td class="text-right"><strong>IMPORTO TOTALE</strong></td><td class="text-right"><strong>€ {{ $customerPaid}}</strong></td></tr>
-		
+
 		</tbody></table>
 		</div>
-	
-	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
 
+	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div>
+    <div class="footer" title="footer" >
+
+        <div class="row"><div class="col-md-12 text-center identity"><p><strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971 485316</strong><br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it | www.centromedicolucano.it</p>
+        </div> </div>
+  </div>
+</div>
+    {{-- <div title="footer" style="width: 100%;position: absolute;bottom: 0;left: 0;">
+
+        <div class="row"><div class="col-md-12 text-center identity"><p><strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971 485316</strong><br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it | www.centromedicolucano.it</p>
+        </div> </div>
+  </div> --}}
  </body>
 
  <script>
 
-          
+
 
 setTimeout(() => {
 //    let height = $($(".grid_invoice_design")[0]).height();

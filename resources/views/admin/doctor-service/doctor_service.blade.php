@@ -1,5 +1,14 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
+<style>
+    .btn-search{
+        right: 45px!important;
+    }
+    .select2-results__options
+    {
+        overflow-x: hidden!important;
+    }
+</style>
 @section('title')
 {{ __('messages.doctor_service') }} | {{__('messages.title')}}
 @endsection
@@ -31,7 +40,7 @@
                                <div class="search-filed position-relative">
                                   <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
-                                     <img src="images/ic-search.svg" data-bs-toggle="tooltip" data-bs-placement="top" title="Search" alt="">
+                                     <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="{{ __('messages.doctor_service_search') }}" alt="">
                                   </button>
                                </div>
                             </div>
@@ -115,8 +124,7 @@
                                         <button type="button" class="btn btn-default doctor_service_delete"
                                             value={{ $service->id }} data-id={{ $service->id }}><i
                                                 class="fa fa-trash-o" style="color: red"
-                                                data-bs-toggle="tooltip" data-bs-placement="top"
-                                                title="Delete"></i></button></div>
+                                                data-toggle="tooltip" data-placement="top" title="{{ __('messages.doctor_service_delete') }}"></i></button></div>
                                 </td>
                              </tr>
                               @endforeach
@@ -308,14 +316,12 @@
 
 
      // paginate tooltip
-     $(document).ready(function() {
-   
-$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
-$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
+//      $(document).ready(function() {
 
+// $('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+// $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
 
-
-});
+// });
 
 
       /*------------------------------------------
@@ -324,7 +330,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
     --------------------------------------------
     --------------------------------------------*/
     $(document).ready(function(){
-     
+
       $(".doctor_search").select2();
        $(".edit_doctor_service").select2();
         $(".dc_edits").select2();
@@ -342,7 +348,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
     });
 
     function callUserSpecilization(id, callback) {
-      
+
     //   console(id);
       $.ajax({
                type:"post",
@@ -351,7 +357,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                success:function(response){
                    $('#doctor_services').html('');
                    $.each(response.data, function (index,value) {
-                    
+
                     $('#doctor_services').append('<option value="' + value.id + '">' + value.name + '</option>');
                     jQuery('.selectpicker').selectpicker('refresh');
                    });
@@ -371,7 +377,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                $('#delete_confirm').modal('hide');
                $('#delete_confirm').addClass('hide');
                window.location.reload();
-            
+
             })
             $('#delete_confirm').modal('show');
             $('.delete_ok').click(function(){
@@ -404,19 +410,19 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                    $('select[name=doctor]').val(response.data.doctor_id).change();
                    callUserSpecilization(response.data.doctor_id, function (){
                      $('input[name="doctor_id"]').val(response.data.id);
-                   
+
                    $('input[name="amount"]').val(response.data.amount);
                    $('input[name="percent"]').val(response.data.percent);
-                
-                   
+
+
                    $('select[name=commision_type]').val(response.data.commision_type);
                  setTimeout(() => {
                   $('select[name=doctor_service]').val(response.data.sub_specialization).change();
                  }, 1000);
                    });
-                 
-                
-                 
+
+
+
 
                }
             });
@@ -459,10 +465,10 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 <script>
 
-   
+
    $(document).ready(function(){
       $(".service_search").select2();
-      $('.service_search').on("change", function(e) { 
+      $('.service_search').on("change", function(e) {
          console.log($(this).val());
          // alert($(this).val());
       });
@@ -470,7 +476,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
    $(document).ready(function(){
       $(".doctor_search").select2();
-      $('.doctor_search').on("change", function(e) { 
+      $('.doctor_search').on("change", function(e) {
          console.log($(this).val());
          // alert($(this).val());
       });

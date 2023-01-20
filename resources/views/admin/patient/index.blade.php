@@ -37,7 +37,7 @@
                                                 <input class="form-control" type="text" value="{{ $search }}"
                                                     id="search" name="search">
                                                 <button class="btn-search">
-                                                    <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="Search" alt="">
+                                                    <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="{{ __('messages.patient_search') }}" alt="">
                                                 </button>
                                             </div>
                                         </div>
@@ -134,7 +134,7 @@
                                                             <button type="button" class="btn btn-default patient_delete"
                                                                 value={{ $patients->id }} data-id={{ $patients->id }}><i
                                                                     class="fa fa-trash-o" style="color: red"
-                                                                    data-toggle="tooltip" data-placement="top" title="Delete"></i></button></div>
+                                                                    data-toggle="tooltip" data-placement="top" title="{{ __('messages.patient_delete') }}"></i></button></div>
 
                                                     </td>
                                                 </tr>
@@ -384,22 +384,22 @@
 
 
         // paginate tooltip
-        $(document).ready(function() {
+        // $(document).ready(function() {
 
-            $('ul.pagination li:first-child').attr({
-                'data-bs-toggle': 'tooltip',
-                'data-bs-placement': "top",
-                "title": "Previous"
-            });
-            $('ul.pagination li:last-child').attr({
-                'data-bs-toggle': 'tooltip',
-                'data-bs-placement': "top",
-                "title": "Next"
-            });
+        //     $('ul.pagination li:first-child').attr({
+        //         'data-bs-toggle': 'tooltip',
+        //         'data-bs-placement': "top",
+        //         "title": "Previous"
+        //     });
+        //     $('ul.pagination li:last-child').attr({
+        //         'data-bs-toggle': 'tooltip',
+        //         'data-bs-placement': "top",
+        //         "title": "Next"
+        //     });
 
 
 
-        });
+        // });
         /*------------------------------------------
                 --------------------------------------------
                 Click to Edit Button

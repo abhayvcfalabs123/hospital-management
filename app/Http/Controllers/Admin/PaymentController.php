@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use App\Models\Documents;
 use App\Models\DocumentProduct;
+use App\Models\DoctorInfo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -145,7 +146,8 @@ class PaymentController extends Controller
         ');
 
         $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
-        $doctor = DocumentProduct::get();
+        // $doctor = DocumentProduct::get();
+        $doctor = DoctorInfo::all();
 
         if(!empty($request->search)){
 
@@ -154,7 +156,8 @@ class PaymentController extends Controller
             ->join("documents", "documents.id","=","document_products.document_id")
             ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
             ->groupBy('document_products.document_id')
-            ->where('document_create_date', $year.'-'.$month.'-'.$date)->where('customer_name','LIKE', '%'. $request->search. '%')
+            ->where('documents.document_create_date', $year.'-'.$month.'-'.$date)->where('customer_name','LIKE', '%'. $request->search. '%')
+            ->where('documents.document_is_delete',0)
             ->paginate(5);
 
             // $documentsData = DB::table('documents')
@@ -174,7 +177,8 @@ class PaymentController extends Controller
             ->join("documents", "documents.id","=","document_products.document_id")
             ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
             ->groupBy('document_products.document_id')
-            ->where('document_create_date', $year.'-'.$month.'-'.$date)
+            ->where('documents.document_create_date', $year.'-'.$month.'-'.$date)
+            ->where('documents.document_is_delete',0)
             ->paginate(5);
 
             // $documentsData = DB::table('documents')
@@ -195,10 +199,25 @@ class PaymentController extends Controller
 
     public function documentsearch(Request $request)
     {
+        // dd($request->id);
         $date = $request->year.'-'.$request->month.'-'.$request->day;
         $id = $request->id;
-        $doctor = DocumentProduct::where('id',$id)->first();
-        $documentsData = Documents::where('id',$doctor->product_id)->where('document_create_date',$date)->get();
+        // $doctor = DocumentProduct::where('id',$id)->first();
+        // $documentsData = Documents::where('id',$doctor->product_id)->where('document_create_date',$date)->get();
+
+        $documentsData = DB::table('document_products')
+            ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid' ,DB::raw("(GROUP_CONCAT(document_products.doctor_name SEPARATOR '#_#')) as doctor_names"))
+            ->join("documents", "documents.id","=","document_products.document_id")
+            ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
+            ->groupBy('document_products.document_id')
+            ->where('document_products.doctor_id',$request->id)
+            // ->where('documents.document_create_date', $date)->where('customer_name','LIKE', '%'. $request->search. '%')
+            ->where('documents.document_is_delete',0)
+            // ->paginate(5);
+            ->get();
+
+            // dd($documentsData);
+
         return response()->json([
             'status'=> 200,
             'data'=>$documentsData

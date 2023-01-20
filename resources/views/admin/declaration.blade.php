@@ -22,13 +22,13 @@
 
         </div>
 
-    
+
     <P>{{__('messages.document_declaration_pdf_hello_dear')}}</p>
       <p style="padding-left: 40px;">
         {{$txt}}
       </p>
     </div>
-   
+
     <div title="footer">
           <img src="https://cml.paciolo.cloud/admin/images/pdf_footer.png"  style="width: 100%;position: absolute;bottom: 0;left: 0;">
     </div>

@@ -5,7 +5,7 @@
             <a href=""><img class="header_logo" width="200" src={{asset("admin/images/main_logo.png")}}  alt=""></a>
         </div>
         <div class="mobile-nav">
-            <img src={{asset("admin/images/icon-toggle.svg") }}  data-toggle="tooltip" data-placement="top" title="Sidebar" alt="">
+            <img src={{asset("admin/images/icon-toggle.svg") }}  >
         </div>
         <div class="navbar-full d-flex align-items-center">
          <div class="select-area">
@@ -29,7 +29,7 @@
                  <div class="user-img">
                     <div class="dropdown">
                        <span class="ic-avatar d-flex align-items-center dropdown-toggle" data-toggle="dropdown">
-                          <img src={{ asset("admin/images/icon-user.svg") }} data-toggle="tooltip" data-placement="top" title="Profile" alt="">
+                          <img src={{ asset("admin/images/icon-user.svg") }} >
                        </span>
                        <div class="dropdown-menu dropdown-menu-right">
                           {{-- <a href="#" class="dropdown-item"><i class="fa fa-user" aria-hidden="true"></i> My

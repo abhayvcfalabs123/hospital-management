@@ -55,8 +55,8 @@
                                  </div>
                                  <div class="card-category-action ml-auto">
                                     <ul class="d-flex align-items-center">
-                                       <li><button type="button" id="edit" data-toggle="tooltip" data-placement="top" title="Edit" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
-                                       <li><button type="button" class="btn btn-default subspecialist_delete" data-toggle="tooltip" data-placement="top" title="Delete" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
+                                       <li><button type="button" id="edit" data-toggle="tooltip" data-placement="top" title="{{ __('messages.specialization_edit') }}" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
+                                       <li><button type="button" class="btn btn-default subspecialist_delete" data-toggle="tooltip" data-placement="top" title="{{ __('messages.specialization_delete') }}" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
                                     </ul>
                                  </div>
                               </div>
@@ -194,8 +194,8 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
          //   var search = $('#search').val();
          //    alert(search);
          // });
- 
-               
+
+
                 $("#form").validate({
                  rules: {
                   sub_specialization: {
@@ -208,7 +208,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                      },
                     },
                 });
-              
+
             });
 
               /*------------------------------------------
@@ -254,7 +254,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
                $('#delete_confirm').addClass('hide');
                window.location.reload();
             })
-                 
+
                   $('.delete_ok').click(function(){
                      $('#delete_confirm').modal('hide');
                      $.ajax({
@@ -297,7 +297,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
             $(document).on('click','.create_specialization',function(){
 
                $('.special').css({'display':'none'});
- 
+
          });
 
      /*------------------------------------------
@@ -332,7 +332,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
 
 
             </script>
- 
+
 
          <script>
 

@@ -3,6 +3,10 @@
     .pt span.select2-container,.select2-container--default .select2-selection--single{
         width:155px !important;
     }
+    .select2-results__options
+    {
+        overflow-x: hidden!important;
+    }
 </style>
 
 <div class="modal fade document_edit_modal pt" id="productModel"  role="dialog" aria-labelledby="productModel" aria-hidden="true">

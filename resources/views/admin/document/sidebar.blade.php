@@ -16,8 +16,8 @@
                                      <img src="/admin/images/ic-register-payment.svg" alt=""> Registra pagamento
                                  </button>
                                  </div> -->
-                           </div> 
-                        </div> 
+                           </div>
+                        </div>
                         <div class="body-item">
                            <div class="table-responsive">
                               <table class="table table-small-main table-bordered payment-table-small">
@@ -37,23 +37,23 @@
                                              <td colspan="7" class="empty-list">{{__('messages.document_Non_ci_sono_pagamenti')}}..</td>
                                           @endif
                                           @foreach($documentPaymentsData as $d)
-                                         
+
                                              <tr>
                                                 <td>{{date('d.m.Y',strtotime($d->expire_date))}}</td>
                                                 <td>{{$d->name}}</td>
                                                 <td>{{$d->amount}} &euro;</td>
                                                 <td>
-                                                  
+
                                                       <a href="javascript:void(0)" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.document_payment_list_paid_icon_tooltip')}}">
                                                         <i class="custom_pointer">
                                                             <img placement="top" src="/admin/images/ic-check-progress.svg">
                                                             </i>
                                                       </a>
-                                                  
+
                                                   </td>
                                              </tr>
                                              @endforeach
-                                         
+
                                             </tbody>
                                        </table>
                                     </div>
@@ -96,7 +96,7 @@
                            </div>
                            <div class="button-group-top declartion-btn" style="margin-top: 10px">
                               <div class="button-group-row d-flex align-items-center">
-                                
+
                                  <div class="button-box custom_color">
                                     <a class="btn-modify" data-toggle="modal" data-target="#productModel"
  href="javascript:void(0)" >
@@ -106,13 +106,13 @@
                               </div>
                            </div>
                         </div>
-                        
-                       
+
+
                      </div>
                   </div>
                </div>
             </div>
-   
+
 
             <script type="text/javascript">
                $(function () {
@@ -120,22 +120,22 @@
                })
 
                function printInvoice(invoiceId){
-                  $.get('/admin/document/print/'+invoiceId,  
-                     function (data, textStatus, jqXHR) { 
-                       
+                  $.get('/admin/document/print/'+invoiceId,
+                     function (data, textStatus, jqXHR) {
+
                         w = window.open(window.location.href,'', "width=0,height=0");
                         w.document.open();
                         w.document.write(data);
                         w.document.write(data);
-                        <?php 
+                        <?php
                         if(count($ensu) && $ensu[0]->insurance_id){
                            ?>
 w.document.write(data);
                            <?php
                         }
                         ?>
-                        
-                       
+
+
                   });
                }
 
@@ -143,7 +143,7 @@ w.document.write(data);
                   window.location.href = "/admin/document/dec-print?txt="+$("#txtVal").val();
                })
 
-              
+
             </script>
 
 
@@ -164,7 +164,7 @@ w.document.write(data);
                <span aria-hidden="true">&times;</span>
                </button>
             </div>
-      
+
             <div class="document_edit_form">
                <div class="row">
                   <div class="col-lg-12">

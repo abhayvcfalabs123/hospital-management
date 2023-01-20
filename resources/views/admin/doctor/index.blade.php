@@ -32,7 +32,7 @@
                                <div class="search-filed position-relative">
                                   <input class="form-control" type="text" value="{{$search}}" name="search" id="search">
                                   <button class="btn-search">
-                                     <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="Search" alt="">
+                                     <img src="images/ic-search.svg" data-toggle="tooltip" data-placement="top" title="{{ __('messages.doctor_search') }}" alt="">
                                   </button>
                                </div>
                             </div>
@@ -70,7 +70,7 @@
                               <td><div class="d-flex align-items-center justify-content-center">{{$all_doctors->mobile_no}}</div></td>
 
                               <td class="text-center">
-                                 <div class="d-flex align-items-center justify-content-center"><button type="button"  data-toggle="tooltip" data-placement="top" title="Delete" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
+                                 <div class="d-flex align-items-center justify-content-center"><button type="button"  data-toggle="tooltip" data-placement="top" title="{{ __('messages.doctor_delete') }}" class="btn btn-default doctor_delete" value={{ $all_doctors->id }}   data-id={{ $all_doctors->id }}><i class="fa fa-trash-o" style="color: red"></i></button></div>
                            </td>
                            </tr>
                            @endforeach
@@ -252,7 +252,7 @@ $(document).ready(function(){
                   specialization:{
                      required:true,
                   },
-                   
+
 
                     },
                     messages: {
@@ -268,7 +268,7 @@ $(document).ready(function(){
                      specialization:{
                      required: "{{__('messages.Doctore_validation_specialization')}}",
                      },
-                        
+
                     },
                   errorPlacement: function(error, element) {
                if (element.attr("name") == "gender" || element.attr("name") == "specialization" ){
@@ -278,24 +278,20 @@ $(document).ready(function(){
                }
                },
                 });
-             
-                
-                
+
+
+
             });
 
 
 
      // paginate tooltip
-     $(document).ready(function() {
+//      $(document).ready(function() {
 
-      
+// $('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
+// $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
 
-$('ul.pagination li:first-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Previous"});
-$('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-placement':"top","title":"Next"});
-
-
-
-});
+// });
       /*------------------------------------------
     --------------------------------------------
     Click to Edit Button
@@ -384,7 +380,7 @@ $('ul.pagination li:last-child').attr({'data-bs-toggle':'tooltip', 'data-bs-plac
          });
       });
 
-      
+
 
 </script>
 <script>
