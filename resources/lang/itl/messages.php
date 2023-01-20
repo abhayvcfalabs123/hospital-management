@@ -19,7 +19,7 @@ return [
     'Password_link' => 'You can reset password from bellow link',
 
 
-    'male' => 'Maschia',
+    'male' => 'Maschio',
     'female' => 'Femmina',
     'specialization' => 'Specializzazione',
     'p&s'=> 'Seleziona',
@@ -390,12 +390,12 @@ return [
 'payment_month_nov'=> 'Nov',
 'payment_month_dec'=> 'Dic',
 'payment_ANNO'=> 'ANNO',
-'payment_list_paid_icon_tooltip'=> 'payment_list_paid_icon_tooltip',
+'payment_list_paid_icon_tooltip'=> 'Pagata',
 'payment_table_Numero'=> 'Numero',
 'payment_table_Data'=> 'Data',
 'payment_table_Soggetto'=> 'Soggetto',
 'payment_table_Totale'=> 'Totale',
-'payment_Da_pagare'=> 'pagare',
+'payment_Da_pagare'=> 'Pagato',
 'payment_table_Stato'=> 'Stato',
 'payment_table_SDI'=> 'SDI',
 'payment_select_doctor'=>'Filtra per medico',
@@ -407,5 +407,6 @@ return [
 'Doctore_validation_gender'=>'please select gender',
 'Doctore_validation_specialization'=>'please select Specialization',
 'sub_specialization_validation_specialization'=>'please enter specialization',
+'payment_table_doctor_name' => 'Medico'
 ];
 
