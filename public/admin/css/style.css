@@ -4854,3 +4854,8 @@ a.declartion-btn .button-box.custom_color .btn-modify.btn-stampa {
 .select2-container{
     width: 100% !important;
 }
+
+
+.payments-table span.select2-container {
+    z-index: 1;
+}

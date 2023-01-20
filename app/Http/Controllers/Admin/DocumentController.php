@@ -373,7 +373,7 @@ ORDER BY
             'document_number' => 'required'
         ]);
 
-       
+
 
 
         DB::table('documents')->insert([
@@ -765,9 +765,9 @@ ORDER BY
         $wthoutvat = array_sum($wthoutvats);
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
         $customerPaid = $documentinsurance->amount??0;
-        
+
         $insuranceAmount = $totalvalue - $customerPaid;
-        
+
         if (!$documentinsurance->is_stamp_covered) {
             $customerPaid = $customerPaid + 2;
         } else {
@@ -873,9 +873,9 @@ ORDER BY
         $wthoutvat = array_sum($wthoutvats);
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
         $customerPaid = $documentinsurance->amount??0;
-        
+
         $insuranceAmount = $totalvalue - $customerPaid;
-        
+
         if (!$documentinsurance->is_stamp_covered) {
             $customerPaid = $customerPaid + 2;
         } else {
@@ -951,7 +951,7 @@ ORDER BY
   ca.state,
   ca.country,
   ca.zip
-  
+
         from customers as c
         LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
         WHERE c.companies_id = ' . 1 . '
@@ -995,5 +995,5 @@ ca.zip
     //return view('admin.privacy', $data);
 }
 
-    
+
 }

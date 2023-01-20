@@ -63,7 +63,7 @@
                      <div>
                         <ul class="d-flex">
                            @foreach($monthTotal as $m)
-                          
+
                            <li onClick="window.location.href =  `{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
                               <a  style="padding-bottom: 25px" href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
                                  class="text-pag div">
@@ -131,7 +131,7 @@
                         <tbody>
                            <?php $index = 0; ?>
                            @foreach($documentsData as $d)
-                           
+
                            <tr class="{{$index==0?'selected':''}} div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
@@ -225,7 +225,7 @@
 <script>
 
 $(document).on('click', '.document_delete', function() {
-          
+
             var id = $(this).val();
             $('#delete_confirm').modal('show');
             $('#delete_confirm').removeClass('hide');

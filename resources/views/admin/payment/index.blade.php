@@ -47,7 +47,22 @@
                                 {{ $m['m'] == 11 ? __('messages.payment_month_nov') : '' }}
                                 {{ $m['m'] == 12 ? __('messages.payment_month_dec') : '' }}
                             </a>
-                           
+                                <div class="w-100 div">
+                                    @if(!($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
+                                    <div  class="blank-border">
+                                    <img  src="/admin/images/das-line.svg" alt="">
+                                    </div>
+                                    @endif
+                                    @if(($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
+                                    <div class="btn-two-color progress div">
+                                    <div role="progressbar" placement="top" data-toggle="tooltip" title="{{number_format($m['total_paid'],2)}} {{__('messages.document_month_paid')}}" aria-valuemin="0"
+                                        aria-valuemax="100" class="green-border progress-bar" style="width: {{$m['total_paid_per']}}%;">
+                                    </div>
+                                    <div role="progressbar" data-toggle="tooltip" title="{{number_format($m['total_to_paid'],2)}} {{__('messages.document_month_to_paid')}}" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
+                                        aria-valuemax="100" class="red-border progress-bar" style="width: {{$m['total_to_paid_per']}}%;"></div>
+                                    </div>
+                                    @endif
+                                </div>
                         </li>
                     @endforeach
                     <li  >
@@ -78,14 +93,14 @@
                     </li>
                 </ul>
                 <ul class="d-flex">
-                  
+
                                 @for($x =1; $x <= $d; $x++)
                               <a style="padding-bottom: 25px; width:46px" href="{{route('payment', [Request::segment(3), Request::segment(4),Request::segment(5),$x ,Request::segment(7)])}}" class="text-pag div">
 
                                 <li style="min-height: 50px!important" class="columnheader <?php if (Request::segment(6) == $x) { echo 'active';} ?>">
                              {{ $x }}
-                               
-                              
+
+
                             </li>
                         </a>
                             @endfor
@@ -97,7 +112,7 @@
             </div>
         </div>
 
-    
+
 
         <div class="payments-table" style="margin-top:-45px">
 
@@ -110,7 +125,7 @@
                 </a>
                   @endforeach
               </select>
-            
+
             <div class="table-responsive">
                 <br>
                 <table class="table table-payments">
@@ -119,6 +134,7 @@
                             <th>{{__('messages.payment_table_Numero')}}</th>
                             <th>{{__('messages.payment_table_Data')}}</th>
                             <th>{{__('messages.payment_table_Soggetto')}}</th>
+                            <th>{{__('messages.payment_table_doctor_name')}}</th>
                             <th>{{__('messages.payment_table_Totale')}}</th>
                             <th>{{__('messages.payment_Da_pagare')}}</th>
                             <th>{{__('messages.payment_table_Stato')}}</th>
@@ -133,9 +149,25 @@
                         <td >
                            <a class="doc_customer_custom">{{$d->customer_name}}</a>
                         </td>
+                        <td>
+                            @foreach (explode("#_#",$d->doctor_names) as $doc_name)
+                            <ul>
+                                <li>{{$doc_name}}</li>
+                            </ul>
+                            @endforeach
+                        </td>
+                        {{-- <td style="padding: 0px;">
+                        <table style="width: 100%">
+                        @foreach (explode("#_#",$d->doctor_names) as $doc_name)
+                            <tr>
+                                <td style="border:1px solid#d4d5d5!important">{{$doc_name}}</td>
+                            </tr>
+                        @endforeach
+                        </table>
+                        </td> --}}
                         <td>{{$d->TotalToPaid}} €</td>
                         <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid-$d->TotalPaid}} € </td>
-                        <td class="text-center div"> 
+                        <td class="text-center div">
                            <i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.payment_list_paid_icon_tooltip')}}">
                            <img  src="/admin/images/ic-check-progress.svg">
                            </i>
@@ -159,9 +191,9 @@
 
 
     </div>
- 
+
    <script>
-    
+
     $(function () {
 
         $(document).ready(function() {
@@ -196,7 +228,7 @@ $('.js-example-basic-single').change(function() {
                         html += '<td>'+'0'+' '+' €'+'</td>';
                         html +=  '<td class="text-center div"><i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.payment_list_paid_icon_tooltip')}}"><img  src="/admin/images/ic-check-progress.svg"></i></td>';
                         // html += '<td>'+' '+'</td></tr>';
-                       
+
                         // html += '<td class="text-center"><div class="d-flex align-items-center justify-content-center"><button type="button" class="btn btn-default doctor_service_delete"  value='+response.doctor_service_filter[0].id+'  data-id='+response.doctor_service_filter[0].id +' ><i class="fa fa-trash-o" style="color: red" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete"></i></button></div></td></tr>';
                         $('.doc_table').prepend(html);
                         // $('#add_details')[0].reset();
@@ -220,7 +252,7 @@ $('.js-example-basic-single').change(function() {
    window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}`;
        })
 
-  
+
 
    $(".paymentRow").click(function (e) {
       let id = $(this).attr("data-id");
@@ -236,11 +268,11 @@ $('.js-example-basic-single').change(function() {
          getADetails({{$documentsData[0]->id}});
          @endif
    })
-   
+
    </script>
 <style>
-   
+
     </style>
 
- 
+
 @endsection
