@@ -796,8 +796,15 @@ ORDER BY
             'customerPaid' => number_format($customerPaid, 2, "."),
             'insuranceAmount'=> $insuranceAmount
         ];
+        // $pdf = new WKPDF();
+
+
 
         $pdf = PDF::loadView('admin.invoice', $data);
+
+        $pdf->setOption('footer-html', route('pdfFooter'));
+
+
         return $pdf->download('invoice.pdf');
 
         // $pdf = PDF::loadView('admin.invoice', $data);
@@ -806,6 +813,10 @@ ORDER BY
         // return $pdf->download('invoice.pdf');
 
         // return view('admin.invoice',compact('companyaddress','wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
+    }
+
+    public function pdfFooter(){
+        return "I am footer HTML>>>>>>>>>>>>>>>>>>>>";
     }
     public function createPDF($id)
     {

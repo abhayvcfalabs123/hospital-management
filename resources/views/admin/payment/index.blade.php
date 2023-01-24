@@ -195,6 +195,37 @@
                      </tr>
                      @endif
                   </tbody>
+                  {{-- <tfoot>
+                    <tr>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td class="color-o-btn text-center"><a href="#" class=" text-center">TOTALI PARZIALI</a></td>
+                       <td class="bg-gray">
+                          <div class="d-flex align-items-center justify-content-center">
+                             <span>15.432,23 </span> <span>€</span>
+                          </div>
+                       </td>
+                       <td class="bg-gray">
+                          <div class="d-flex align-items-center justify-content-center">
+                             <span>10.432,23</span> <span>€</span>
+                          </div>
+                       </td>
+                    </tr>
+                    <tr>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td class="blank-td"></td>
+                       <td style="background-color: #00d168!important" class=" text-center color-r-btn"><a href="#" class=" text-center" >SALDO</a></td>
+                       <td colspan="2" class="text-center font-big bg-gray">
+                          <div class="d-flex align-items-center justify-content-center">
+                             <span>26.432,23</span> <span>€</span>
+                          </div>
+                       </td>
+                    </tr>
+                 </tfoot> --}}
                 </table>
                 {!! $documentsData->withQueryString()->links('pagination::bootstrap-5') !!}
             </div>

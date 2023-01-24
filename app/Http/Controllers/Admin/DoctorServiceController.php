@@ -22,7 +22,7 @@ class DoctorServiceController extends Controller
     {
         $i = 1;
         $all_doctor = DoctorInfo::all();
-        $all_services_sub = Category::select('categories.name','categories.id')->get(); 
+        $all_services_sub = Category::select('categories.name','categories.id')->get();
         if(!empty($request->search)){
 
             $doctor_service = DB::table('cml_doctor_services')
@@ -37,7 +37,7 @@ class DoctorServiceController extends Controller
             })
             ->wherenull('cml_doctor_services.deleted_at')
             ->select('cml_doctor_services.*','doctor_info.first_name'   ,'doctor_info.last_name','categories.name')
-            ->paginate(10);
+            ->paginate(30);
 
         }else{
 
@@ -46,7 +46,7 @@ class DoctorServiceController extends Controller
             ->join('categories', 'categories.id', '=', 'cml_doctor_services.sub_specialization')
             ->wherenull('cml_doctor_services.deleted_at')
             ->select('cml_doctor_services.*', 'doctor_info.first_name','doctor_info.last_name','categories.name')
-            ->paginate(10);
+            ->paginate(30);
 
         }
 
@@ -66,7 +66,7 @@ class DoctorServiceController extends Controller
     public function selectDoctorService(Request $request)
     {
 
-        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get(); 
+        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get();
 
         // dd($doctor_services_sub);
         // $doctor = DoctorInfo::where('id', $request->id)->first();

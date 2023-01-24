@@ -33,11 +33,11 @@ class DoctorController extends Controller
                             ->orWhere('license_no','LIKE', '%'. $request->search. '%')
                             ->orWhere('gender','LIKE', '%'. $request->search. '%')
                             ->select(['doctor_info.*', 'categories.name'])
-                            ->paginate(10);
+                            ->paginate(30);
                             // dd($all_doctor);
         }else{
         $all_doctor = DoctorInfo::join('categories', 'categories.id', '=', 'doctor_info.specialization_id')
-        ->select(['doctor_info.*', 'categories.name'])->paginate(10);
+        ->select(['doctor_info.*', 'categories.name'])->paginate(30);
         // dd($all_doctor);
         }
 

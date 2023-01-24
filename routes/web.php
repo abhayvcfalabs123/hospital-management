@@ -33,6 +33,7 @@ Route::get('forget-password', [ForgotPasswordController::class, 'showForgetPassw
 Route::post('forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
 Route::get('reset-password/{token}', [ForgotPasswordController::class, 'showResetPasswordForm'])->name('reset.password.get');
 Route::post('reset-password', [ForgotPasswordController::class, 'submitResetPasswordForm'])->name('reset.password.post');
+Route::get('pdf-footer', [DocumentController::class, 'pdfFooter'])->name('pdfFooter');
 
 Route::group(["middleware" => ["authCheck"]], function () {
     Route::group(['prefix' => 'admin'], function () {
@@ -64,6 +65,11 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('patient_edit', [PatientController::class, 'edit'])->name('patient_edit');
         Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
         Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
+
+        // patient payment module
+        // Route::get('patient_payment', [PatientController::class, 'patientPayment'])->name('patient-payment');
+        Route::get('patient_payment/{docId}/{patient_id}/{month}/{year}', [PatientController::class, 'patientPayment'])->name('patient_payment');
+        Route::post('patient_payment_doctor_search', [PatientController::class, 'patientPaymentDoctorSearch'])->name('patient-payment-doctor-search');
 
         // ................. Sub Specialization module ..........................//
         Route::get('sub_specialist_index', [SubspecialistController::class, 'index'])->name('sub-specialist');
@@ -104,14 +110,20 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('/document/print/{id}', [DocumentController::class, 'printPDF'])->name('print');
 
         Route::get('/document/dec-print', [DocumentController::class, 'printDecPDF'])->name('dec-print');
-        
+
         Route::get('/document/privacy-print', [DocumentController::class, 'printPrivacyPDF'])->name('privacy-print');
 
         Route::get('/document/print-download', [DocumentController::class, 'downloadPrivacyPDF'])->name('print-download');
-        
+
         Route::post('document_add_customer', [DocumentController::class, 'documentAddCustomer'])->name('document_add_customer');
         Route::get('payment/{docId}/{month}/{year}/{date}', [PaymentController::class, 'index'])->name('payment');
         Route::post('document_search', [PaymentController::class, 'documentsearch'])->name('document-search');
+
+
+
+
     }
+
+
     );
 });

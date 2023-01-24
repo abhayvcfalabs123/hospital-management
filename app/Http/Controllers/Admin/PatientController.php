@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\PatientInfo;
+use App\Models\DoctorInfo;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 use Session;
 
@@ -155,4 +157,197 @@ class PatientController extends Controller
 
     }
 
+    // public function patientPayment(Request $request)
+    // {
+
+    //     // return redirect()->route('payment');
+    //     return view('admin.patient.patient_payment');
+    // }
+
+    public function patientPayment(Request $request, $docId, $patient_id, $month, $year){
+        // dd($patient_id);
+        $admin = Auth::user();
+        $monthTotal = array(
+            1 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 1
+            ),
+            2 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 2
+            ),
+            3 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 3
+            ),
+            4 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 4
+            ),
+            5 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 5
+            ),
+            6 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 6
+            ),
+            7 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 7
+            ),
+            8 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 8
+            ),
+            9 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 9
+            ),
+            10 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 10
+            ),
+            11 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 11
+            ),
+            12 => array(
+                "total_to_paid" => 0,
+                "total_paid" => 0,
+                "total_to_paid_per" => 0,
+                "total_paid_per" => 0,
+                "m" => 12
+            )
+
+        );
+
+        $documentTotalByMonth = DB::select('SELECT
+        SUM(dt.TotalToPaid-dt.TotalPaid) as total_to_paid,
+        SUM(dt.TotalPaid) as total_paid,
+        MONTH(d.document_create_date) as m,
+        SUM((dt.TotalToPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_to_paid_per,
+        SUM((dt.TotalPaid/(dt.TotalToPaid+dt.TotalPaid))*100) as total_paid_per
+
+
+      FROM documents as d
+      left JOIN documents_totals as dt
+      ON dt.Document_id = d.id
+      WHERE
+      d.company_id = ' . $admin->last_selected_company . '
+      AND d.document_type = ' . $docId . '
+
+      AND YEAr(d.document_create_date) = ' . $year . '
+      AND d.document_is_delete = 0
+      GROUP BY MONTH(d.document_create_date)
+      ');
+
+
+          foreach ($documentTotalByMonth as $d) {
+              $monthTotal[$d->m] = (array) $d;
+          }
+
+
+
+
+          $documentTotalCount = DB::select('SELECT
+          COUNT(d.id) as total
+        FROM documents as d
+
+        WHERE
+        d.company_id = ' . $admin->last_selected_company . '
+        AND d.document_type = ' . $docId . '
+        AND MONTH(d.document_create_date) = ' . $month . '
+        AND YEAr(d.document_create_date) = ' . $year . '
+        AND d.document_is_delete = 0
+
+        ');
+
+        $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
+        // $doctor = DocumentProduct::get();
+        $doctor = DoctorInfo::all();
+        $patient = Customer::find($patient_id);
+        $patient_address = CustomerAddress::find($patient_id);
+
+//
+
+            $documentsData = DB::table('documents')
+            ->join('document_products', 'documents.id', '=', 'document_products.document_id')
+            ->join('documents_totals', 'documents.id', '=', 'documents_totals.Document_id')
+            ->where('documents.customer_id',$patient_id)
+            ->where('documents.document_is_delete',0)
+            // ->where('document_create_date', $year.'-'.$month)
+            ->whereYear('document_products.created_at', $year)
+            ->whereMonth('document_products.created_at',  $month)
+            ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid')
+            // ->get();
+            // $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)
+            ->paginate(30);
+// dd($documentsData);
+
+            return view('admin.patient.patient_payment',compact('monthTotal','documentTotalCount','documentsData','d','doctor','patient'));
+
+}
+
+   public function patientPaymentDoctorSearch(Request $request)
+   {
+    if(!empty($request->id)){
+
+        $documentsData = DB::table('document_products')
+        ->join("documents", "documents.id","=","document_products.document_id")
+        ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
+        ->where('documents.customer_id',$request->patient_id)
+        ->whereYear('document_products.created_at', $request->year)
+        ->whereMonth('document_products.created_at',  $request->month)
+
+        ->where('document_products.doctor_id',$request->id)
+        // ->where('documents.document_create_date', $date)->where('customer_name','LIKE', '%'. $request->search. '%')
+        ->where('documents.document_is_delete',0)
+        ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid')
+
+        // ->paginate(5);
+        ->get();
+
+        // dd($documentsData);
+}
+
+    return response()->json([
+        'status'=> 200,
+        'data'=>$documentsData
+    ]);
+
+   }
 }

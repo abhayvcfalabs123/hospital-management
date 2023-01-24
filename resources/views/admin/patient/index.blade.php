@@ -54,7 +54,7 @@
                             background: #f6f6f6;
                             color:black;
                         ">
-                                    <thead>
+
                                         <tr>
 
                                             <th>
@@ -93,31 +93,35 @@
                                         <tbody>
                                             @foreach ($patient as $patients)
 
-                                                <tr class="edit" data-id={{ $patients->id }}  style="cursor: pointer;">
+                                                <tr   style="cursor: pointer;">
 
-                                                    <td >
-                                                        <div class="d-flex align-items-center justify-content-center">
-                                                            {{ $patients->company_name }}</div>
-                                                    </td>
-                                                    <td>
+                                                        <td >
+                                                            <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}">
+                                                            <div class="d-flex align-items-center justify-content-center">
+                                                                {{ $patients->company_name }}</div>
+                                                            </a>
+                                                        </td>
+
+
+                                                    <td class="edit" data-id={{ $patients->id }}>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->address_line_1 }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td class="edit" data-id={{ $patients->id }}>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->zip }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td class="edit" data-id={{ $patients->id }}>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->city }}</div>
                                                     </td>
-                                                    <td>
+                                                    <td class="edit" data-id={{ $patients->id }}>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->state }}</div>
                                                     </td>
 
 
-                                                    <td>
+                                                    <td class="edit" data-id={{ $patients->id }}>
                                                         <div class="d-flex align-items-center justify-content-center">
                                                             {{ $patients->fiscal_code }}</div>
                                                     </td>
