@@ -802,7 +802,7 @@ ORDER BY
 
         $pdf = PDF::loadView('admin.invoice', $data);
 
-        $pdf->setOption('footer-html', route('pdfFooter'));
+        $pdf->setOption('footer-center', route('pdfFooter'));
 
 
         return $pdf->download('invoice.pdf');
