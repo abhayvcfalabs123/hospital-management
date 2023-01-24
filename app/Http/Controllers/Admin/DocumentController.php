@@ -753,6 +753,9 @@ ORDER BY
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
         $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        // dd($documentinsurance->insurance_id);
+        $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
+        // dd($documentInsuranceName);
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         foreach ($documentproduct as $item) {
@@ -794,8 +797,10 @@ ORDER BY
             'companyaddress' => $companyaddress,
             'totalDocument' => number_format($totalDocument, 2, "."),
             'customerPaid' => number_format($customerPaid, 2, "."),
-            'insuranceAmount'=> $insuranceAmount
+            'insuranceAmount'=> $insuranceAmount,
+            'documentInsuranceName'=>$documentInsuranceName->name
         ];
+
         // $pdf = new WKPDF();
 
 
@@ -824,6 +829,7 @@ ORDER BY
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
         $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         foreach ($documentproduct as $item) {
@@ -847,28 +853,30 @@ ORDER BY
 
 
         $insuranceAmount = number_format($insuranceAmount, 2, ".");
+        $documentInsuranceName = $documentInsuranceName->name;
         $document_type = DocumentType::where('id', $document->document_type)->first();
-        $data = [
-            'document' => $document,
-            'company' => $company,
-            'cutomer' => $cutomer,
-            'document_payments' => $document_payments,
-            'payment_mode' => $payment_mode,
-            'document_type' => $document_type,
-            'documentstatol' => $documentstatol,
-            'documentinsurance' => $documentinsurance,
-            'documentproduct' => $documentproduct,
-            'amountproduct' => $amountproduct,
-            'totalvalue' => $totalvalue,
-            'totalvat' => $totalvat,
-            'wthoutvat' => $wthoutvat,
-            'companyaddress' => $companyaddress,
-            'totalDocument' => number_format($totalDocument, 2, "."),
-            'customerPaid' => number_format($customerPaid, 2, "."),
-            'insuranceAmount'=> $insuranceAmount
-        ];
-
-        return view('admin.pdf_footer', compact('wthoutvat','document','insuranceAmount','customerPaid'));
+        // $data = [
+        //     'document' => $document,
+        //     'company' => $company,
+        //     'cutomer' => $cutomer,
+        //     'document_payments' => $document_payments,
+        //     'payment_mode' => $payment_mode,
+        //     'document_type' => $document_type,
+        //     'documentstatol' => $documentstatol,
+        //     'documentinsurance' => $documentinsurance,
+        //     'documentproduct' => $documentproduct,
+        //     'amountproduct' => $amountproduct,
+        //     'totalvalue' => $totalvalue,
+        //     'totalvat' => $totalvat,
+        //     'wthoutvat' => $wthoutvat,
+        //     'companyaddress' => $companyaddress,
+        //     'totalDocument' => number_format($totalDocument, 2, "."),
+        //     'customerPaid' => number_format($customerPaid, 2, "."),
+        //     'insuranceAmount'=> $insuranceAmount,
+        //     'documentInsuranceName'=>$documentInsuranceName->name
+        // ];
+// dd($data);
+        return view('admin.pdf_footer', compact('wthoutvat','document','insuranceAmount','customerPaid','documentInsuranceName'));
     }
     public function createPDF($id)
     {

@@ -145,7 +145,7 @@ class CustomerDetailController extends Controller
         ');
 
         $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
-      
+
         $doctor = DoctorInfo::get();
 // dd($doctor);
 $documentsData = DB::table('document_products')
@@ -163,16 +163,16 @@ $documentsData = DB::table('document_products')
         // foreach($documentsData as $insu){
         //     $insurncedata =  DB::table('cml_document_insurances')->where('document_id',$insu->id)->get();
         // }
-        
+
 
         return view('admin.customerdetail.index',compact('monthTotal','documentTotalCount','documentsData','d','doctor'));
     }
 
     public function documentsearch(Request $request)
     {
-         
+
         $id = $request->id;
-        
+
         // $doctor = DocumentProduct::where('id',$id)->first();
         // $documentsData = Documents::where('id',$doctor->product_id)->where('document_create_date',$date)->get();
 
