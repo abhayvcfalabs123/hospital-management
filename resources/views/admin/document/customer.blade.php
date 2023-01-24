@@ -38,7 +38,7 @@ input[type="checkbox"] {
                <img src="/admin/images/documents/form_bg_icon.svg" alt="bg icon">
             </span>
             <div class="modal-header">
-               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Document_Add_edit_Model')}}</h5>
+               <h5 class="modal-title" id="document_edit_modal">{{__('messages.document_create_Customer_Info')}}</h5>
                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                <span aria-hidden="true">&times;</span>
                </button>
@@ -53,7 +53,7 @@ input[type="checkbox"] {
                 <a href="javascript:void(0)" class="btn-new-subcategory ml-auto" id="addCustomer">
                    <img src="{{asset('admin/images/ic-new-category.svg')}}" alt=""> {{ __('messages.document_create_add_Customer_Info') }}
                 </a>
-             </div> 
+             </div>
             </div>
             <div class="document_edit_form">
                <div class="row">
@@ -65,7 +65,7 @@ input[type="checkbox"] {
                             <option  ng-value="0" selected>{{__('messages.document_create_Select_Customer')}}</option>
                            <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
                            </select>
-                           
+
                         </div>
                      </div>
                   </div>
@@ -110,7 +110,7 @@ input[type="checkbox"] {
                         <input type="text" ng-model="customerInfoObj.fiscal_code" id="doccCustCity">
                      </div>
                    </div>
- 
+
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Vat')}}</label>
@@ -121,8 +121,8 @@ input[type="checkbox"] {
                    <div class="col-md-12 col-12">
                      <div class="form_group" style="display:flex;" >
                         <label class="form_label">{{__('messages.document_customer_privacy_sign')}}
-                          
-                        </label> 
+
+                        </label>
 
                         <input  type="checkbox" value="true" name="is_signed_privacy" ng-model="customerInfoObj.is_signed_privacy" >
 
@@ -131,11 +131,11 @@ input[type="checkbox"] {
                                       <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_customer_privacy_download')}}
                                     </a>
 
-                                  
+
                         </div>
 
                         <div class="button-box custom_color">
-                                   
+
                                     <a class="btn-modify" ng-click="downloadPrivacy(2)"  href="javascript:void(0)">
                                       <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_customer_privacy_print')}}
                                     </a>

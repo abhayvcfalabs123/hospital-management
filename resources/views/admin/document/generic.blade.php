@@ -9,7 +9,7 @@
                         </span>
                         <div class="modal-header">
                             <h5 class="modal-title" id="document_edit_modal">
-                                {{ __('messages.document_create_Document_Add_edit_Model') }}</h5>
+                                {{ __('messages.document_create_Generic_info') }}</h5>
                             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
