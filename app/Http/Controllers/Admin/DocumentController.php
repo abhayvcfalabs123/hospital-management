@@ -817,8 +817,7 @@ ORDER BY
 
     public function pdfFooter(){
         return '
-       <strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971 485316</strong>
-                <br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it | www.centromedicolucano.it
+      HHHHH
 
 
 
