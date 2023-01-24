@@ -816,9 +816,7 @@ ORDER BY
     }
 
     public function pdfFooter(){
-        return '
-       Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971 485316
-        ';
+        return view('admin.pdf_footer');
     }
     public function createPDF($id)
     {
