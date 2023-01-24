@@ -93,7 +93,7 @@
                                         <tbody>
                                             @foreach ($patient as $patients)
 
-                                                <tr   style="cursor: pointer;">
+                                                <tr style="cursor: pointer;">
 
                                                         <td >
                                                             <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}">
@@ -415,6 +415,8 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
+
+
             $(document).on('click', '.edit', function(e) {
                 e.preventDefault();
                 var id = $(this).attr("data-id");

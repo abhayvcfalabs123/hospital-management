@@ -802,7 +802,7 @@ ORDER BY
 
         $pdf = PDF::loadView('admin.invoice', $data);
 
-        $pdf->setOption('footer-html', route('pdfFooter'));
+        $pdf->setOption('footer-html', route('pdfFooter',['id' => $id]));
 
 
         return $pdf->download('invoice.pdf');
@@ -815,8 +815,61 @@ ORDER BY
         // return view('admin.invoice',compact('companyaddress','wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
 
-    public function pdfFooter(){
-        return view('admin.pdf_footer');
+    public function pdfFooter($id){
+
+        $document = Documents::where('id', $id)->first();
+        $company = Company::where('id', $document->company_id)->first();
+        $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
+        $cutomer = Customer::where('id', $document->customer_id)->first();
+        $document_payments = DocumentPayment::where('document_id', $id)->first();
+        $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
+        $documentstatol = DocumentsTotal::where('document_id', $id)->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        $documentproduct = DocumentProduct::where('document_id', $id)->get();
+        $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        foreach ($documentproduct as $item) {
+            $total[] = $item->total;
+            $vat[] = $item->total_vat;
+            $wthoutvats[] = $item->total_withoutvat;
+        }
+        $totalvalue = array_sum($total);
+        $totalvat = array_sum($vat);
+        $wthoutvat = array_sum($wthoutvats);
+        $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
+        $customerPaid = $documentinsurance->amount??0;
+
+        $insuranceAmount = $totalvalue - $customerPaid;
+
+        if (!$documentinsurance->is_stamp_covered) {
+            $customerPaid = $customerPaid + 2;
+        } else {
+            $insuranceAmount = $insuranceAmount + 2;
+        }
+
+
+        $insuranceAmount = number_format($insuranceAmount, 2, ".");
+        $document_type = DocumentType::where('id', $document->document_type)->first();
+        $data = [
+            'document' => $document,
+            'company' => $company,
+            'cutomer' => $cutomer,
+            'document_payments' => $document_payments,
+            'payment_mode' => $payment_mode,
+            'document_type' => $document_type,
+            'documentstatol' => $documentstatol,
+            'documentinsurance' => $documentinsurance,
+            'documentproduct' => $documentproduct,
+            'amountproduct' => $amountproduct,
+            'totalvalue' => $totalvalue,
+            'totalvat' => $totalvat,
+            'wthoutvat' => $wthoutvat,
+            'companyaddress' => $companyaddress,
+            'totalDocument' => number_format($totalDocument, 2, "."),
+            'customerPaid' => number_format($customerPaid, 2, "."),
+            'insuranceAmount'=> $insuranceAmount
+        ];
+
+        return view('admin.pdf_footer', compact('data'));
     }
     public function createPDF($id)
     {
@@ -918,26 +971,33 @@ ORDER BY
 
 
 
-        return view('admin.invoice', compact(
-            'companyaddress',
-            'wthoutvat',
-            'totalvat',
-            'totalvalue',
-            'amountproduct',
-            'documentproduct',
-            'documentinsurance',
-            'company',
-            'document_type',
-            'cutomer',
-            'document',
-            'payment_mode',
-            'documentstatol',
-            'totalDocument',
-            'customerPaid',
-            'insuranceAmount'
-        )
-        );
+        // return view('admin.invoice', compact(
+        //     'companyaddress',
+        //     'wthoutvat',
+        //     'totalvat',
+        //     'totalvalue',
+        //     'amountproduct',
+        //     'documentproduct',
+        //     'documentinsurance',
+        //     'company',
+        //     'document_type',
+        //     'cutomer',
+        //     'document',
+        //     'payment_mode',
+        //     'documentstatol',
+        //     'totalDocument',
+        //     'customerPaid',
+        //     'insuranceAmount'
+        // )
+        // );
 
+
+        $pdf = PDF::loadView('admin.invoice', $data);
+
+       // $pdf->setOption('footer-html', route('pdfFooter'));
+
+
+        return $pdf->download('invoice.pdf');
 
 
     }
