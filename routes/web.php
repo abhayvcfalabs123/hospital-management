@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\SubspecialistController;
 use App\Http\Controllers\Admin\DoctorServiceController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\CustomerDetailController;
 use App\Http\Controllers\LangController;
 
 
@@ -119,9 +120,10 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('payment/{docId}/{month}/{year}/{date}', [PaymentController::class, 'index'])->name('payment');
         Route::post('document_search', [PaymentController::class, 'documentsearch'])->name('document-search');
 
+      // ................. Customer by Details  module ..........................//
 
-
-
+      Route::get('customer_detail/{docId}/{month}/{year}', [CustomerDetailController::class, 'index'])->name('customer_detail');
+      Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
     }
 
 
