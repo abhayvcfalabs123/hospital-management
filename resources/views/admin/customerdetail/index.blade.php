@@ -202,7 +202,7 @@
                     </tr>
                  </tfoot> --}}
                 </table>
-                {!! $documentsData->withQueryString()->links('pagination::bootstrap-5') !!}
+                {{-- {!! $documentsData->withQueryString()->links('pagination::bootstrap-5') !!} --}}
             </div>
         </div>
 
@@ -236,7 +236,18 @@ $('.js-example-basic-single').change(function() {
                         if(doctor_id == 0){
                             window.location.reload();
                         }
-                        console.log(response.data);
+                        var jull = response.data[0].customer_name;
+                        // console.log(response.data[0].customer_name);
+                        if(jull == null){
+                            $('.doc_table').html('');
+                            console.log(jull);
+                            var html = '<tr>';
+                        html += '<td colspan= "7">Data Not Found</td>';
+
+                            $('.doc_table').prepend(html);
+                        }else{
+                        
+
                         $('.doc_table').html('');
                     $.each( response.data, function( key, value ) {
                         var insu = value.insurance_amount-value.vat
@@ -260,6 +271,8 @@ $('.js-example-basic-single').change(function() {
                         $('.doc_table').prepend(html);
 
                     });
+
+                }
                     }
 
                 });
