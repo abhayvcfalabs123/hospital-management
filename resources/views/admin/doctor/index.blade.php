@@ -350,6 +350,18 @@ $(document).ready(function(){
       });
         //  edit doctor
          $(document).on('click','#edit',function(){
+
+            // START hide errors on edit click
+
+            $('#first_name-error').css("display","none");
+            $('#last_name-error').css("display","none");
+            $('#gender-error').css("display","none");
+            $('#specialization-error').css("display","none");
+
+            // END hide errors on edit click
+
+
+
             var id = $(this).attr('data-id');
             // $("tr").click(function(){
                    $(this).addClass("selected").siblings().removeClass("selected");

@@ -55,7 +55,7 @@
                                  </div>
                                  <div class="card-category-action ml-auto">
                                     <ul class="d-flex align-items-center">
-                                       <li><button type="button" id="edit" data-toggle="tooltip" data-placement="top" title="{{ __('messages.specialization_edit') }}" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></button></li>
+                                       <li><a href="#" type="button" id="edit" data-toggle="tooltip" data-placement="top" title="{{ __('messages.specialization_edit') }}" class="btn btn-default " value={{ $item->id }}  data-id={{ $item->id }}><img src="images/ic-category-edit.svg" alt=""></a></li>
                                        <li><button type="button" class="btn btn-default subspecialist_delete" data-toggle="tooltip" data-placement="top" title="{{ __('messages.specialization_delete') }}" value={{ $item->id }}   data-id={{ $item->id }}><i class="fa fa-trash-o" style="color: red"></i></button></li>
                                     </ul>
                                  </div>
@@ -64,13 +64,13 @@
                                  @foreach ($item->children as $subitem)
 
 
-                                 <div class="category-text" id="edit" data-id={{ $subitem->id }} style="cursor: pointer;">{{ $subitem->name }}</div>
+                                 <div class="category-text" id="edit" data-id={{ $subitem->id }} style="cursor: pointer;"><a href="#"> {{ $subitem->name }} </a></div>
                                  @endforeach
                               </div>
                               <div class="card-category-product-footer d-flex">
-                                 <button type="button" class="btn-new-subcategory ml-auto specialist " value={{ $item->id }}   data-id={{ $item->id }}>
+                                 <a href="#" class="btn-new-subcategory ml-auto specialist " value={{ $item->id }}   data-id={{ $item->id }}>
                                     <img src="images/ic-new-category.svg" alt=""> {{ __('messages.a_s&s') }}
-                                 </button>
+                     </a>
                               </div>
                            </div>
                         </div>
