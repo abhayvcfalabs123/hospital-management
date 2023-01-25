@@ -417,8 +417,10 @@
             });
 
 
-            $(document).on('click', '.edit', function(e) {
-                e.preventDefault();
+            $(document).on('click', '.edit', function() {
+             
+                $('#description-error').css("display","none");
+                $('#postal_code-error').css("display","none");
                 var id = $(this).attr("data-id");
 
                 // $("tr").click(function(){
