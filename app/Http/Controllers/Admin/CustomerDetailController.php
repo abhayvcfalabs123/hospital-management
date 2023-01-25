@@ -157,8 +157,8 @@ $documentsData = DB::table('document_products')
             ->whereYear('document_products.created_at', $year)
             ->whereMonth('document_products.created_at',  $month)
             ->where('documents.document_is_delete',0)
-            // ->get();
-            ->paginate(10);
+            ->get();
+            // ->paginate(10);
             // dd($documentsData);
         // foreach($documentsData as $insu){
         //     $insurncedata =  DB::table('cml_document_insurances')->where('document_id',$insu->id)->get();

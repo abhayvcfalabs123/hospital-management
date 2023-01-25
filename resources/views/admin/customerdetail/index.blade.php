@@ -202,117 +202,130 @@
                     </tr>
                  </tfoot> --}}
                 </table>
-                {!! $documentsData->withQueryString()->links('pagination::bootstrap-5') !!}
+           
             </div>
         </div>
 
 
     </div>
 
-   <script>
+    <script>
 
-    $(function () {
+$(function () {
 
-        $(document).ready(function() {
-    $('.js-example-basic-single').select2();
+    $(document).ready(function() {
+$('.js-example-basic-single').select2();
 });
 
 
 $('.js-example-basic-single').change(function() {
-    var doctor_id = $(this).val();
-    var month = '{{ \Request::segment(4)}}';
-    var year = '{{ \Request::segment(5)}}';
+var doctor_id = $(this).val();
+var month = '{{ \Request::segment(4)}}';
+var year = '{{ \Request::segment(5)}}';
 
-    $.ajax({
-                    type: "post",
-                    url: "{{ route('document-search') }}",
-                    data: {
-                        "_token": "{{ csrf_token() }}",
-                        'id': doctor_id,
-                        'month':month,
-                        'year':year,
-                    },
-                    success: function(response) {
-                        if(doctor_id == 0){
-                            window.location.reload();
-                        }
-                        console.log(response.data);
+$.ajax({
+                type: "post",
+                url: "{{ route('document-search') }}",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    'id': doctor_id,
+                    'month':month,
+                    'year':year,
+                },
+                success: function(response) {
+                    if(doctor_id == 0){
+                        window.location.reload();
+                    }
+                    var jull = response.data[0].customer_name;
+                    // console.log(response.data[0].customer_name);
+                    if(jull == null){
                         $('.doc_table').html('');
-                    $.each( response.data, function( key, value ) {
-                        var insu = value.insurance_amount-value.vat
-                        if(value.insurance_stamp == 0){
-                           var newAmount = value.TotalToPaid+2
-                        }
-                              
-                            else{
-                                var newAmount=value.TotalToPaid-2
-                            }
+                        console.log(jull);
                         var html = '<tr>';
-                        html += '<td>'+value.customer_name+'</td>';
-                        html += '<td>'+value.doctor_name+'</td>';
-                        html += '<td>'+value.document_amount+'</td>';
-                        html += '<td>'+ newAmount+'</td>';
-                        html += '<td>'+insu +'</td>';
-                        html += '<td>'+value.Doctor_amount+'</td>';
-                        html += '<td>'+value.Doctor_percent+ '%' +'</td>';
-                        
+                    html += '<td colspan= "7">Data Not Found</td>';
 
                         $('.doc_table').prepend(html);
+                    }else{
+                    
 
-                    });
+                    $('.doc_table').html('');
+                $.each( response.data, function( key, value ) {
+                    var insu = value.insurance_amount-value.vat
+                    if(value.insurance_stamp == 0){
+                       var newAmount = value.TotalToPaid+2
                     }
+                          
+                        else{
+                            var newAmount=value.TotalToPaid-2
+                        }
+                    var html = '<tr>';
+                    html += '<td>'+value.customer_name+'</td>';
+                    html += '<td>'+value.doctor_name+'</td>';
+                    html += '<td>'+value.document_amount+'</td>';
+                    html += '<td>'+ newAmount+'</td>';
+                    html += '<td>'+insu +'</td>';
+                    html += '<td>'+value.Doctor_amount+'</td>';
+                    html += '<td>'+value.Doctor_percent+ '%' +'</td>';
+                    
+
+                    $('.doc_table').prepend(html);
 
                 });
 
+            }
+                }
+
+            });
+
 
 
 });
 
 
 
-       $("#yearId").change(function (e) {
-           let year = $("#yearId").val();
-           let doc = {{ Request:: segment(3)
-       }};
-   let month = {{ Request:: segment(4)}};
-   window.location.href = `/admin/customer_detail/${doc}/${month}/${year}`;
-       })
-
-
-
-   $(".paymentRow").click(function (e) {
-      let id = $(this).attr("data-id");
-      $("tr").click(function(){
-                   $(this).addClass("selected").siblings().removeClass("selected");
-                })
-      getADetails(id);
-
-    });
-         /*******************************************/
-
-         @if(count($documentsData) > 0)
-         getADetails({{$documentsData[0]->id}});
-         @endif
+   $("#yearId").change(function (e) {
+       let year = $("#yearId").val();
+       let doc = {{ Request:: segment(3)
+   }};
+let month = {{ Request:: segment(4)}};
+window.location.href = `/admin/customer_detail/${doc}/${month}/${year}`;
    })
 
-   function getADetails(id){
+
+
+$(".paymentRow").click(function (e) {
+  let id = $(this).attr("data-id");
+  $("tr").click(function(){
+               $(this).addClass("selected").siblings().removeClass("selected");
+            })
+  getADetails(id);
+
+});
+     /*******************************************/
+
+     @if(count($documentsData) > 0)
+     getADetails({{$documentsData[0]->id}});
+     @endif
+})
+
+function getADetails(id){
 
 $.ajaxSetup({
-   headers: {
-       'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
-   }
+headers: {
+   'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
+}
 });
 $.ajax({
-  url: '/admin/document_detail/'+id,
-  type: 'get',
-  success: function(response){
-    $("#docSidebar").html(response);
-    $("#docSidebar").show();
-  }
+url: '/admin/document_detail/'+id,
+type: 'get',
+success: function(response){
+$("#docSidebar").html(response);
+$("#docSidebar").show();
+}
 });
 }
 
-   </script>
+</script>
 <style>
 
     </style>

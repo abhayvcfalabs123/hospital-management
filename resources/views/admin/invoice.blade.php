@@ -139,7 +139,23 @@ table{background-color:transparent;}
 	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
 
 
+	<script>
 
+          
+
+setTimeout(() => {
+//    let height = $($(".grid_invoice_design")[0]).height();
+// let extraHeight = height%1000;
+// if(extraHeight){
+//    $('.extDiv').height(1000-extraHeight);
+// }
+   window.print();
+   window.close();
+}, 200);
+
+
+
+</script>
 
  </body>
 </html>
