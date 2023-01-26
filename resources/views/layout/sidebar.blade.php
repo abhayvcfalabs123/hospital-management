@@ -153,11 +153,11 @@
                   {{ __('messages.payment') }}
                 </a>
              </li>
-           <li>
+           <!-- <li>
                 <a href="{{route('customer_detail',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y')])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i></span>
                   Customer detail
                 </a>
-             </li>
+             </li> -->
              {{--  <li>
                 <a href=""><span><img src={{ asset("admin/images/ic-menu-9.svg") }}> </span>
                    Aliquote
