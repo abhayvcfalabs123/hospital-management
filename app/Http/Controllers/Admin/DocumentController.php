@@ -758,6 +758,9 @@ ORDER BY
         // dd($documentInsuranceName);
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
@@ -832,6 +835,9 @@ ORDER BY
         $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
@@ -934,6 +940,9 @@ ORDER BY
         $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
