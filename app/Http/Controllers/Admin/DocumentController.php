@@ -343,11 +343,7 @@ ORDER BY
     function getAllServices()
     {
         $doctors = DB::select('
-        SELECT s.id, c.name
-        from cml_doctor_services as s
-        INNER JOIN categories as c
-        ON c.id = s.sub_specialization
-        WHERE  s.deleted_at  is null
+      SELECT * FROM categories WHERE is_deleted = 0 AND parent_id IS NOT NULL 
         ');
 
         foreach ($doctors as $d) {
@@ -356,7 +352,7 @@ ORDER BY
                     from cml_doctor_services as s
                     INNER JOIN doctor_info as c
                     ON c.id = s.doctor_id
-                    WHERE s.id = ' . $d->id . '
+                    WHERE s.sub_specialization = ' . $d->id . '  
                 ');
         }
 
@@ -758,6 +754,9 @@ ORDER BY
         // dd($documentInsuranceName);
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
@@ -832,6 +831,9 @@ ORDER BY
         $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
@@ -934,6 +936,9 @@ ORDER BY
         $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
+        $total = [];
+        $vat = [];
+        $wthoutvats = [];
         foreach ($documentproduct as $item) {
             $total[] = $item->total;
             $vat[] = $item->total_vat;
