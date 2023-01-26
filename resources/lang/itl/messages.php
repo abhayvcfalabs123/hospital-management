@@ -409,6 +409,14 @@ return [
 'Doctore_validation_gender'=>'please select gender',
 'Doctore_validation_specialization'=>'please select Specialization',
 'sub_specialization_validation_specialization'=>'please enter specialization',
-'payment_table_doctor_name' => 'Medico'
+'payment_table_doctor_name' => 'Medico',
+'customer_detail_doctor' => 'Medico',
+'customer_detail_dcustomer_name' => 'Paziente',
+'customer_detail_amount_document' => 'Importo',
+'customer_detail_paid_from_customer' => 'Pagato',
+'customer_detail_paid_from_insurance' => 'Coperto da ass.',
+'customer_detail_values_type_for_doctor' => 'Listino',
+'customer_detail_values' => 'Perc. o Fisso'
+
 ];
 
