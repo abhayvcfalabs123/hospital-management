@@ -798,7 +798,7 @@ ORDER BY
             'totalDocument' => number_format($totalDocument, 2, "."),
             'customerPaid' => number_format($customerPaid, 2, "."),
             'insuranceAmount'=> $insuranceAmount,
-            'documentInsuranceName'=>$documentInsuranceName->name
+            'documentInsuranceName'=>$documentInsuranceName?$documentInsuranceName->name:''
         ];
 
         // $pdf = new WKPDF();
@@ -853,7 +853,7 @@ ORDER BY
 
 
         $insuranceAmount = number_format($insuranceAmount, 2, ".");
-        $documentInsuranceName = $documentInsuranceName->name;
+        $documentInsuranceName =$documentInsuranceName? $documentInsuranceName->name:'';
         $document_type = DocumentType::where('id', $document->document_type)->first();
         // $data = [
         //     'document' => $document,
