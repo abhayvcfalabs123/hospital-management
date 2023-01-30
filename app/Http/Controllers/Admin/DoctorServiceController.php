@@ -91,7 +91,7 @@ class DoctorServiceController extends Controller
 
     public function addDoctorService(Request $request)
      {
-//  dd($request->all());
+        // dd($request->all());
        $request->validate([
         'doctor' => 'required',
         'doctor_service' => 'required',
@@ -135,6 +135,7 @@ class DoctorServiceController extends Controller
             'sub_specialization' => $request->doctor_service,
             'amount' => $request->amount,
             'percent' => $request->percent,
+            'commision_type' => $request->commision_type,
 
             ]);
             if(!empty($request->doctor_id)){

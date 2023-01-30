@@ -410,19 +410,14 @@
                    $('select[name=doctor]').val(response.data.doctor_id).change();
                    callUserSpecilization(response.data.doctor_id, function (){
                      $('input[name="doctor_id"]').val(response.data.id);
-
                    $('input[name="amount"]').val(response.data.amount);
                    $('input[name="percent"]').val(response.data.percent);
-
-
-                   $('select[name=commision_type]').val(response.data.commision_type);
+                 
                  setTimeout(() => {
                   $('select[name=doctor_service]').val(response.data.sub_specialization).change();
+                  $('select[name=commision_type]').val(response.data.commision_type).change();
                  }, 1000);
                    });
-
-
-
 
                }
             });
