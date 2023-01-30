@@ -66,8 +66,8 @@ class DoctorServiceController extends Controller
     public function selectDoctorService(Request $request)
     {
 
-        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get();
-
+        // $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get();
+        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('doctor_info','doctor_info.specialization_id','=','categories.parent_id')->where('doctor_info.id',$request->id)->get();
         // dd($doctor_services_sub);
         // $doctor = DoctorInfo::where('id', $request->id)->first();
         // $doctor_services = Category::where('id', $doctor->specialization_id)
