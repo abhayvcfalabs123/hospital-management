@@ -23,14 +23,70 @@
                                 @csrf
                                 <div class="form-single">
                                     <div class="row">
-                                        <div class="col-12 form-group">
+                                        <div class="col-6 form-group">
                                             <div class="filed-box">
                                                 {{-- <input type="hidden" name="patient_id" id="patient_id" value=""> --}}
-                                                <label>{{ __('messages.description') }}</label>
-                                                <input class="form-control" name="description" id="description"
-                                                    value="{{ old('description') }}" placeholder="{{ __('messages.description') }}">
+                                                <label>{{ __('messages.customer_first_name') }}</label>
+                                                <input class="form-control" name="first_name" id="first_name"
+                                                    value="{{ old('first_name') }}" placeholder="{{ __('messages.customer_first_name') }}">
 
                                                     <div class="alert alert-danger mt-1 mb-1" style="display: none;"></div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_last_name') }}</label>
+                                                <input class="form-control" type="text" id="last_name"
+                                                    name="last_name" placeholder="{{ __('messages.customer_last_name') }}"
+                                                    value="{{ old('last_name') }}">
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_date_of_birth') }}</label>
+                                                <input type="date" class="form-control" name="date_of_birth" id="date_of_birth"
+                                                    value="{{ old('date_of_birth') }}" placeholder="{{ __('messages.customer_date_of_birth') }}">
+
+                                                    <div class="alert alert-danger mt-1 mb-1" style="display: none;"></div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_place_of_birth') }}</label>
+                                                <input class="form-control" type="text" id="place_of_birth"
+                                                    name="place_of_birth" placeholder="{{ __('messages.customer_place_of_birth') }}"
+                                                    value="{{ old('place_of_birth') }}">
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-6 form-group">
+                                            <div class="filed-box">
+                                                {{-- <input type="hidden" name="patient_id" id="patient_id" value=""> --}}
+                                                <label>{{ __('messages.customer_province_of_birth') }}</label>
+                                                <input class="form-control" name="province_of_birth" id="province_of_birth"
+                                                    value="{{ old('province_of_birth') }}" placeholder="{{ __('messages.customer_province_of_birth') }}">
+
+                                                    <div class="alert alert-danger mt-1 mb-1" style="display: none;"></div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.gender') }}</label>
+                                                <select class="selectpicker select-custom common-select" id="gender" name="gender"
+                                                    title="{{ __('messages.gender') }}">
+                                                    <option value="male" {{ old('gender') == "male" ? 'selected' : '' }}>{{ __('messages.male') }}</option>
+                                                    <option value="female" {{ old('gender') == "female" ? 'selected' : '' }}>{{ __('messages.female') }}</option>
+                                                </select>
 
                                             </div>
                                         </div>
