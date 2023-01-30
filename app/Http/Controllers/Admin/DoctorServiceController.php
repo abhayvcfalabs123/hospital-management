@@ -88,8 +88,6 @@ class DoctorServiceController extends Controller
     public function selectDoctorService(Request $request)
     {
 
-        $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('cml_doctor_services','cml_doctor_services.sub_specialization','=','categories.id')->where('cml_doctor_services.doctor_id',$request->id)->get();
-
         $doctor_services_sub = Category::select('categories.name','categories.id')->leftJoin('doctor_info','doctor_info.specialization_id','=','categories.parent_id')->where('doctor_info.id',$request->id)->get();
 
 
@@ -116,7 +114,7 @@ class DoctorServiceController extends Controller
 
     public function addDoctorService(Request $request)
      {
-//  dd($request->all());
+        // dd($request->all());
        $request->validate([
         'doctor' => 'required',
         'doctor_service' => 'required',
@@ -160,6 +158,7 @@ class DoctorServiceController extends Controller
             'sub_specialization' => $request->doctor_service,
             'amount' => $request->amount,
             'percent' => $request->percent,
+            'commision_type' => $request->commision_type,
 
             ]);
             if(!empty($request->doctor_id)){
