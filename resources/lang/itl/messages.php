@@ -416,7 +416,10 @@ return [
 'customer_detail_paid_from_customer' => 'Pagato',
 'customer_detail_paid_from_insurance' => 'Coperto da ass.',
 'customer_detail_values_type_for_doctor' => 'Listino',
-'customer_detail_values' => 'Perc. o Fisso'
+'customer_detail_values' => 'Perc. o Fisso',
+'doctor_service_delete' => 'Elimina',
+'specialization_delete' => 'Elimina',
+'specialization_edit' => 'Modifica'
 
 ];
 
