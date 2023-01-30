@@ -204,7 +204,9 @@ class DocumentController extends Controller
     function getCustomers($companyId)
     {
         $customers = DB::select('
-      SELECT c.is_signed_privacy, c.id, c.company_name,
+      SELECT 
+      c.first_name, c.last_name, 
+      c.is_signed_privacy, c.id, c.company_name,
       c.fiscal_code, c.vat_number,
       c.phone1,c.email,
       ca.address_line_1,
@@ -684,12 +686,10 @@ ORDER BY
 
     public function documentAddCustomer(Request $request)
     {
-
-
         $validator = \Validator::make(
             $request->all(),
             [
-                'description' => 'required',
+                // 'description' => 'required',
                 // 'postal_code' => 'numeric',
             ],
             // [
@@ -704,7 +704,13 @@ ORDER BY
 
 
         $customer = Customer::create([
-            'company_name' => $request->description,
+            'company_name' => $request->first_name,
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'date_of_birth' => $request->date_of_birth,
+            'place_of_birth' => $request->place_of_birth,
+            'province_of_birth' => $request->province_of_birth,
+            'gender' => $request->gender,
             'email_pec' => $request->email_pec,
             'vat_number' => $request->vat_number,
             'fiscal_code' => $request->fiscal_code,

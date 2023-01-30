@@ -37,7 +37,6 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.stampObj = {
         stamp: null
     };
-
     var parts = documentObj.document_create_date.split('-');
     var mydate = new Date(parts[2], parts[1] - 1, parts[0]);
     $scope.obj.document_create_date = mydate;
@@ -446,7 +445,14 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             type: "post",
             url: "/admin/document_add_customer",
             data: {
-                'description': $("input[name='description']").val(),
+                // 'description': $("input[name='description']").val(),
+
+                'first_name': $('#first_name').val(),
+                'last_name': $('#last_name').val(),
+                'date_of_birth': $('#date_of_birth').val(),
+                'place_of_birth': $('#place_of_birth').val(),
+                'province_of_birth': $('#province_of_birth').val(),
+                'gender': $('#gender').val(),
                 'address': $('#address').val(),
                 'postal_code': $('#postal_code').val(),
                 'city': $('#city').val(),
@@ -469,7 +475,13 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     jQuery('.alert-danger').append(result.errors[0]);
                 }
                 else {
-                    $("input[name='description']").val('')
+                    // $("input[name='description']").val('')
+                    $('#first_name').val('')
+                    $('#last_name').val('')
+                    $('#date_of_birth').val('')
+                    $('#place_of_birth').val('')
+                    $('#province_of_birth').val('')
+                    $('#gender').val('')
                     $('#address').val('')
                     $('#postal_code').val('')
                     $('#city').val('')
@@ -482,6 +494,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     toastr.success(result.success);
                     $scope.$apply(function () {
                         $scope.customers = result.customer;
+                        console.log('=========================+++++++++++++++', result.customer);
                         $scope.customerInfoObj.id = result.customer_id;
                         $scope.changeCustomer();
                     });
