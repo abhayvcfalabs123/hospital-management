@@ -134,4 +134,5 @@
     
 
     <script src="/admin/js/document.js"></script>
+    
 @endsection

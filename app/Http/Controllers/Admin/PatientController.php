@@ -133,7 +133,7 @@ class PatientController extends Controller
         ->where('customers.id', $id)
         ->where('customers.is_deleted', '0')
          ->where('customer_address.is_deleted', '0')
-         ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
+         ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
         ->first();
         // $data = PatientInfo::find($id);
 

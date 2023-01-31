@@ -61,9 +61,9 @@ input[type="checkbox"] {
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Name')}}</label>
                         <div class="input_btn_group">
-                           <select select2="" class="form-control" ng-change="changeCustomer()" ng-model="customerInfoObj.id">
-                            <option  ng-value="0" selected>{{__('messages.document_create_Select_Customer')}}</option>
-                           <option ng-repeat="option in customers" ng-value="option.id">@{{option.first_name}} @{{ option.last_name }}</option>
+                           <select select2="" id="customerss" class="form-control" ng-change="changeCustomer()" ng-model="customerInfoObj.id">
+                              <option  ng-value="0" selected>{{__('messages.document_create_Select_Customer')}}</option>
+                           <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
                            </select>
 
                         </div>
@@ -80,41 +80,41 @@ input[type="checkbox"] {
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_State')}}</label>
-                        <input type="text" ng-model="customerInfoObj.state" id="doccCustState">
+                        <input type="text" id="Customer_State"  ng-model="customerInfoObj.state" id="doccCustState">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Country')}}</label>
-                        <input type="text" ng-model="customerInfoObj.country" id="doccCustCountry">
+                        <input type="text" id="Customer_Country" ng-model="customerInfoObj.country" id="doccCustCountry">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_City')}}</label>
-                        <input type="text" ng-model="customerInfoObj.city" id="doccCustCity">
+                        <input type="text" id="Customer_City" ng-model="customerInfoObj.city" id="doccCustCity">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Customer_Zip')}}</label>
-                        <input type="text" ng-model="customerInfoObj.zip" id="doccCustZip">
+                        <input type="text" id="Customer_Zip" ng-model="customerInfoObj.zip" id="doccCustZip">
                      </div>
                    </div>
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Fiscal_code')}}</label>
-                        <input type="text" ng-model="customerInfoObj.fiscal_code" id="doccCustCity">
+                        <input class="fiscalcode" type="text" ng-model="customerInfoObj.fiscal_code" id="doccCustCity">
                      </div>
                    </div>
 
                    <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Vat')}}</label>
-                        <input type="text" ng-model="customerInfoObj.vat_number" id="doccCustZip">
+                        <input type="text" id="Customer_vat_number" ng-model="customerInfoObj.vat_number" id="doccCustZip">
                      </div>
                    </div>
 
@@ -154,3 +154,9 @@ input[type="checkbox"] {
      </div>
    </div>
  </div>
+
+
+ <script>
+//    $('.fiscalcode').on('change', function () {
+// });
+ </script>

@@ -517,7 +517,7 @@ ORDER BY
 
 
         ]);
-
+        // dd($request->customer);
 
         DB::table('documents')->where(['id' => $request->id])->update([
             'customer_id' => $request->customer['id'],

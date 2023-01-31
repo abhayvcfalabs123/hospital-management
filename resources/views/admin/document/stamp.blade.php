@@ -40,7 +40,7 @@
              </div>
           </div>
           <div class="modal-footer">
-             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeStamp()" type="submit">{{__('messages.document_create_Row_Document_Save_Service_Info')}}</button>
+             <button class="btn btn-modal-save doc_savebtn" id="saveCustInfo" ng-click="closeStamp()" type="submit">{{__('messages.document_create_stamp')}}</button>
           </div>
 
       </div>

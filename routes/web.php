@@ -39,6 +39,10 @@ Route::get('pdf-footer/{id}', [DocumentController::class, 'pdfFooter'])->name('p
 Route::group(["middleware" => ["authCheck"]], function () {
     Route::group(['prefix' => 'admin'], function () {
 
+//custom route
+
+        Route::post('customer_search', [CustomerDetailController::class, 'customerSearch'])->name('customer-search');
+
         Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
         Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
         Route::get('logout', [AuthController::class, 'logout']);
@@ -124,6 +128,11 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
       Route::get('customer_detail/{docId}/{month}/{year}', [CustomerDetailController::class, 'index'])->name('customer_detail');
       Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
+
+
+    
+      
+    
     }
 
 
