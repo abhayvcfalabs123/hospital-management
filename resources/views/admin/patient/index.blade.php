@@ -58,8 +58,13 @@
                                         <tr>
 
                                             <th>
-                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.description') }}</div>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.name') }}</div>
                                             </th> 
+
+                                            <th>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.surname') }}</div>
+                                            </th> 
+
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.address') }}</div>
                                             </th>
@@ -78,6 +83,7 @@
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.fiscal_Code') }}</div>
                                             </th>
+                                            
                                             {{-- <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.vat_number') }}</div>
                                             </th>
@@ -98,10 +104,16 @@
                                                         <td >
                                                             <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
                                                             <div class="d-flex align-items-center justify-content-center">
-                                                                {{ $patients->company_name }}</div>
+                                                                {{ $patients->first_name }}</div>
                                                             <!-- </a> -->
                                                         </td>
 
+                                                        <td >
+                                                            <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
+                                                            <div class="d-flex align-items-center justify-content-center">
+                                                                {{ $patients->last_name }}</div>
+                                                            <!-- </a> -->
+                                                        </td>
 
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
@@ -176,7 +188,7 @@
                             id="form" name="form">
                             @csrf
                             <div class="form-single">
-                                <div class="row">
+                                {{-- <div class="row">
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
                                             <input type="hidden" name="patient_id" id="patient_id" value="">
@@ -188,7 +200,7 @@
                                             @enderror
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
 								<div class="row">
                                     <div class="col-12 form-group">
                                         <div class="filed-box">
@@ -465,6 +477,8 @@
                         console.log(response.data);
 
                         $('input[name="patient_id"]').val(response.data.id);
+                        $('input[name="name"]').val(response.data.first_name);
+                        $('input[name="surname"]').val(response.data.last_name);
                         $('input[name="description"]').val(response.data.company_name);
                         $('input[name="address"]').val(response.data.address_line_1);
                         $('input[name="postal_code"]').val(response.data.zip);

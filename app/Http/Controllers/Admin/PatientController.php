@@ -73,11 +73,13 @@ class PatientController extends Controller
     {
         // dd($request->all());
         $request->validate([
-            'description' => 'required',
             'postal_code' => 'numeric',
+            'name' => 'required',
+            'surname' => 'required',
         ],
         [
-            'description.required' =>  __('messages.The_description_field_is_required'),
+            'name.required' =>  __('messages.The_name_field_is_required'),
+            'surname.required' =>  __('messages.The_surname_field_is_required'),
             'postal_code.numeric' =>   __('messages.Postal_code_must_be_number'),
         ]
     );
