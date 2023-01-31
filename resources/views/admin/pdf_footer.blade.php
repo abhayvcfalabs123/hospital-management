@@ -313,10 +313,35 @@
             box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
         }
     </style>
-</head>
 
-<body>
-    <div class="col-xs-6"></div>
+
+    <div class="col-xs-6">
+    <table class="table table-striped">
+            <tbody>
+                <?php $wthoutvat = number_format((float) $wthoutvat, 2, '.', ''); ?>
+                <tr>
+                    <td class="text-center" colspan="3"><strong>Pagamenti</strong></td>
+                </tr>
+               
+
+                <?php if($insuranceAmount > 0){?>
+                <tr>
+                    <td colspan="0"></td>
+                    <td class="text-right">Quota a carico di {{ $documentInsuranceName ?? '' }}</td>
+                    <td class="text-right">€ {{ $insuranceAmount }}</td>
+                </tr>
+                <?php } ?>
+
+                <tr>
+                    <td colspan="0"></td>
+                    <td class="text-right">Quota a carico del Paziente </td>
+                    <td class="text-right"><strong>€ {{ $customerPaid }}</strong></td>
+                </tr>
+
+            </tbody>
+        </table>
+    
+    </div>
     <div class="col-xs-6 text-right">
 
         <table class="table table-striped">
@@ -336,24 +361,19 @@
                     <td class="text-right">€ {{ $stamp_amount ?? '0.00' }}</td>
                 </tr>
 
-                <?php if($insuranceAmount > 0){?>
-                <tr>
-                    <td colspan="0"></td>
-                    <td class="text-right"><strong>Quota a carico di {{ $documentInsuranceName ?? '' }} </strong></td>
-                    <td class="text-right">€ {{ $insuranceAmount }}</td>
-                </tr>
-                <?php } ?>
 
                 <tr>
                     <td colspan="0"></td>
-                    <td class="text-right"><strong>IMPORTO TOTALE</strong></td>
-                    <td class="text-right"><strong>€ {{ $customerPaid }}</strong></td>
+                    <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
+					<?php $totaldocument = number_format((float) $customerPaid, 2, '.', ''); ?>
+                    <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
                 </tr>
 
             </tbody>
         </table>
     </div>
-    <div class="row" style="text-align: center">
+    <hr><hr>
+    <div style="border-top color:#666 1px" class="row" style="text-align: center">
         <div class="col-md-12 text-center identity">
             <p><strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971
                     485316</strong><br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it |

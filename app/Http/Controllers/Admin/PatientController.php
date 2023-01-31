@@ -83,6 +83,8 @@ class PatientController extends Controller
     );
         $customer = Customer::updateOrCreate(['id' => $request->patient_id],[
             'company_name' => $request->description,
+            'first_name' => $request->name,
+            'last_name' => $request->surname,
             'email_pec' => $request->email_pec,
             'vat_number' => $request->vat_number,
             'fiscal_code' => $request->fiscal_code,

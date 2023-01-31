@@ -84,9 +84,9 @@ table{background-color:transparent;}
 	</div>
 
 	</div> <br><div class="row"><div class="col-xs-12">
-  <h2>{{$document_type->name ?? ''}} n°  {{$document->document_number  ?? ''}}<br>
+  <h2><br><br>{{$document_type->name ?? ''}} n°  {{$document->document_number  ?? ''}}<br><br>
   </h2>
-</div></div></div><hr><div class="row"><div class="col-xs-6">
+</div></div></div><hr><div class="row"><div class="col-xs-6"><br><br>
   <address> <strong>Data:</strong>
 	<br> {{ date('d-m-Y', strtotime( $document->document_create_date)) ?? '' }}<br>
 	  <strong>Pagamento:</strong><br> {{$payment_mode->name ?? ''}}<br>
@@ -100,7 +100,7 @@ table{background-color:transparent;}
 	<strong>{{ $document->customer_fiscal_code ?? ''}} {{ $document->customer_vat_number ?? ''}} </strong>
 
 	</address></div></div>
-
+<br><br>
 	<div class="row"><div class="col-md-12"><h3 class="text-center"></h3>
 
 	<table class="table table-striped"><thead>
@@ -115,43 +115,41 @@ table{background-color:transparent;}
 
 		 <?php $total = number_format((float)$item->total, 2, '.', ''); ?>
 		<td class="text-right">€ {{ $total ?? '0.00' }}</td>
-	</tr>
-	@endforeach
 
+	@endforeach
+</tr>
+	<tr>
+	<td> </td><td> </td><td> </td>
+	</tr><tr>
+	<td> </td><td> </td><td> </td>
+	</tr><tr>
+	<td> </td><td> </td><td> </td>
+	</tr>
 		<tr><td></td><td></td>
 	<td class="text-right"></td></tr>
 		</tbody></table>
 
-		<div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
-
+		<?php if($document->document_notes) { ?>
 		<div class="col-xs-6">
 		<table class="table">
-			<?php if($document->document_notes) { ?>
+			
 			<tr><td>Note : </td></tr>
 			<tr><td>{{ $document->document_notes?? '' }}</td></tr>
-			<?php } ?>
+			
 
 			</table>
 		</div>
-
+<?php } ?>
 
 
 	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
 
+<div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
 
 	<script>
 
           
 
-setTimeout(() => {
-//    let height = $($(".grid_invoice_design")[0]).height();
-// let extraHeight = height%1000;
-// if(extraHeight){
-//    $('.extDiv').height(1000-extraHeight);
-// }
-   window.print();
-   window.close();
-}, 200);
 
 
 

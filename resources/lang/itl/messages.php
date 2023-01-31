@@ -419,7 +419,12 @@ return [
 'customer_detail_values' => 'Perc. o Fisso',
 'doctor_service_delete' => 'Elimina',
 'specialization_delete' => 'Elimina',
-'specialization_edit' => 'Modifica'
+'specialization_edit' => 'Modifica',
+'customer_first_name'=> 'Nome',
+'customer_last_name'=> 'Cognome',
+'customer_date_of_birth'=> 'Data di nascita',
+'customer_place_of_birth'=> 'Luogo di nascita',
+'customer_province_of_birth'=> 'Provincia di nascita'
 
 ];
 

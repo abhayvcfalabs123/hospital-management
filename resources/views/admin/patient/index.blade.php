@@ -59,7 +59,7 @@
 
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.description') }}</div>
-                                            </th>
+                                            </th> 
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.address') }}</div>
                                             </th>
@@ -189,6 +189,34 @@
                                         </div>
                                     </div>
                                 </div>
+								<div class="row">
+                                    <div class="col-12 form-group">
+                                        <div class="filed-box">
+                                            <input type="hidden" name="patient_id" id="patient_id" value="">
+                                            <label>{{ __('messages.name') }}</label>
+                                            <input class="form-control" name="name" id="name"
+                                                value="{{ old('name') }}" placeholder="{{ __('messages.name') }}" >
+                                            @error('name')
+                                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+
+								<div class="row">
+                                    <div class="col-12 form-group">
+                                        <div class="filed-box">
+                                            <input type="hidden" name="patient_id" id="patient_id" value="">
+                                            <label>{{ __('messages.surname') }}</label>
+                                            <input class="form-control" name="surname" id="surname"
+                                                value="{{ old('surname') }}" placeholder="{{ __('messages.surname') }}" >
+                                            @error('surname')
+                                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+
 
                                 <div class="row">
                                     <div class="col-12 form-group">
