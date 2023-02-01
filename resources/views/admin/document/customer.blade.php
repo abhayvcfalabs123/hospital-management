@@ -63,7 +63,7 @@ input[type="checkbox"] {
                         <div class="input_btn_group">
                            <select select2="" id="customerss" class="form-control" ng-change="changeCustomer()" ng-model="customerInfoObj.id">
                               <option  ng-value="0" selected>{{__('messages.document_create_Select_Customer')}}</option>
-                           <option ng-repeat="option in customers" ng-value="option.id">@{{option.company_name}}</option>
+                           <option ng-repeat="option in customers" ng-value="option.id">@{{option.last_name }} @{{option.first_name}}</option>
                            </select>
 
                         </div>
