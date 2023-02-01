@@ -1035,7 +1035,7 @@ ORDER BY
     function printPrivacyPDF(Request $request){
         $customer  = DB::select('
         SELECT c.is_signed_privacy, c.id, c.company_name,
-        c.fiscal_code, c.vat_number,
+        c.fiscal_code, c.vat_number,c.place_of_birth,c.place_of_birth,c.date_of_birth,c.province_of_birth,
         c.phone1,c.email,
         ca.address_line_1,
   ca.address_line_2,
