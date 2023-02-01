@@ -85,6 +85,8 @@
             customer: {
                 "id": {{ $document->customer_id }},
                 "company_name": "{{ $document->customer_name }}",
+                "first_name" : "{{ $document->first_name }}",
+                "last_name" : "{{ $document->last_name }}",
                 "address_line_1": "{{ $document->customer_address }}",
                 "address_line_2": '',
                 "city": "{{ $document->customer_city }}",

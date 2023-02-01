@@ -322,7 +322,7 @@ ORDER BY
     {
         $admin = Auth::user();
         $companyData = Company::select('default_numeration')->where('id', $admin->last_selected_company)->first();
-        $document = DB::select('SELECT documents.* , customers.is_signed_privacy
+        $document = DB::select('SELECT documents.* , customers.is_signed_privacy, customers.first_name, customers.last_name
         FROM documents LEFT JOIN customers ON customers.id = documents.customer_id
          where documents.id=' . $docId);
         if (count($document)) {
@@ -337,7 +337,6 @@ ORDER BY
             $payment = $this->getDocumentPayment($document->id);
             $insu = $this->getDocumentInsurance($document->id);
             $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
-            // dd($document);
             return view('admin.document.editdocument', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
         }
     }
@@ -373,12 +372,16 @@ ORDER BY
 
 
 
+        // dd($request);
+
+        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+
 
         DB::table('documents')->insert([
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
-            'customer_name' => $request->customer['company_name'],
+            'customer_name' => $request->customer['last_name'],
             'customer_address' => $request->customer['address_line_1'],
             'customer_city' => $request->customer['city'],
             'customer_zip' => $request->customer['zip'],
@@ -519,11 +522,13 @@ ORDER BY
         ]);
         // dd($request->customer);
 
+        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+
         DB::table('documents')->where(['id' => $request->id])->update([
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
-            'customer_name' => $request->customer['company_name'],
+            'customer_name' => $request->customer['last_name'],
             'customer_address' => $request->customer['address_line_1'],
             'customer_city' => $request->customer['city'],
             'customer_zip' => $request->customer['zip'],

@@ -85,6 +85,9 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.openCustomer = function () {
         $scope.customerInfoObj.id = $scope.obj.customer.id;
         $scope.customerInfoObj.company_name = $scope.obj.customer.company_name;
+        $scope.customerInfoObj.first_name = $scope.obj.customer.first_name;
+        $scope.customerInfoObj.last_name = $scope.obj.customer.last_name;
+        $scope.customerInfoObj.company_name = $scope.obj.customer.company_name;
         $scope.customerInfoObj.address_line_1 = $scope.obj.customer.address_line_1;
         $scope.customerInfoObj.country = $scope.obj.customer.country;
         $scope.customerInfoObj.state = $scope.obj.customer.state;
@@ -101,6 +104,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         console.log('-----------$scope.customerInfoObj-------', $scope.customerInfoObj);
         $scope.obj.customer.id = $scope.customerInfoObj.id;
         $scope.obj.customer.company_name = $scope.customerInfoObj.company_name ? $scope.customerInfoObj.company_name : '';
+        $scope.obj.customer.first_name = $scope.customerInfoObj.first_name;
+        $scope.obj.customer.last_name = $scope.customerInfoObj.last_name;
         $scope.obj.customer.address_line_1 = $scope.customerInfoObj.address_line_1;
         $scope.obj.customer.country = $scope.customerInfoObj.country;
         $scope.obj.customer.state = $scope.customerInfoObj.state;
@@ -539,6 +544,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
              $scope.customerInfoObj.id = result.data.customer_id;
              $scope.customerInfoObj.company_name = result.data.company_name;
+             $scope.customerInfoObj.first_name = result.data.first_name;
+             $scope.customerInfoObj.last_name = result.data.last_name;
              $scope.customerInfoObj.address_line_1 = result.data.address_line_1;
              $scope.customerInfoObj.country = result.data.country;
              $scope.customerInfoObj.state = result.data.state;
