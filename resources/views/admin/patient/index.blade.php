@@ -57,13 +57,16 @@
 
                                         <tr>
 
+                                        <th>
+                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.surname') }}</div>
+                                            </th> 
+
+                                            
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.name') }}</div>
                                             </th> 
 
-                                            <th>
-                                                <div class="d-flex align-items-center justify-content-center">{{ __('messages.surname') }}</div>
-                                            </th> 
+                                            
 
                                             <th>
                                                 <div class="d-flex align-items-center justify-content-center">{{ __('messages.address') }}</div>
@@ -101,6 +104,14 @@
 
                                                 <tr class="edit" data-id={{ $patients->id }} style="cursor: pointer;">
 
+                                                       <td >
+                                                            <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
+                                                            <div class="d-flex align-items-center justify-content-center">
+                                                                {{ $patients->last_name }}</div>
+                                                            <!-- </a> -->
+                                                        </td>
+
+
                                                         <td >
                                                             <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
                                                             <div class="d-flex align-items-center justify-content-center">
@@ -108,12 +119,7 @@
                                                             <!-- </a> -->
                                                         </td>
 
-                                                        <td >
-                                                            <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
-                                                            <div class="d-flex align-items-center justify-content-center">
-                                                                {{ $patients->last_name }}</div>
-                                                            <!-- </a> -->
-                                                        </td>
+                                                     
 
                                                     <td>
                                                         <div class="d-flex align-items-center justify-content-center">
@@ -282,7 +288,7 @@
                                     </div>
 
                                     <div class="row gutters-spacers two-col">
-                                        <div class="col-6 form-group">
+                                        <div class="col-12 form-group">
                                             <div class="filed-box">
 
                                                 <label>{{ __('messages.esc_ei') }}</label>
@@ -294,7 +300,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-6 form-group">
+                                        <!-- <div class="col-md-6 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.pec_Email') }}</label>
                                                 <input class="form-control" type="email" id="email_pec"
@@ -303,10 +309,10 @@
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
                                             </div>
-                                        </div>
+                                        </div> -->
                                     </div>
                                     <div class="row gutters-spacers two-col">
-                                    <div class="col-4 form-group">
+                                    <div class="col-6 form-group">
                                         <div class="filed-box">
 
                                             <label>{{ __('messages.fiscal_Code') }}</label>
@@ -318,7 +324,7 @@
                                         </div>
                                     </div>
 
-                                        <div class="col-md-4 form-group">
+                                        <!-- <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
@@ -328,9 +334,9 @@
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
                                             </div>
-                                        </div>
+                                        </div> -->
 
-                                        <div class="col-md-4 form-group">
+                                        <div class="col-md-6 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.country') }}(IT)</label>
                                                 <input class="form-control" type="text" id="country" name="country"
