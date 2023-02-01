@@ -124,9 +124,9 @@ return [
     'document_create_generic_info_Date'=>'Data',
     'document_create_generic_info_Number'=>'Numero',
     'document_create_generic_info_Suffix'=>'Numerazione',
-    'document_create_generic_info_Save_Generic_Info'=>'Salva',
+    'document_create_generic_info_Save_Generic_Info'=>'Salva info generiche',
     'document_create_Customer_Details'=>'Dettagli cliente',
-    'document_create_Customer_Info'=>'Paziente non selezionato',
+    'document_create_Customer_Info'=>'Seleziona paziente o creane uno nuovo',
     'document_create_Customer_Name'=>'Nome e Cognome',
     'document_create_Customer_Address'=>'Indirizzo',
     'document_create_Customer_State'=>'Provincia',
@@ -153,7 +153,7 @@ return [
     'document_create_Row_Document_Crea_row'=>'Nuova riga',
     'document_create_Row_Document_Save_Service_Info'=>'Salva prestazioni',
     'document_create_Row_Document'=> 'Prestazioni',
-    'document_create_Select_doctor_and_service'=> 'Seleziona assicurazione',
+    'document_create_Select_doctor_and_service'=> 'Seleziona servizi',
     'document_create_services_selected '=> 'Prestazioni',
     'document_create_Payment'=> 'Pagamento',
     'document_create_Company_name'=>'Paziente',
@@ -161,7 +161,7 @@ return [
     'document_create_Document_Payment_Info'=>'Registra pagamento',
     'document_create_Document_Payment_Info_Payment_Mode'=>'Modalità di pagamento',
     'document_create_Document_Payment_Info_Select_Payment_Mode'=>'Seleziona modalità di pagamento',
-    'document_create_Document_Payment_Info_Save_Payment_Info'=>'Salva',
+    'document_create_Document_Payment_Info_Save_Payment_Info'=>'Salva pagamento',
     'document_create_document_number_is_required'=>'Numero necessario',
     'document_create_document_create_is_required'=>'Campo necessario',
     'document_create_Insurance' => 'Seleziona assicurazione',
@@ -175,6 +175,7 @@ return [
     'document_create_Document_Insurance_Is_Stamp_Cover'=>'Bollo coperto',
     'document_create_Document_Stamp'=>'Bollo',
     'document_create_stamp_amount'=>'Bollo',
+    'document_create_stamp' => 'Inserisci il numero del bollo',
     'document_create_Total_Coveredfrom_Insurance'=>'A carico dell\'assicurazione',
     'document_create_Total_Document'=>'Totale Documento',
     'document_create_Total_Topay'=>'Totale Da Pagare',
@@ -330,10 +331,10 @@ return [
 'invoice_Amount_paid_from_insurance'=>'Totale a carico dell\'assicurazione',
 'invoice_Total'=>'Totale documento',
 'invoice_Vat'=>'Totale ivato',
-'invoice_address'=>'Address',
-'invoice_city'=>'City',
-'invoice_state'=>'State',
-'invoice_zip'=>'Zip',
+'invoice_address'=>'Indirizzo',
+'invoice_city'=>'Città',
+'invoice_state'=>'Provincia',
+'invoice_zip'=>'CAP',
 
 'document_create_Document_Payment_Info_Wallet'=>'Conto',
 
@@ -424,7 +425,11 @@ return [
 'customer_last_name'=> 'Cognome',
 'customer_date_of_birth'=> 'Data di nascita',
 'customer_place_of_birth'=> 'Luogo di nascita',
-'customer_province_of_birth'=> 'Provincia di nascita'
+'customer_province_of_birth'=> 'Provincia di nascita',
+'name' => 'Nome',
+'surname' => 'Cognome',
+'patient_delete' => 'Elimina',
+'document_save_insurance' => 'Salva dati assicurazione'
 
 ];
 

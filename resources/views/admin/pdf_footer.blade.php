@@ -335,7 +335,8 @@
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right">Quota a carico del Paziente </td>
-                    <td class="text-right"><strong>€ {{ $customerPaid }}</strong></td>
+               <?php $paiddfromcustomer= number_format((float) $customerPaid , 2, '.', ''); ?>
+                    <td class="text-right"><strong>€ {{ $paiddfromcustomer }}</strong></td>
                 </tr>
 
             </tbody>
@@ -365,7 +366,7 @@
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
-					<?php $totaldocument = number_format((float) $customerPaid, 2, '.', ''); ?>
+					<?php $totaldocument = number_format((float) $customerPaid + $insuranceAmount, 2, '.', ''); ?>
                     <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
                 </tr>
 
