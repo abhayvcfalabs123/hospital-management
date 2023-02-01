@@ -120,6 +120,8 @@ class DocumentController extends Controller
         $documentTypes = DocumentType::get();
 
         $documentsData = DB::select('SELECT
+        cust.first_name,
+        cust.last_name,
         d.id,
         d.customer_id,
         d.customer_name,
@@ -130,6 +132,9 @@ class DocumentController extends Controller
       FROM documents as d
       left JOIN documents_totals as dt
       ON dt.Document_id = d.id
+
+      left JOIN customers as cust
+      ON cust.id = d.customer_id
 
       WHERE
       d.company_id = ' . $admin->last_selected_company . '

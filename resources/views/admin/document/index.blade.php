@@ -136,7 +136,7 @@
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                               <td>
-                                 <a class="doc_customer_custom">{{$d->customer_name}}</a>
+                                 <a class="doc_customer_custom">{{$d->last_name}} {{$d->first_name}}</a>
                               </td>
                               <td>{{$d->TotalToPaid}} €</td>
                               <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid-$d->TotalPaid}} € </td>
