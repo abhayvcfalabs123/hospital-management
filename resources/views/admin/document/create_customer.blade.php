@@ -23,6 +23,19 @@
                                 @csrf
                                 <div class="form-single">
                                     <div class="row">
+
+
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_last_name') }}</label>
+                                                <input class="form-control" type="text" id="last_name"
+                                                    name="last_name" placeholder="{{ __('messages.customer_last_name') }}"
+                                                    value="{{ old('last_name') }}">
+
+                                            </div>
+                                        </div>
+
+                                        
                                         <div class="col-6 form-group">
                                             <div class="filed-box">
                                                 {{-- <input type="hidden" name="patient_id" id="patient_id" value=""> --}}
@@ -34,15 +47,7 @@
 
                                             </div>
                                         </div>
-                                        <div class="col-md-6 form-group">
-                                            <div class="filed-box">
-                                                <label>{{ __('messages.customer_last_name') }}</label>
-                                                <input class="form-control" type="text" id="last_name"
-                                                    name="last_name" placeholder="{{ __('messages.customer_last_name') }}"
-                                                    value="{{ old('last_name') }}">
-
-                                            </div>
-                                        </div>
+                                     
                                     </div>
 
                                     <div class="row">
@@ -176,6 +181,7 @@
 
                                             </div>
                                         </div>
+                                        
 
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
