@@ -90,7 +90,7 @@
 		<p>
         Il sottoscritto {{$c->company_name??''}} nato a - il - C.F. {{$c->fiscal_code??''}} <br>
 residente a {{$c->city?? ''}} in {{$c->address_line_1??''}} {{$c->zip??''}} {{$c->state ??''}}
-<br>  Luogo di Nascita : {{$c->place_of_birth??''}} , Provincia di nascita : {{$c->province_of_birth??''}} e data : {{$c->date_of_birth??''}} 
+<br> @if(!empty($c->place_of_birth)) Luogo di Nascita : {{$c->place_of_birth??''}} , @endif  @if(!empty($c->province_of_birth))  Provincia di nascita : {{$c->province_of_birth??''}} @endif @if(!empty($c->date_of_birth)) e data : {{$c->date_of_birth??''}} @endif 
 
     
        </p>
