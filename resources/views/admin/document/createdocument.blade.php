@@ -112,6 +112,7 @@
             "total_to_pay": 0,
             "insurance_id":null,
             "insurance_amount":0,
+            "insurance_number":'',
             "is_stamp":false
         };
         
@@ -139,16 +140,6 @@
     <script src="/admin/js/document.js"></script>
     <script src="/admin/js/codice-fiscale-var.js"></script>
 
-    <script>
-         let cf = new CodiceFiscale({
-                        name :"Dev",
-                        surname : "Singh",
-                        gender : "M",
-                        birthday : "1993-06-02",
-                        birthplace : "Verona"
-                    });
 
-                    console.log("___cf____",cf);
-    </script>
     
 @endsection

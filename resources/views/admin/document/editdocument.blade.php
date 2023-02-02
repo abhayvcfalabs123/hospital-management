@@ -116,6 +116,7 @@
                 "insurance_id": Number('{{ $insu->insurance_id }}'),
                 "insurance_amount": Number('{{ $insu->amount }}'),
                 "is_stamp": {{ $insu->is_stamp_covered ? 'true' : 'false' }},
+                "insurance_number": "{{$insu->insurance_number}}",
             @endif
             "stampAmount": 0,
             "totalvat1": 0,

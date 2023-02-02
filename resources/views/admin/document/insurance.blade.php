@@ -48,13 +48,14 @@
                             </div>
 
 
-                         </div>
-                        <div class="col-md-6 col-6" style="
-                        display: flex;
-                    ">
+                            <div class="col-md-6 col-6">
+                              <label class="form_label">{{__('messages.document_create_Document_Insurance_Insurance_number')}}</label>
+                                  <input ng-disabled="!insuranceObj.insurance_id"  type="text" ng-model="insuranceObj.insurance_number" id="insurance_number" name="insurance_number">
+                            </div>
 
+                        <div class="col-md-6 col-6" style="display: flex;margin-top: 30px;margin-left: -10px;">
                               <div>
-                             <input ng-disabled="!insuranceObj.insurance_id" style="width: 20px;height: 20px;padding-left: 0;margin-left: -15px;" type="checkbox" ng-model="insuranceObj.is_stamp" ng-checked="obj.is_stamp?true:false" >
+                             <input ng-disabled="!insuranceObj.insurance_id" style="width: 20px;height: 20px;padding-left: 0;" type="checkbox" ng-model="insuranceObj.is_stamp" ng-checked="obj.is_stamp?true:false" >
                               </div>
                              <div style="
                              margin-left: 8px;
@@ -63,6 +64,7 @@
                              </div>
                         </div>
 
+                        </div>
 
                    </div>
                    </div>

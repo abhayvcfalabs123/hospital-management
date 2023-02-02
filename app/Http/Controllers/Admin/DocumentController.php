@@ -469,7 +469,7 @@ ORDER BY
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => (float) ($request->total_to_pay),
+            "amount" => (float) ($request->total_document),
             "coordinate" => '',
             'created_at' => date('Y-m-d H:i:s'),
             'updated_at' => date('Y-m-d H:i:s')
@@ -500,6 +500,7 @@ ORDER BY
                 'insurance_id' => $request->insurance_id ?? null,
                 'amount' => $request->insurance_amount ?? 0,
                 'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                'insurance_number' => $request->insurance_number,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]
@@ -616,7 +617,7 @@ ORDER BY
             "payment_status" => 1,
             "expiry_date_moved" => 0,
             "status" => 1,
-            "amount" => (float) ($request->total_to_pay),
+            "amount" => (float) ($request->total_document),
             "coordinate" => '',
             'updated_at' => date('Y-m-d H:i:s')
         ]);
@@ -643,6 +644,7 @@ ORDER BY
                 'insurance_id' => $request->insurance_id ?? null,
                 'amount' => $request->insurance_amount ?? 0,
                 'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                'insurance_number' => $request->insurance_number,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]
@@ -718,7 +720,7 @@ ORDER BY
 
 
         $customer = Customer::create([
-            'company_name' => $request->first_name,
+            'company_name' => $request->first_name .' '. $request->first_name,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'date_of_birth' => $request->date_of_birth,

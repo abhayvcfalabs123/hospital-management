@@ -38,11 +38,13 @@ class PatientController extends Controller
                 ->orWhere('customers.recipient_code','LIKE', '%'. $request->search. '%')
                 ->orWhere('customers.fiscal_code','LIKE', '%'. $request->search. '%')
                 ->orWhere('customers.vat_number','LIKE', '%'. $request->search. '%')
+                ->orWhere('customers.first_name','LIKE', '%'. $request->search. '%')
+                ->orWhere('customers.last_name','LIKE', '%'. $request->search. '%')
                 ->orWhere('customer_address.country','LIKE', '%'. $request->search. '%');
             })
             ->where('customers.is_deleted',0)
             ->where('customer_address.is_deleted','=',0)
-            ->paginate(10);
+            ->paginate(50);
 
 
 
@@ -52,7 +54,7 @@ class PatientController extends Controller
          ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
          ->where('customers.is_deleted', '0')
          //->where('customer_address.is_deleted', '0')
-         ->paginate(10);
+         ->paginate(50);
         //  dd($patient);
  }
         //dd($patient);
@@ -84,7 +86,7 @@ class PatientController extends Controller
         ]
     );
         $customer = Customer::updateOrCreate(['id' => $request->patient_id],[
-            'company_name' => $request->description,
+            'company_name' =>$request->surname . ' '. $request->name,
             'first_name' => $request->name,
             'last_name' => $request->surname,
             'email_pec' => $request->email_pec,
