@@ -120,8 +120,8 @@ class DocumentController extends Controller
         $documentTypes = DocumentType::get();
 
         $documentsData = DB::select('SELECT
-        cust.first_name,
-        cust.last_name,
+        d.customer_first_name  as first_name,
+        d.customer_last_name as last_name,
         d.id,
         d.customer_id,
         d.customer_name,
@@ -386,7 +386,9 @@ ORDER BY
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
-            'customer_name' => $request->customer['last_name'],
+            'customer_name' => $request->customer['company_name'],
+            'customer_first_name' => $request->customer['first_name'],
+            'customer_last_name' => $request->customer['last_name'],
             'customer_address' => $request->customer['address_line_1'],
             'customer_city' => $request->customer['city'],
             'customer_zip' => $request->customer['zip'],
@@ -533,7 +535,9 @@ ORDER BY
             'customer_id' => $request->customer['id'],
             'company_id' => $admin->last_selected_company,
             'user_id' => $admin->id,
-            'customer_name' => $request->customer['last_name'],
+            'customer_name' => $request->customer['company_name'],
+            'customer_first_name' => $request->customer['first_name'],
+            'customer_last_name' => $request->customer['last_name'],
             'customer_address' => $request->customer['address_line_1'],
             'customer_city' => $request->customer['city'],
             'customer_zip' => $request->customer['zip'],

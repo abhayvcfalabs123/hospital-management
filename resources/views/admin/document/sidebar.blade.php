@@ -2,7 +2,7 @@
                <div class="block-header">
                   <h3 class="px-0">{{$documentData[0]->doc_name}} {{date('d.m.Y',strtotime($documentData[0]->document_create_date))}} - {{$documentData[0]->document_number}}/{{$documentData[0]->document_suffix}}</h3>
                   <p>
-                     <a>{{$documentData[0]->customer_name}}</a>
+                     <a>{{$documentData[0]->customer_first_name}} {{$documentData[0]->customer_last_name}}</a>
                   </p>
                </div>
                <div class="sec-service-cost">

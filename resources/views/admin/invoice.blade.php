@@ -94,7 +94,7 @@ table{background-color:transparent;}
 
 
 </div><div class="col-xs-6 text-right"> <address> <strong>Paziente:</strong>
-	<br>{{ $cutomer->last_name ?? ''}}  {{ $cutomer->first_name ?? ''}}<br>
+	<br>{{ $document->customer_first_name ?? ''}}  {{  $document->customer_last_name ?? ''}}<br>
 	{{ $document->customer_address ?? '' }}<br>
 	{{ $document->customer_zip ?? '' }} {{ $document->customer_city ?? '' }} ( {{ $document->customer_state ?? '' }} )<br>
 	<strong>{{ $document->customer_fiscal_code ?? ''}} {{ $document->customer_vat_number ?? ''}} </strong>
