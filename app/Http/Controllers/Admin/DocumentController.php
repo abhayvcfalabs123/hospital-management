@@ -420,12 +420,12 @@ ORDER BY
         $dcuId = DB::getPdo()->lastInsertId();
 
         //if($request->is_signed_privacy){
-            DB::table('customers')->where([
-                'id'=>$request->customer['id']
-            ])->update([
-                'is_signed_privacy'=>$request->is_signed_privacy=='true'?1:0
+        DB::table('customers')->where([
+            'id' => $request->customer['id']
+        ])->update([
+                'is_signed_privacy' => $request->is_signed_privacy == 'true' ? 1 : 0
             ]);
-       // }
+        // }
 
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {
@@ -482,8 +482,8 @@ ORDER BY
             'user_id' => $admin->id,
             "customer_id" => $request->customer['id'],
             "document_id" => $dcuId,
-            "document_payment_id"=>$payId,
-            "payment_date" =>  $request->expiry_date,
+            "document_payment_id" => $payId,
+            "payment_date" => $request->expiry_date,
             "wallet_id" => $request->wallet_id ? $request->wallet_id : null,
             "payment_mode_id" => $request->payment_mode['id'],
             "amount" => (float) ($request->total_to_pay),
@@ -569,10 +569,10 @@ ORDER BY
         DB::table('document_products')->where(['document_id' => $dcuId])->delete();
 
         DB::table('customers')->where([
-            'id'=>$request->customer['id']
+            'id' => $request->customer['id']
         ])->update([
-            'is_signed_privacy'=>$request->is_signed_privacy=='true'?1:0
-        ]);
+                'is_signed_privacy' => $request->is_signed_privacy == 'true' ? 1 : 0
+            ]);
 
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {
@@ -626,7 +626,7 @@ ORDER BY
             'user_id' => $admin->id,
             "customer_id" => $request->customer['id'],
             "document_id" => $dcuId,
-            "payment_date" =>  $request->expiry_date,
+            "payment_date" => $request->expiry_date,
             "wallet_id" => $request->wallet_id ? $request->wallet_id : null,
             "payment_mode_id" => $request->payment_mode['id'],
             "amount" => (float) ($request->total_to_pay),
@@ -770,7 +770,7 @@ ORDER BY
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
         $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
         // dd($documentinsurance->insurance_id);
-        $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
+        $documentInsuranceName = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
         // dd($documentInsuranceName);
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
@@ -786,7 +786,7 @@ ORDER BY
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
-        $customerPaid = $documentinsurance->amount??0;
+        $customerPaid = $documentinsurance->amount ?? 0;
 
         $insuranceAmount = $totalvalue - $customerPaid;
 
@@ -816,8 +816,8 @@ ORDER BY
             'companyaddress' => $companyaddress,
             'totalDocument' => number_format($totalDocument, 2, "."),
             'customerPaid' => number_format($customerPaid, 2, "."),
-            'insuranceAmount'=> $insuranceAmount,
-            'documentInsuranceName'=>$documentInsuranceName?$documentInsuranceName->name:''
+            'insuranceAmount' => $insuranceAmount,
+            'documentInsuranceName' => $documentInsuranceName ? $documentInsuranceName->name : ''
         ];
 
         // $pdf = new WKPDF();
@@ -826,7 +826,7 @@ ORDER BY
 
         $pdf = PDF::loadView('admin.invoice', $data);
 
-        $pdf->setOption('footer-html', route('pdfFooter',[$id]));
+        $pdf->setOption('footer-html', route('pdfFooter', [$id]));
 
 
         return $pdf->download('invoice.pdf');
@@ -839,7 +839,8 @@ ORDER BY
         // return view('admin.invoice',compact('companyaddress','wthoutvat','totalvat','totalvalue','amountproduct','documentproduct','documentinsurance','company','document_type','cutomer','document','payment_mode','documentstatol'));
     }
 
-    public function pdfFooter($id){
+    public function pdfFooter($id)
+    {
         $document = Documents::where('id', $id)->first();
         $company = Company::where('id', $document->company_id)->first();
         $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
@@ -848,7 +849,7 @@ ORDER BY
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
         $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
-        $documentInsuranceName = DB::table('cml_insurances')->where('id',$documentinsurance->insurance_id)->first();
+        $documentInsuranceName = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         $total = [];
@@ -863,24 +864,20 @@ ORDER BY
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
-        $customerPaid = $documentinsurance->amount??0;
+        $customerPaid = $documentinsurance->amount ?? 0;
 
         $insuranceAmount = $totalvalue - $customerPaid;
 
- if($customerPaid >= 77){
         if (!$documentinsurance->is_stamp_covered) {
-            $customerPaid = $customerPaid + 2;
+            $customerPaid = $customerPaid + ($document->stamp_amount ?? 0);
         } else {
-        
-       
-            $insuranceAmount = $insuranceAmount + 2;
-            
-            }
+            $insuranceAmount = $insuranceAmount + ($document->stamp_amount ?? 0);
         }
 
 
+
         $insuranceAmount = number_format($insuranceAmount, 2, ".");
-        $documentInsuranceName =$documentInsuranceName? $documentInsuranceName->name:'';
+        $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
         $document_type = DocumentType::where('id', $document->document_type)->first();
         // $data = [
         //     'document' => $document,
@@ -903,7 +900,7 @@ ORDER BY
         //     'documentInsuranceName'=>$documentInsuranceName->name
         // ];
 // dd($data);
-        return view('admin.pdf_footer', compact('wthoutvat','document','insuranceAmount','customerPaid','documentInsuranceName'));
+        return view('admin.pdf_footer', compact('wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName'));
     }
     public function createPDF($id)
     {
@@ -915,7 +912,7 @@ ORDER BY
         $document_payments = DocumentPayment::where('document_id', $id)->first();
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances', 'cml_insurances.id', '=', 'cml_document_insurances.insurance_id')->first();
         $document_type = DocumentType::where('id', $document->document_type)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
@@ -958,7 +955,7 @@ ORDER BY
         $document_payments = DocumentPayment::where('document_id', $id)->first();
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances','cml_insurances.id','=','cml_document_insurances.insurance_id')->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances', 'cml_insurances.id', '=', 'cml_document_insurances.insurance_id')->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         $total = [];
@@ -973,7 +970,7 @@ ORDER BY
         $totalvat = array_sum($vat);
         $wthoutvat = array_sum($wthoutvats);
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
-        $customerPaid = $documentinsurance->amount??0;
+        $customerPaid = $documentinsurance->amount ?? 0;
 
         $insuranceAmount = $totalvalue - $customerPaid;
 
@@ -1003,29 +1000,31 @@ ORDER BY
             'companyaddress' => $companyaddress,
             'totalDocument' => number_format($totalDocument, 2, "."),
             'customerPaid' => number_format($customerPaid, 2, "."),
-            'insuranceAmount'=> $insuranceAmount
+            'insuranceAmount' => $insuranceAmount
         ];
 
 
 
-        return view('admin.invoice', compact(
-            'companyaddress',
-            'wthoutvat',
-            'totalvat',
-            'totalvalue',
-            'amountproduct',
-            'documentproduct',
-            'documentinsurance',
-            'company',
-            'document_type',
-            'cutomer',
-            'document',
-            'payment_mode',
-            'documentstatol',
-            'totalDocument',
-            'customerPaid',
-            'insuranceAmount'
-        )
+        return view(
+            'admin.invoice',
+            compact(
+                'companyaddress',
+                'wthoutvat',
+                'totalvat',
+                'totalvalue',
+                'amountproduct',
+                'documentproduct',
+                'documentinsurance',
+                'company',
+                'document_type',
+                'cutomer',
+                'document',
+                'payment_mode',
+                'documentstatol',
+                'totalDocument',
+                'customerPaid',
+                'insuranceAmount'
+            )
         );
 
 
@@ -1033,16 +1032,18 @@ ORDER BY
     }
 
 
-    function printDecPDF(Request $request){
-        $data = ["txt"=>$request->txt];
-        $pdf = PDF::loadView('admin.declaration',$data);
+    function printDecPDF(Request $request)
+    {
+        $data = ["txt" => $request->txt];
+        $pdf = PDF::loadView('admin.declaration', $data);
         return $pdf->download('declaration.pdf');
 
-       // return view('admin.declaration', $data);
+        // return view('admin.declaration', $data);
     }
 
-    function printPrivacyPDF(Request $request){
-        $customer  = DB::select('
+    function printPrivacyPDF(Request $request)
+    {
+        $customer = DB::select('
         SELECT c.is_signed_privacy, c.id, c.company_name,
         c.fiscal_code, c.vat_number,c.place_of_birth,c.place_of_birth,c.date_of_birth,c.province_of_birth,
         c.phone1,c.email,
@@ -1057,21 +1058,22 @@ ORDER BY
         LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
         WHERE c.companies_id = ' . 1 . '
         AND c.is_deleted = 0
-        AND c.id = '.$request->id.'
+        AND c.id = ' . $request->id . '
       ');
         //dd($customer);
-        $data = ["txt"=>$request->id, 'c'=>$customer[0],"type"=>2];
-        $pdf = PDF::loadView('admin.privacy',$data);
+        $data = ["txt" => $request->id, 'c' => $customer[0], "type" => 2];
+        $pdf = PDF::loadView('admin.privacy', $data);
         // return $pdf->stream('privacy.pdf');
 
         return view('admin.privacy', $data);
     }
 
 
-// download privacy
+    // download privacy
 
-function downloadPrivacyPDF(Request $request){
-    $customer  = DB::select('
+    function downloadPrivacyPDF(Request $request)
+    {
+        $customer = DB::select('
     SELECT c.is_signed_privacy, c.id, c.company_name,
     c.fiscal_code, c.vat_number,
     c.phone1,c.email,
@@ -1086,15 +1088,15 @@ ca.zip
     LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
     WHERE c.companies_id = ' . 1 . '
     AND c.is_deleted = 0
-    AND c.id = '.$request->id.'
+    AND c.id = ' . $request->id . '
   ');
-    //dd($customer);
-    $data = ["txt"=>$request->id, 'c'=>$customer[0],"type"=>1];
-    $pdf = PDF::loadView('admin.privacy',$data);
-    return $pdf->download('privacy.pdf');
+        //dd($customer);
+        $data = ["txt" => $request->id, 'c' => $customer[0], "type" => 1];
+        $pdf = PDF::loadView('admin.privacy', $data);
+        return $pdf->download('privacy.pdf');
 
-    //return view('admin.privacy', $data);
-}
+        //return view('admin.privacy', $data);
+    }
 
 
 }
