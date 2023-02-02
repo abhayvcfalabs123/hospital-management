@@ -176,9 +176,16 @@
                                             <div class="filed-box">
 
                                                 <label>{{ __('messages.fiscal_Code') }}</label>
-                                                <input class="form-control" name="fiscal_code" id="fiscal_code"
+
+                                                <div style="display:flex;">
+                                                <input class="form-control" name="fiscal_code" style="width: 90%;" id="fiscal_code"
                                                     placeholder="{{ __('messages.fiscal_Code') }}" value="{{ old('fiscal_code') }}">
 
+                                                    <span class="icon" id="createFiscalCode" style="margin-left: 10px;
+    margin-top: 6px;
+    cursor: pointer;"><img src="/admin/images/create-fiscale.svg" alt="icon"></span>
+                                                </div>
+                                              
                                             </div>
                                         </div>
                                         

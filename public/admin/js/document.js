@@ -275,8 +275,13 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
 
         $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
         //  $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
-        if (!$scope.obj.insurance_amount) {
+
+        if (typeof $scope.insuranceObj.insurance_amount == null ) {
             $scope.obj.insurance_amount = $scope.obj.total_with_vat;
+        } else {
+            if(!$scope.obj.insurance_id){
+                $scope.obj.insurance_amount = $scope.obj.total_with_vat;
+            }
         }
         $scope.obj.total_to_pay = ($scope.obj.insurance_amount || 0);
 
@@ -531,6 +536,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             
             if(result.data == null){
                 $('#addCustomerModal').modal('show');
+                $('#fiscal_code').val( $scope.customerInfoObj.fiscal_code)
             }
 
              $('#first_name').val(result.data.first_name)
@@ -561,6 +567,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
              }
              else {
                  // $("input[name='description']").val('')
+
+                 
                 
                  $('#first_name').val('')
                  $('#last_name').val('')
@@ -574,7 +582,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                  $('#province').val('')
                  $('#es_code').val('')
                  $('#email_pec').val('')
-                 $('#fiscal_code').val('')
+                 $('#fiscal_code').val( $scope.customerInfoObj.fiscal_code)
                  $('#vat_number').val('')
                  $('#country').val('')
              
@@ -634,7 +642,6 @@ app.directive("select2", function ($timeout, $parse) {
 $('#doccCustCity').on('change', function () {
     var fisca_code = $('#doccCustCity').val();
 
-    console.log(fisca_code);
     // $.ajax({
     //     type: "post",
     //     url: "/admin/document_add_customer",
@@ -700,3 +707,19 @@ $('#doccCustCity').on('change', function () {
 
     // });
 });
+
+$(function(){
+    $("#createFiscalCode").click(function(){
+        let fiscalCode = new CodiceFiscale({
+            name : $("#first_name").val(),
+            surname : $("#last_name").val(),
+            gender : $("#gender").val()=='male'?'M':'F',
+            birthday : $("#date_of_birth").val(),
+            birthplace : $("#place_of_birth").val()
+        });
+
+        $("#fiscal_code").val(fiscalCode.code);
+
+        console.log("___fiscalCode___",fiscalCode);
+    })
+})
