@@ -867,10 +867,15 @@ ORDER BY
 
         $insuranceAmount = $totalvalue - $customerPaid;
 
+ if($customerPaid >= 77){
         if (!$documentinsurance->is_stamp_covered) {
             $customerPaid = $customerPaid + 2;
         } else {
+        
+       
             $insuranceAmount = $insuranceAmount + 2;
+            
+            }
         }
 
 
