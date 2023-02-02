@@ -32,7 +32,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.insuranceObj = {
         insurance_id: null,
         insurance_amount: null,
-        is_stamp: null
+        is_stamp: null,
+        insurance_number:''
     }
     $scope.productArray = [];
     $scope.stampObj = {
@@ -52,7 +53,13 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
     $scope.services = [];
 
     if (!$scope.obj.id) {
-        $scope.obj.payment_mode = $scope.payment_mode[0];
+        for (let i = 0; i < $scope.payment_mode.length; i++) {
+            if (10 == $scope.payment_mode[i].id) {
+                $scope.obj.payment_mode = $scope.payment_mode[i];
+                $scope.obj.wallet_id = 1;
+                break;
+            }
+        }
     } else {
         for (let i = 0; i < $scope.payment_mode.length; i++) {
             if ($scope.obj.payment_mode.id == $scope.payment_mode[i].id) {
@@ -61,6 +68,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             }
         }
     }
+
+
 
 
     $scope.services = $scope.doctors;
@@ -166,6 +175,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.insuranceObj.insurance_id = $scope.obj.insurance_id;
         $scope.insuranceObj.insurance_amount = $scope.obj.insurance_amount;
         $scope.insuranceObj.is_stamp = $scope.obj.is_stamp;
+        $scope.insuranceObj.insurance_number = $scope.obj.insurance_number;
         $("#insuranceModel").modal('show');
     }
 
@@ -173,6 +183,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.insurance_id = $scope.insuranceObj.insurance_id;
         $scope.obj.insurance_amount = $scope.insuranceObj.insurance_amount;
         $scope.obj.is_stamp = $scope.insuranceObj.is_stamp;
+        $scope.obj.insurance_number = $scope.insuranceObj.insurance_number;
         $("#insuranceModel").modal('hide');
     }
 
@@ -276,10 +287,10 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.total_document = $scope.obj.total_with_vat + $scope.obj.stampAmount;
         //  $scope.obj.total_to_pay = $scope.obj.total_document - ($scope.obj.insurance_amount || 0);
 
-        if (typeof $scope.insuranceObj.insurance_amount == null ) {
+        if (typeof $scope.insuranceObj.insurance_amount == null) {
             $scope.obj.insurance_amount = $scope.obj.total_with_vat;
         } else {
-            if(!$scope.obj.insurance_id){
+            if (!$scope.obj.insurance_id) {
                 $scope.obj.insurance_amount = $scope.obj.total_with_vat;
             }
         }
@@ -521,78 +532,78 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         });
     });
     $('.fiscalcode').on('change', function () {
-        
-    var fisca_code = $('.fiscalcode').val();
 
-    //  console.log(fisca_code);
-     $.ajax({
-         type: "post",
-         url: "/admin/customer_search",
-         data: {
-             'fiscal_code': fisca_code,
-         },
-         success: function (result) {
-            console.log('----------v-------', result);
-            
-            if(result.data == null){
-                $('#addCustomerModal').modal('show');
-                $('#fiscal_code').val( $scope.customerInfoObj.fiscal_code)
-            }
+        var fisca_code = $('.fiscalcode').val();
 
-             $('#first_name').val(result.data.first_name)
-             $('#last_name').val(result.data.last_name)
-             $('#Customer_State').val(result.data.state)
-             $('#Customer_City').val(result.data.city)
-             $('#Customer_Country').val(result.data.country)
-             $('#doccCustAddress').val(result.data.address_line_1)
-             $('#Customer_Zip').val(result.data.zip)
-             $('#Customer_vat_number').val(result.data.vat_number)
+        //  console.log(fisca_code);
+        $.ajax({
+            type: "post",
+            url: "/admin/customer_search",
+            data: {
+                'fiscal_code': fisca_code,
+            },
+            success: function (result) {
+                console.log('----------v-------', result);
 
-             $scope.customerInfoObj.id = result.data.customer_id;
-             $scope.customerInfoObj.company_name = result.data.company_name;
-             $scope.customerInfoObj.first_name = result.data.first_name;
-             $scope.customerInfoObj.last_name = result.data.last_name;
-             $scope.customerInfoObj.address_line_1 = result.data.address_line_1;
-             $scope.customerInfoObj.country = result.data.country;
-             $scope.customerInfoObj.state = result.data.state;
-             $scope.customerInfoObj.city = result.data.city;
-             $scope.customerInfoObj.zip = result.data.zip;
-             $scope.customerInfoObj.fiscal_code = result.data.fiscal_code;
-             $scope.customerInfoObj.vat_number = result.data.vat_number;
-             $scope.customerInfoObj.is_signed_privacy = result.data.is_signed_privacy ? true : false;
-          
-             if (result.errors) {
-                 jQuery('.alert-danger').show();
-                 jQuery('.alert-danger').append(result.errors[0]);
-             }
-             else {
-                 // $("input[name='description']").val('')
+                if (result.data == null) {
+                    $('#addCustomerModal').modal('show');
+                    $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
+                }
 
-                 
-                
-                 $('#first_name').val('')
-                 $('#last_name').val('')
-                 $('#date_of_birth').val('')
-                 $('#place_of_birth').val('')
-                 $('#province_of_birth').val('')
-                 $('#gender').val('')
-                 $('#address').val('')
-                 $('#postal_code').val('')
-                 $('#city').val('')
-                 $('#province').val('')
-                 $('#es_code').val('')
-                 $('#email_pec').val('')
-                 $('#fiscal_code').val( $scope.customerInfoObj.fiscal_code)
-                 $('#vat_number').val('')
-                 $('#country').val('')
-             
-                 $('#addCustomerModal').modal('hide');
-             }
- 
- 
-         },
- 
-     });
+                $('#first_name').val(result.data.first_name)
+                $('#last_name').val(result.data.last_name)
+                $('#Customer_State').val(result.data.state)
+                $('#Customer_City').val(result.data.city)
+                $('#Customer_Country').val(result.data.country)
+                $('#doccCustAddress').val(result.data.address_line_1)
+                $('#Customer_Zip').val(result.data.zip)
+                $('#Customer_vat_number').val(result.data.vat_number)
+
+                $scope.customerInfoObj.id = result.data.customer_id;
+                $scope.customerInfoObj.company_name = result.data.company_name;
+                $scope.customerInfoObj.first_name = result.data.first_name;
+                $scope.customerInfoObj.last_name = result.data.last_name;
+                $scope.customerInfoObj.address_line_1 = result.data.address_line_1;
+                $scope.customerInfoObj.country = result.data.country;
+                $scope.customerInfoObj.state = result.data.state;
+                $scope.customerInfoObj.city = result.data.city;
+                $scope.customerInfoObj.zip = result.data.zip;
+                $scope.customerInfoObj.fiscal_code = result.data.fiscal_code;
+                $scope.customerInfoObj.vat_number = result.data.vat_number;
+                $scope.customerInfoObj.is_signed_privacy = result.data.is_signed_privacy ? true : false;
+
+                if (result.errors) {
+                    jQuery('.alert-danger').show();
+                    jQuery('.alert-danger').append(result.errors[0]);
+                }
+                else {
+                    // $("input[name='description']").val('')
+
+
+
+                    $('#first_name').val('')
+                    $('#last_name').val('')
+                    $('#date_of_birth').val('')
+                    $('#place_of_birth').val('')
+                    $('#province_of_birth').val('')
+                    $('#gender').val('')
+                    $('#address').val('')
+                    $('#postal_code').val('')
+                    $('#city').val('')
+                    $('#province').val('')
+                    $('#es_code').val('')
+                    $('#email_pec').val('')
+                    $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
+                    $('#vat_number').val('')
+                    $('#country').val('')
+
+                    $('#addCustomerModal').modal('hide');
+                }
+
+
+            },
+
+        });
     })
 })
 
@@ -708,18 +719,18 @@ $('#doccCustCity').on('change', function () {
     // });
 });
 
-$(function(){
-    $("#createFiscalCode").click(function(){
+$(function () {
+    $("#createFiscalCode").click(function () {
         let fiscalCode = new CodiceFiscale({
-            name : $("#first_name").val(),
-            surname : $("#last_name").val(),
-            gender : $("#gender").val()=='male'?'M':'F',
-            birthday : $("#date_of_birth").val(),
-            birthplace : $("#place_of_birth").val()
+            name: $("#first_name").val(),
+            surname: $("#last_name").val(),
+            gender: $("#gender").val() == 'male' ? 'M' : 'F',
+            birthday: $("#date_of_birth").val(),
+            birthplace: $("#place_of_birth").val()
         });
 
         $("#fiscal_code").val(fiscalCode.code);
 
-        console.log("___fiscalCode___",fiscalCode);
+        console.log("___fiscalCode___", fiscalCode);
     })
 })
