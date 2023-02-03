@@ -314,7 +314,7 @@
 </style>
  </head>
    <body>
-
+   <div class="row">
     <div class="col-xs-6">
     <table class="table table-striped">
             <tbody>
@@ -373,6 +373,7 @@
             </tbody>
         </table>
     </div>
+                </div>
     <hr><hr>
     <div style="border-top color:#666 1px" class="row" style="text-align: center">
         <div class="col-md-12 text-center identity">

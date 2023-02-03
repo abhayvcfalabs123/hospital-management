@@ -152,6 +152,7 @@ table{background-color:transparent;}
 
 <footer>
 
+<div class="row">
 <div class="col-xs-6">
     <table class="table table-striped">
             <tbody>
@@ -212,8 +213,11 @@ table{background-color:transparent;}
             </tbody>
         </table>
     </div>
+                </div>
+               
     <hr><hr>
     <div style="border-top color:#666 1px" class="row" style="text-align: center">
+   
         <div class="col-md-12 text-center identity">
             <p>
                <strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971
