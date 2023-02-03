@@ -430,7 +430,8 @@ return [
 'surname' => 'Cognome',
 'patient_delete' => 'Elimina',
 'document_save_insurance' => 'Salva dati assicurazione',
-'document_create_Document_Insurance_no_selected' => 'Nessuna assicurazione'
+'document_create_Document_Insurance_no_selected' => 'Nessuna assicurazione',
+'document_create_Document_Insurance_Insurance_number'=> 'Numero assicurazione'
 
 ];
 
