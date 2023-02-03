@@ -182,7 +182,7 @@
 
                     </div>
                 </div>
-                <div class="column-md-4" style="max-height:500px !important">
+                <div class="column-md-4" style="max-height:650px !important">
                     <div class="card-product-services">
                         <div class="block-header d-flex">
                             <h3 class="px-0">{{ __('messages.patient_information') }}</h3>
@@ -234,6 +234,48 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="row gutters-spacers two-col">
+                                        <div class="col-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_page_date_of_birth') }}</label>
+                                                <input type="date" class="form-control" name="date_of_birth" id="date_of_birth" value="" placeholder="{{ __('messages.customer_page_date_of_birth_place_holder') }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_page_place_of_birth') }}</label>
+                                                <input class="form-control" type="text" id="place_of_birth" name="place_of_birth" placeholder="{{ __('messages.customer_page_place_of_birth_place_holder') }}" value="">
+
+                                            </div>
+                                        </div>
+                                    </div>
+                              
+
+                                    <div class="row gutters-spacers two-col">
+                                        <div class="col-6 form-group">
+                                            <div class="filed-box">
+                                                
+                                                <label>{{ __('messages.customer_page_province_of_birth') }}</label>
+                                                <input class="form-control" name="province_of_birth" id="province_of_birth" value="" placeholder="{{ __('messages.customer_page_province_of_birth_place_holder') }}">
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 form-group">
+                                            <div class="filed-box">
+                                                <label>{{ __('messages.customer_page_gender') }}</label>
+                                                <div class="dropdown bootstrap-select select-custom common-select">
+                                                    <select class="selectpicker select-custom common-select" id="gender" name="gender" title="Genere">
+                                                    <option selected value="male">{{ __('messages.customer_page_gender_male') }}</option>
+                                                    <option value="female">{{ __('messages.customer_page_gender_fe_male') }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                   
+
+                                            </div>
+                                        </div>
+                                  
 
 
                                 <div class="row">
@@ -495,6 +537,14 @@
                         $('input[name="fiscal_code"]').val(response.data.fiscal_code);
                         $('input[name="vat_number"]').val(response.data.vat_number);
                         $('input[name="country"]').val(response.data.country);
+
+
+                        $('input[name="date_of_birth"]').val(response.data.date_of_birth);
+                        $('input[name="place_of_birth"]').val(response.data.place_of_birth);
+                        $('input[name="province_of_birth"]').val(response.data.province_of_birth);
+                        $('input[name="gender"]').val(response.data.gender);
+
+
                         // jQuery('select[name=gender]').val(response.data.gender);
                         // jQuery('.selectpicker').selectpicker('refresh');
 

@@ -14,7 +14,7 @@ use Session;
 
 class PatientController extends Controller
 {
-     /**
+    /**
      * this function Index
      *
      * @param sting $request
@@ -24,46 +24,46 @@ class PatientController extends Controller
     public function index(Request $request)
     {
 
-        $i=1;
-        if(!empty($request->search)){
-            $patient = CustomerAddress::select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
-            ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
-            ->where(function($query) use ($request){
-                $query->where('customers.company_name','LIKE', '%'. $request->search. '%')
-                ->orWhere('customer_address.address_line_1','LIKE', '%'. $request->search. '%')
-                ->orWhere('customer_address.zip','LIKE', '%'. $request->search. '%')
-                ->orWhere('customer_address.city','LIKE', '%'. $request->search. '%')
-                ->orWhere('customer_address.state','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.email_pec','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.recipient_code','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.fiscal_code','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.vat_number','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.first_name','LIKE', '%'. $request->search. '%')
-                ->orWhere('customers.last_name','LIKE', '%'. $request->search. '%')
-                ->orWhere('customer_address.country','LIKE', '%'. $request->search. '%');
-            })
-            ->where('customers.is_deleted',0)
-            ->where('customer_address.is_deleted','=',0)
-            ->paginate(50);
+        $i = 1;
+        if (!empty($request->search)) {
+            $patient = CustomerAddress::select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
+                ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
+                ->where(function ($query) use ($request) {
+                    $query->where('customers.company_name', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customer_address.address_line_1', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customer_address.zip', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customer_address.city', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customer_address.state', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.email_pec', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.recipient_code', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.fiscal_code', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.vat_number', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.first_name', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.last_name', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customer_address.country', 'LIKE', '%' . $request->search . '%');
+                })
+                ->where('customers.is_deleted', 0)
+                ->where('customer_address.is_deleted', '=', 0)
+                ->paginate(50);
 
 
 
-        }else{
+        } else {
 
-         $patient = CustomerAddress::join('customers', 'customers.id', '=', 'customer_address.customer_id')
-         ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country')
-         ->where('customers.is_deleted', '0')
-         //->where('customer_address.is_deleted', '0')
-         ->paginate(50);
-        //  dd($patient);
- }
+            $patient = CustomerAddress::join('customers', 'customers.id', '=', 'customer_address.customer_id')
+                ->select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
+                ->where('customers.is_deleted', '0')
+                    //->where('customer_address.is_deleted', '0')
+                ->paginate(50);
+            //  dd($patient);
+        }
         //dd($patient);
-        return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
+        return view('admin.patient.index', ['i' => $i, 'patient' => $patient, 'search' => $request->search]);
 
         // return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
     }
 
- /**
+    /**
      * this function Store
      *
      * @param sting $request
@@ -74,52 +74,58 @@ class PatientController extends Controller
     public function store(Request $request)
     {
         // dd($request->all());
-        $request->validate([
-            'postal_code' => 'numeric',
-            'name' => 'required',
-            'surname' => 'required',
-        ],
-        [
-            'name.required' =>  __('messages.The_name_field_is_required'),
-            'surname.required' =>  __('messages.The_surname_field_is_required'),
-            'postal_code.numeric' =>   __('messages.Postal_code_must_be_number'),
-        ]
-    );
-        $customer = Customer::updateOrCreate(['id' => $request->patient_id],[
-            'company_name' =>$request->surname . ' '. $request->name,
+        $request->validate(
+            [
+                'postal_code' => 'numeric',
+                'name' => 'required',
+                'surname' => 'required',
+            ],
+            [
+                'name.required' => __('messages.The_name_field_is_required'),
+                'surname.required' => __('messages.The_surname_field_is_required'),
+                'postal_code.numeric' => __('messages.Postal_code_must_be_number'),
+            ]
+        );
+        $customer = Customer::updateOrCreate(['id' => $request->patient_id], [
+            'company_name' => $request->surname . ' ' . $request->name,
             'first_name' => $request->name,
             'last_name' => $request->surname,
             'email_pec' => $request->email_pec,
             'vat_number' => $request->vat_number,
             'fiscal_code' => $request->fiscal_code,
             'recipient_code' => $request->es_code,
+            'date_of_birth' => $request->date_of_birth,
+            'place_of_birth' => $request->place_of_birth,
+            'province_of_birth' => $request->province_of_birth,
+            'gender' => $request->gender,
 
-            'companies_id' =>1,
+            'companies_id' => 1,
             // 'first_name' => "amit",
             // 'last_name' => 'panwar',
             // 'is_customer' => 1,
             // 'is_supplier' =>1,
-            ]);
-            $id = $customer->id;
+        ]);
+        $id = $customer->id;
 
-            $customer_address = CustomerAddress::updateOrCreate(['customer_id' => $request->patient_id],[
-                'address_line_1' => $request->address,
-                'zip' => $request->postal_code,
-                'city' => $request->city,
-                'state' => $request->province,
-                'country' => $request->country,
+        $customer_address = CustomerAddress::updateOrCreate(['customer_id' => $request->patient_id], [
+            'address_line_1' => $request->address,
+            'zip' => $request->postal_code,
+            'city' => $request->city,
+            'state' => $request->province,
+            'country' => $request->country,
 
-                'customer_id' =>$id,
-                // 'type' => 'admin',
 
-                ]);
+            'customer_id' => $id,
+            // 'type' => 'admin',
 
-            if(!empty($request->patient_id)){
-                return redirect()->back()->with('success',__('messages.patient_info_update'));
+        ]);
 
-            }else{
-                return redirect()->back()->with('success',__('messages.patient_info_create'));
-            }
+        if (!empty($request->patient_id)) {
+            return redirect()->back()->with('success', __('messages.patient_info_update'));
+
+        } else {
+            return redirect()->back()->with('success', __('messages.patient_info_create'));
+        }
     }
     /**
      * this function Edit
@@ -129,36 +135,37 @@ class PatientController extends Controller
      * @return data
      */
 
-        public function edit (Request $request){
+    public function edit(Request $request)
+    {
         $id = $request->id;
         $patient = CustomerAddress::join('customers', 'customers.id', '=', 'customer_address.customer_id')
-        ->where('customers.id', $id)
-        ->where('customers.is_deleted', '0')
-         ->where('customer_address.is_deleted', '0')
-         ->select('customers.*','customer_address.address_line_1', 'customer_address.zip', 'customer_address.city' , 'customer_address.state', 'customer_address.country', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
-        ->first();
+            ->where('customers.id', $id)
+            ->where('customers.is_deleted', '0')
+            ->where('customer_address.is_deleted', '0')
+            ->select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
+            ->first();
         // $data = PatientInfo::find($id);
 
 
-            return response()->json([
-            'status' =>200,
+        return response()->json([
+            'status' => 200,
             'data' => $patient
         ]);
-        }
+    }
 
-     /* @param sting $request
+    /* @param sting $request
      *
      * @return data
      */
     public function delete(Request $request)
     {
         $id = $request->id;
-        $patient = Customer::where('id',$id)->update(['is_deleted' => '1']);
-        $patients = CustomerAddress::where('customer_id',$id)->update(['is_deleted' => '1']);
+        $patient = Customer::where('id', $id)->update(['is_deleted' => '1']);
+        $patients = CustomerAddress::where('customer_id', $id)->update(['is_deleted' => '1']);
         $request->session()->flash('success', __('messages.patient_info_delete'));
         return response()->json([
             'status' => 200,
-            'id'=> $id
+            'id' => $id
         ]);
 
     }
@@ -170,7 +177,8 @@ class PatientController extends Controller
     //     return view('admin.patient.patient_payment');
     // }
 
-    public function patientPayment(Request $request, $docId, $patient_id, $month, $year){
+    public function patientPayment(Request $request, $docId, $patient_id, $month, $year)
+    {
         // dd($patient_id);
         $admin = Auth::user();
         $monthTotal = array(
@@ -282,14 +290,14 @@ class PatientController extends Controller
       ');
 
 
-          foreach ($documentTotalByMonth as $d) {
-              $monthTotal[$d->m] = (array) $d;
-          }
+        foreach ($documentTotalByMonth as $d) {
+            $monthTotal[$d->m] = (array) $d;
+        }
 
 
 
 
-          $documentTotalCount = DB::select('SELECT
+        $documentTotalCount = DB::select('SELECT
           COUNT(d.id) as total
         FROM documents as d
 
@@ -302,58 +310,58 @@ class PatientController extends Controller
 
         ');
 
-        $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
+        $d = cal_days_in_month(CAL_GREGORIAN, $month, $year);
         // $doctor = DocumentProduct::get();
         $doctor = DoctorInfo::all();
         $patient = Customer::find($patient_id);
         $patient_address = CustomerAddress::find($patient_id);
 
-//
+        //
 
-            $documentsData = DB::table('documents')
+        $documentsData = DB::table('documents')
             ->join('document_products', 'documents.id', '=', 'document_products.document_id')
             ->join('documents_totals', 'documents.id', '=', 'documents_totals.Document_id')
-            ->where('documents.customer_id',$patient_id)
-            ->where('documents.document_is_delete',0)
+            ->where('documents.customer_id', $patient_id)
+            ->where('documents.document_is_delete', 0)
             // ->where('document_create_date', $year.'-'.$month)
             ->whereYear('document_products.created_at', $year)
-            ->whereMonth('document_products.created_at',  $month)
-            ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid')
-            // ->get();
-            // $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)
+            ->whereMonth('document_products.created_at', $month)
+            ->select('documents.*', 'document_products.doctor_name', 'documents_totals.TotalToPaid', 'documents_totals.TotalPaid')
+                // ->get();
+                // $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)
             ->paginate(30);
-// dd($documentsData);
-
-            return view('admin.patient.patient_payment',compact('monthTotal','documentTotalCount','documentsData','d','doctor','patient'));
-
-}
-
-   public function patientPaymentDoctorSearch(Request $request)
-   {
-    if(!empty($request->id)){
-
-        $documentsData = DB::table('document_products')
-        ->join("documents", "documents.id","=","document_products.document_id")
-        ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
-        ->where('documents.customer_id',$request->patient_id)
-        ->whereYear('document_products.created_at', $request->year)
-        ->whereMonth('document_products.created_at',  $request->month)
-
-        ->where('document_products.doctor_id',$request->id)
-        // ->where('documents.document_create_date', $date)->where('customer_name','LIKE', '%'. $request->search. '%')
-        ->where('documents.document_is_delete',0)
-        ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid')
-
-        // ->paginate(5);
-        ->get();
-
         // dd($documentsData);
-}
 
-    return response()->json([
-        'status'=> 200,
-        'data'=>$documentsData
-    ]);
+        return view('admin.patient.patient_payment', compact('monthTotal', 'documentTotalCount', 'documentsData', 'd', 'doctor', 'patient'));
 
-   }
+    }
+
+    public function patientPaymentDoctorSearch(Request $request)
+    {
+        if (!empty($request->id)) {
+
+            $documentsData = DB::table('document_products')
+                ->join("documents", "documents.id", "=", "document_products.document_id")
+                ->join("documents_totals", "documents.id", "=", "documents_totals.Document_id")
+                ->where('documents.customer_id', $request->patient_id)
+                ->whereYear('document_products.created_at', $request->year)
+                ->whereMonth('document_products.created_at', $request->month)
+
+                ->where('document_products.doctor_id', $request->id)
+                // ->where('documents.document_create_date', $date)->where('customer_name','LIKE', '%'. $request->search. '%')
+                ->where('documents.document_is_delete', 0)
+                ->select('documents.*', 'document_products.doctor_name', 'documents_totals.TotalToPaid', 'documents_totals.TotalPaid')
+
+                    // ->paginate(5);
+                ->get();
+
+            // dd($documentsData);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'data' => $documentsData
+        ]);
+
+    }
 }

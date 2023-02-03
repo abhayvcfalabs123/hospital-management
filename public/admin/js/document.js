@@ -426,6 +426,23 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             return;
         }
 
+        if(($scope.obj.products || []).length == 0){
+             toastr.error(err4);
+             return;
+        }
+
+        let isNp = false;
+        for(let i=0; i <$scope.obj.products.length; i++){
+            if($scope.obj.products[i].service_id==0 || $scope.obj.products[i].doctor_id==0){
+                isNp = true;
+                break;
+            }
+        }
+
+        if(isNp){
+            toastr.error(err5);
+            return;
+        }
 
 
         $scope.obj.document_create_date = $filter('date')($scope.obj.document_create_date, 'yyyy-MM-dd');

@@ -720,7 +720,7 @@ ORDER BY
 
 
         $customer = Customer::create([
-            'company_name' => $request->first_name .' '. $request->first_name,
+            'company_name' => $request->first_name . ' ' . $request->first_name,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'date_of_birth' => $request->date_of_birth,
@@ -878,7 +878,7 @@ ORDER BY
 
 
 
-        $insuranceAmount = number_format($insuranceAmount, 2, ".");
+        //$insuranceAmount = number_format($insuranceAmount, 2, ".");
         $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
         $document_type = DocumentType::where('id', $document->document_type)->first();
         // $data = [
@@ -950,6 +950,7 @@ ORDER BY
 
     public function printPDF($id)
     {
+
         $document = Documents::where('id', $id)->first();
         $company = Company::where('id', $document->company_id)->first();
         $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
@@ -957,7 +958,8 @@ ORDER BY
         $document_payments = DocumentPayment::where('document_id', $id)->first();
         $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-        $documentinsurance = DocumentInsurances::where('document_id', $id)->leftJoin('cml_insurances', 'cml_insurances.id', '=', 'cml_document_insurances.insurance_id')->first();
+        $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+        $documentInsuranceName = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
         $amountproduct = DocumentProduct::where('document_id', $id)->first();
         $total = [];
@@ -974,63 +976,22 @@ ORDER BY
         $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
         $customerPaid = $documentinsurance->amount ?? 0;
 
-        $insuranceAmount = $totalvalue - $customerPaid;
+        $insuranceAmount = (float) ($totalvalue - $customerPaid);
+
 
         if (!$documentinsurance->is_stamp_covered) {
-            $customerPaid = $customerPaid + 2;
+            $customerPaid = $customerPaid + ($document->stamp_amount ?? 0);
         } else {
-            $insuranceAmount = $insuranceAmount + 2;
+            $insuranceAmount = $insuranceAmount + ($document->stamp_amount ?? 0);
         }
 
+      
 
-        $insuranceAmount = number_format($insuranceAmount, 2, ".");
+
+
+        $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
         $document_type = DocumentType::where('id', $document->document_type)->first();
-        $data = [
-            'document' => $document,
-            'company' => $company,
-            'cutomer' => $cutomer,
-            'document_payments' => $document_payments,
-            'payment_mode' => $payment_mode,
-            'document_type' => $document_type,
-            'documentstatol' => $documentstatol,
-            'documentinsurance' => $documentinsurance,
-            'documentproduct' => $documentproduct,
-            'amountproduct' => $amountproduct,
-            'totalvalue' => $totalvalue,
-            'totalvat' => $totalvat,
-            'wthoutvat' => $wthoutvat,
-            'companyaddress' => $companyaddress,
-            'totalDocument' => number_format($totalDocument, 2, "."),
-            'customerPaid' => number_format($customerPaid, 2, "."),
-            'insuranceAmount' => $insuranceAmount
-        ];
-
-
-
-        return view(
-            'admin.invoice',
-            compact(
-                'companyaddress',
-                'wthoutvat',
-                'totalvat',
-                'totalvalue',
-                'amountproduct',
-                'documentproduct',
-                'documentinsurance',
-                'company',
-                'document_type',
-                'cutomer',
-                'document',
-                'payment_mode',
-                'documentstatol',
-                'totalDocument',
-                'customerPaid',
-                'insuranceAmount'
-            )
-        );
-
-
-
+        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName'));
     }
 
 

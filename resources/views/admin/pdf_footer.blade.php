@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-
-<head>
-    <style>
+	<meta charset="utf-8">
+   <head>
+<style>
         abbr[title] {
             border-bottom: 1px dotted;
         }
@@ -312,8 +311,9 @@
             margin-bottom: 25px;
             box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
         }
-    </style>
-
+</style>
+ </head>
+   <body>
 
     <div class="col-xs-6">
     <table class="table table-striped">
@@ -328,7 +328,7 @@
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right">Quota a carico di {{ $documentInsuranceName ?? '' }}</td>
-                    <td class="text-right">€ {{ $insuranceAmount }}</td>
+                    <td class="text-right">€ {{ number_format($insuranceAmount,2) }}</td>
                 </tr>
                 <?php } ?>
 
@@ -336,7 +336,7 @@
                     <td colspan="0"></td>
                     <td class="text-right">Quota a carico del Paziente </td>
                <?php $paiddfromcustomer= number_format((float) $customerPaid , 2, '.', ''); ?>
-                    <td class="text-right"><strong>€ {{ $paiddfromcustomer }}</strong></td>
+                    <td class="text-right"><strong>€ {{ number_format($paiddfromcustomer,2) }}</strong></td>
                 </tr>
 
             </tbody>
@@ -366,7 +366,7 @@
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
-					<?php $totaldocument = number_format((float) $customerPaid + $insuranceAmount, 2, '.', ''); ?>
+					<?php $totaldocument = number_format((float) $customerPaid + (float) $insuranceAmount, 2, '.', ''); ?>
                     <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
                 </tr>
 

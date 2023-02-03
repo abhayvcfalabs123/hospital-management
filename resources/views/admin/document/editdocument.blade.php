@@ -70,6 +70,8 @@
         let err1 = "{{ __('messages.document_create_document_number_is_required') }}";
         let err2 = "{{ __('messages.document_create_document_create_is_required') }}";
         let err3 = "{{ __('messages.document_create_document_customer_is_required') }}";
+        let err4 = "{{ __('messages.document_create_document_product_service_required') }}";
+        let err5 = "{{ __('messages.document_create_document_product_exists_without_service') }}";
         let hrefCode = "/admin/document/{{ $documentTypes->id }}/{{ date('m') }}/{{ date('Y') }}/1";
 
 
