@@ -542,7 +542,7 @@
                         $('input[name="date_of_birth"]').val(response.data.date_of_birth);
                         $('input[name="place_of_birth"]').val(response.data.place_of_birth);
                         $('input[name="province_of_birth"]').val(response.data.province_of_birth);
-                        $('input[name="gender"]').val(response.data.gender);
+                        $('#gender').val(response.data.gender).change();
 
 
                         // jQuery('select[name=gender]').val(response.data.gender);
