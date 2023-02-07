@@ -430,6 +430,7 @@ ORDER BY
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {
 
+                $docInfoId = DB::select('SELECT doctor_id FROM cml_doctor_services WHERE id=?', [$p['doctor_id']]);
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
@@ -450,6 +451,7 @@ ORDER BY
                     'updated_at' => date('Y-m-d H:i:s'),
                     'description' => $p['name'],
                     'doctor_id' => ($p['doctor_id']),
+                    'doc_info_id' => ($docInfoId[0]->doctor_id),
                     'service_id' => ($p['service_id']),
                     'doctor_name' => ($p['doctor_name']),
                     'service_name' => ($p['service_name'])
@@ -577,7 +579,7 @@ ORDER BY
 
         foreach ($request->products as $p) {
             if ($p['doctor_id']) {
-
+                $docInfoId = DB::select('SELECT doctor_id FROM cml_doctor_services WHERE id=?', [$p['doctor_id']]);
                 DB::table('document_products')->insert([
                     'code' => '',
                     'product_id' => null,
@@ -598,6 +600,7 @@ ORDER BY
                     'updated_at' => date('Y-m-d H:i:s'),
                     'description' => $p['service_name'],
                     'doctor_id' => ($p['doctor_id']),
+                    'doc_info_id' => ($docInfoId[0]->doctor_id),
                     'service_id' => ($p['service_id']),
                     'doctor_name' => ($p['doctor_name']),
                     'service_name' => ($p['service_name'])

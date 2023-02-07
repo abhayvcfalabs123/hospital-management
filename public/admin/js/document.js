@@ -453,6 +453,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                 result = JSON.parse(result);
                 if (result.status) {
                     if (!isStay) {
+                        window.localStorage.setItem('_page',result.id);
                         window.location.href = hrefCode;
                     } else {
                         window.location.href = '/admin/document_edit/' + result.id;
@@ -464,6 +465,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             $.post("/admin/document-update-save", { "_token": crfToken, ...$scope.obj }, function (result) {
                 result = JSON.parse(result);
                 if (!isStay) {
+                    window.localStorage.setItem('_page',result.id);
                     window.location.href = hrefCode;
                 } else {
                     window.location.href = '/admin/document_edit/' + result.id;
@@ -738,16 +740,21 @@ $('#doccCustCity').on('change', function () {
 
 $(function () {
     $("#createFiscalCode").click(function () {
-        let fiscalCode = new CodiceFiscale({
-            name: $("#first_name").val(),
-            surname: $("#last_name").val(),
-            gender: $("#gender").val() == 'male' ? 'M' : 'F',
-            birthday: $("#date_of_birth").val(),
-            birthplace: $("#place_of_birth").val()
-        });
+        try{
+            let fiscalCode = new CodiceFiscale({
+                name: $("#first_name").val(),
+                surname: $("#last_name").val(),
+                gender: $("#gender").val() == 'male' ? 'M' : 'F',
+                birthday: $("#date_of_birth").val(),
+                birthplace: $("#place_of_birth").val()
+            });
+    
+            $("#fiscal_code").val(fiscalCode.code);
+    
+            console.log("___fiscalCode___", fiscalCode);
+        } catch(err){
 
-        $("#fiscal_code").val(fiscalCode.code);
-
-        console.log("___fiscalCode___", fiscalCode);
+        }
+      
     })
 })

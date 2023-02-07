@@ -137,4 +137,6 @@
     </script>
 
     <script src="/admin/js/document.js"></script>
+    <script src="/admin/js/codice-fiscale-var.js"></script>
+
 @endsection

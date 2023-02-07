@@ -279,7 +279,13 @@ $(document).on('click', '.document_delete', function() {
          /*******************************************/
 
          @if(count($documentsData) > 0)
-         getADetails({{$documentsData[0]->id}});
+         let IdInStorage =  window.localStorage.getItem('_page');
+         window.localStorage.removeItem('_page');
+         if(IdInStorage){
+            getADetails(IdInStorage);
+         } else {
+            getADetails({{$documentsData[0]->id}});
+         }
          @endif
    })
 
