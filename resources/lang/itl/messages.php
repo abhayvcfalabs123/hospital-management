@@ -431,7 +431,18 @@ return [
 'patient_delete' => 'Elimina',
 'document_save_insurance' => 'Salva dati assicurazione',
 'document_create_Document_Insurance_no_selected' => 'Nessuna assicurazione',
-'document_create_Document_Insurance_Insurance_number'=> 'Numero assicurazione'
-
-];
+'document_create_Document_Insurance_Insurance_number'=> 'Numero assicurazione',
+'payment_table_total_summery' => 'Totale',
+'payment_table_doctor_commision' => 'Provvigioni',
+'payment_table_service_name' => 'Prestazione',
+'payment_table_stamp' => 'Bollo',
+'customer_page_date_of_birth' => 'Data di nascita',
+'customer_page_place_of_birth' => 'Luogo di nascita',
+'customer_page_place_of_birth_place_holder' => 'Luogo di nascita..',
+'customer_page_province_of_birth' => 'Prov di nascita',
+'customer_page_province_of_birth_place_holder' => 'Prov di nascita',
+'customer_page_gender' => 'Genere',
+'customer_page_gender_male' => 'Uomo',
+'customer_page_gender_fe_male' => 'Donna',
+] ;
 
