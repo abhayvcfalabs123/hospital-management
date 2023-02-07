@@ -126,7 +126,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
       // ................. Customer by Details  module ..........................//
 
-      Route::get('customer_detail/{docId}/{month}/{year}', [CustomerDetailController::class, 'index'])->name('customer_detail');
+      Route::get('customer_detail/{docId}', [CustomerDetailController::class, 'index'])->name('customer_detail');
       Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
 
 
