@@ -185,7 +185,7 @@ class PaymentController extends Controller
             dp.service_name, 
             ROUND(dp.commision,2) as commision, 
             dp.commision_type,
-            ROUND(if(dp.commision_type = 2, (dp.total*dp.commision)/100 ,dp.total),2) as com_val
+            ROUND(if(dp.commision_type = 2, (dp.total*dp.commision)/100 ,dp.commision),2) as com_val
           FROM 
             document_products as dp 
           WHERE 
