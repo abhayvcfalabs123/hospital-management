@@ -163,7 +163,7 @@ class PaymentController extends Controller
         d.document_suffix,
         d.document_number, 
         d.document_create_date, 
-        d.customer_name 
+        concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
       from 
         documents as d 
       WHERE 
