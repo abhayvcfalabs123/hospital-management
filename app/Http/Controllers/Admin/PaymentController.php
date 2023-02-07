@@ -194,7 +194,7 @@ class PaymentController extends Controller
 
             foreach($dt->services as $ds){
                 $commisionSum = $commisionSum + $ds->com_val;
-                $totalSum = $commisionSum + $ds->total;
+                $totalSum = $totalSum + $ds->total;
             }
         }
 
