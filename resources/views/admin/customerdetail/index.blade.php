@@ -10,6 +10,15 @@
     .select2-selection__arrow{
         display:none;
     }
+  
+    .table.table-payments thead th{
+        word-break: break-all;
+    }
+
+    .spanManager{
+        padding: 0; height: inherit;
+    }
+
 </style>
 @section('title')
     {{__('messages.customer_detail_title')}} | {{ __('messages.title') }}
@@ -25,7 +34,7 @@
                 <h2 class="title01">{{$customers->first_name }} {{$customers->last_name }}</h2>
             </div>
 
-            <div class="toolbar-button-group ml-auto">
+            <!-- <div class="toolbar-button-group ml-auto">
                 <ul class="d-flex align-items-center flex-wrap">
                     <li> 
                     <select class="js-example-basic-single" name="doctor"  data-toggle="tooltip" data-placement="top" title="search">
@@ -40,7 +49,7 @@
                     </li>
                    
                 </ul>
-            </div> 
+            </div>  -->
         </div>
 
 
@@ -58,6 +67,8 @@
                             <th>{{__('messages.customer_details_page_document_number')}}</th>
                             <th>{{__('messages.customer_details_page_document_date')}}</th>
                             <th>{{__('messages.customer_details_page_customer_name')}}</th>
+                            <th width="200">{{__('messages.customer_details_page_doctor_name')}}</th>
+                            <th width="200">{{__('messages.customer_details_page_service_name')}}</th>
                             <th>{{__('messages.customer_details_page_document_total')}}</th>
                             <th>{{__('messages.customer_details_page_document_insurance_total')}}</th>
                             <th>{{__('messages.customer_details_page_document_customer_total')}}</th>
@@ -67,22 +78,47 @@
                     <tbody class="doc_table">
                      @foreach($documentsData as $d)
                      <tr class="active div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
-                        <td > {{$d->customer_name}}</td>
-                        <td >{{$d->doctor_name}}</td>
+                        <td > {{$d->document_number}}/{{$d->document_suffix}}</td>
+                        <td >{{$d->document_create_date}}</td>
                         <td >
-                           <a class="doc_customer_custom">{{$d->document_amount}}</a>
+                        {{$d->customer_first_name}} {{$d->customer_last_name}}
+                        </td>
+                        <td colspan="2" style="padding: 0; height: inherit;">
+                            <table height="100%">
+                                <tbody>
+                                    @foreach($d->doctors as $doc)
+                                    <tr style="border-bottom: 1px solid #d4d5d5;">
+                                        <td style="width: 200px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$doc->doctor_name}}</td>
+                                        <td style="width: 200px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$doc->service_name}}</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
                         </td>
                         <td>
-                           @if($d->insurance_stamp == 0)
-                                {{$d->TotalToPaid+2}}
-                            @else
-                            {{$d->TotalToPaid-2}}
-                            @endif
+                        {{$d->TotalDocument}} &euro;
                         </td>
-                        <td>{{ $d->insurance_amount-$d->vat}}</td>
-                        <td class="nagitive-text custom_red_color div">  {{$d->Doctor_amount}} </td>
+                        <td>
+                        <?Php 
+                          if(!$d->is_stamp_covered){
+                           echo $d->TotalDocument - ($d->paid_from_customer + $d->stamp_amount);
+                          } else {
+                            echo $d->TotalDocument - $d->paid_from_customer;
+                          }
+                        ?>
+                        &euro;
+                        </td>
+                        <td>
+                        <?Php 
+                          if(!$d->is_stamp_covered){
+                           echo $d->paid_from_customer + $d->stamp_amount;
+                          } else {
+                            echo $d->paid_from_customer;
+                          }
+                        ?>
+                        &euro;</td>
                         <td >
-                          {{ $d->Doctor_percent . ' '. '%'}} 
+                        {{$d->stamp_amount}} &euro;
                            
                         </td>
                       

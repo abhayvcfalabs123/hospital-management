@@ -1,6 +1,8 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
 
+
+
 @section('title')
 {{ __('messages.patient_information') }} |  {{__('messages.title')}}
 @endsection
@@ -107,7 +109,8 @@
                                                        <td >
                                                             <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
                                                             <div class="d-flex align-items-center justify-content-center">
-                                                                {{ $patients->last_name }}</div>
+                                                               <a href="/admin/customer_detail/{{$patients->id}}">{{ $patients->last_name }}</a> 
+                                                            </div>
                                                             <!-- </a> -->
                                                         </td>
 
@@ -115,7 +118,7 @@
                                                         <td >
                                                             <!-- <a href="{{route('patient_payment',[1,$patients->id,date('m'),date('Y')])}}"> -->
                                                             <div class="d-flex align-items-center justify-content-center">
-                                                                {{ $patients->first_name }}</div>
+                                                            <a href="/admin/customer_detail/{{$patients->id}}"> {{ $patients->first_name }} </a> </div>
                                                             <!-- </a> -->
                                                         </td>
 

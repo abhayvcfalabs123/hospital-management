@@ -144,7 +144,7 @@
                         <td > {{$d->document_number}} / {{$d->document_suffix}}</td>
                         <td >{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                         <td >
-                           <a class="doc_customer_custom">{{$d->customer_name}}</a>
+                        <a href="/admin/customer_detail/{{$d->customer_id}}">{{$d->customer_name}}</a>
                         </td>
                         <td colspan="4" style="padding: 0; height: inherit;">
                            <table height="100%">

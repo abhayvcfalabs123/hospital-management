@@ -22,8 +22,30 @@ class CustomerDetailController extends Controller
        
         $doctor = DoctorInfo::get();
 
-        $documentsData = [];
+        $documentsData = DB::select('
+        SELECT 
+        d.id,
+        d.customer_first_name, 
+        d.customer_last_name, 
+        d.document_number, 
+        d.document_suffix,
+        date_format(d.document_create_date,"%d.%m.%Y") as  document_create_date,
+        round(d.stamp_amount, 2) as stamp_amount, 
+        round(dt.TotalDocument, 2) as TotalDocument, 
+        round(cdi.amount, 2) as paid_from_customer, 
+        cdi.is_stamp_covered 
+      from 
+        documents as d 
+        INNER JOIN documents_totals as dt ON dt.document_id = d.id 
+        LEFT JOIN cml_document_insurances as cdi ON cdi.document_id = d.id 
+      WHERE 
+        d.document_is_delete = 0 
+        AND d.customer_id = ?
+        ',[$docId]);
 
+        foreach($documentsData as $iit){
+            $iit->doctors = DB::select('SELECT doctor_name, service_name FROM document_products WHERE document_id = ?', [$iit->id]);
+        }
 
         return view('admin.customerdetail.index', compact('documentsData', 'doctor','customers'));
     }

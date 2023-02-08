@@ -159,6 +159,7 @@ class PaymentController extends Controller
 
         $documentsData = DB::select('SELECT 
         d.id,
+        d.customer_id,
         d.stamp_amount,
         d.document_suffix,
         d.document_number, 
