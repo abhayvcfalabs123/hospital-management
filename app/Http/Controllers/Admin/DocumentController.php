@@ -734,6 +734,7 @@ ORDER BY
             'vat_number' => $request->vat_number,
             'fiscal_code' => $request->fiscal_code,
             'recipient_code' => $request->es_code,
+            'phone1' => $request->phone1,
             'companies_id' => 1,
 
         ]);
@@ -994,7 +995,7 @@ ORDER BY
 
         $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
         $document_type = DocumentType::where('id', $document->document_type)->first();
-        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName'));
+        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName', 'document_type','payment_mode'));
     }
 
 

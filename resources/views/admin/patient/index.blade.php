@@ -1,7 +1,11 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
 
-
+<style>
+    body{
+        overflow-x: hidden;
+    }
+</style>
 
 @section('title')
 {{ __('messages.patient_information') }} |  {{__('messages.title')}}
@@ -10,7 +14,7 @@
 @section('content')
 
     <div class="dashaboard-inner">
-        <div class="sec-product-and-services">
+        <div class="sec-product-and-services"> 
             <div class="gutter-product-services">
                 <div class="column-md-8">
                     <div class="sec-inner">
@@ -20,8 +24,17 @@
                             </div>
                             <div class="product-services-toolbar ml-auto">
                                 <ul class="d-flex align-items-center flex-wrap">
-                                    <li> <a href="" class="btn-services btn-create-page"><img
-                                                src="images/ic-new-product.svg" alt="">{{ __('messages.add_patient') }}</a>
+                                    <li >
+                                        <a  href="/admin/patient_export" class="btn-services  btn-item btn-excel">
+                                            <span >
+                                                <img width="15"  src="images/icon-excel.svg" alt="">{{ __('messages.patient_page_export') }}
+                                            </span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                         <a href="" class="btn-services btn-create-page">
+                                            <img src="images/ic-new-product.svg" alt="">{{ __('messages.add_patient') }}
+                                        </a>
                                     </li>
 
 
@@ -336,10 +349,10 @@
                                         <div class="col-12 form-group">
                                             <div class="filed-box">
 
-                                                <label>{{ __('messages.esc_ei') }}</label>
-                                                <input class="form-control" name="es_code" id="es_code"
-                                                    value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
-                                                @error('es_code')
+                                                <label>{{ __('messages.pateint_phone_number') }}</label>
+                                                <input type="number" class="form-control" name="phone1" id="phone1"
+                                                    value="{{ old('phone1') }}" placeholder="{{ __('messages.pateint_phone_number') }}">
+                                                @error('phone1')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
                                             </div>
@@ -536,7 +549,7 @@
                         $('input[name="city"]').val(response.data.city);
                         $('input[name="province"]').val(response.data.state);
                         $('input[name="email_pec"]').val(response.data.email_pec);
-                        $('input[name="es_code"]').val(response.data.recipient_code);
+                        $('input[name="phone1"]').val(response.data.phone1);
                         $('input[name="fiscal_code"]').val(response.data.fiscal_code);
                         $('input[name="vat_number"]').val(response.data.vat_number);
                         $('input[name="country"]').val(response.data.country);

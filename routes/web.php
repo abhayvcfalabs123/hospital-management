@@ -71,6 +71,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
         Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
 
+       
+
+
         // patient payment module
         // Route::get('patient_payment', [PatientController::class, 'patientPayment'])->name('patient-payment');
         Route::get('patient_payment/{docId}/{patient_id}/{month}/{year}', [PatientController::class, 'patientPayment'])->name('patient_payment');
@@ -130,7 +133,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
       Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
 
 
-    
+      Route::get('patient_export', [PatientController::class, 'exportPaitent'])->name('patient_export');
+      
+      Route::get('payment-export/{docId}/{month}/{year}/{date}', [PaymentController::class, 'exportXLSData'])->name('exportXLSData');
       
     
     }

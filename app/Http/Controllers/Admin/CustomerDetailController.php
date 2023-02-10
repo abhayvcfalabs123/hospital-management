@@ -49,4 +49,19 @@ class CustomerDetailController extends Controller
 
         return view('admin.customerdetail.index', compact('documentsData', 'doctor','customers'));
     }
+
+    public function customerSearch(Request $request)
+    {
+        $fiscal_code =  $request->fiscal_code;
+        
+        $customerData = DB::table('customers')
+        ->select('customers.first_name','customers.last_name','customer_address.city','customer_address.state','customer_address.country','customers.vat_number','customers.fiscal_code','customer_address.address_line_1','customer_address.zip','customers.id as customer_id', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
+        ->leftJoin('customer_address','customer_address.customer_id','=','customers.id')->where('customers.fiscal_code',$fiscal_code)->first();
+       
+        return response()->json([
+            'status'=> 200,
+            'data'=>$customerData
+        ]);
+    }
+
 }

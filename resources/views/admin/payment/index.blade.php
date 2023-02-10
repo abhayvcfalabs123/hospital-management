@@ -21,16 +21,27 @@
             <div class="header-title">
                 <h2 class="title01">{{ __('messages.Payment_PAGAMENTI') }}</h2>
             </div>
+            <div class="product-services-toolbar ml-auto">
+                <ul class="d-flex align-items-center flex-wrap">
+                    <li>
+                        <a href="{{route('exportXLSData', [Request::segment(3),Request::segment(4),Request::segment(5),Request::segment(6),Request::segment(7)])}}?doc_id={{ app('request')->input('doc_id')}}" class="btn-services  btn-item btn-excel">
+                             <span>
+                                <img width="15" src={{ asset("admin/images/icon-excel.svg") }} alt="">{{ __('messages.Payment_page_export_xls') }}
+                             </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
 
         <div class="section-payments-monthgrid">
             <div class="payments-header">
                 <ul class="d-flex">
                     @foreach ($monthTotal as $m)
-                        <li onClick="window.location.href =  `{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1 ,Request::segment(7)])}}` " class="columnheader <?php if (Request::segment(4) == $m['m']) {
+                        <li onClick="window.location.href =  `{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1 ,Request::segment(7)])}}?doc_id={{ app('request')->input('doc_id')}}` " class="columnheader <?php if (Request::segment(4) == $m['m']) {
                             echo 'active';
                         } ?>">
-                            <a style="padding-bottom: 25px" href="{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1,Request::segment(7)])}}" class="text-pag div">
+                            <a style="padding-bottom: 25px" href="{{route('payment', [Request::segment(3),$m['m'],Request::segment(5),1,Request::segment(7)])}}?doc_id={{ app('request')->input('doc_id')}}" class="text-pag div">
                                 {{ $m['m'] == 1 ? __('messages.payment_month_jan') : '' }}
                                 {{ $m['m'] == 2 ? __('messages.payment_month_feb') : '' }}
                                 {{ $m['m'] == 3 ? __('messages.payment_month_march') : '' }}
@@ -111,6 +122,8 @@
 
         <div class="payments-table" style="margin-top:-45px">
 
+        <div class="row">
+        <div class="col-md-4">
             <select class="js-example-basic-single" name="doctor"  data-toggle="tooltip" data-placement="top" title="search">
                 <option value="">{{__('messages.payment_select_doctor')}}</option>
                 @foreach($doctor as $doc)
@@ -120,6 +133,23 @@
                 </a>
                   @endforeach
               </select>
+                        </div>
+                      
+<!-- 
+                        <div class="col-md-3">
+                           <input  type="date" class="form-control">
+                        </div>
+
+                        <div class="col-md-3">
+                           <input  type="date" class="form-control">
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-services  btn-item btn-excel">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div> -->
+                    </div>
 
             <div class="table-responsive">
                 <br>
@@ -173,6 +203,7 @@
                         text-align: center !important;
                     ">{{__('messages.No_records_found')}}</td>
                      </tr>
+                     
                      @endif
                   </tbody>
 
@@ -183,7 +214,7 @@
                         <td  class="bg-gray">
                              <div  class="d-flex align-items-center justify-content-center text-success">
                                 <span >{{$commisionSum}} </span>
-                                <span > €</span>
+                                <span >€</span>
                             </div>
                         </td>
                         <td  class="bg-gray">

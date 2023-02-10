@@ -162,9 +162,9 @@
                                         <div class="col-md-6 form-group">
                                             <div class="filed-box">
 
-                                                <label>{{ __('messages.esc_ei') }}</label>
-                                                <input class="form-control" name="es_code" id="es_code"
-                                                    value="{{ old('es_code') }}" placeholder="{{ __('messages.esc_ei') }}">
+                                                <label>{{ __('messages.pateint_phone_number') }}</label>
+                                                <input class="form-control" name="phone1" id="phone1"
+                                                    value="{{ old('phone1') }}" placeholder="{{ __('messages.pateint_phone_number') }}">
 
                                             </div>
                                         </div>

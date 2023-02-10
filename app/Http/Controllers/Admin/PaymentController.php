@@ -204,6 +204,68 @@ class PaymentController extends Controller
         return view('admin.payment.index',compact('monthTotal','documentTotalCount','documentsData','d','doctor','commisionSum','totalSum','stampSum'));
     }
 
+    public function exportXLSData(Request $request, $docId, $month, $year, $date){
+        $admin = Auth::user();
+        $doctorId = $request->input('doc_id');
+        $extDocQuery = '';
+        $extProductQuery = '';
+        if($doctorId){
+            $extDocQuery = ' AND EXISTS (SELECT dp.id FROM document_products as dp WHERE d.id = dp.document_id AND dp.doc_info_id =  ' . $doctorId . ')';
+        }
+
+
+        $documentsData = DB::select('SELECT 
+        d.id,
+        d.customer_id,
+        d.stamp_amount,
+        d.document_suffix,
+        d.document_number, 
+        d.document_create_date, 
+        concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
+      from 
+        documents as d 
+      WHERE 
+        YEAR(d.document_create_date) = ? 
+        AND MONTH(d.document_create_date) = ? 
+        AND DAY(d.document_create_date) = ? 
+        AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+
+       
+
+        $commisionSum = 0;
+        $totalSum = 0;
+        $stampSum = 0;
+        foreach($documentsData as $dt){
+            $stampSum = $stampSum + $dt->stamp_amount;
+            $dt->services = DB::select('
+            SELECT 
+            ROUND(dp.total, 2) as total,
+            dp.doctor_name, 
+            dp.service_name, 
+            ROUND(dp.commision,2) as commision, 
+            dp.commision_type,
+            ROUND(if(dp.commision_type = 2, (dp.total*dp.commision)/100 ,dp.commision),2) as com_val
+          FROM 
+            document_products as dp 
+          WHERE 
+            dp.document_id = ?
+            ', [$dt->id]);
+
+            foreach($dt->services as $ds){
+                $commisionSum = $commisionSum + $ds->com_val;
+                $totalSum = $totalSum + $ds->total;
+            }
+        }
+
+        header("Content-Type: application/xls");
+        header("Content-Disposition: attachment; filename=filename.xls");
+        header("Pragma: no-cache");
+        header("Expires: 0");
+        
+        $html = view('admin.payment.xls', compact('documentsData','commisionSum','totalSum','stampSum'));
+        echo $html;
+    }
+
     public function documentsearch(Request $request)
     {
         // dd($request->id);

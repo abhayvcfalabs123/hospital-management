@@ -146,7 +146,7 @@ table{background-color:transparent;}
 <?php } ?>
 
 
-	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
+	</div></div><div class="row"><div class="col-md-12 text-right identity"></div></div></div></div></div></div></div>
 
 <div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
 

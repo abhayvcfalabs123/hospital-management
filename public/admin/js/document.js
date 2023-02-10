@@ -501,7 +501,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                 'postal_code': $('#postal_code').val(),
                 'city': $('#city').val(),
                 'province': $('#province').val(),
-                'es_code': $('#es_code').val(),
+                'phone1': $('#phone1').val(),
                 'email_pec': $('#email_pec').val(),
                 'fiscal_code': $('#fiscal_code').val(),
                 'vat_number': $('#vat_number').val(),
@@ -530,7 +530,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     $('#postal_code').val('')
                     $('#city').val('')
                     $('#province').val('')
-                    $('#es_code').val('')
+                    $('#phone1').val('')
                     $('#email_pec').val('')
                     $('#fiscal_code').val('')
                     $('#vat_number').val('')
@@ -564,9 +564,29 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             success: function (result) {
                 console.log('----------v-------', result);
 
+                try{
                 if (result.data == null) {
                     $('#addCustomerModal').modal('show');
                     $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
+                    if(CodiceFiscale.check($scope.customerInfoObj.fiscal_code)){
+                        let cfData = CodiceFiscale.computeInverse($scope.customerInfoObj.fiscal_code);
+                        $('#first_name').val(cfData.name)
+                        $('#last_name').val(cfData.surname)
+                        $('#date_of_birth').val(cfData.birthday)
+                        $('#place_of_birth').val(cfData.birthplace)
+                        $('#province_of_birth').val(cfData.birthplaceProvincia)
+                        $('#gender').val(cfData.gender)
+                    } else {
+                        $('#first_name').val('')
+                        $('#last_name').val('')
+                        $('#date_of_birth').val('')
+                        $('#place_of_birth').val('')
+                        $('#province_of_birth').val('')
+                        $('#gender').val('')
+                    }
+
+                    $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
+                    
                 }
 
                 $('#first_name').val(result.data.first_name)
@@ -598,19 +618,30 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                 else {
                     // $("input[name='description']").val('')
 
+                    if(CodiceFiscale.check($scope.customerInfoObj.fiscal_code)){
+                        let cfData = CodiceFiscale.computeInverse(cf);
+                        $('#first_name').val(cfData.name)
+                        $('#last_name').val(cfData.surname)
+                        $('#date_of_birth').val(cfData.birthday)
+                        $('#place_of_birth').val(cfData.birthplace)
+                        $('#province_of_birth').val(cfData.birthplaceProvincia)
+                        $('#gender').val(cfData.gender)
+                    } else {
+                        $('#first_name').val('')
+                        $('#last_name').val('')
+                        $('#date_of_birth').val('')
+                        $('#place_of_birth').val('')
+                        $('#province_of_birth').val('')
+                        $('#gender').val('')
+                    }
 
 
-                    $('#first_name').val('')
-                    $('#last_name').val('')
-                    $('#date_of_birth').val('')
-                    $('#place_of_birth').val('')
-                    $('#province_of_birth').val('')
-                    $('#gender').val('')
+                   
                     $('#address').val('')
                     $('#postal_code').val('')
                     $('#city').val('')
                     $('#province').val('')
-                    $('#es_code').val('')
+                    $('#phone1').val('')
                     $('#email_pec').val('')
                     $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
                     $('#vat_number').val('')
@@ -619,6 +650,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     $('#addCustomerModal').modal('hide');
                 }
 
+            } catch(e){}
 
             },
 
@@ -688,7 +720,7 @@ $('#doccCustCity').on('change', function () {
     //         'postal_code': $('#postal_code').val(),
     //         'city': $('#city').val(),
     //         'province': $('#province').val(),
-    //         'es_code': $('#es_code').val(),
+    //         'phone1': $('#phone1').val(),
     //         'email_pec': $('#email_pec').val(),
     //         'fiscal_code': $('#fiscal_code').val(),
     //         'vat_number': $('#vat_number').val(),
@@ -717,7 +749,7 @@ $('#doccCustCity').on('change', function () {
     //             $('#postal_code').val('')
     //             $('#city').val('')
     //             $('#province').val('')
-    //             $('#es_code').val('')
+    //             $('#phone1').val('')
     //             $('#email_pec').val('')
     //             $('#fiscal_code').val('')
     //             $('#vat_number').val('')
@@ -750,9 +782,7 @@ $(function () {
             });
     
             $("#fiscal_code").val(fiscalCode.code);
-    
-            console.log("___fiscalCode___", fiscalCode);
-        } catch(err){
+            } catch(err){
 
         }
       

@@ -10,7 +10,7 @@ use App\Models\CustomerAddress;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
-use Session;
+
 
 class PatientController extends Controller
 {
@@ -35,7 +35,7 @@ class PatientController extends Controller
                         ->orWhere('customer_address.city', 'LIKE', '%' . $request->search . '%')
                         ->orWhere('customer_address.state', 'LIKE', '%' . $request->search . '%')
                         ->orWhere('customers.email_pec', 'LIKE', '%' . $request->search . '%')
-                        ->orWhere('customers.recipient_code', 'LIKE', '%' . $request->search . '%')
+                        ->orWhere('customers.phone1', 'LIKE', '%' . $request->search . '%')
                         ->orWhere('customers.fiscal_code', 'LIKE', '%' . $request->search . '%')
                         ->orWhere('customers.vat_number', 'LIKE', '%' . $request->search . '%')
                         ->orWhere('customers.first_name', 'LIKE', '%' . $request->search . '%')
@@ -61,6 +61,26 @@ class PatientController extends Controller
         return view('admin.patient.index', ['i' => $i, 'patient' => $patient, 'search' => $request->search]);
 
         // return view('admin.patient.index',['i'=>$i,'patient'=>$patient, 'search'=>$request->search]);
+    }
+
+
+    function exportPaitent(Request $request)
+    {
+        $patient = CustomerAddress::select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
+            ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
+
+            ->where('customers.is_deleted', 0)
+            ->where('customer_address.is_deleted', '=', 0)->get();
+
+        header("Content-Type: application/xls");
+        header("Content-Disposition: attachment; filename=filename.xls");
+        header("Pragma: no-cache");
+        header("Expires: 0");
+        
+
+        $html = view('admin.patient.xls', ['patient' => $patient]);
+        echo $html;
+        
     }
 
     /**
@@ -93,7 +113,7 @@ class PatientController extends Controller
             'email_pec' => $request->email_pec,
             'vat_number' => $request->vat_number,
             'fiscal_code' => $request->fiscal_code,
-            'recipient_code' => $request->es_code,
+            'phone1' => $request->phone1,
             'date_of_birth' => $request->date_of_birth,
             'place_of_birth' => $request->place_of_birth,
             'province_of_birth' => $request->province_of_birth,
