@@ -273,6 +273,37 @@ ORDER BY
         return view('admin.document.createdocument', compact('documentTypes', 'documentNumber', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets'));
     }
 
+    public function  getDocumentNumber($docId){
+        $admin = Auth::user();
+        $suffixCondition = '';
+        $companyData = Company::select('default_numeration')->where('id', $admin->last_selected_company)->first();
+        if ($companyData->default_numeration) {
+            $suffixCondition = ' AND d1.document_suffix = "' . $companyData->default_numeration . '"';
+        }
+
+        $documentNumber = DB::select('
+        SELECT
+  (max(document_number * 1) + 1) as number
+FROM
+  documents d1
+WHERE
+  YEAR(d1.document_create_date) = YEAR(current_date())
+  ' . $suffixCondition . '
+   AND company_id = ' . $admin->last_selected_company . '
+   AND document_type = ' . $docId . '
+  AND document_number > 0
+  and document_number is not NULL
+  AND document_is_delete = 0
+ORDER BY
+  d1.id
+        ');
+        $documentNumber = $documentNumber[0];
+        if (!$documentNumber->number) {
+            $documentNumber->number = 1;
+        }
+        return $documentNumber->number;
+    }
+
     public function getDocumentProducts($documentId)
     {
         $documentProducts = DB::select('
@@ -380,6 +411,18 @@ ORDER BY
         // dd($request);
 
         DB::statement('SET FOREIGN_KEY_CHECKS=0');
+
+
+
+        if(!$request->allow_old){
+        $isDocumentExists = DB::select(
+            'SELECT id from documents WHERE document_number = ? AND YEAR(document_create_date)=YEAR(?)',
+        [$request->document_number,$request->document_create_date]);
+        if($isDocumentExists && count($isDocumentExists) > 0){
+            $documentNumber = $this->getDocumentNumber($request->document_type_id);
+            return json_encode(array('status' => false, "number" => $documentNumber));
+        }
+    }
 
 
         DB::table('documents')->insert([
@@ -981,7 +1024,7 @@ ORDER BY
         $customerPaid = $documentinsurance->amount ?? 0;
 
         $insuranceAmount = (float) ($totalvalue - $customerPaid);
-
+ 
 
         if (!$documentinsurance->is_stamp_covered) {
             $customerPaid = $customerPaid + ($document->stamp_amount ?? 0);

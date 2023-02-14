@@ -43,12 +43,19 @@
         @include('admin.document.payment')
         <!-- Insurance Model Balde End -->
 
+    
+
         <!-- Create create_customer Model Balde -->
         @include('admin.document.create_customer')
         <!-- Create create_customer Model Balde End -->
 
+      
 
     </div>
+
+        <!-- Create confirm Model Balde -->
+        @include('admin.document.number_confirm')
+        <!-- Create confirm Model Balde End -->
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 

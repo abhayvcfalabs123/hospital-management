@@ -409,7 +409,21 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         }
     }
 
+    $scope.submitWithNewCode = function (){
+        $scope.obj.document_number  = $scope.serverResponse.number;
+        $scope.subMitDocument($scope.isStay);
+    }
+
+    $scope.submitWithOldCode = function (){
+        $scope.obj.allow_old  = true;
+        $scope.subMitDocument($scope.isStay);
+    }
+
+
+    
+
     $scope.subMitDocument = function (isStay) {
+        $scope.isStay = isStay;
         toastr.remove();
         if (!$scope.obj.document_number) {
             toastr.error(err1);
@@ -451,6 +465,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         if (!$scope.obj.id) {
             $.post("/admin/document-save", { "_token": crfToken, ...$scope.obj }, function (result) {
                 result = JSON.parse(result);
+                $scope.serverResponse = result;
                 if (result.status) {
                     if (!isStay) {
                         window.localStorage.setItem('_page',result.id);
@@ -459,6 +474,10 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                         window.location.href = '/admin/document_edit/' + result.id;
                     }
 
+                } else {
+                    if(result.number){
+                       $("#confirmationModalId").modal('show')
+                    }
                 }
             });
         } else {
@@ -635,8 +654,6 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                         $('#gender').val('')
                     }
 
-
-                   
                     $('#address').val('')
                     $('#postal_code').val('')
                     $('#city').val('')
