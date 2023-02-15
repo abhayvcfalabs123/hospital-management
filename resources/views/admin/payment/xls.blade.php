@@ -28,8 +28,8 @@
                             <tr style="border-bottom: 1px solid #d4d5d5;">
                             <td style="width: 250px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->doctor_name}}</td>
                             <td style="width: 250px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->service_name}}</td>
-                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->com_val}} &euro;</td>
-                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->total}} &euro;</td>
+                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->com_val}}</td>
+                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->total}}</td>
                             
                             </tr>
 
@@ -38,7 +38,7 @@
                            </table>
                         </td>
                         <td >
-                           <a class="doc_customer_custom">{{$d->stamp_amount}} &euro;</a>
+                           <a class="doc_customer_custom">{{$d->stamp_amount}}</a>
                         </td>
                      </tr>
                      @endforeach
@@ -58,19 +58,16 @@
                         <td  class="bg-gray">
                              <div  class="d-flex align-items-center justify-content-center text-success">
                                 <span >{{$commisionSum}} </span>
-                                <span > &euro;</span>
                             </div>
                         </td>
                         <td  class="bg-gray">
                              <div  class="d-flex align-items-center justify-content-center text-success">
                                 <span >{{$totalSum}} </span>
-                                <span >&euro;</span>
                             </div>
                         </td>
                         <td  class="bg-gray">
                             <div  class="d-flex align-items-center justify-content-center text-success">
                                 <span >{{$stampSum}}</span>
-                                <span >&euro;</span>
                             </div>
                         </td>
 </tr>

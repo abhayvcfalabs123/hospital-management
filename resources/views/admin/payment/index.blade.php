@@ -24,7 +24,7 @@
             <div class="product-services-toolbar ml-auto">
                 <ul class="d-flex align-items-center flex-wrap">
                     <li>
-                        <a href="{{route('exportXLSData', [Request::segment(3),Request::segment(4),Request::segment(5),Request::segment(6),Request::segment(7)])}}?doc_id={{ app('request')->input('doc_id')}}" class="btn-services  btn-item btn-excel">
+                        <a href="{{route('exportXLSData', [Request::segment(3),Request::segment(4),Request::segment(5),Request::segment(6),Request::segment(7)])}}?doc_id={{ app('request')->input('doc_id')}}&from={{ app('request')->input('from')}}&to={{ app('request')->input('to')}}" class="btn-services  btn-item btn-excel">
                              <span>
                                 <img width="15" src={{ asset("admin/images/icon-excel.svg") }} alt="">{{ __('messages.Payment_page_export_xls') }}
                              </span>
@@ -124,6 +124,7 @@
 
         <div class="row">
         <div class="col-md-4">
+        <label>{{__('messages.payment_select_doctor')}}</label>
             <select class="js-example-basic-single" name="doctor"  data-toggle="tooltip" data-placement="top" title="search">
                 <option value="">{{__('messages.payment_select_doctor')}}</option>
                 @foreach($doctor as $doc)
@@ -135,20 +136,27 @@
               </select>
                         </div>
                       
-<!-- 
+
                         <div class="col-md-3">
-                           <input  type="date" class="form-control">
+                            <label>{{__('messages.payment_select_from_date')}}</label>
+                           <input id="fromDate" type="date" class="form-control">
                         </div>
 
                         <div class="col-md-3">
-                           <input  type="date" class="form-control">
+                        <label>{{__('messages.payment_select_to_date')}}</label>
+                           <input id="toDate" type="date" class="form-control">
                         </div>
 
                         <div class="col-md-2">
-                            <button class="btn btn-services  btn-item btn-excel">
+                            <button id="searchByPeriod" style="margin-top: 33px; margin-left: -16px;" class="btn btn-services  btn-item btn-excel">
                                 <i class="fa fa-search"></i>
                             </button>
-                        </div> -->
+                            <button id="removePerodFilter" style="margin-top: 33px; " class="btn btn-services  btn-item btn-pdf">
+                            <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+
+                      
                     </div>
 
             <div class="table-responsive">
@@ -255,7 +263,7 @@ $('.js-example-basic-single').change(function() {
        }};
    let month = {{ Request:: segment(4)}};
    let date = {{ Request:: segment(6)}}
-    window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}?doc_id=${doctor_id}`;
+    window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}?doc_id=${doctor_id}&from={{ app('request')->input('from')}}&to={{ app('request')->input('to')}}`;
 });
 
 
@@ -268,6 +276,46 @@ $('.js-example-basic-single').change(function() {
    let date = {{ Request:: segment(6)}}
    window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}?doc_id={{ app('request')->input('doc_id')}}`;
        })
+
+       $("#searchByPeriod").click(function(){
+        var fromDate = $('#fromDate').val();
+         var toDate = $('#toDate').val();
+        if(!fromDate){
+           return toastr.error("{{__('messages.payment_select_from_date_error')}}");
+         }
+         if(!toDate){
+           return toastr.error("{{__('messages.payment_select_to_date_error')}}");
+         }
+
+         if(fromDate > toDate){
+            return toastr.error("{{__('messages.payment_from_date_should_be_lower_then_to_date')}}");
+         }
+        searchData();
+       })
+
+       $("#removePerodFilter").click(function(){
+        $('#fromDate').val("")
+       $('#toDate').val("")
+       searchData();
+       })
+
+       $('#fromDate').val("{{ app('request')->input('from')}}")
+       $('#toDate').val("{{ app('request')->input('to')}}")
+
+       function searchData(){
+        var fromDate = $('#fromDate').val();
+         var toDate = $('#toDate').val();
+
+        
+        
+
+         let year = {{ Request:: segment(5)}};
+         let doc = {{ Request:: segment(3)}};
+         let month = {{ Request:: segment(4)}};
+         let date = {{ Request:: segment(6)}}
+        window.location.href = `/admin/payment/${doc}/${month}/${year}/${date}?doc_id={{ app('request')->input('doc_id')}}&from=${fromDate}&to=${toDate}`;
+
+       }
     
    })
    </script>

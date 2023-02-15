@@ -156,22 +156,41 @@ class PaymentController extends Controller
             $extDocQuery = ' AND EXISTS (SELECT dp.id FROM document_products as dp WHERE d.id = dp.document_id AND dp.doc_info_id =  ' . $doctorId . ')';
         }
 
+        $fromDate = $request->input('from');
+        $toDate = $request->input('to');
 
-        $documentsData = DB::select('SELECT 
-        d.id,
-        d.customer_id,
-        d.stamp_amount,
-        d.document_suffix,
-        d.document_number, 
-        d.document_create_date, 
-        concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
-      from 
-        documents as d 
-      WHERE 
-        YEAR(d.document_create_date) = ? 
-        AND MONTH(d.document_create_date) = ? 
-        AND DAY(d.document_create_date) = ? 
-        AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+        if($fromDate){
+            $documentsData = DB::select('SELECT 
+            d.id,
+            d.customer_id,
+            d.stamp_amount,
+            d.document_suffix,
+            d.document_number, 
+            d.document_create_date, 
+            concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
+          from 
+            documents as d 
+          WHERE 
+             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)'. $extDocQuery,[$fromDate,$toDate]);
+        } else {
+            $documentsData = DB::select('SELECT 
+            d.id,
+            d.customer_id,
+            d.stamp_amount,
+            d.document_suffix,
+            d.document_number, 
+            d.document_create_date, 
+            concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
+          from 
+            documents as d 
+          WHERE 
+            YEAR(d.document_create_date) = ? 
+            AND MONTH(d.document_create_date) = ? 
+            AND DAY(d.document_create_date) = ? 
+            AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+        }
+
+       
         
 
         $commisionSum = 0;
@@ -214,21 +233,40 @@ class PaymentController extends Controller
         }
 
 
-        $documentsData = DB::select('SELECT 
-        d.id,
-        d.customer_id,
-        d.stamp_amount,
-        d.document_suffix,
-        d.document_number, 
-        d.document_create_date, 
-        concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
-      from 
-        documents as d 
-      WHERE 
-        YEAR(d.document_create_date) = ? 
-        AND MONTH(d.document_create_date) = ? 
-        AND DAY(d.document_create_date) = ? 
-        AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+        $fromDate = $request->input('from');
+        $toDate = $request->input('to');
+
+        if($fromDate){
+            $documentsData = DB::select('SELECT 
+            d.id,
+            d.customer_id,
+            d.stamp_amount,
+            d.document_suffix,
+            d.document_number, 
+            d.document_create_date, 
+            concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
+          from 
+            documents as d 
+          WHERE 
+             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)'. $extDocQuery,[$fromDate,$toDate]);
+        } else {
+            $documentsData = DB::select('SELECT 
+            d.id,
+            d.customer_id,
+            d.stamp_amount,
+            d.document_suffix,
+            d.document_number, 
+            d.document_create_date, 
+            concat(d.customer_first_name, " ",  d.customer_last_name) as customer_name
+          from 
+            documents as d 
+          WHERE 
+            YEAR(d.document_create_date) = ? 
+            AND MONTH(d.document_create_date) = ? 
+            AND DAY(d.document_create_date) = ? 
+            AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+        }
+
 
        
 
