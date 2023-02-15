@@ -444,5 +444,21 @@ return [
 'customer_page_gender' => 'Genere',
 'customer_page_gender_male' => 'Uomo',
 'customer_page_gender_fe_male' => 'Donna',
+'customer_details_page_document_number' => 'Numero',
+'customer_details_page_document_date' => 'Data',
+'customer_details_page_customer_name' => 'Paziente',
+'customer_details_page_doctor_name' => 'Medico',
+'customer_details_page_service_name' => 'Prestazione',
+'customer_details_page_document_total' => 'Totale doc',
+'customer_details_page_document_insurance_total' => 'Carico ass.',
+'customer_details_page_document_customer_total' => 'Carico cliente',
+'customer_details_page_document_stamp' => 'Bollo',
+'customer_details_go_back_page' => 'Torna indietro',
+'payment_page_export_xls' => 'Esporta XLS',
+'document_create_confirm' => 'Duplicazione numero',
+'document_create_confirm_message' => 'Esiste già un documento con questo numero, vuoi assegnare un nuovo numero o usare quello selezionato',
+'document_create_confirm_yes' => 'SI assegna nuovo',
+'document_create_confirm_no' => 'NO usa selezionato'
 ] ;
+
 
