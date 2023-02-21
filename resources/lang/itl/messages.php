@@ -461,8 +461,11 @@ return [
 'document_create_confirm_no' => 'NO usa selezionato',
 'pateint_phone_number' => 'Telefono',
 'payment_select_from_date' => 'Dal',
-'payment_select_to_date' => 'Al'
-
+'payment_select_to_date' => 'Al',
+'patient_page_export' => 'Esporta XLS',
+'document_select_generate_document' => 'Seleziona il documento da generare',
+'document_generate' => 'Genera',
+'document_create_generate_Documenti' => 'Genera nuovo '
 ] ;
 
 
