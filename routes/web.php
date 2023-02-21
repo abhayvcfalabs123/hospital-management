@@ -112,6 +112,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('document_doctor_service', [DocumentController::class, 'getDocumentDoctorService'])->name('document_doctor_service');
 
         Route::get('document_edit/{id}', [DocumentController::class, 'document_edit'])->name('document_edit');
+
+        Route::get('generate/{docId}/{documentType}', [DocumentController::class, 'document_generate'])->name('document_generate');
+
         Route::get('document_invoice/{id}', [DocumentController::class, 'document_invoice'])->name('document_invoice');
 
         Route::get('/Document/pdf/{id}', [DocumentController::class, 'createPDF'])->name('pdf');

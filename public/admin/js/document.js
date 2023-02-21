@@ -98,8 +98,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.customerInfoObj.last_name = $scope.obj.customer.last_name;
         $scope.customerInfoObj.company_name = $scope.obj.customer.company_name;
         $scope.customerInfoObj.address_line_1 = $scope.obj.customer.address_line_1;
-        $scope.customerInfoObj.country = $scope.obj.customer.country;
-        $scope.customerInfoObj.state = $scope.obj.customer.state;
+        $scope.customerInfoObj.country = $scope.obj.customer.country || 'IT';
+        $scope.customerInfoObj.state = $scope.obj.customer.state ;
         $scope.customerInfoObj.city = $scope.obj.customer.city;
         $scope.customerInfoObj.zip = $scope.obj.customer.zip;
         $scope.customerInfoObj.fiscal_code = $scope.obj.customer.fiscal_code;
@@ -116,8 +116,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
         $scope.obj.customer.first_name = $scope.customerInfoObj.first_name;
         $scope.obj.customer.last_name = $scope.customerInfoObj.last_name;
         $scope.obj.customer.address_line_1 = $scope.customerInfoObj.address_line_1;
-        $scope.obj.customer.country = $scope.customerInfoObj.country;
-        $scope.obj.customer.state = $scope.customerInfoObj.state;
+        $scope.obj.customer.country = $scope.customerInfoObj.country || 'IT' ;
+        $scope.obj.customer.state = $scope.customerInfoObj.state ;
         $scope.obj.customer.city = $scope.customerInfoObj.city;
         $scope.obj.customer.zip = $scope.customerInfoObj.zip;
         $scope.obj.customer.fiscal_code = $scope.customerInfoObj.fiscal_code;
@@ -203,6 +203,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
             if ($scope.customerInfoObj.id == $scope.customers[i].id) {
                 $scope.customerInfoObj = { ...$scope.customers[i] };
                 $scope.customerInfoObj.is_signed_privacy = $scope.customerInfoObj.is_signed_privacy ? true : false;
+                $scope.customerInfoObj.country = $scope.customerInfoObj.country || 'IT'
                 break;
             }
         }
@@ -589,12 +590,12 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     $('#fiscal_code').val($scope.customerInfoObj.fiscal_code)
                     if(CodiceFiscale.check($scope.customerInfoObj.fiscal_code)){
                         let cfData = CodiceFiscale.computeInverse($scope.customerInfoObj.fiscal_code);
-                        $('#first_name').val(cfData.name)
-                        $('#last_name').val(cfData.surname)
+                       $('#first_name').val('')
+                       $('#last_name').val('')
                         $('#date_of_birth').val(cfData.birthday)
                         $('#place_of_birth').val(cfData.birthplace)
                         $('#province_of_birth').val(cfData.birthplaceProvincia)
-                        $('#gender').val(cfData.gender)
+                        $('#gender').val(cfData.gender=='M'?'male':'female').change()
                     } else {
                         $('#first_name').val('')
                         $('#last_name').val('')
@@ -622,8 +623,8 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                 $scope.customerInfoObj.first_name = result.data.first_name;
                 $scope.customerInfoObj.last_name = result.data.last_name;
                 $scope.customerInfoObj.address_line_1 = result.data.address_line_1;
-                $scope.customerInfoObj.country = result.data.country;
-                $scope.customerInfoObj.state = result.data.state;
+                $scope.customerInfoObj.country = result.data.country || 'IT';
+                $scope.customerInfoObj.state = result.data.state ;
                 $scope.customerInfoObj.city = result.data.city;
                 $scope.customerInfoObj.zip = result.data.zip;
                 $scope.customerInfoObj.fiscal_code = result.data.fiscal_code;

@@ -142,7 +142,7 @@
                                         <div class="col-md-4 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.country') }}(IT)</label>
-                                                <input class="form-control" type="text" id="country" name="country"
+                                                <input class="form-control" value="IT" type="text" id="country" name="country"
                                                     placeholder="{{ __('messages.country') }}IT" value="{{ old('country') }}">
                                             </div>
                                         </div>

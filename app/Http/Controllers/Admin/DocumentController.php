@@ -416,8 +416,8 @@ ORDER BY
 
         if(!$request->allow_old){
         $isDocumentExists = DB::select(
-            'SELECT id from documents WHERE document_number = ? AND YEAR(document_create_date)=YEAR(?)',
-        [$request->document_number,$request->document_create_date]);
+            'SELECT id from documents WHERE document_number = ? AND YEAR(document_create_date)=YEAR(?) AND document_type = ? AND document_is_delete = 0 AND company_id = ?',
+        [$request->document_number,$request->document_create_date,$request->document_type_id,$admin->last_selected_company]);
         if($isDocumentExists && count($isDocumentExists) > 0){
             $documentNumber = $this->getDocumentNumber($request->document_type_id);
             return json_encode(array('status' => false, "number" => $documentNumber));
@@ -492,7 +492,7 @@ ORDER BY
                     'type' => 1,
                     'created_at' => date('Y-m-d H:i:s'),
                     'updated_at' => date('Y-m-d H:i:s'),
-                    'description' => $p['name'],
+                    'description' => $p['service_name'],
                     'doctor_id' => ($p['doctor_id']),
                     'doc_info_id' => ($docInfoId[0]->doctor_id),
                     'service_id' => ($p['service_id']),
@@ -520,7 +520,7 @@ ORDER BY
             'updated_at' => date('Y-m-d H:i:s')
         ]);
 
-        $payId = $dcuId = DB::getPdo()->lastInsertId();
+        $payId  = DB::getPdo()->lastInsertId();
 
         DB::table('document_payment_transactions')->insert([
             'company_id' => $admin->last_selected_company,
@@ -706,7 +706,7 @@ ORDER BY
     // get document details
     public function getDocumentDetail(Request $request)
     {
-        //dd($request->id);
+        //dd($request->id); 
 
         $id = $request->id;
 
@@ -715,6 +715,8 @@ ORDER BY
         WHERE d.id = ' . $id . '
         ');
 
+        $generateDocuments = DB::select('SELECT document_type.* FROM document_type_associations INNER JOIN document_type ON (document_type_associations.generate_type_id = document_type.id) WHERE document_type_associations.document_type_id = ?',[$documentData[0]->document_type]);
+
         $documentPaymentsData = DB::select('SELECT pd.*, pm.name FROM document_payments as pd
           INNER JOIN payment_mode as pm ON pm.id = pd.payment_mode_id
           WHERE document_id = ' . $id . '
@@ -722,7 +724,7 @@ ORDER BY
 
         $ensu = DB::select('SELECT * FROM cml_document_insurances WHERE document_id = ' . $id);
         //   dd($documentData[0]->id);
-        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData', 'ensu'));
+        return view('admin.document.sidebar', compact('documentData', 'documentPaymentsData', 'ensu', 'generateDocuments'));
 
     }
 
@@ -1108,5 +1110,33 @@ ca.zip
         //return view('admin.privacy', $data);
     }
 
+
+
+    public function document_generate(Request $request, $docId, $documentType)
+    {
+        $admin = Auth::user();
+        $companyData = Company::select('default_numeration')->where('id', $admin->last_selected_company)->first();
+        $document = DB::select('SELECT documents.* , customers.is_signed_privacy, customers.first_name, customers.last_name
+        FROM documents LEFT JOIN customers ON customers.id = documents.customer_id
+         where documents.id=' . $docId);
+        
+        if (count($document)) {
+            $document = $document[0];
+            $documentOriginalType = $document->document_type;
+            $document->document_type = $documentType; 
+            $document->document_number = $this->getDocumentNumber($documentType);
+            $documentTypes = DocumentType::where(array("id" => $document->document_type))->first();
+            $customers = $this->getCustomers($admin->last_selected_company);
+            $doctors = $this->getAllServices();
+            $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
+            $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
+            $payment_mode = DB::select('SELECT * FROM payment_mode');
+            $productList = $this->getDocumentProducts($document->id);
+            $payment = $this->getDocumentPayment($document->id);
+            $insu = $this->getDocumentInsurance($document->id);
+            $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
+            return view('admin.document.generate_document', compact('insu', 'payment', 'productList', 'document', 'documentTypes', 'companyData', 'customers', 'doctors', 'vats', 'payment_mode', 'insurances', 'wallets','documentOriginalType'));
+        }
+    }
 
 }

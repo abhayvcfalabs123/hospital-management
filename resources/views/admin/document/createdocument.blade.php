@@ -49,13 +49,13 @@
         @include('admin.document.create_customer')
         <!-- Create create_customer Model Balde End -->
 
-      
+       <!-- Create confirm Model Balde -->
+       @include('admin.document.number_confirm')
+        <!-- Create confirm Model Balde End -->
 
     </div>
 
-        <!-- Create confirm Model Balde -->
-        @include('admin.document.number_confirm')
-        <!-- Create confirm Model Balde End -->
+       
 
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
 
@@ -141,7 +141,6 @@
         let err3 = "{{ __('messages.document_create_document_customer_is_required') }}";
         let err4 = "{{ __('messages.document_create_document_product_service_required') }}";
         let err5 = "{{ __('messages.document_create_document_product_exists_without_service') }}";
-
         let hrefCode = "/admin/document/{{ $documentTypes->id }}/{{ date('m') }}/{{ date('Y') }}/1";
     </script>
     

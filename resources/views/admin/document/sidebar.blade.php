@@ -1,3 +1,9 @@
+<style>
+   .doc_customer_custom{
+      color: #276abf !important;
+   }
+</style>
+
 <div class="card-document">
                <div class="block-header">
                   <h3 class="px-0">{{$documentData[0]->doc_name}} {{date('d.m.Y',strtotime($documentData[0]->document_create_date))}} - {{$documentData[0]->document_number}}/{{$documentData[0]->document_suffix}}</h3>
@@ -94,17 +100,24 @@
 
                               </div>
                            </div>
-                           <div class="button-group-top declartion-btn" style="margin-top: 10px">
+
+                           <div class="button-group-top" style="margin-top:8px;">
                               <div class="button-group-row d-flex align-items-center">
+                                
+                                 <div class="button-box custom_color">
+                                 <a class="btn-modify generateDocument"  data-html="true"  href="javascript:void(0)" data-toggle="popover" title="{{__('messages.document_select_generate_document')}}" data-content='' >
+                                    <img src="/admin/images/ic-genera.svg" alt="">{{__('messages.document_generate')}}</a>
+                                 </div>
 
                                  <div class="button-box custom_color">
-                                    <a class="btn-modify" data-toggle="modal" data-target="#productModel"
- href="javascript:void(0)" >
+                                 <a class="btn-modify" data-toggle="modal" data-target="#productModel" href="javascript:void(0)" >
                                     <img src="/admin/images/ic-print.svg" alt="">{{__('messages.document_declaration_print')}}</a>
                                  </div>
+                                
 
                               </div>
                            </div>
+                           
                         </div>
 
 
@@ -113,6 +126,8 @@
                </div>
             </div>
 
+
+          
 
             <script type="text/javascript">
                $(function () {
@@ -143,6 +158,30 @@ w.document.write(data);
                   window.location.href = "/admin/document/dec-print?txt="+$("#txtVal").val();
                })
 
+
+               $(function () {
+  $('.generateDocument').popover({
+    container: 'body',
+    html: true,
+    placement: 'left',
+    content: function(){
+      return `<ul class="list-group list-group-flush">
+      @foreach($generateDocuments as $gdt)
+  <li class="list-group-item"><a href="/admin/generate/{{$documentData[0]->id}}/{{$gdt->id}}" class="doc_customer_custom">{{$gdt->name}}</a></li>
+@endforeach
+</ul>`;
+    }
+  })
+})
+
+$('body').on('click', function (e) {
+    $('[data-toggle=popover]').each(function () {
+        // hide any open popovers when the anywhere else in the body is clicked
+        if (!$(this).is(e.target) && $(this).has(e.target).length === 0 && $('.popover').has(e.target).length === 0) {
+            $(this).popover('hide');
+        }
+    });
+});
 
             </script>
 
