@@ -198,7 +198,7 @@
 
                     </div>
                 </div>
-                <div class="column-md-4" style="max-height:650px !important">
+                <div class="column-md-4" style="max-height:700px !important">
                     <div class="card-product-services">
                         <div class="block-header d-flex">
                             <h3 class="px-0">{{ __('messages.patient_information') }}</h3>
@@ -358,7 +358,7 @@
                                             </div>
                                         </div>
 
-                                        <!-- <div class="col-md-6 form-group">
+                                        <div class="col-md-12 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.pec_Email') }}</label>
                                                 <input class="form-control" type="email" id="email_pec"
@@ -367,7 +367,7 @@
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                                 @enderror
                                             </div>
-                                        </div> -->
+                                        </div>
                                     </div>
                                     <div class="row gutters-spacers two-col">
                                     <div class="col-6 form-group">

@@ -111,12 +111,12 @@ input[type="checkbox"] {
                      </div>
                    </div>
 
-                   <div class="col-md-6 col-12">
+                   <!-- <div class="col-md-6 col-12">
                      <div class="form_group">
                         <label class="form_label">{{__('messages.document_create_Vat')}}</label>
                         <input type="text" id="Customer_vat_number" ng-model="customerInfoObj.vat_number" id="doccCustZip">
                      </div>
-                   </div>
+                   </div> -->
 
                    <div class="col-md-12 col-12">
                      <div class="form_group" style="display:flex;" >

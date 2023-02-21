@@ -768,7 +768,7 @@ ORDER BY
 
 
         $customer = Customer::create([
-            'company_name' => $request->first_name . ' ' . $request->first_name,
+            'company_name' => $request->last_name . ' ' . $request->first_name,
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'date_of_birth' => $request->date_of_birth,

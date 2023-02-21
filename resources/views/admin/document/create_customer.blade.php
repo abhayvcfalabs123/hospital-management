@@ -190,7 +190,7 @@
                                         </div>
                                         
 
-                                        <div class="col-md-6 form-group">
+                                        <!-- <div class="col-md-6 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.vat_Number') }}</label>
                                                 <input class="form-control" type="text" id="vat_number"
@@ -198,7 +198,7 @@
                                                     value="{{ old('vat_number') }}">
 
                                             </div>
-                                        </div>
+                                        </div> -->
 
                                     </div>
 
