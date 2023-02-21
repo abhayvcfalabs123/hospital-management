@@ -454,11 +454,15 @@ return [
 'customer_details_page_document_customer_total' => 'Carico cliente',
 'customer_details_page_document_stamp' => 'Bollo',
 'customer_details_go_back_page' => 'Torna indietro',
-'payment_page_export_xls' => 'Esporta XLS',
+'Payment_page_export_xls' => 'Esporta XLS',
 'document_create_confirm' => 'Duplicazione numero',
 'document_create_confirm_message' => 'Esiste già un documento con questo numero, vuoi assegnare un nuovo numero o usare quello selezionato',
 'document_create_confirm_yes' => 'SI assegna nuovo',
-'document_create_confirm_no' => 'NO usa selezionato'
+'document_create_confirm_no' => 'NO usa selezionato',
+'pateint_phone_number' => 'Telefono',
+'payment_select_from_date' => 'Dal',
+'payment_select_to_date' => 'Al'
+
 ] ;
 
 
