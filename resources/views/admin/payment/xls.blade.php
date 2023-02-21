@@ -28,8 +28,8 @@
                             <tr style="border-bottom: 1px solid #d4d5d5;">
                             <td style="width: 250px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->doctor_name}}</td>
                             <td style="width: 250px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->service_name}}</td>
-                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->com_val}}</td>
-                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{$s->total}}</td>
+                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{number_format($s->com_val, 2, ',', '.')}}</td>
+                            <td style="width: 100px; border: none; border-right: 1px solid #d4d5d5;word-break: break-all;">{{number_format($s->total, 2, ',', '.')}}</td>
                             
                             </tr>
 
@@ -38,7 +38,7 @@
                            </table>
                         </td>
                         <td >
-                           <a class="doc_customer_custom">{{$d->stamp_amount}}</a>
+                           <a class="doc_customer_custom">{{number_format($d->stamp_amount, 2, ',', '.')}}</a>
                         </td>
                      </tr>
                      @endforeach
@@ -57,17 +57,17 @@
                         <td  class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.payment_table_total_summery')}}</td>
                         <td  class="bg-gray">
                              <div  class="d-flex align-items-center justify-content-center text-success">
-                                <span >{{$commisionSum}} </span>
+                                <span >{{number_format($commisionSum, 2, ',', '.')}} </span>
                             </div>
                         </td>
                         <td  class="bg-gray">
                              <div  class="d-flex align-items-center justify-content-center text-success">
-                                <span >{{$totalSum}} </span>
+                                <span >{{number_format($totalSum, 2, ',', '.')}}</span>
                             </div>
                         </td>
                         <td  class="bg-gray">
                             <div  class="d-flex align-items-center justify-content-center text-success">
-                                <span >{{$stampSum}}</span>
+                                <span >{{number_format($stampSum, 2, ',', '.')}}</span>
                             </div>
                         </td>
 </tr>
