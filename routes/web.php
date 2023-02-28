@@ -145,7 +145,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
       // TS list management:::::
       Route::get('ts-list/{month}/{year}/{date}', [TsListController::class, 'index'])->name('ts-list');
     
-      Route::post('ts-send', [TsListController::class, 'sendToTs'])->name('ts-send');
+      Route::any('ts-send', [TsListController::class, 'sendToTs'])->name('ts-send');
 
       
     }
