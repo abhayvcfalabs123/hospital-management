@@ -51,7 +51,7 @@ return [
     'postal_code'=>'Codice Postale',
     'city'=>'Città',
     'province'=>'Provincia',
-    'pec_Email'=>'E-mail PEC',
+    'pec_Email'=>'E-mail',
     'es_Code'=>'Codice ES',
     'fiscal_Code'=>'Codice fiscale',
     'vat_Number'=>'Partita IVA',
