@@ -228,7 +228,13 @@ class PaymentController extends Controller
         $doctorId = $request->input('doc_id');
         $extDocQuery = '';
         $extProductQuery = '';
+
+        $xlsDoctorName = '';
+        $xlsFromDate = "$date/$month/$year";
+        $xlsToDate = "$date/$month/$year";
         if($doctorId){
+            $doctorInfo = DB::select('select * from doctor_info WHERE id = ?',[$doctorId]);
+            $xlsDoctorName = $doctorInfo[0]->first_name .' '. $doctorInfo[0]->last_name;
             $extDocQuery = ' AND EXISTS (SELECT dp.id FROM document_products as dp WHERE d.id = dp.document_id AND dp.doc_info_id =  ' . $doctorId . ')';
         }
 
@@ -237,6 +243,9 @@ class PaymentController extends Controller
         $toDate = $request->input('to');
 
         if($fromDate){
+            $xlsFromDate = date_format(date_create($fromDate),"d/m/Y");
+            $xlsToDate = date_format(date_create($toDate),"d/m/Y");
+
             $documentsData = DB::select('SELECT 
             d.id,
             d.customer_id,
@@ -299,8 +308,9 @@ class PaymentController extends Controller
         header("Content-Disposition: attachment; filename=filename.xls");
         header("Pragma: no-cache");
         header("Expires: 0");
+
         
-        $html = view('admin.payment.xls', compact('documentsData','commisionSum','totalSum','stampSum'));
+        $html = view('admin.payment.xls', compact('documentsData','commisionSum','totalSum','stampSum','xlsDoctorName','xlsFromDate','xlsToDate'));
         echo $html;
     }
 

@@ -1,5 +1,23 @@
-<table class="table table-payments">
+
+
+<table width="100%" class="table table-payments">
+                
                     <thead>
+                    <tr>
+		<td colspan=8 height="17" align="center"><b><font face="Liberation Serif">CENTRO MEDICO LUCANO S.R.L.</font></b></td>
+		</tr>
+	<tr>
+		<td colspan=8 height="32" align="center"><font face="Liberation Serif">Via Gerhard Rohlfs, 5 - 85050 Tito (PZ)<br> P.IVA 01749550768 - CODICE UNIVOCO: 5RUO82D</font></td>
+		</tr>
+
+        <tr>
+		<td colspan=8 height="32" align="center"><b><font face="Liberation Serif">ELENCO ACCETTAZIONI dal {{$xlsFromDate}} al {{$xlsToDate}}</font></b></td>
+		</tr>
+
+
+        <tr>
+		<td colspan=8 height="32" align="center"><b><font face="Liberation Serif">Esecutore: Dott. {{$xlsDoctorName}}</font></b></td>
+		</tr>
                         <tr>
                             <th>{{__('messages.payment_table_Numero')}}</th>
                             <th>{{__('messages.payment_table_Data')}}</th>
@@ -74,3 +92,4 @@
                  
 </tbody>
                 </table>
+

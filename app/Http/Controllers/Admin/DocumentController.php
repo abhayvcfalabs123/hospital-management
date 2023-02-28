@@ -389,7 +389,7 @@ ORDER BY
                     from cml_doctor_services as s
                     INNER JOIN doctor_info as c
                     ON c.id = s.doctor_id
-                    WHERE s.sub_specialization = ' . $d->id . '  
+                    WHERE s.sub_specialization = ' . $d->id . ' AND c.deleted_at IS NULL  
                 ');
         }
 

@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\CustomerDetailController;
 use App\Http\Controllers\LangController;
+use App\Http\Controllers\Admin\TsListController;
 
 
 Route::get('/', function () {
@@ -140,7 +141,13 @@ Route::group(["middleware" => ["authCheck"]], function () {
       
       Route::get('payment-export/{docId}/{month}/{year}/{date}', [PaymentController::class, 'exportXLSData'])->name('exportXLSData');
       
+
+      // TS list management:::::
+      Route::get('ts-list/{month}/{year}/{date}', [TsListController::class, 'index'])->name('ts-list');
     
+      Route::post('ts-send', [TsListController::class, 'sendToTs'])->name('ts-send');
+
+      
     }
 
 
