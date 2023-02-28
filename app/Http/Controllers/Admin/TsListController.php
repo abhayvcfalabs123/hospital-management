@@ -147,7 +147,7 @@ class TsListController extends Controller
 
     public function sendToTs(Request $request)
     {
-        $this->sendSaveToDb($request->id);
+        $this->sendSaveToDb($request->input('__id'));
 
         return json_encode(array('status' => true));
 
