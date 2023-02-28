@@ -56,13 +56,13 @@
              </li>
 
 
-             <li>
+             <!-- <li>
                 <a href="{{route('ts-list',[date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-tachometer"></i></span>
                   {{ __('messages.manage_ts_status_link') }}
                 </a>
                 </li>
             
-             <li>
+             <li> -->
           
 
              

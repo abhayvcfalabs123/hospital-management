@@ -208,9 +208,10 @@ $(function(){
                   $('[data-toggle="tooltip"]').tooltip()
               
             $(".sendToTS").click(function(e){
-                var documentId = $(this).attr("data-id");
+                var documentId = $(this).attr("data-id"); 
                 $(this).prop('disabled', true);
                 $.post('/admin/ts-send/', { "_token": '{{csrf_token()}}',id:documentId}, function (result) {
+                    toastr.success(`{{__('messages.ts_list_page_sent_to_ts')}}`);
                     getDataTable();
                 })
                

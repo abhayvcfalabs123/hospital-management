@@ -135,9 +135,10 @@
 
         $(function(){
             getDataTable();   
-            $("#sendAllToTs").click(function(){
+            $("#sendAllToTs").click(function(){ 
                 $(this).prop('disabled', true);
                 $.get(currentURL+'?__send__again__=1', function (result) {
+                    toastr.success(`{{__('messages.ts_list_page_all_sent_to_ts')}}`);
                         $("#resultDiv").html(result)
                         $(this).prop('disabled', false);
                 })
