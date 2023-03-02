@@ -1040,7 +1040,7 @@ ORDER BY
 
         $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
         $document_type = DocumentType::where('id', $document->document_type)->first();
-        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName', 'document_type','payment_mode'));
+        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName', 'document_type','payment_mode','documentinsurance'));
     }
 
 

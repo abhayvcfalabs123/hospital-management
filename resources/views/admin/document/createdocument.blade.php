@@ -49,6 +49,8 @@
         @include('admin.document.create_customer')
         <!-- Create create_customer Model Balde End -->
 
+
+</div>
        <!-- Create confirm Model Balde -->
        @include('admin.document.number_confirm')
         <!-- Create confirm Model Balde End -->
