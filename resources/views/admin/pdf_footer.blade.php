@@ -324,7 +324,7 @@
                 </tr>
                
 
-                <?php if($insuranceAmount > 0){?>
+                <?php if($insuranceAmount > 0 || $documentinsurance->insurance_number){?>
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right">Quota a carico di {{ $documentInsuranceName ?? '' }}
