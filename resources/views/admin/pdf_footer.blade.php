@@ -328,6 +328,7 @@
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right">Quota a carico di {{ $documentInsuranceName ?? '' }}
+                        <br>
                           <span style="font-size: 12px"> Numero assicurazione : {{ $documentinsurance->insurance_number ?? '' }}</span>
                     </td>
                     <td class="text-right">€ {{ number_format($insuranceAmount,2) }}</td>
