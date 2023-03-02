@@ -951,7 +951,7 @@ ORDER BY
         //     'documentInsuranceName'=>$documentInsuranceName->name
         // ];
 // dd($data);
-        return view('admin.pdf_footer', compact('wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName'));
+        return view('admin.pdf_footer', compact('wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName','documentinsurance'));
     }
     public function createPDF($id)
     {
