@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
-    public function index(Request $request, $docId, $month, $year, $date){
+    public function index(Request $request, $docId, $month, $year, $date)
+    {
         $admin = Auth::user();
         $monthTotal = array(
             1 => array(
@@ -125,14 +126,14 @@ class PaymentController extends Controller
       ');
 
 
-          foreach ($documentTotalByMonth as $d) {
-              $monthTotal[$d->m] = (array) $d;
-          }
+        foreach ($documentTotalByMonth as $d) {
+            $monthTotal[$d->m] = (array) $d;
+        }
 
 
 
 
-          $documentTotalCount = DB::select('SELECT
+        $documentTotalCount = DB::select('SELECT
           COUNT(d.id) as total
         FROM documents as d
 
@@ -145,21 +146,21 @@ class PaymentController extends Controller
 
         ');
 
-        $d=cal_days_in_month(CAL_GREGORIAN,$month,$year);
+        $d = cal_days_in_month(CAL_GREGORIAN, $month, $year);
         // $doctor = DocumentProduct::get();
         $doctor = DoctorInfo::all();
 
         $doctorId = $request->input('doc_id');
         $extDocQuery = '';
         $extProductQuery = '';
-        if($doctorId){
+        if ($doctorId) {
             $extDocQuery = ' AND EXISTS (SELECT dp.id FROM document_products as dp WHERE d.id = dp.document_id AND dp.doc_info_id =  ' . $doctorId . ')';
         }
 
         $fromDate = $request->input('from');
         $toDate = $request->input('to');
 
-        if($fromDate){
+        if ($fromDate) {
             $documentsData = DB::select('SELECT 
             d.id,
             d.customer_id,
@@ -171,7 +172,7 @@ class PaymentController extends Controller
           from 
             documents as d 
           WHERE 
-             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)'. $extDocQuery,[$fromDate,$toDate]);
+             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)' . $extDocQuery, [$fromDate, $toDate]);
         } else {
             $documentsData = DB::select('SELECT 
             d.id,
@@ -187,16 +188,21 @@ class PaymentController extends Controller
             YEAR(d.document_create_date) = ? 
             AND MONTH(d.document_create_date) = ? 
             AND DAY(d.document_create_date) = ? 
-            AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+            AND d.document_is_delete = 0' . $extDocQuery, [$year, $month, $date]);
         }
 
-       
-        
+
+
 
         $commisionSum = 0;
         $totalSum = 0;
         $stampSum = 0;
-        foreach($documentsData as $dt){
+
+        $extDocTorQuery = '';
+        if ($doctorId) {
+            $extDocTorQuery = " AND doc_info_id = $doctorId";
+        }
+        foreach ($documentsData as $dt) {
             $stampSum = $stampSum + $dt->stamp_amount;
             $dt->services = DB::select('
             SELECT 
@@ -209,21 +215,22 @@ class PaymentController extends Controller
           FROM 
             document_products as dp 
           WHERE 
-            dp.document_id = ?
+            dp.document_id = ? ' . $extDocTorQuery . '
             ', [$dt->id]);
 
-            foreach($dt->services as $ds){
+            foreach ($dt->services as $ds) {
                 $commisionSum = $commisionSum + $ds->com_val;
                 $totalSum = $totalSum + $ds->total;
             }
         }
 
-       // dd($documentsData);
+        // dd($documentsData);
 
-        return view('admin.payment.index',compact('monthTotal','documentTotalCount','documentsData','d','doctor','commisionSum','totalSum','stampSum'));
+        return view('admin.payment.index', compact('monthTotal', 'documentTotalCount', 'documentsData', 'd', 'doctor', 'commisionSum', 'totalSum', 'stampSum'));
     }
 
-    public function exportXLSData(Request $request, $docId, $month, $year, $date){
+    public function exportXLSData(Request $request, $docId, $month, $year, $date)
+    {
         $admin = Auth::user();
         $doctorId = $request->input('doc_id');
         $extDocQuery = '';
@@ -232,9 +239,9 @@ class PaymentController extends Controller
         $xlsDoctorName = '';
         $xlsFromDate = "$date/$month/$year";
         $xlsToDate = "$date/$month/$year";
-        if($doctorId){
-            $doctorInfo = DB::select('select * from doctor_info WHERE id = ?',[$doctorId]);
-            $xlsDoctorName = $doctorInfo[0]->first_name .' '. $doctorInfo[0]->last_name;
+        if ($doctorId) {
+            $doctorInfo = DB::select('select * from doctor_info WHERE id = ?', [$doctorId]);
+            $xlsDoctorName = $doctorInfo[0]->first_name . ' ' . $doctorInfo[0]->last_name;
             $extDocQuery = ' AND EXISTS (SELECT dp.id FROM document_products as dp WHERE d.id = dp.document_id AND dp.doc_info_id =  ' . $doctorId . ')';
         }
 
@@ -242,9 +249,9 @@ class PaymentController extends Controller
         $fromDate = $request->input('from');
         $toDate = $request->input('to');
 
-        if($fromDate){
-            $xlsFromDate = date_format(date_create($fromDate),"d/m/Y");
-            $xlsToDate = date_format(date_create($toDate),"d/m/Y");
+        if ($fromDate) {
+            $xlsFromDate = date_format(date_create($fromDate), "d/m/Y");
+            $xlsToDate = date_format(date_create($toDate), "d/m/Y");
 
             $documentsData = DB::select('SELECT 
             d.id,
@@ -257,7 +264,7 @@ class PaymentController extends Controller
           from 
             documents as d 
           WHERE 
-             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)'. $extDocQuery,[$fromDate,$toDate]);
+             d.document_is_delete = 0 AND DATE(d.document_create_date) BETWEEN DATE(?) AND DATE(?)' . $extDocQuery, [$fromDate, $toDate]);
         } else {
             $documentsData = DB::select('SELECT 
             d.id,
@@ -273,16 +280,20 @@ class PaymentController extends Controller
             YEAR(d.document_create_date) = ? 
             AND MONTH(d.document_create_date) = ? 
             AND DAY(d.document_create_date) = ? 
-            AND d.document_is_delete = 0'. $extDocQuery,[$year,$month,$date]);
+            AND d.document_is_delete = 0' . $extDocQuery, [$year, $month, $date]);
         }
 
 
-       
+
 
         $commisionSum = 0;
         $totalSum = 0;
         $stampSum = 0;
-        foreach($documentsData as $dt){
+        $extDocTorQuery = '';
+        if ($doctorId) {
+            $extDocTorQuery = " AND doc_info_id = $doctorId";
+        }
+        foreach ($documentsData as $dt) {
             $stampSum = $stampSum + $dt->stamp_amount;
             $dt->services = DB::select('
             SELECT 
@@ -295,10 +306,10 @@ class PaymentController extends Controller
           FROM 
             document_products as dp 
           WHERE 
-            dp.document_id = ?
+            dp.document_id = ? ' . $extDocTorQuery . '
             ', [$dt->id]);
 
-            foreach($dt->services as $ds){
+            foreach ($dt->services as $ds) {
                 $commisionSum = $commisionSum + $ds->com_val;
                 $totalSum = $totalSum + $ds->total;
             }
@@ -309,35 +320,35 @@ class PaymentController extends Controller
         header("Pragma: no-cache");
         header("Expires: 0");
 
-        
-        $html = view('admin.payment.xls', compact('documentsData','commisionSum','totalSum','stampSum','xlsDoctorName','xlsFromDate','xlsToDate'));
+
+        $html = view('admin.payment.xls', compact('documentsData', 'commisionSum', 'totalSum', 'stampSum', 'xlsDoctorName', 'xlsFromDate', 'xlsToDate'));
         echo $html;
     }
 
     public function documentsearch(Request $request)
     {
         // dd($request->id);
-        $date = $request->year.'-'.$request->month.'-'.$request->day;
+        $date = $request->year . '-' . $request->month . '-' . $request->day;
         $id = $request->id;
         // $doctor = DocumentProduct::where('id',$id)->first();
         // $documentsData = Documents::where('id',$doctor->product_id)->where('document_create_date',$date)->get();
 
         $documentsData = DB::table('document_products')
-            ->select('documents.*', 'document_products.doctor_name','documents_totals.TotalToPaid','documents_totals.TotalPaid' ,DB::raw("(GROUP_CONCAT(document_products.doctor_name SEPARATOR '#_#')) as doctor_names"))
-            ->join("documents", "documents.id","=","document_products.document_id")
-            ->join("documents_totals", "documents.id","=","documents_totals.Document_id")
+            ->select('documents.*', 'document_products.doctor_name', 'documents_totals.TotalToPaid', 'documents_totals.TotalPaid', DB::raw("(GROUP_CONCAT(document_products.doctor_name SEPARATOR '#_#')) as doctor_names"))
+            ->join("documents", "documents.id", "=", "document_products.document_id")
+            ->join("documents_totals", "documents.id", "=", "documents_totals.Document_id")
             ->groupBy('document_products.document_id')
-            ->where('document_products.doctor_id',$request->id)
+            ->where('document_products.doctor_id', $request->id)
             // ->where('documents.document_create_date', $date)->where('customer_name','LIKE', '%'. $request->search. '%')
-            ->where('documents.document_is_delete',0)
+            ->where('documents.document_is_delete', 0)
             // ->paginate(5);
             ->get();
 
-            // dd($documentsData);
+        // dd($documentsData);
 
         return response()->json([
-            'status'=> 200,
-            'data'=>$documentsData
+            'status' => 200,
+            'data' => $documentsData
         ]);
     }
 }
