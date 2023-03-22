@@ -382,14 +382,14 @@ ORDER BY
         $doctors = DB::select('
       SELECT * FROM categories WHERE is_deleted = 0 AND parent_id IS NOT NULL 
         ');
-
+      
         foreach ($doctors as $d) {
             $d->services = DB::select('
                     SELECT s.id, s.amount, s.percent,s.commision_type, c.first_name, c.last_name
                     from cml_doctor_services as s
                     INNER JOIN doctor_info as c
                     ON c.id = s.doctor_id
-                    WHERE s.sub_specialization = ' . $d->id . ' AND c.deleted_at IS NULL  
+                    WHERE  s.deleted_at IS NULL And s.sub_specialization = ' . $d->id .'  AND c.deleted_at IS NULL  
                 ');
         }
 
