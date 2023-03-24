@@ -465,7 +465,8 @@ return [
 'patient_page_export' => 'Esporta XLS',
 'document_select_generate_document' => 'Seleziona il documento da generare',
 'document_generate' => 'Genera',
-'document_create_generate_Documenti' => 'Genera nuovo '
+'document_create_generate_Documenti' => 'Genera nuovo ',
+'document_declaration_pdf_title' => "Giustificativo"
 ] ;
 
 
