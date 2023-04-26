@@ -34,7 +34,7 @@
                             <th>{{__('messages.ts_list_page_total_to_pay')}}</th>
                             <th>{{__('messages.ts_list_page_ts_status')}}</th>
                             <th>{{__('messages.ts_list_page_total_earn')}}</th>
-                            <th>{{__('messages.ts_list_page_total_given')}}</th>
+                            <!-- <th>{{__('messages.ts_list_page_total_given')}}</th> -->
                             <th>{{__('messages.ts_list_page_total_action')}}</th>
                         </tr>
                     </thead>
@@ -71,13 +71,13 @@
                                </span>
                                 @endif
                             </td>
-                            <td>
-                            @if($rd->expiry_date == -1 )
+                          <!--  <td>
+                             @if($rd->expiry_date == -1 )
                             <span class="nagitive-text">
                                 {{number_format($rd->totaltopaid??'0.00',2,".")}}
                             </span>
                             @endif
-                            </td>
+                            </td> -->
                             <td>
                               
                                 @if(($rd->outcome === 'OK') || ($rd->is_sending === 0 ) || ($rd->is_sending === 1 && !$rd->can_send_again))
@@ -97,7 +97,7 @@
 
                     <tfoot class="">
                     <tr>
-                        <td colspan="8" class="blank-td"></td>
+                        <td colspan="7" class="blank-td"></td>
                         <td class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.ts_list_page_summry_without_vat')}}</td>
                         <td class="bg-gray">
                              <div class="d-flex align-items-center justify-content-center text-success">
@@ -115,7 +115,7 @@
                     </tr>
 
                     <tr>
-                        <td colspan="8" class="blank-td"></td>
+                        <td colspan="7" class="blank-td"></td>
                         <td class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.ts_list_page_summry_vat')}}</td>
                         <td class="bg-gray">
                              <div class="d-flex align-items-center justify-content-center text-success">
@@ -133,7 +133,7 @@
                     </tr>
 
                     <tr>
-                        <td colspan="8" class="blank-td"></td>
+                        <td colspan="7" class="blank-td"></td>
                         <td class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.ts_list_page_summry_total')}}</td>
                         <td class="bg-gray">
                              <div class="d-flex align-items-center justify-content-center text-success">
@@ -151,7 +151,7 @@
                     </tr>
 
                     <tr>
-                        <td colspan="8" class="blank-td"></td>
+                        <td colspan="7" class="blank-td"></td>
                         <td class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.ts_list_page_summry_vat_diff')}}</td>
                         <td class="bg-gray" colspan="2">
                             @if($total->vat_neg-$total->vat > 0)
@@ -174,7 +174,7 @@
                     </tr>
 
                     <tr>
-                        <td colspan="8" class="blank-td"></td>
+                        <td colspan="7" class="blank-td"></td>
                         <td class="color-o-btn text-center text-center" style="word-break: break-all;">{{__('messages.ts_list_page_summry_total_diff')}}</td>
                         <td class="bg-gray" colspan="2">
                             @if($total->total-$total->total_neg > 0)
