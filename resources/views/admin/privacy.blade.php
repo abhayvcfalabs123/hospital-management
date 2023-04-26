@@ -85,8 +85,8 @@
 </header>
 <section class="cml-informative-main-wr">
 	<div class="cml-informative-top-wr">
-		<p>INFORMATIVA E CONSENSO AL TRATTAMENTO DEI DATI PERSONALI E SENSIBILI</p>
-		<p>STRUTTURA SANITARIA MEDICA CENTRO MEDICO LUCANO S.R.L. SEDE DI TITO</p>
+		<p>INFORMATIVA E CONSENSO AL TRATTAMENTO DEI DATI PERSONALI E SENSIBILI<br>
+		STRUTTURA SANITARIA MEDICA CENTRO MEDICO LUCANO S.R.L. SEDE DI TITO</p>
 		<p>
         Il sottoscritto {{$c->company_name??''}} nato a - il - C.F. {{$c->fiscal_code??''}} <br>
 residente a {{$c->city?? ''}} in {{$c->address_line_1??''}} {{$c->zip??''}} {{$c->state ??''}}
