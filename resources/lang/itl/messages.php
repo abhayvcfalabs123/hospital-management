@@ -466,7 +466,28 @@ return [
 'document_select_generate_document' => 'Seleziona il documento da generare',
 'document_generate' => 'Genera',
 'document_create_generate_Documenti' => 'Genera nuovo ',
-'document_declaration_pdf_title' => "Giustificativo"
+'document_declaration_pdf_title' => "Giustificativo",
+'ts_list_page_title' => 'Fatture TS',
+'ts_list_page_date' => 'Data',
+'ts_list_page_document' => 'Documento',
+'ts_list_page_customer' => 'Cliente',
+'ts_list_page_xml' => 'Scarica',
+'ts_list_page_taxable' => 'Importo',
+'ts_list_page_remainig_to_pay' => 'Da pagare',
+'ts_list_page_total_to_pay' => 'Pagato',
+'ts_list_page_ts_status' => 'Stato',
+'ts_list_page_total_earn' => 'Totale',
+'ts_list_page_total_action' => 'Azione',
+'ts_list_page_summry_without_vat' => 'Imponibile',
+'ts_list_page_summry_vat' => 'IVA',
+'ts_list_page_summry_total' => 'Totale',
+'ts_list_page_summry_vat_diff' => 'Saldo IVA',
+'ts_list_page_summry_total_diff' => 'Saldo',
+'ts_list_ANNO' => 'Anno',
+'Send' => 'Invia',
+'ts_list_title' => 'Fatture TS',
+'ts_list_page_tool_tip_download_xml' => 'Scarica',
+'ts_list_send_all_to_ts' => 'Invia tutte a TS'
 ] ;
 
 
