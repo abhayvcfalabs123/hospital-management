@@ -130,11 +130,11 @@
         var customers = JSON.parse(`<?php echo str_replace("'","", json_encode($customers)); ?>`);
         
         
-        var doctors = JSON.parse('<?php echo json_encode($doctors); ?>')
-        var vats = JSON.parse('<?php echo json_encode($vats); ?>')
-        var payment_mode = JSON.parse('<?php echo json_encode($payment_mode); ?>')
-        var insurances = JSON.parse('<?php echo json_encode($insurances); ?>')
-        var wallets = JSON.parse('<?php echo json_encode($wallets); ?>')
+        var doctors = JSON.parse(`<?php echo json_encode($doctors); ?>`)
+        var vats = JSON.parse(`<?php echo json_encode($vats); ?>`)
+        var payment_mode = JSON.parse(`<?php echo json_encode($payment_mode); ?>`)
+        var insurances = JSON.parse(`<?php echo json_encode($insurances); ?>`)
+        var wallets = JSON.parse(`<?php echo json_encode($wallets); ?>`)
 
         var crfToken = '{{ csrf_token() }}';
 
