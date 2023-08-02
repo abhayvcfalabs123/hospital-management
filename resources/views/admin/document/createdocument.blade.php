@@ -66,11 +66,11 @@
             $("#dhaboard").show();
         })
         const documentObj = {
-            type: '{{ $documentTypes->name }}',
+            type: '{!! addslashes($documentTypes->name) !!}',
             document_type_id: {{ $documentTypes->id }},
             document_create_date: '<?php echo date('d-m-Y'); ?>',
-            document_number: {{ $documentNumber->number }},
-            document_suffix: '{{ $companyData->default_numeration }}',
+            document_number: {{ addslashes($documentNumber->number) }},
+            document_suffix: '{!! addslashes($companyData->default_numeration) !!}',
             document_note:'',
             customer: {
                 "id": 0,
@@ -127,14 +127,14 @@
         
         
 
-        var customers = JSON.parse(`<?php echo str_replace("'","", json_encode($customers)); ?>`);
+        var customers = JSON.parse(`<?php echo addslashes(json_encode($customers)); ?>`);
         
         
-        var doctors = JSON.parse(`<?php echo json_encode($doctors); ?>`)
-        var vats = JSON.parse(`<?php echo json_encode($vats); ?>`)
-        var payment_mode = JSON.parse(`<?php echo json_encode($payment_mode); ?>`)
-        var insurances = JSON.parse(`<?php echo json_encode($insurances); ?>`)
-        var wallets = JSON.parse(`<?php echo json_encode($wallets); ?>`)
+        var doctors = JSON.parse(`<?php echo addslashes(json_encode($doctors)); ?>`)
+        var vats = JSON.parse(`<?php echo addslashes(json_encode($vats)); ?>`)
+        var payment_mode = JSON.parse(`<?php echo addslashes(json_encode($payment_mode)); ?>`)
+        var insurances = JSON.parse(`<?php echo addslashes(json_encode($insurances)); ?>`)
+        var wallets = JSON.parse(`<?php echo addslashes(json_encode($wallets)); ?>`)
 
         var crfToken = '{{ csrf_token() }}';
 

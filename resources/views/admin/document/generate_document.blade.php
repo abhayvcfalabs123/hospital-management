@@ -63,12 +63,12 @@
             $("#dhaboard").show();
         })
 
-        var customers = JSON.parse(`<?php echo str_replace("'","", json_encode($customers)); ?>`);
-        var doctors = JSON.parse(`<?php echo json_encode($doctors); ?>`)
-        var vats = JSON.parse(`<?php echo json_encode($vats); ?>`)
-        var payment_mode = JSON.parse(`<?php echo json_encode($payment_mode); ?>`)
-        var insurances = JSON.parse(`<?php echo json_encode($insurances); ?>`)
-        var wallets = JSON.parse(`<?php echo json_encode($wallets); ?>`)
+        var customers = JSON.parse(`<?php echo addslashes(json_encode($customers)); ?>`);
+        var doctors = JSON.parse(`<?php echo addslashes(json_encode($doctors)); ?>`)
+        var vats = JSON.parse(`<?php echo addslashes(json_encode($vats)); ?>`)
+        var payment_mode = JSON.parse(`<?php echo addslashes(json_encode($payment_mode)); ?>`)
+        var insurances = JSON.parse(`<?php echo addslashes(json_encode($insurances)); ?>`)
+        var wallets = JSON.parse(`<?php echo addslashes(json_encode($wallets)); ?>`)
         var crfToken = '{{ csrf_token() }}';
 
         let err1 = "{{ __('messages.document_create_document_number_is_required') }}";
@@ -81,31 +81,31 @@
 
         var documentObj = {
             id: '',
-            type: '{{ $documentTypes->name }}',
+            type: '{!! addslashes($documentTypes->name) !!}',
             document_type_id: {{ $documentTypes->id }},
             document_create_date: '<?php echo date('d-m-Y', strtotime($document->document_create_date)); ?>',
             document_number: {{ $document->document_number }},
-            document_suffix: '{{ $document->document_suffix }}',
-            created_at: '{{ $document->created_at }}',
-            document_note:'{{ $document->document_notes }}',
+            document_suffix: '{!! addslashes($document->document_suffix) !!}',
+            created_at: '{!! $document->created_at !!}',
+            document_note:'{!! addslashes($document->document_notes) !!}',
             customer: {
                 "id": {{ $document->customer_id }},
-                "company_name": "{{ $document->customer_name }}",
-                "first_name" : "{{ $document->customer_first_name }}",
-                "last_name" : "{{ $document->customer_last_name }}",
-                "address_line_1": "{{ $document->customer_address }}",
+                "company_name": "{!! addslashes($document->customer_name) !!}",
+                "first_name" : "{!! addslashes($document->customer_first_name) !!}",
+                "last_name" : "{!! addslashes($document->customer_last_name) !!}",
+                "address_line_1": "{!! addslashes($document->customer_address) !!}",
                 "address_line_2": '',
-                "city": "{{ $document->customer_city }}",
-                "state": "{{ $document->customer_state }}",
-                "country": "{{ $document->customer_province }}",
-                "zip": "{{ $document->customer_zip }}",
-                "vat_number": "{{ $document->customer_vat_number }}",
-                "phone1": "{{ $document->customer_phone }}",
-                "email": "{{ $document->customer_email }}",
-                "fiscal_code": "{{ $document->customer_fiscal_code }}",
+                "city": "{!! addslashes($document->customer_city) !!}",
+                "state": "{!! addslashes($document->customer_state) !!}",
+                "country": "{!! addslashes($document->customer_province) !!}",
+                "zip": "{!! addslashes($document->customer_zip) !!}",
+                "vat_number": "{!! addslashes($document->customer_vat_number) !!}",
+                "phone1": "{!! addslashes($document->customer_phone) !!}",
+                "email": "{!! addslashes($document->customer_email) !!}",
+                "fiscal_code": "{!! addslashes($document->customer_fiscal_code) !!}",
                 "is_signed_privacy" : {{ $document->is_signed_privacy?'true':'false' }}
             },
-            products: <?php echo json_encode($productList); ?>,
+            products: JSON.parse(`<?php echo addslashes(json_encode($productList)); ?>`),
             "expiry_date": '<?php echo date('d-m-Y', strtotime($payment->expire_date)); ?>',
             "payment_mode": {
                 "id": {{ $payment->payment_mode_id }},
@@ -117,12 +117,12 @@
             "total_with_vat": 0,
             "total_with_vat_stamp": 0,
             "stampAmount": 0,
-            "stamp": '{{ $document->stamp }}',
+            "stamp": '{!! addslashes($document->stamp) !!}',
             @if ($insu && isset($insu->id))
                 "insurance_id": Number('{{ $insu->insurance_id }}'),
                 "insurance_amount": Number('{{ $insu->amount }}'),
                 "is_stamp": {{ $insu->is_stamp_covered ? 'true' : 'false' }},
-                "insurance_number": "{{$insu->insurance_number}}",
+                "insurance_number": "{!! addslashes($insu->insurance_number) !!}",
             @endif
             "stampAmount": 0,
             "totalvat1": 0,
