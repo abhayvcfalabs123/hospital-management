@@ -491,7 +491,15 @@ return [
 'messages.ts_list_page_tool_tip_added_in_list' => 'Inviata a TS',
 'ts_list_send_all_to_ts' => 'Invia tutte a TS',
 'payment_select_service' => 'Seleziona prestazione',
-'Payment_SERVIZI' => 'PRESTAZIONI'
+'Payment_SERVIZI' => 'PRESTAZIONI',
+
+'ts_list_page_tool_tip_OK' =>'OK Outcome',
+'ts_list_page_tool_tip_KO' =>'KO Outcome',
+'ts_list_sent_button'=>"Sent",
+'ts_list_send_button'=>'Sent',
+'ts_page_not_file_ready'=>'Not ready file yet',
+'ts_list_page_outcome_file_not_ready' => 'Outcome file not ready',
+'ts_list_page_xml_file_not_ready'=>'Xml file is not ready'
 ] ;
 
 

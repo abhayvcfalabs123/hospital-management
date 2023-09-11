@@ -155,7 +155,7 @@ class TsListController extends Controller
 
     public function downloadXml($document_id, $xml_file, $year)
     {
-        $file_path = '/var/www/html/cml/groot_ts/private-files/1/'.$year.'/'.$document_id.'/'.$xml_file;
+        $file_path = '~/cml_ts_cron/private-files/1/'.$year.'/'.$document_id.'/'.$xml_file;
         if (file_exists($file_path)) {
             // Set the appropriate headers to force the browser to download the file
             header('Content-Description: File Transfer');
@@ -177,7 +177,7 @@ class TsListController extends Controller
     public function downloadNotification($document_id, $xml_file, $year)
     {
         $xml_file= str_replace('.xml', '.pdf', $xml_file);
-        $file_path = '/var/www/html/cml/groot_ts/private-files/1/'.$year.'/'.$document_id.'/pdf/'.$xml_file;
+        $file_path = '~/cml_ts_cron/private-files/1/'.$year.'/'.$document_id.'/pdf/'.$xml_file;
         if (file_exists($file_path)) {
             // Set the appropriate headers to force the browser to download the file
             header('Content-Description: File Transfer');
