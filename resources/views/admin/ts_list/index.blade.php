@@ -141,9 +141,14 @@
                     toastr.success(`{{__('messages.ts_list_page_all_sent_to_ts')}}`);
                         $("#resultDiv").html(result)
                         $(this).prop('disabled', false);
+                        window.location.reload();
                 })
             });
         });
 
+
+        @if(session('ts_download_error'))
+toastr.error(`{{session('ts_download_error')}}`);
+@endif
     </script>
 @endsection

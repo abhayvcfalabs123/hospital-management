@@ -120,7 +120,7 @@ class TsListController extends Controller
             $resultData = $this->getDocumentList(1, $year, $month);
             $total = (object) ['total_imp_pos' => 0, 'total_imp_neg' => 0, 'vat' => 0, 'vat_neg' => 0, 'total' => 0, 'total_neg' => 0];
 
-            if($request->input('__send__again__') && $request->input('__send__again__') == 1){
+            if ($request->input('__send__again__') && $request->input('__send__again__') == 1) {
                 foreach ($resultData as $xd) {
                     $this->sendSaveToDb($xd->id);
                 }
@@ -128,19 +128,19 @@ class TsListController extends Controller
             }
 
             foreach ($resultData as $ddt) {
-                if($ddt->expiry_date == 1){
-                    $total->total_imp_pos = $total->total_imp_pos+$ddt->total_without_vat;
-                    $total->vat = $total->vat+$ddt->total_vat;
-                    $total->total = $total->total+$ddt->total;
-                } else{
-                    $total->total_imp_neg = $total->total_imp_neg+$ddt->total_without_vat;
-                    $total->vat_neg = $total->vat_neg+$ddt->total_vat;
-                    $total->total_neg = $total->total_neg+$ddt->total;
+                if ($ddt->expiry_date == 1) {
+                    $total->total_imp_pos = $total->total_imp_pos + $ddt->total_without_vat;
+                    $total->vat = $total->vat + $ddt->total_vat;
+                    $total->total = $total->total + $ddt->total;
+                } else {
+                    $total->total_imp_neg = $total->total_imp_neg + $ddt->total_without_vat;
+                    $total->vat_neg = $total->vat_neg + $ddt->total_vat;
+                    $total->total_neg = $total->total_neg + $ddt->total;
                 }
             }
 
-            
-            return view('admin.ts_list.table', compact('resultData','total'));
+
+            return view('admin.ts_list.table', compact('resultData', 'total'));
         }
 
     }
@@ -153,8 +153,51 @@ class TsListController extends Controller
 
     }
 
+    public function downloadXml($document_id, $xml_file, $year)
+    {
+        $file_path = '/var/www/html/cml/groot_ts/private-files/1/'.$year.'/'.$document_id.'/'.$xml_file;
+        if (file_exists($file_path)) {
+            // Set the appropriate headers to force the browser to download the file
+            header('Content-Description: File Transfer');
+            header('Content-Type: application/octet-stream');
+            header('Content-Disposition: attachment; filename=' . basename($file_path));
+            header('Content-Length: ' . filesize($file_path));
+        
+            // Read and output the file
+            readfile($file_path);
+            exit;
+        } else {
+            // If the file does not exist, you can handle the error accordingly
+            session()->flash('ts_download_error', __('messages.ts_page_not_file_ready'));
 
-    public function sendSaveToDb($id){
+            return redirect()->back();
+        }
+    }
+
+    public function downloadNotification($document_id, $xml_file, $year)
+    {
+        $xml_file= str_replace('.xml', '.pdf', $xml_file);
+        $file_path = '/var/www/html/cml/groot_ts/private-files/1/'.$year.'/'.$document_id.'/pdf/'.$xml_file;
+        if (file_exists($file_path)) {
+            // Set the appropriate headers to force the browser to download the file
+            header('Content-Description: File Transfer');
+            header('Content-Type: application/octet-stream');
+            header('Content-Disposition: attachment; filename=' . basename($file_path));
+            header('Content-Length: ' . filesize($file_path));
+        
+            // Read and output the file
+            readfile($file_path);
+            exit;
+        } else {
+            // If the file does not exist, you can handle the error accordingly
+            session()->flash('ts_download_error', __('messages.ts_page_not_file_ready'));
+
+            return redirect()->back();
+        }
+    }
+
+    public function sendSaveToDb($id)
+    {
         $query = 'SELECT id, action FROM task_list_ts WHERE invoice_id = ? AND name = "tessera" order by id DESC LIMIT 1  ';
         $isExists = DB::select($query, [$id]);
         if (!count($isExists)) {

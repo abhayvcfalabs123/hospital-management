@@ -1,12 +1,15 @@
 <?php 
   function getFileStatus($ud){
-   if($ud->is_sending === 0 ){ 
+   if($ud->is_sending === 0 && !$ud->outcome){ 
        return '<img  placement="top" container="body" data-toggle="tooltip" title="'.__('messages.ts_list_page_tool_tip_added_in_list').'" src="/admin/images/ts-status/ts_in_task_list.svg">';
    } else { 
         if($ud->outcome){
-          return '<img  placement="top" container="body" data-toggle="tooltip" title="'.__('messages.ts_list_page_tool_tip_'.$ud->outcome).'" src="/admin/images/ts-status/'.$ud->outcome.'.svg">';
+          ?>
+              <img  placement="top" onClick="downloadOutCome({{$ud->id}},{{$ud->document_year}},`{{$ud->doc_xml_file_name}}`,`{{$ud->outcome}}`)" container="body" data-toggle="tooltip" title="{{__('messages.ts_list_page_tool_tip_'.$ud->outcome)}}" src="/admin/images/ts-status/{{$ud->outcome}}.svg">
+          <?php
+          return '';
         }
-        if($ud->sdi_operation_id){
+        if($ud->sdi_operation_id && !$ud->outcome){
             return '<img  placement="top" container="body" data-toggle="tooltip" title="'.__('messages.ts_list_page_tool_tip_added_in_list').'" src="/admin/images/ts-status/ts_in_task_list.svg">';
         }
     } 
@@ -44,7 +47,9 @@
                             <td>{{$rd->date}}</td>
                             <td>{{$rd->documentTypeName}} n° {{$rd->document_number}} {{$rd->document_suffix??''}}</td>
                             <td>{{$rd->customer}}</td>
-                            <td><img placement="top" container="body" data-toggle="tooltip" title="{{__('messages.ts_list_page_tool_tip_download_xml')}}" src="/admin/images/ic-download.svg"></td>
+                            <td>
+                                <img placement="top" onClick="downloadXml({{$rd->document_year}},{{$rd->id}},{{$rd->is_sending?$rd->is_sending:0}},`{{$rd->outcome}}`,`{{$rd->doc_xml_file_name}}`)" container="body" data-toggle="tooltip" title="{{__('messages.ts_list_page_tool_tip_download_xml')}}" src="/admin/images/ic-download.svg">
+                            </td>
                             <td>
                                 <span class="<?Php echo ($rd->expiry_date == 1)? 'text-success' : 'nagitive-text' ?>">
                                 {{number_format($rd->total_without_vat??'0.00',2,".")}}
@@ -80,12 +85,12 @@
                             </td> -->
                             <td>
                               
-                                @if(($rd->outcome === 'OK') || ($rd->is_sending === 0 ) || ($rd->is_sending === 1 && !$rd->can_send_again))
-                                <button disabled class="comBtn companyAddBtn">Send</button>
+                                @if(($rd->outcome === 'OK') || ($rd->is_sending === 0  && $rd->outcome != 'KO') || ($rd->is_sending === 1 && !$rd->can_send_again))
+                                <button disabled class="comBtn companyAddBtn">{{__('messages.ts_list_sent_button')}}</button>
                                 @endif
 
-                                @if(!(($rd->outcome === 'OK') || ($rd->is_sending === 0 ) || ($rd->is_sending === 1 && !$rd->can_send_again)))
-                                <button data-id="{{$rd->id}}"  class="comBtn companyAddBtn sendToTS"  >Send</button>
+                                @if(!(($rd->outcome === 'OK') || ($rd->is_sending === 0 && $rd->outcome !== 'KO') || ($rd->is_sending === 1 && !$rd->can_send_again)))
+                                <button data-id="{{$rd->id}}"  class="comBtn companyAddBtn sendToTS">{{__('messages.ts_list_send_button')}}</button>
                                 @endif
                             </td>
                             
@@ -202,19 +207,36 @@
 
 
                 <script>
-$(function(){
+$(function() {
+
+$('[data-toggle="tooltip"]').tooltip()
+
+$(".sendToTS").click(function(e) {
+    var documentId = $(this).attr("data-id");
+    $(this).prop('disabled', true);
+    $.get('/admin/ts-send?__id=' + documentId, function(result) {
+        toastr.success(`{{__('messages.ts_list_page_sent_to_ts')}}`);
+        getDataTable();
+    })
+
+});
+
+});
+
+function downloadXml(documentDate,documentId,status,outCome,xmlFile) {
+  if(!xmlFile){
+    return toastr.warning(`{{__('messages.ts_list_page_xml_file_not_ready')}}`);
+  }
+
+  window.location.href = `/admin/download-xml/${documentId}/${xmlFile}/${documentDate}`;
+}
+
+function downloadOutCome(id, year, file,outcome){
+    if(!outcome){
+      return toastr.warning(`{{__('messages.ts_list_page_outcome_file_not_ready')}}`);
+    }
+    window.location.href = `/admin/download-outcome/${id}/${file}/${year}`;
+}
 
 
-                  $('[data-toggle="tooltip"]').tooltip()
-              
-            $(".sendToTS").click(function(e){
-                var documentId = $(this).attr("data-id"); 
-                $(this).prop('disabled', true);
-                $.get('/admin/ts-send?__id='+documentId, function (result) {
-                    toastr.success(`{{__('messages.ts_list_page_sent_to_ts')}}`);
-                    getDataTable();
-                })
-               
-            });           
-        });
-               </script>
+</script>

@@ -146,6 +146,10 @@ Route::group(["middleware" => ["authCheck"]], function () {
       Route::get('ts-list/{month}/{year}/{date}', [TsListController::class, 'index'])->name('ts-list');
     
       Route::get('ts-send', [TsListController::class, 'sendToTs'])->name('ts-send');
+      
+      Route::get('/download-xml/{document_id}/{xml_file}/{document_date}', [TsListController::class, 'downloadXml'])->name('download-xml');
+
+      Route::get('/download-outcome/{document_id}/{xml_file}/{document_date}', [TsListController::class, 'downloadNotification'])->name('download-xml');
 
       
     }
