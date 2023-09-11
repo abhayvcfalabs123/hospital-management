@@ -56,6 +56,13 @@
              </li>
 
 
+            <li>
+                <a href="{{route('paymentbyserv',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),date('d')])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
+                  Servizi erogati
+                </a>
+             </li>
+
+
              <!-- <li>
                 <a href="{{route('ts-list',[date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-tachometer"></i></span>
                   {{ __('messages.manage_ts_status_link') }}
