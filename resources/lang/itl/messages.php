@@ -487,7 +487,11 @@ return [
 'Send' => 'Invia',
 'ts_list_title' => 'Fatture TS',
 'ts_list_page_tool_tip_download_xml' => 'Scarica',
-'ts_list_send_all_to_ts' => 'Invia tutte a TS'
+'messages.ts_list_page_tool_tip_no_action_yet' => 'Non inviata',
+'messages.ts_list_page_tool_tip_added_in_list' => 'Inviata a TS',
+'ts_list_send_all_to_ts' => 'Invia tutte a TS',
+'payment_select_service' => 'Seleziona prestazione',
+'Payment_SERVIZI' => 'PRESTAZIONI'
 ] ;
 
 
