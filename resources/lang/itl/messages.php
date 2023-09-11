@@ -487,19 +487,20 @@ return [
 'Send' => 'Invia',
 'ts_list_title' => 'Fatture TS',
 'ts_list_page_tool_tip_download_xml' => 'Scarica',
-'messages.ts_list_page_tool_tip_no_action_yet' => 'Non inviata',
-'messages.ts_list_page_tool_tip_added_in_list' => 'Inviata a TS',
+'ts_list_page_tool_tip_no_action_yet' => 'Non inviata',
+'ts_list_page_tool_tip_added_in_list' => 'Inviata a TS',
 'ts_list_send_all_to_ts' => 'Invia tutte a TS',
 'payment_select_service' => 'Seleziona prestazione',
 'Payment_SERVIZI' => 'PRESTAZIONI',
 
-'ts_list_page_tool_tip_OK' =>'OK Outcome',
-'ts_list_page_tool_tip_KO' =>'KO Outcome',
-'ts_list_sent_button'=>"Sent",
-'ts_list_send_button'=>'Sent',
-'ts_page_not_file_ready'=>'Not ready file yet',
-'ts_list_page_outcome_file_not_ready' => 'Outcome file not ready',
-'ts_list_page_xml_file_not_ready'=>'Xml file is not ready'
+'ts_list_page_tool_tip_OK' =>'Accettata',
+'ts_list_page_tool_tip_KO' =>'Scartata',
+'ts_list_sent_button'=>"Inviata",
+'ts_list_send_button'=>'Invia',
+'ts_page_not_file_ready'=>'ts_page_not_file_ready',
+'ts_list_page_outcome_file_not_ready' => 'Esito non disponibile',
+'ts_list_page_xml_file_not_ready'=>'Xml non disponibile',
+'ts_list_page_sent_to_ts' => 'Fattura inviata al Sistema Tessera Sanitaria'
 ] ;
 
 
