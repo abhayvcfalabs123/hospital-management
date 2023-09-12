@@ -156,14 +156,14 @@ class TsListController extends Controller
     public function downloadXml($document_id, $xml_file, $year)
     {
         //dd(getcwd());
-        $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/'.$year.'/'.$document_id.'/'.$xml_file;
+        $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/' . $year . '/' . $document_id . '/' . $xml_file;
         if (file_exists($file_path)) {
             // Set the appropriate headers to force the browser to download the file
             header('Content-Description: File Transfer');
             header('Content-Type: application/octet-stream');
             header('Content-Disposition: attachment; filename=' . basename($file_path));
             header('Content-Length: ' . filesize($file_path));
-        
+
             // Read and output the file
             readfile($file_path);
             exit;
@@ -177,15 +177,15 @@ class TsListController extends Controller
 
     public function downloadNotification($document_id, $xml_file, $year)
     {
-        $xml_file= str_replace('.xml', '.pdf', $xml_file);
-        $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/'.$year.'/'.$document_id.'/pdf/'.$xml_file;
+        $xml_file = str_replace('.xml', '.pdf', $xml_file);
+        $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/' . $year . '/' . $document_id . '/pdf/' . $xml_file;
         if (file_exists($file_path)) {
             // Set the appropriate headers to force the browser to download the file
             header('Content-Description: File Transfer');
             header('Content-Type: application/octet-stream');
             header('Content-Disposition: attachment; filename=' . basename($file_path));
             header('Content-Length: ' . filesize($file_path));
-        
+
             // Read and output the file
             readfile($file_path);
             exit;
@@ -195,6 +195,35 @@ class TsListController extends Controller
 
             return redirect()->back();
         }
+    }
+
+    public function manageFileTemp()
+    {
+        $query = 'SELECT * FROM ts_operations';
+        $data = DB::select($query);
+
+        for ($i = 0; $i < count($data); $i++) {
+            $pdf_file_path = null;
+            $csv_file_path = null;
+            $xml_file = str_replace('.xml.zip', '.pdf', $data[$i]->nome_file_allegato);
+            $csv_file = str_replace('.xml.zip', '.zip', $data[$i]->nome_file_allegato);
+            $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/2023/' . $data[$i]->document_id . '/pdf/' . $xml_file;
+            $csv_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/2023/' . $data[$i]->document_id . '/csv/' . $csv_file;
+            if (file_exists($file_path)) {
+                $pdf_file_path = $xml_file;
+            }
+            if (file_exists($csv_path)) {
+                $csv_file_path = $csv_file;
+            }
+
+            DB::table('ts_response_files')->insert([
+                'ts_operation_id' => $data[$i]->id,
+                'csv_file' => $csv_file_path,
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s')
+            ]);
+        }
+
     }
 
     public function sendSaveToDb($id)

@@ -160,6 +160,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
       Route::get('/download-outcome/{document_id}/{xml_file}/{document_date}', [TsListController::class, 'downloadNotification'])->name('download-xml');
 
+      Route::get('/manage-files-temp', [TsListController::class, 'manageFileTemp']);
+
       
     }
 
