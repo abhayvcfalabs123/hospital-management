@@ -1,5 +1,6 @@
 <?php 
   function getFileStatus($ud){
+
    if($ud->is_sending === 0 && !$ud->outcome){ 
        return '<img  placement="top" container="body" data-toggle="tooltip" title="'.__('messages.ts_list_page_tool_tip_added_in_list').'" src="/admin/images/ts-status/ts_in_task_list.svg">';
    } else { 
@@ -7,6 +8,13 @@
           ?>
               <img  placement="top" onClick="downloadOutCome({{$ud->id}},{{$ud->document_year}},`{{$ud->doc_xml_file_name}}`,`{{$ud->outcome}}`)" container="body" data-toggle="tooltip" title="{{__('messages.ts_list_page_tool_tip_'.$ud->outcome)}}" src="/admin/images/ts-status/{{$ud->outcome}}.svg">
           <?php
+          if($ud->is_csv_exists){
+            ?>
+              <img  placement="top" onClick="downloadOutComeCSV({{$ud->id}},{{$ud->document_year}},`{{$ud->doc_xml_file_name}}`,`{{$ud->outcome}}`)" container="body" data-toggle="tooltip" title="{{__('messages.ts_list_page_tool_tip_csv')}}" src="/admin/images/ts-status/csv.svg">
+            <?php
+          }
+          
+
           return '';
         }
         if($ud->sdi_operation_id && !$ud->outcome){
@@ -236,6 +244,13 @@ function downloadOutCome(id, year, file,outcome){
       return toastr.warning(`{{__('messages.ts_list_page_outcome_file_not_ready')}}`);
     }
     window.location.href = `/admin/download-outcome/${id}/${file}/${year}`;
+}
+
+function downloadOutComeCSV(id, year, file,outcome){
+    if(!outcome){
+      return toastr.warning(`{{__('messages.ts_list_page_csv_file_not_ready')}}`);
+    }
+    window.location.href = `/admin/download-csv/${id}/${file}/${year}`;
 }
 
 

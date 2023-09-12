@@ -104,7 +104,7 @@ class TsListController extends Controller
 
         if (!$request->ajax()) {
             $d = cal_days_in_month(CAL_GREGORIAN, $month, $year);
-            $documentTotalByMonth = $this->getMonthWiseTotal(1, $year);
+            $documentTotalByMonth = $this->getMonthWiseTotal(1, $year); 
 
             foreach ($documentTotalByMonth as $dtt) {
                 $monthTotal[$dtt->m] = (array) $dtt;
@@ -175,10 +175,34 @@ class TsListController extends Controller
         }
     }
 
+
+
     public function downloadNotification($document_id, $xml_file, $year)
     {
         $xml_file = str_replace('.xml', '.pdf', $xml_file);
         $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/' . $year . '/' . $document_id . '/pdf/' . $xml_file;
+        if (file_exists($file_path)) {
+            // Set the appropriate headers to force the browser to download the file
+            header('Content-Description: File Transfer');
+            header('Content-Type: application/octet-stream');
+            header('Content-Disposition: attachment; filename=' . basename($file_path));
+            header('Content-Length: ' . filesize($file_path));
+
+            // Read and output the file
+            readfile($file_path);
+            exit;
+        } else {
+            // If the file does not exist, you can handle the error accordingly
+            session()->flash('ts_download_error', __('messages.ts_page_not_file_ready'));
+
+            return redirect()->back();
+        }
+    }
+
+
+    public function downloadCSVNotification($document_id, $xml_file, $year){
+        $xml_file = str_replace('.xml', '.zip', $xml_file);
+        $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/' . $year . '/' . $document_id . '/csv/' . $xml_file;
         if (file_exists($file_path)) {
             // Set the appropriate headers to force the browser to download the file
             header('Content-Description: File Transfer');
@@ -310,12 +334,14 @@ class TsListController extends Controller
       sdi_op1.TYPE                                      TYPE,
       documents_totals.totalwithoutvat1                 AS total_without_vat,
       documents_totals.totalvat                         AS total_vat,
-(SELECT tl.status FROM task_list_ts as tl WHERE tl.invoice_id = doc.id AND tl.name = "tessera"  ORDER BY  tl.id LIMIT 1) as is_sending, 
+(SELECT tl.status FROM task_list_ts as tl WHERE tl.invoice_id = doc.id AND tl.name = "ts" AND (tl.action = "ts" OR tl.action = "xml")  ORDER BY  tl.id LIMIT 1) as is_sending, 
 (SELECT tl.status FROM task_list_ts as tl 
 INNER JOIN ts_operations as tos 
 ON tos.task_id = tl.id
 WHERE (tos.outcome is NOT null or tos.outcome = "OK") AND tl.status = 1
 ORDER BY  tl.id LIMIT 1) as can_send_again,
+(SELECT trs.id from ts_response_files as trs WHERE trs.ts_operation_id = sdi_op1.id AND trs.pdf_file IS NOT NULL LIMIT 1) as is_pdf_exists,
+(SELECT trs.id from ts_response_files as trs WHERE trs.ts_operation_id = sdi_op1.id AND trs.csv_file IS NOT NULL LIMIT 1) as is_csv_exists,
 sdi_desc.description
 FROM   documents AS doc
       inner join document_type
