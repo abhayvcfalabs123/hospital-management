@@ -147,6 +147,7 @@ class TsListController extends Controller
 
     public function sendToTs(Request $request)
     {
+        
         $this->sendSaveToDb($request->input('__id'));
 
         return json_encode(array('status' => true));
@@ -256,8 +257,9 @@ class TsListController extends Controller
 
     public function sendSaveToDb($id)
     {
-        $query = 'SELECT id, action FROM task_list_ts WHERE invoice_id = ? AND name = "tessera" order by id DESC LIMIT 1  ';
+        $query = 'SELECT id, action FROM task_list_ts WHERE invoice_id = ? AND name = "tessera" AND action <> "done" order by id DESC LIMIT 1  ';
         $isExists = DB::select($query, [$id]);
+
         if (!count($isExists)) {
             DB::table('task_list_ts')->insert([
                 "company_id" => 1,
@@ -334,12 +336,12 @@ class TsListController extends Controller
       sdi_op1.TYPE                                      TYPE,
       documents_totals.totalwithoutvat1                 AS total_without_vat,
       documents_totals.totalvat                         AS total_vat,
-(SELECT tl.status FROM task_list_ts as tl WHERE tl.invoice_id = doc.id AND tl.name = "ts" AND (tl.action = "ts" OR tl.action = "xml")  ORDER BY  tl.id LIMIT 1) as is_sending, 
+(SELECT count(tl.status) FROM task_list_ts as tl WHERE tl.id = ttso.id AND tl.name = "tessera" AND (tl.action = "ts" OR tl.action = "xml" )  ORDER BY  tl.id DESC LIMIT 1) as is_sending, 
 (SELECT tl.status FROM task_list_ts as tl 
 INNER JOIN ts_operations as tos 
 ON tos.task_id = tl.id
 WHERE (tos.outcome is NOT null or tos.outcome = "OK") AND tl.status = 1
-ORDER BY  tl.id LIMIT 1) as can_send_again,
+ORDER BY  tl.id DESC LIMIT 1) as can_send_again,
 (SELECT trs.id from ts_response_files as trs WHERE trs.ts_operation_id = sdi_op1.id AND trs.pdf_file IS NOT NULL LIMIT 1) as is_pdf_exists,
 (SELECT trs.id from ts_response_files as trs WHERE trs.ts_operation_id = sdi_op1.id AND trs.csv_file IS NOT NULL LIMIT 1) as is_csv_exists,
 sdi_desc.description
@@ -348,16 +350,18 @@ FROM   documents AS doc
               ON doc.document_type = document_type.id
       inner join documents_totals
               ON doc.id = documents_totals.document_id
-      
+              LEFT JOIN task_list_ts as ttso ON ttso.invoice_id = doc.id
               LEFT JOIN (SELECT MAX(id) as last_row , document_id, id FROM ts_operations GROUP BY document_id ) as sdo ON sdo.document_id = doc.id
               left join ts_operations sdi_op1
-                     ON (  sdi_op1.id = sdo.last_row) 
+                     ON (  sdi_op1.id = sdo.last_row AND sdi_op1.task_id = ttso.id) 
               LEFT JOIN sdi_notification_description as sdi_desc ON sdi_op1.outcome = sdi_desc.outcome
-     
+      
       left join document_xml
-             ON ( sdi_op1.protocollo = document_xml.sdi_id)
+             ON ( sdi_op1.protocollo = document_xml.sdi_id )
              
-   WHERE doc.document_is_delete = 0 AND  document_type.sdi_econding IS NOT NULL AND  Year(doc.document_create_date) = ? AND  MONTH(doc.document_create_date) = ? AND doc.company_id = ?';
+   WHERE doc.document_is_delete = 0 AND  document_type.sdi_econding IS NOT NULL AND  Year(doc.document_create_date) = ? AND  MONTH(doc.document_create_date) = ? AND doc.company_id = ?
+   AND (ttso.id is NULL OR ttso.id IN (SELECT max(id) from task_list_ts WHERE invoice_id = doc.id ))
+   ';
         return DB::select($query, [$year, $month, $compnayId]);
     }
 
