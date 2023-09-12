@@ -199,6 +199,7 @@ class TsListController extends Controller
 
     public function manageFileTemp()
     {
+    die;
         $query = 'SELECT * FROM ts_operations';
         $data = DB::select($query);
 
@@ -208,6 +209,8 @@ class TsListController extends Controller
             $xml_file = str_replace('.xml.zip', '.pdf', $data[$i]->nome_file_allegato);
             $csv_file = str_replace('.xml.zip', '.zip', $data[$i]->nome_file_allegato);
             $file_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/2023/' . $data[$i]->document_id . '/pdf/' . $xml_file;
+           
+           
             $csv_path = '/usr/home/cmlrpz/cml_ts_cron/private-files/1/2023/' . $data[$i]->document_id . '/csv/' . $csv_file;
             if (file_exists($file_path)) {
                 $pdf_file_path = $xml_file;
@@ -219,6 +222,7 @@ class TsListController extends Controller
             DB::table('ts_response_files')->insert([
                 'ts_operation_id' => $data[$i]->id,
                 'csv_file' => $csv_file_path,
+                'pdf_file' => $pdf_file_path,
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s')
             ]);
