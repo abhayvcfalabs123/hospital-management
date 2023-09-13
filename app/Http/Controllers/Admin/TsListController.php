@@ -257,10 +257,22 @@ class TsListController extends Controller
 
     public function sendSaveToDb($id)
     {
-        $query = 'SELECT id, action FROM task_list_ts WHERE invoice_id = ? AND name = "tessera" AND action <> "done" order by id DESC LIMIT 1  ';
+        $canSend = true;
+        $query = 'SELECT id, action FROM task_list_ts WHERE invoice_id = ? AND name = "tessera" order by id DESC LIMIT 1  ';
         $isExists = DB::select($query, [$id]);
+        if(count($isExists)> 0){
+            $canSend = false;
+            $extQuery = 'SELECT id from ts_operations WHERE task_id = ? AND outcome = "KO"';
+            $taskOutCome = DB::select($extQuery, [$isExists[0]->id]);
+            if(count($taskOutCome)> 0){
+                $canSend = true;
+            }
+        }
 
-        if (!count($isExists)) {
+        
+
+        
+        if ($canSend) {
             DB::table('task_list_ts')->insert([
                 "company_id" => 1,
                 "invoice_id" => $id,
