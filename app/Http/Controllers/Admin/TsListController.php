@@ -306,7 +306,11 @@ class TsListController extends Controller
 
     public function getDocumentList($compnayId, $year, $month)
     {
-        $query = 'SELECT document_type.name                                documentTypeName,
+        $query = 'SELECT 
+        ttso.status as task_status,
+        ttso.action as task_action,
+
+        document_type.name                                documentTypeName,
       doc.id,
       sdi_op1.id                                        AS sdi_operation_id,
       sdi_op1.outcome,
@@ -361,6 +365,8 @@ FROM   documents AS doc
              
    WHERE doc.document_is_delete = 0 AND  document_type.sdi_econding IS NOT NULL AND  Year(doc.document_create_date) = ? AND  MONTH(doc.document_create_date) = ? AND doc.company_id = ?
    AND (ttso.id is NULL OR ttso.id IN (SELECT max(id) from task_list_ts WHERE invoice_id = doc.id ))
+#AND doc.id = 261
+   ORDER BY doc.id ASC 
    ';
         return DB::select($query, [$year, $month, $compnayId]);
     }

@@ -1,7 +1,6 @@
 <?php 
   function getFileStatus($ud){
-    
-   if($ud->is_sending === 1 ){ 
+   if($ud->is_sending === 1 || ($ud->task_status && !$ud->outcome)){ 
        return '<img  placement="top" container="body" data-toggle="tooltip" title="'.__('messages.ts_list_page_tool_tip_added_in_list').'" src="/admin/images/ts-status/ts_in_task_list.svg">';
    } else { 
         if($ud->outcome){
@@ -93,11 +92,11 @@
                             </td> -->
                             <td>
 
-                                @if(($rd->outcome === 'OK')  || ($rd->is_sending === 1 && !$rd->outcome))
+                                @if( $rd->task_action === 'ts'  ||  $rd->task_action === 'xml' || ($rd->task_action === 'done' && (!$rd->outcome) || $rd->outcome == 'OK')  )
                                 <button disabled class="comBtn companyAddBtn">{{__('messages.ts_list_sent_button')}}</button>
                                 @endif
 
-                                @if(!(($rd->outcome === 'OK') || $rd->is_sending === 1 ))
+                                @if(!( $rd->task_action === 'ts'  ||  $rd->task_action === 'xml' || ($rd->task_action === 'done' && (!$rd->outcome) || $rd->outcome == 'OK'))  )
                                 <button data-id="{{$rd->id}}"  class="comBtn companyAddBtn sendToTS">{{__('messages.ts_list_send_button')}}</button>
                                 @endif
                             </td>
