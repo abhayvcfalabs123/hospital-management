@@ -501,8 +501,8 @@ return [
 'ts_list_page_outcome_file_not_ready' => 'Esito non disponibile',
 'ts_list_page_xml_file_not_ready'=>'Xml non disponibile',
 'ts_list_page_sent_to_ts' => 'Fattura inviata al Sistema Tessera Sanitaria',
-'ts_list_page_csv_file_not_ready'=>'ts_list_page_csv_file_not_ready',
-'ts_list_page_tool_tip_csv'=>'ts_list_page_tool_tip_csv'
+'ts_list_page_csv_file_not_ready'=>'CSV non ancora pronto',
+'ts_list_page_tool_tip_csv'=>'Lista Warning-Errori'
 ] ;
 
 
