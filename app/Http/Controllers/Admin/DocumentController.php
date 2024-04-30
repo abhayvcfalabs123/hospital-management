@@ -206,8 +206,33 @@ class DocumentController extends Controller
         return redirect()->to('/admin/document/' . $docId['id'] . '/' . date('m') . '/' . date('Y') . '/1');
     }
 
+    function getCustomersById($id)
+    {
+        
+        $customers = DB::select('
+      SELECT 
+      c.first_name, c.last_name, 
+      c.is_signed_privacy, c.id, c.company_name,
+      c.fiscal_code, c.vat_number,
+      c.phone1,c.email,
+      ca.address_line_1,
+ca.address_line_2,
+ca.city,
+ca.state,
+ca.country,
+ca.zip
+
+      from customers as c
+      LEFT JOIN customer_address as ca ON ca.customer_id = c.id AND ca.is_deleted = 0
+      WHERE c.id = ' . $id . '
+      AND c.is_deleted = 0
+    ');
+        return $customers;
+    }
+
     function getCustomers($companyId)
     {
+        
         $customers = DB::select('
       SELECT 
       c.first_name, c.last_name, 
@@ -801,7 +826,7 @@ ORDER BY
 
         return response()->json([
             'status' => 200,
-            'customer' => $this->getCustomers(1),
+            'customer' => $this->getCustomersById($id),
             'customer_id' => $id,
             'success' => __('messages.customer_info_created')
 

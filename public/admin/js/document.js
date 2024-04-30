@@ -557,7 +557,7 @@ app.controller('personCtrl', function ($scope, $http, $filter) {
                     $('#country').val('')
                     toastr.success(result.success);
                     $scope.$apply(function () {
-                        $scope.customers = result.customer;
+                        $scope.customers = [...$scope.customers, ...result.customer];
                         console.log('=========================+++++++++++++++', result.customer);
                         $scope.customerInfoObj.id = result.customer_id;
                         $scope.changeCustomer();

@@ -1,5 +1,12 @@
 @extends("layout.master")
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
+<style>
+   .invoices-no-gutter .column-9 {
+    width: calc(100% - 410px);
+    flex: 0 0 auto;
+}
+</style>
+
  @section("title") {{__('messages.document_title_Patient')}} | {{__('messages.title')}} @endsection @section("content")
 <div class="dashaboard-inner">
    <div class="sec-invoices-documents">
@@ -11,7 +18,7 @@
             <div class="d-flex align-items-center">
                <div class="d-flex align-items-center flex-wrap invoices-button-list">
                   <div class="invoices-button-item custom_pointer">
-                     <a class="btn-item btn-create-page" href="{{route('document-create',[$companyData->last_type_of_document_loaded_id])}}">
+                     <a class="btn-item btn-create-page" href="{{route('document-create', [$companyData->last_type_of_document_loaded_id])}}">
                      <span>
                      <img src="/admin/images/iocn-add.svg" alt="">{{ __('messages.document_new_document') }}</span>
                      </a>
@@ -64,21 +71,22 @@
                         <ul class="d-flex">
                            @foreach($monthTotal as $m)
 
-                           <li onClick="window.location.href =  `{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}` " class="columnheader <?php if(Request::segment(4) == $m['m']) echo 'active'; ?>">
-                              <a  style="padding-bottom: 25px" href="{{route('document', [Request::segment(3),$m['m'],Request::segment(5),1 ])}}"
+                           <li onClick="window.location.href =  `{{route('document', [Request::segment(3), $m['m'], Request::segment(5), 1])}}` " class="columnheader <?php   if (Request::segment(4) == $m['m'])
+      echo 'active'; ?>">
+                              <a  style="padding-bottom: 25px" href="{{route('document', [Request::segment(3), $m['m'], Request::segment(5), 1])}}"
                                  class="text-pag div">
-                              {{$m['m']==1? __('messages.document_month_jan'):''}}
-                              {{$m['m']==2? __('messages.document_month_feb'):''}}
-                              {{$m['m']==3? __('messages.document_month_march'):''}}
-                              {{$m['m']==4? __('messages.document_month_april') :''}}
-                              {{$m['m']==5? __('messages.document_month_may') :''}}
-                              {{$m['m']==6? __('messages.document_month_june'):''}}
-                              {{$m['m']==7? __('messages.document_month_july') :''}}
-                              {{$m['m']==8? __('messages.document_month_aug'):''}}
-                              {{$m['m']==9? __('messages.document_month_sep'):''}}
-                              {{$m['m']==10? __('messages.document_month_oct'):''}}
-                              {{$m['m']==11? __('messages.document_month_nov'):''}}
-                              {{$m['m']==12?__('messages.document_month_dec'):''}}
+                              {{$m['m'] == 1 ? __('messages.document_month_jan') : ''}}
+                              {{$m['m'] == 2 ? __('messages.document_month_feb') : ''}}
+                              {{$m['m'] == 3 ? __('messages.document_month_march') : ''}}
+                              {{$m['m'] == 4 ? __('messages.document_month_april') : ''}}
+                              {{$m['m'] == 5 ? __('messages.document_month_may') : ''}}
+                              {{$m['m'] == 6 ? __('messages.document_month_june') : ''}}
+                              {{$m['m'] == 7 ? __('messages.document_month_july') : ''}}
+                              {{$m['m'] == 8 ? __('messages.document_month_aug') : ''}}
+                              {{$m['m'] == 9 ? __('messages.document_month_sep') : ''}}
+                              {{$m['m'] == 10 ? __('messages.document_month_oct') : ''}}
+                              {{$m['m'] == 11 ? __('messages.document_month_nov') : ''}}
+                              {{$m['m'] == 12 ? __('messages.document_month_dec') : ''}}
                               </a>
                               <div class="w-100 div">
                                  @if(!($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
@@ -88,10 +96,10 @@
                                  @endif
                                  @if(($m['total_paid_per'] > 0 || $m['total_to_paid_per'] > 0))
                                  <div class="btn-two-color progress div">
-                                    <div role="progressbar" placement="top" data-toggle="tooltip" title="{{number_format($m['total_paid'],2)}} {{__('messages.document_month_paid')}}" aria-valuemin="0"
+                                    <div role="progressbar" placement="top" data-toggle="tooltip" title="{{number_format($m['total_paid'], 2)}} {{__('messages.document_month_paid')}}" aria-valuemin="0"
                                        aria-valuemax="100" class="green-border progress-bar" style="width: {{$m['total_paid_per']}}%;">
                                     </div>
-                                    <div role="progressbar" data-toggle="tooltip" title="{{number_format($m['total_to_paid'],2)}} {{__('messages.document_month_to_paid')}}" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
+                                    <div role="progressbar" data-toggle="tooltip" title="{{number_format($m['total_to_paid'], 2)}} {{__('messages.document_month_to_paid')}}" placement="top" tooltipclass="Tooltip-info" aria-valuemin="0"
                                        aria-valuemax="100" class="red-border progress-bar" style="width: {{$m['total_to_paid_per']}}%;"></div>
                                  </div>
                                  @endif
@@ -101,13 +109,20 @@
                            <li class="columnyear">
                               <span class="text-pag">{{ __('messages.document_ANNO') }}</span>
                               <select id="yearId">
-                                 <option <?php if(Request::segment(5)==2028) echo 'selected' ; ?> value="2028">2028</option>
-                                 <option <?php if(Request::segment(5)==2027) echo 'selected' ; ?> value="2027">2027</option>
-                                 <option <?php if(Request::segment(5)==2026) echo 'selected' ; ?> value="2026">2026</option>
-                                 <option <?php if(Request::segment(5)==2025) echo 'selected' ; ?> value="2025">2025</option>
-                                 <option <?php if(Request::segment(5)==2024) echo 'selected' ; ?> value="2024">2024</option>
-                                 <option <?php if(Request::segment(5)==2023) echo 'selected' ; ?> value="2023">2023</option>
-                                 <option <?php if(Request::segment(5)==2022) echo 'selected' ; ?> value="2022">2022</option>
+                                 <option <?php if (Request::segment(5) == 2028)
+   echo 'selected'; ?> value="2028">2028</option>
+                                 <option <?php if (Request::segment(5) == 2027)
+   echo 'selected'; ?> value="2027">2027</option>
+                                 <option <?php if (Request::segment(5) == 2026)
+   echo 'selected'; ?> value="2026">2026</option>
+                                 <option <?php if (Request::segment(5) == 2025)
+   echo 'selected'; ?> value="2025">2025</option>
+                                 <option <?php if (Request::segment(5) == 2024)
+   echo 'selected'; ?> value="2024">2024</option>
+                                 <option <?php if (Request::segment(5) == 2023)
+   echo 'selected'; ?> value="2023">2023</option>
+                                 <option <?php if (Request::segment(5) == 2022)
+   echo 'selected'; ?> value="2022">2022</option>
                               </select>
                            </li>
                         </ul>
@@ -132,14 +147,14 @@
                            <?php $index = 0; ?>
                            @foreach($documentsData as $d)
 
-                           <tr class="{{$index==0?'selected':''}} div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
+                           <tr class="{{$index == 0 ? 'selected' : ''}} div documentRow" data-id="{{$d->id}}" style="cursor: pointer;">
                               <td> {{$d->document_number}} / {{$d->document_suffix}}</td>
                               <td>{{date('d.m.Y', strtotime($d->document_create_date))}}</td>
                               <td>
                                  <a class="doc_customer_custom">{{$d->first_name}} {{$d->last_name}}</a>
                               </td>
                               <td>{{$d->TotalToPaid}} €</td>
-                              <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid-$d->TotalPaid}} € </td>
+                              <td class="nagitive-text custom_red_color div"> {{$d->TotalToPaid - $d->TotalPaid}} € </td>
                               <td class="text-center div">
                                  <i class="custom_pointer" placement="top" container="body" data-toggle="tooltip" title="{{__('messages.document_list_paid_icon_tooltip')}}">
                                  <img  src="/admin/images/ic-check-progress.svg">
@@ -148,7 +163,7 @@
                               <!-- <td class="text-center div">
                               </td> -->
                            </tr>
-                           <?php $index++; ?>
+                           <?php   $index++; ?>
                            @endforeach
                            @if(count($documentsData) == 0)
                            <tr class="active div">
@@ -160,27 +175,85 @@
 
 
 
-@if($documentTotalCount[0]->total > 30)
-                           <nav aria-label="Page navigation example">
+                     <?php
+
+$total_records = $documentTotalCount[0]->total;
+$limit = 30;
+$total_pages = ceil($total_records / $limit);
+
+$current_page = (int) Request::segment(6); // Assuming the page number is the 5th segment in the URL
+
+// Check for invalid or out-of-bounds current page
+if ($current_page < 1 || $current_page > $total_pages) {
+  $current_page = 1; // Set to first page if invalid
+}
+
+// Disable previous button on the first page
+$disabled_previous = $current_page === 1 ? 'disabled' : '';
+
+// Disable next button on the last page
+$disabled_next = $current_page === $total_pages ? 'disabled' : '';
+
+?>
+
+@if ($total_records > 30)
+<nav aria-label="Page navigation example">
   <ul class="pagination">
+    <li class="page-item <?php echo $disabled_previous; ?>">
+      <a class="page-link" href="{{ route('document', [Request::segment(3), Request::segment(4), Request::segment(5), $current_page - 1]) }}" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>
+
+    <?php
+    // Show first few pages
+    for ($i = 1; $i <= min(5, $total_pages); $i++) : ?>
+      <li class="page-item <?php echo ($current_page === $i) ? 'active' : ''; ?>">
+        <a class="page-link" href="{{ route('document', [Request::segment(3), Request::segment(4), Request::segment(5), $i]) }}">{{ $i }}</a>
+      </li>
+    <?php endfor; ?>
+
+    <?php
+    // Show ellipsis if there are more than 7 pages and current page is not near the beginning or end
+    if ($total_pages > 7  && $current_page < $total_pages - 3) : ?>
+      <li class="page-item disabled"><a class="page-link">...</a></li>
+    <?php endif; ?>
+
+    <?php
+    // Show some pages around the current page (excluding already shown ones)
+    $window_start = max($current_page - 2, 6); // Ensure at least 2 pages before current
+    $window_end = min($current_page + 2, $total_pages - 1); // Ensure at least 2 pages after current
+    for ($i = $window_start; $i <= $window_end; $i++) :
+      if ($i > 5 && $i < $total_pages - 4) continue; // Skip already shown pages within the window
+    ?>
+      <li class="page-item <?php echo ($current_page === $i) ? 'active' : ''; ?>">
+        <a class="page-link" href="{{ route('document', [Request::segment(3), Request::segment(4), Request::segment(5), $i]) }}">{{ $i }}</a>
+      </li>
+    <?php endfor; ?>
+
+    <?php
+    // Show last few pages
+    for ($i = max($total_pages - 4, 1); $i <= $total_pages; $i++) :
+      if ($i < 6 && $i > 3) continue; // Skip already shown pages within the window
+    ?>
+      <li class="page-item <?php echo ($current_page === $i) ? 'active' : ''; ?>">
+        <a class="page-link" href="{{ route('document', [Request::segment(3), Request::segment(4), Request::segment(5), $i]) }}">{{ $i }}</a>
+      </li>
+    <?php endfor; ?>
+    
+
+    <li class="page-item <?php echo $disabled_next; ?>">
+      <a class="page-link" href="{{ route('document', [Request::segment(3), Request::segment(4), Request::segment(5), $current_page + 1]) }}" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>
+  </ul
+
+    </nav>
+  @endif
 
 
-
-    @php
-
-                           $total_records = $documentTotalCount[0]->total;
-                               $limit=30;
-                               $total_page = ceil($total_records/$limit);
-                           @endphp
-
-                           @for ($i = 1; $i <= $total_page; $i++)
-                           <li class="page-item"><a class="page-link" href="{{route('document', [Request::segment(3),Request::segment(4),Request::segment(5),$i ])}}">{{$i}}</a></li>
-                           @endfor
-
-  </ul>
-</nav>
-@endif
-                     <div class="float-data row custom_page_style"></div>
+<div class="float-data row custom_page_style"></div>
                   </div>
                </div>
             </div>
@@ -260,9 +333,9 @@ $(document).on('click', '.document_delete', function() {
 
        $("#yearId").change(function (e) {
            let year = $("#yearId").val();
-           let doc = {{ Request:: segment(3)
+           let doc = {{ Request::segment(3)
        }};
-   let month = {{ Request:: segment(4)}};
+   let month = {{ Request::segment(4)}};
    let page = 1;
    window.location.href = `/admin/document/${doc}/${month}/${year}/1`;
        })
