@@ -225,7 +225,7 @@ class TsListController extends Controller
     public function manageFileTemp()
     {
     die;
-        $query = 'SELECT * FROM ts_operations';
+        $query = 'SELECT * FROM ts_operations WHERE outcome is not null';
         $data = DB::select($query);
 
         for ($i = 0; $i < count($data); $i++) {
@@ -378,7 +378,7 @@ FROM   documents AS doc
    WHERE doc.document_is_delete = 0 AND  document_type.sdi_econding IS NOT NULL AND  Year(doc.document_create_date) = ? AND  MONTH(doc.document_create_date) = ? AND doc.company_id = ?
    AND (ttso.id is NULL OR ttso.id IN (SELECT max(id) from task_list_ts WHERE invoice_id = doc.id ))
 #AND doc.id = 261
-   ORDER BY doc.id ASC 
+   ORDER BY sdi_op1.stato DESC, doc.id ASC 
    ';
         return DB::select($query, [$year, $month, $compnayId]);
     }
