@@ -15,4 +15,10 @@ class DoctorService extends Model
     protected $guarded = [];
     protected $dates = ['deleted_at'];
     public $table = 'cml_doctor_services';
+    
+
+    public function specialization()
+    {
+        return $this->belongsTo(Category::class,'sub_specialization','id');
+    }
 }
