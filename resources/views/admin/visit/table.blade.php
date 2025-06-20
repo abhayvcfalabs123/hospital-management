@@ -57,27 +57,30 @@
                         <td>{!! getStatoVisitaBadge($appointment->status) !!}</td>
                         <td>
                             <div class="action-buttons">
-                                <button class="btn btn-info btn-sm" onclick="viewVisitDetails({{ $appointment->id }})" title="Dettagli">
+                                <a class="btn btn-info btn-sm" href="{{ route('visit.show', $appointment->id) }}" title="Dettagli">
                                     <i class="fas fa-eye"></i>
-                                </button>
+                                </a>
                                 @if($appointment->status == 'booked')
-                                    <button class="btn btn-warning btn-sm" onclick="markAsPresent({{ $appointment->id }})" title="Segna Presente">
+                                    <a class="btn btn-warning btn-sm" onclick="markAsPresent({{ $appointment->id }})" title="Segna Presente">
                                         <i class="fas fa-user-check"></i>
-                                    </button>
+                                    </a>
                                 @endif
                                 @if($appointment->status == 'present')
-                                    <button class="btn btn-success btn-sm" onclick="completeVisit({{ $appointment->id }})" title="Completa Visita">
+                                    <a class="btn btn-success btn-sm" onclick="completeVisit({{ $appointment->id }})" title="Completa Visita">
                                         <i class="fas fa-check"></i>
-                                    </button>
+                                    </a>
                                 @endif
                                 @if($appointment->status == 'canceled')
-                                    <button class="btn btn-danger btn-sm" onclick="cancelVisit({{ $appointment->id }})" title="Disdici">
+                                    <a class="btn btn-danger btn-sm" onclick="cancelVisit({{ $appointment->id }})" title="Disdici">
                                         <i class="fas fa-times"></i>
                                     </button>
                                 @endif
-                                <button class="btn btn-primary btn-sm" onclick="editVisit({{ $appointment->id }})" title="Modifica">
+                                <a class="btn btn-primary btn-sm" href="{{ route('visit.edit', ['visit'=>$appointment->id]) }}" title="Modifica">
                                     <i class="fas fa-edit"></i>
-                                </button>
+                                </a>
+                                 <a class="btn btn-danger btn-sm" id="deleteAppointmentBtn"  data-id={{$appointment->id}} href="javascript:void(0)" title="Modifica">
+                                    <i class="fas fa-trash"></i>
+                                </a>
                             </div>
                         </td>
                     </tr>

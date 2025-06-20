@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ExamCategory;
 use Illuminate\Http\Request;
 
 class ExamController extends Controller
@@ -24,7 +25,10 @@ class ExamController extends Controller
      */
     public function create()
     {
-        return view('admin.exams.create');
+
+        $examCategories=ExamCategory::all();
+        // dd($examCategories);
+        return view('admin.exams.create',compact('examCategories'));
     }
 
     /**

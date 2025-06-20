@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\EditVisitRequest;
 use App\Http\Requests\VisitRequest;
 use App\Models\Appointment;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DoctorInfo;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -169,6 +171,19 @@ class VisitController extends Controller
     public function show($id)
     {
 
+        $appointment = Appointment::with(['customer', 'doctor', 'specialization'])
+            ->where('id', $id)
+            ->whereNull('deleted_at')
+            ->first();
+
+        if (!$appointment) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Appointment not found',
+            ], 404);
+        }
+
+       return view('admin.visit.show', compact('appointment'));
     }
 
     /**
@@ -179,7 +194,26 @@ class VisitController extends Controller
      */
     public function edit($id)
     {
-        //
+        $appointment = Appointment::with(['customer', 'doctor', 'specialization'])
+            ->where('id', $id)
+            ->whereNull('deleted_at')
+            ->first();
+
+        if (!$appointment) {
+            return response()->json([
+                'status' => 404,
+                'message' => 'Appointment not found',
+            ], 404);
+        }
+
+        // $customers = Customer::where('is_deleted', '0')
+        //     ->select('id', 'first_name', 'last_name')
+        //     ->get();
+        $doctors = DoctorInfo::whereNull('deleted_at')
+            ->select('id', 'first_name', 'last_name')
+            ->get();
+
+        return view('admin.visit.edit', compact('appointment', 'doctors'));
     }
 
     /**
@@ -189,10 +223,35 @@ class VisitController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
-        //
+    public function update(EditVisitRequest $request, $id)
+{
+    try {
+        $appointment = Appointment::findOrFail($id);
+
+        $appointment->update([
+            'appointment_date'    => $request->appointment_date,
+            'appointment_time'    => $request->appointment_time,
+            'doctor_id'           => $request->doctor_id,
+            'customer_id'         => $request->customer_id,
+            'status'              => $request->status,
+            'note'                => $request->note,
+            'specialization_id'   => $request->specialization_id,
+            'visit_type'          => $request->visit_type,
+            'cost'                => $request->cost
+        ]);
+
+        return response()->json([
+            'success'=>true,
+            'message'=>"Apointment Updated Successfully"
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success'=>false,
+            'message'=>"Something Wrong Occured"
+        ]);
     }
+}
+
 
     /**
      * Remove the specified resource from storage.
@@ -200,8 +259,22 @@ class VisitController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
-        //
+   public function destroy($id)
+{
+    try {
+        $appointment = Appointment::findOrFail($id);
+        $appointment->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Appointment  deleted successfully.',
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'An error occurred while deleting the appointment.',
+        ], 500);
     }
+}
+
 }

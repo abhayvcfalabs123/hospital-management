@@ -205,12 +205,12 @@ $medici_richiedenti = [
                                 <label for="categoria" class="form-label">Categoria Esami *</label>
                                 <select id="categoria" name="categoria_id" class="form-control form-select" required>
                                     <option value="">Seleziona una categoria</option>
-                                    <?php foreach($categorie_esami_lab as $categoria): ?>
-                                        <option value="<?php echo $categoria['id']; ?>" data-esami='<?php echo json_encode($categoria['esami']); ?>'>
-                                            <?php echo $categoria['nome']; ?>
+                                    @foreach ( $examCategories as $examCategory )
+                                      <option value="{{$examCategory->id}}" >
+                                             {{$examCategory->title}}
                                         </option>
+                                    @endforeach
 
-                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
@@ -673,45 +673,48 @@ document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
 const pazientiData = <?php echo json_encode($pazienti_esistenti); ?>;
 let esamiSelezionati = [];
 
-// Ricerca pazienti
-document.getElementById('patientSearch').addEventListener('input', function() {
-    const searchTerm = this.value.toLowerCase().trim();
-    const resultsContainer = document.getElementById('searchResults');
-
-    if (searchTerm.length < 2) {
-        resultsContainer.style.display = 'none';
-        return;
+$('#patientSearch').on('input', function() {
+    // Mostra i risultati se il campo di ricerca è attivo
+    if (this.value.length >= 2) {
+        document.getElementById('searchResults').style.display = 'block';
     }
-
-    const filteredPatients = pazientiData.filter(patient =>
-        patient.nome.toLowerCase().includes(searchTerm) ||
-        patient.cognome.toLowerCase().includes(searchTerm) ||
-        patient.telefono.includes(searchTerm) ||
-        (patient.email && patient.email.toLowerCase().includes(searchTerm))
-    );
-
-    displaySearchResults(filteredPatients);
+    $.ajax({
+        url: "{{ route('patient-search') }}",
+        type: 'GET',
+        data: { search_text: this.value },
+        success: function(response) {
+            if (response.success) {
+                displaySearchResults(response.data);
+            } else {
+                $('#searchResults').html('<div class="search-result-item">Errore nella ricerca</div>');
+            }
+        },
+        error: function(xhr, status, error) {
+            $('#searchResults').html('<div class="search-result-item">Errore nella richiesta</div>');
+        }
+    });
 });
 
 function displaySearchResults(patients) {
-    const resultsContainer = document.getElementById('searchResults');
+    const $resultsContainer = $('#searchResults');
 
     if (patients.length === 0) {
-        resultsContainer.innerHTML = '<div class="search-result-item">Nessun paziente trovato</div>';
-        resultsContainer.style.display = 'block';
+        $resultsContainer.html('<div class="search-result-item">Nessun paziente trovato</div>').show();
         return;
     }
 
-    const html = patients.map(patient => `
-        <div class="search-result-item" onclick="selectPatient(${patient.id})">
-            <div class="result-name">${patient.nome} ${patient.cognome}</div>
-            <div class="result-info">Tel: ${patient.telefono} | Email: ${patient.email || 'Non specificata'}</div>
-        </div>
-    `).join('');
+    const html = $.map(patients, function(patient) {
+        return `
+            <div class="search-result-item" data-id="${patient.customer_id}">
+                <div class="result-name">${patient.first_name} ${patient.last_name}</div>
+                <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
+            </div>
+        `;
+    }).join('');
 
-    resultsContainer.innerHTML = html;
-    resultsContainer.style.display = 'block';
+    $resultsContainer.html(html).show();
 }
+
 
 function selectPatient(patientId) {
     const patient = pazientiData.find(p => p.id === patientId);

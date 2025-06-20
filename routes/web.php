@@ -72,6 +72,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
         Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
         Route::get('doctor_specialization', [DoctorController::class, 'getDoctorSpecialization'])->name('doctor-specialization');
+        Route::get('medical_calendar', [MedicalController::class, 'index'])->name('medical_calendar.index');
 
 
         // ................. Patient information  module ..........................//
