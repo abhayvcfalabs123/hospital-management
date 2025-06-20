@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\CustomerDetailController;
 use App\Http\Controllers\Admin\ExamController;
+use App\Http\Controllers\Admin\ExamTypesController;
 use App\Http\Controllers\Admin\MedicalController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\Admin\TsListController;
@@ -54,6 +55,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
         Route::get('logout', [AuthController::class, 'logout']);
         Route::resource('visit', VisitController::class);
+      Route::get('/get-types-by-category', [ExamTypesController::class, 'getTypesByCategory'])->name('exams.type-by-category');
+
         Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
     Route::resource('exams', ExamController::class);
     Route::get('patient_search', [CustomerDetailController::class, 'customerSearchByTexts'])->name('patient-search');

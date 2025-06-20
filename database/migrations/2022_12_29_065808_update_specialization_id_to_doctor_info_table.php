@@ -13,11 +13,15 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('doctor_info', function (Blueprint $table) {
-            $table->integer('specialization_id');
-            $table->foreign('specialization_id')->references('id')->on('categories')->onDelete('cascade');
-
-        });
+        if (!Schema::hasColumn('doctor_info', 'specialization_id')) {
+            Schema::table('doctor_info', function (Blueprint $table) {
+                $table->unsignedInteger('specialization_id')->after('id'); // adjust position if needed
+                $table->foreign('specialization_id')
+                    ->references('id')
+                    ->on('categories')
+                    ->onDelete('cascade');
+            });
+        }
     }
 
     /**
@@ -27,14 +31,11 @@ return new class extends Migration
      */
     public function down()
     {
-        if (!Schema::hasTable('doctor_info')) {
-
-        Schema::table('doctor_info', function (Blueprint $table) {
-            //
-            $table->integer('specialization_id');
-            $table->foreign('specialization_id')->references('id')->on('categories')->onDelete('cascade');
-
-        });
-    }
+         if (Schema::hasColumn('doctor_info', 'specialization_id')) {
+            Schema::table('doctor_info', function (Blueprint $table) {
+                $table->dropForeign(['specialization_id']);
+                $table->dropColumn('specialization_id');
+            });
+        }
     }
 };
