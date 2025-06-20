@@ -1,0 +1,533 @@
+@extends("layout.master")
+<link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
+<link rel="stylesheet" href="{{asset('admin/css/custom2.css')}}">
+<style>
+   .invoices-no-gutter .column-9 {
+    width: calc(100% - 410px);
+    flex: 0 0 auto;
+}
+</style>
+
+ @section("title") {{__('messages.document_title_Patient')}} | {{__('messages.title')}} @endsection @section("content")
+<div class="dashaboard-inner">
+     @php
+         $visite = [
+    [
+        'id' => 1,
+        'paziente_nome' => 'Mario',
+        'paziente_cognome' => 'Rossi',
+        'paziente_id' => 1,
+        'dottore' => 'Dr. Bianchi',
+        'dottore_id' => 1,
+        'specializzazione' => 'Cardiologia',
+        'prestazioni' => ['Visita Cardiologica', 'ECG'],
+        'data_visita' => '2025-06-17',
+        'orario' => '09:00',
+        'stato' => 'prenotato',
+        'fattura_id' => null,
+        'referto_presente' => false,
+        'referto_testo' => null,
+        'note_accettazione' => null,
+        'costo_totale' => 105.00
+    ],
+    [
+        'id' => 2,
+        'paziente_nome' => 'Laura',
+        'paziente_cognome' => 'Verdi',
+        'paziente_id' => 2,
+        'dottore' => 'Dr.ssa Rossi',
+        'dottore_id' => 2,
+        'specializzazione' => 'Dermatologia',
+        'prestazioni' => ['Visita Dermatologica', 'Mappatura Nei'],
+        'data_visita' => '2025-06-17',
+        'orario' => '10:30',
+        'stato' => 'presente',
+        'fattura_id' => 'FAT-2025-002',
+        'referto_presente' => true,
+        'referto_testo' => 'Controllo dermatologico generale. Presenza di nevo atipico in zona lombare sinistra. Consigliata biopsia.',
+        'note_accettazione' => 'Paziente arrivato in orario',
+        'costo_totale' => 150.00
+    ],
+    [
+        'id' => 3,
+        'paziente_nome' => 'Giuseppe',
+        'paziente_cognome' => 'Neri',
+        'paziente_id' => 3,
+        'dottore' => 'Dr. Lupoli',
+        'dottore_id' => 3,
+        'specializzazione' => 'Ortopedia',
+        'prestazioni' => ['Visita Ortopedica', 'Infiltrazione'],
+        'data_visita' => '2025-06-17',
+        'orario' => '11:15',
+        'stato' => 'completato',
+        'fattura_id' => 'FAT-2025-003',
+        'referto_presente' => true,
+        'referto_testo' => 'Gonalgia destra da artrosi. Eseguita infiltrazione con acido ialuronico. Terapia antinfiammatoria per 7 giorni.',
+        'note_accettazione' => 'Visita completata regolarmente',
+        'costo_totale' => 120.00
+    ],
+    [
+        'id' => 4,
+        'paziente_nome' => 'Anna',
+        'paziente_cognome' => 'Bianchi',
+        'paziente_id' => 4,
+        'dottore' => 'Dr.ssa Ferrari',
+        'dottore_id' => 4,
+        'specializzazione' => 'Ginecologia',
+        'prestazioni' => ['Visita Ginecologica', 'Pap Test'],
+        'data_visita' => '2025-06-18',
+        'orario' => '14:00',
+        'stato' => 'prenotato',
+        'fattura_id' => null,
+        'referto_presente' => false,
+        'referto_testo' => null,
+        'note_accettazione' => null,
+        'costo_totale' => 80.00
+    ],
+    [
+        'id' => 5,
+        'paziente_nome' => 'Roberto',
+        'paziente_cognome' => 'Gialli',
+        'paziente_id' => 5,
+        'dottore' => 'Dr. Bianchi',
+        'dottore_id' => 1,
+        'specializzazione' => 'Cardiologia',
+        'prestazioni' => ['Ecocardiogramma'],
+        'data_visita' => '2025-06-17',
+        'orario' => '15:30',
+        'stato' => 'disdetto',
+        'fattura_id' => null,
+        'referto_presente' => false,
+        'referto_testo' => null,
+        'note_accettazione' => 'Disdetta per motivi familiari',
+        'costo_totale' => 90.00
+    ]
+];
+
+function getStatoVisitaBadge($stato) {
+    switch($stato) {
+        case 'booked':
+            return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Booked</span>';
+        case 'present':
+            return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Present</span>';
+        case 'completed':
+            return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completed</span>';
+        case 'canceled':
+            return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Canceled</span>';
+        case 'no_show':
+            return '<span class="badge badge-secondary"><i class="fas fa-user-times"></i> No Show</span>';
+        default:
+            return '<span class="badge badge-secondary">Unknown</span>';
+    }
+}
+     @endphp
+
+
+<div class="page-header">
+    <h2 class="page-title">Prenotazioni Visite Specialistiche</h2>
+    <p class="page-subtitle">Gestisci tutte le visite specialistiche prenotate</p>
+</div>
+
+<div class="filters">
+    <div class="search-box">
+        <input type="text" class="form-control" placeholder="Cerca paziente, dottore o specializzazione..." id="searchInput">
+        <i class="fas fa-search"></i>
+    </div>
+
+    <div class="date-filter">
+        <label for="filterDate" class="form-label">Data:</label>
+        <input type="date" class="form-control" id="filterDate" value="">
+    </div>
+
+    <div class="status-filter">
+        <label for="filterStatus" class="form-label">Stato:</label>
+        <select class="form-control form-select" id="filterStatus">
+            <option selected value="all">All</option>
+            <option value="">Tutti gli stati</option>
+            <option value="booked">Prenotato</option>
+            <option value="presente">Presente</option>
+            <option value="completato">Completato</option>
+            <option value="disdetto">Disdetto</option>
+            <option value="non_presentato">Non Presentato</option>
+        </select>
+    </div>
+
+    <div class="doctor-filter">
+        <label for="filterDoctor" class="form-label">Dottore:</label>
+        <select class="form-control form-select" id="filterDoctor">
+            <option selected value="all">All</option>
+            @foreach ($doctors as $doctor)
+                <option value="{{ $doctor->id }}">{{ $doctor->first_name . ' ' . $doctor->last_name }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="actions">
+        <a href="{{ route('visit.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Nuova Visita
+        </a>
+    </div>
+</div>
+
+<div class="date-navigation">
+    <button class="date-nav-btn" onclick="changeDate(-1)">
+        <i class="fas fa-chevron-left"></i>
+        Giorno Precedente
+    </button>
+
+    <div class="date-display" id="currentDateDisplay">
+       {{ date('d/m/Y') }}
+    </div>
+
+    <button class="date-nav-btn" onclick="changeDate(1)">
+        Giorno Successivo
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <button class="btn btn-outline-primary" onclick="goToToday()">
+        <i class="fas fa-calendar-day"></i>
+        Oggi
+    </button>
+</div>
+
+<!-- Statistiche visite -->
+<div class="visits-stats">
+    <div class="stats-row">
+        <div class="stat-item">
+            <div class="stat-icon bg-info">
+                <i class="fas fa-calendar"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{count(array_filter($visite, fn($v) => $v['stato'] == 'prenotato'))}}</span>
+                <span class="stat-label">Prenotate Oggi</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon bg-warning">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{count(array_filter($visite, fn($v) => $v['stato'] == 'presente'))}}</span>
+                <span class="stat-label">Presenti</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon bg-success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{count(array_filter($visite, fn($v) => $v['stato'] == 'completato'))}}</span>
+                <span class="stat-label">Completate</span>
+            </div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon bg-primary">
+                <i class="fas fa-file-medical"></i>
+            </div>
+            <div class="stat-content">
+                <span class="stat-number">{{count(array_filter($visite, fn($v) => $v['referto_presente']))}}</span>
+                <span class="stat-label">Con Referto</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="card-title">Elenco Visite</h4>
+        <div class="card-actions">
+            <button class="btn btn-outline-success btn-sm" onclick="exportVisite()">
+                <i class="fas fa-download"></i>
+                Esporta
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+
+
+    </div>
+</div>
+
+<!-- Modal per visualizzare referto -->
+<div class="modal" id="refertoModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">Referto Visita</h3>
+            <button class="modal-close" onclick="closeModal('refertoModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="refertoContent">
+                <!-- Contenuto dinamico -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal('refertoModal')">Chiudi</button>
+            <button class="btn btn-primary" onclick="printReferto()">
+                <i class="fas fa-print"></i>
+                Stampa Referto
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Inizializza la data corrente
+      filterResults();
+
+    $(document).on('input change', '#searchInput, #filterDate, #filterStatus, #filterDoctor', function() {
+        filterResults();
+    });
+
+});
+let currentDate = new Date();
+
+function changeDate(days) {
+    currentDate.setDate(currentDate.getDate() + days);
+    updateDateDisplay();
+    filterResults();
+}
+
+function goToToday() {
+    currentDate = new Date();
+    updateDateDisplay();
+    filterResults();
+}
+
+function updateDateDisplay() {
+    const dateStr = currentDate.toLocaleDateString('it-IT');
+    document.getElementById('currentDateDisplay').textContent = dateStr;
+    document.getElementById('filterDate').value = currentDate.toISOString().split('T')[0];
+}
+
+function filterByDate() {
+    const filterDate = currentDate.toISOString().split('T')[0];
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const rowDate = row.getAttribute('data-date');
+        if (rowDate === filterDate || !filterDate) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+// Filtri
+document.getElementById('searchInput').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        if (text.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('filterStatus').addEventListener('change', function() {
+    const filterStatus = this.value;
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        if (!filterStatus || rowStatus === filterStatus) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('filterDoctor').addEventListener('change', function() {
+    const filterDoctor = this.value;
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const rowDoctor = row.getAttribute('data-doctor');
+        if (!filterDoctor || rowDoctor === filterDoctor) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('filterDate').addEventListener('change', function() {
+    const filterDate = this.value;
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const rowDate = row.getAttribute('data-date');
+        if (!filterDate || rowDate === filterDate) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+
+    if (filterDate) {
+        currentDate = new Date(filterDate);
+        updateDateDisplay();
+    }
+});
+
+// Funzioni azioni
+function viewVisitDetails(id) {
+    alert(`Visualizzazione dettagli visita ID: ${id} (simulazione)`);
+}
+
+function markAsPresent(id) {
+    if (confirm('Confermi che il paziente è presente?')) {
+        alert('Paziente segnato come presente (simulazione)');
+        location.reload();
+    }
+}
+
+function filterResults() {
+    const searchTerm = $('#searchInput').val().toLowerCase().trim();
+    const filterDate = $('#filterDate').val()??'all';
+    const filterStatus = $('#filterStatus').val()??'all';
+    const filterDoctor = $('#filterDoctor').val()??'all';
+    $.ajax({
+        url: '{{ route('visit-filter') }}',
+        method: 'GET',
+        data: {
+            searchText: searchTerm,
+            appointment_date: filterDate,
+            status: filterStatus,
+            doctor_id: filterDoctor,
+            _token: '{{ csrf_token() }}'
+        },
+        success: function(response) {
+
+
+            $('.card-body').html(response.view);
+        },
+        error: function(xhr) {
+            console.error('Errore durante il filtraggio:', xhr);
+        }
+    });
+    const rows = document.querySelectorAll('#visiteTable tbody tr');
+
+    rows.forEach(row => {
+        const rowText = row.textContent.toLowerCase();
+        const rowDate = row.getAttribute('data-date');
+        const rowStatus = row.getAttribute('data-status');
+        const rowDoctor = row.getAttribute('data-doctor');
+
+        if (rowText.includes(searchTerm) &&
+            (!filterDate || rowDate === filterDate) &&
+            (!filterStatus || rowStatus === filterStatus) &&
+            (!filterDoctor || rowDoctor === filterDoctor)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+function completeVisit(id) {
+    if (confirm('Confermi che la visita è stata completata?')) {
+        alert('Visita completata (simulazione)');
+        location.reload();
+    }
+}
+
+function cancelVisit(id) {
+    if (confirm('Sei sicuro di voler disdire questa visita?')) {
+        alert('Visita disdetta (simulazione)');
+        location.reload();
+    }
+}
+
+function editVisit(id) {
+    window.location.href = `index.php?page=nuovo-appuntamento&edit=${id}`;
+}
+
+function createFattura(id) {
+    if (confirm('Vuoi creare una fattura per questa visita?')) {
+        alert('Fattura creata (simulazione)');
+        location.reload();
+    }
+}
+
+function viewFattura(fatturaId) {
+    alert(`Visualizzazione fattura: ${fatturaId} (simulazione)`);
+}
+
+function viewReferto(id) {
+    // Simula caricamento referto
+    const content = `
+        @php
+            $visita = collect($visite)->firstWhere('id', 2);
+        @endphp
+        <div class="referto-content">
+            <div class="referto-header">
+                <h4>Referto Visita Specialistica</h4>
+                <p><strong>Data:</strong> {{ \Carbon\Carbon::parse($visita['data_visita'])->format('d/m/Y') }}</p>
+                <p><strong>Paziente:</strong> {{ $visita['paziente_nome'] }} {{ $visita['paziente_cognome'] }}</p>
+                <p><strong>Dottore:</strong> {{ $visita['dottore'] }}</p>
+            </div>
+            <div class="referto-body">
+                <h5>Descrizione della Visita:</h5>
+                <p>{{ $visita['referto_testo'] }}</p>
+
+                <h5>Prescrizioni:</h5>
+                <ul>
+                    <li>Biopsia escissionale nevo lombare sx</li>
+                    <li>Controllo dermatologico tra 6 mesi</li>
+                    <li>Protezione solare SPF 50+</li>
+                </ul>
+
+                <h5>Note:</h5>
+                <p>{{ $visita['note_accettazione'] ?? 'Paziente informata sulla procedura. Fissare appuntamento per biopsia.' }}</p>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('refertoContent').innerHTML = content;
+    showModal('refertoModal');
+}
+
+function printReferto() {
+    window.print();
+}
+
+function exportVisite() {
+    alert('Esportazione visite (simulazione)');
+}
+
+function showModal(modalId) {
+    document.getElementById(modalId).classList.add('show');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('show');
+}
+
+// Chiudi modal cliccando fuori
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal')) {
+        e.target.classList.remove('show');
+    }
+});
+
+// Inizializza
+document.addEventListener('DOMContentLoaded', function() {
+    updateDateDisplay();
+});
+</script>
+</div>
+
+
+
+
+@endsection

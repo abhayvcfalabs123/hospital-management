@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class AuthCheck
 {
@@ -18,7 +19,7 @@ class AuthCheck
     public function handle(Request $request, Closure $next)
     {
 
-        if(Auth::check()){
+        if(FacadesAuth::check()){
         return $next($request);
         }
         else{

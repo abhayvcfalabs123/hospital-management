@@ -1,0 +1,948 @@
+
+@extends("layout.master")
+<link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
+<link rel="stylesheet" href="{{asset('admin/css/custom2.css')}}">
+<style>
+   .invoices-no-gutter .column-9 {
+    width: calc(100% - 410px);
+    flex: 0 0 auto;
+}
+</style>
+
+ @section("title") {{__('messages.document_title_Patient')}} | {{__('messages.title')}} @endsection
+  @section("content")
+ <div class="dashboard-inner">
+    <?php
+// Simulazione dati (in un'applicazione reale questi verrebbero dal database)
+$pazienti_esistenti = [
+    ['id' => 1, 'nome' => 'Mario', 'cognome' => 'Rossi', 'telefono' => '333-1234567', 'email' => 'mario.rossi@email.com'],
+    ['id' => 2, 'nome' => 'Laura', 'cognome' => 'Verdi', 'telefono' => '333-7654321', 'email' => 'laura.verdi@email.com'],
+    ['id' => 3, 'nome' => 'Giuseppe', 'cognome' => 'Neri', 'telefono' => '333-9876543', 'email' => 'giuseppe.neri@email.com'],
+    ['id' => 4, 'nome' => 'Anna', 'cognome' => 'Bianchi', 'telefono' => '333-5555555', 'email' => 'anna.bianchi@email.com']
+];
+
+$categorie_esami_lab = [
+    [
+        'id' => 1,
+        'nome' => 'Analisi del Sangue',
+        'esami' => [
+            ['id' => 1, 'nome' => 'Emocromo Completo', 'costo' => 25.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Digiuno da 12 ore'],
+            ['id' => 2, 'nome' => 'Glicemia', 'costo' => 8.00, 'tempo_elaborazione' => '2 ore', 'preparazione' => 'Digiuno da 8 ore'],
+            ['id' => 3, 'nome' => 'Colesterolo Totale', 'costo' => 12.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Digiuno da 12 ore'],
+            ['id' => 4, 'nome' => 'Transaminasi (ALT/AST)', 'costo' => 20.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Digiuno da 8 ore'],
+            ['id' => 5, 'nome' => 'Creatinina e Azotemia', 'costo' => 15.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Nessuna preparazione particolare'],
+            ['id' => 6, 'nome' => 'HbA1c (Emoglobina Glicata)', 'costo' => 22.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Nessuna preparazione particolare'],
+            ['id' => 7, 'nome' => 'Proteina C Reattiva (PCR)', 'costo' => 18.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Nessuna preparazione particolare']
+        ]
+    ],
+    [
+        'id' => 2,
+        'nome' => 'Analisi delle Urine',
+        'esami' => [
+            ['id' => 8, 'nome' => 'Esame Urine Completo', 'costo' => 20.00, 'tempo_elaborazione' => '4 ore', 'preparazione' => 'Raccolta prima urina del mattino'],
+            ['id' => 9, 'nome' => 'Urinocoltura', 'costo' => 35.00, 'tempo_elaborazione' => '72 ore', 'preparazione' => 'Igiene accurata + raccolta mitto intermedio'],
+            ['id' => 10, 'nome' => 'Microalbuminuria', 'costo' => 25.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Raccolta prima urina del mattino'],
+            ['id' => 11, 'nome' => 'Clearance Creatinina (24h)', 'costo' => 30.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Raccolta urine 24 ore']
+        ]
+    ],
+    [
+        'id' => 3,
+        'nome' => 'Analisi delle Feci',
+        'esami' => [
+            ['id' => 12, 'nome' => 'Esame Parassitologico', 'costo' => 35.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Raccogliere campione fresco'],
+            ['id' => 13, 'nome' => 'Coprocoltura', 'costo' => 40.00, 'tempo_elaborazione' => '72 ore', 'preparazione' => 'Raccogliere campione fresco in contenitore sterile'],
+            ['id' => 14, 'nome' => 'Sangue Occulto', 'costo' => 15.00, 'tempo_elaborazione' => '24 ore', 'preparazione' => 'Dieta senza carne 3 giorni prima'],
+            ['id' => 15, 'nome' => 'Calprotectina Fecale', 'costo' => 45.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Raccogliere campione fresco']
+        ]
+    ],
+    [
+        'id' => 4,
+        'nome' => 'Microbiologia',
+        'esami' => [
+            ['id' => 16, 'nome' => 'Tampone Faringeo', 'costo' => 25.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Non assumere antibiotici da 48 ore'],
+            ['id' => 17, 'nome' => 'Tampone Vaginale', 'costo' => 30.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Non rapporti 24h prima, no lavande'],
+            ['id' => 18, 'nome' => 'Tampone Uretrale', 'costo' => 35.00, 'tempo_elaborazione' => '48 ore', 'preparazione' => 'Astensione urinaria 2 ore'],
+            ['id' => 19, 'nome' => 'Spermiocoltura', 'costo' => 40.00, 'tempo_elaborazione' => '72 ore', 'preparazione' => 'Astinenza sessuale 3-5 giorni']
+        ]
+    ]
+];
+
+$medici_richiedenti = [
+    'Dr. Bianchi',
+    'Dr.ssa Rossi',
+    'Dr. Lupoli',
+    'Dr.ssa Ferrari',
+    'Medico di Base',
+    'Altro Specialista'
+];
+?>
+
+<div class="page-header">
+    <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
+    <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+</div>
+
+<form id="nuovoEsameForm" class="exam-form">
+    <div class="form-sections">
+        <!-- Sezione Paziente -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Informazioni Paziente</h4>
+            </div>
+            <div class="card-body">
+                <div class="patient-selection">
+                    <div class="form-group">
+                        <label class="form-label">Seleziona Paziente</label>
+                        <div class="patient-options">
+                            <label class="form-check">
+                                <input type="radio" name="patient_type" value="existing" class="form-check-input" checked>
+                                <span class="form-check-label">Paziente Esistente</span>
+                            </label>
+                            <label class="form-check">
+                                <input type="radio" name="patient_type" value="new" class="form-check-input">
+                                <span class="form-check-label">Nuovo Paziente</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Selezione paziente esistente -->
+                    <div id="existingPatientSection" class="patient-section">
+                        <div class="form-group">
+                            <label for="existingPatient" class="form-label">Cerca Paziente</label>
+                            <div class="patient-search">
+                                <input type="text" id="patientSearch" class="form-control" placeholder="Digita nome, cognome o telefono...">
+                                <div class="search-results" id="searchResults"></div>
+                            </div>
+                            <input type="hidden" id="selectedPatientId" name="patient_id">
+                        </div>
+
+                        <div id="selectedPatientInfo" class="selected-patient" style="display: none;">
+                            <div class="patient-card">
+                                <div class="patient-details">
+                                    <h5 id="selectedPatientName"></h5>
+                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone"></span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail"></span></p>
+                                </div>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="clearPatientSelection()">
+                                    <i class="fas fa-times"></i>
+                                    Cambia Paziente
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Creazione nuovo paziente -->
+                    <div id="newPatientSection" class="patient-section" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientNome" class="form-label">Nome *</label>
+                                    <input type="text" id="newPatientNome" name="new_patient_nome" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientCognome" class="form-label">Cognome *</label>
+                                    <input type="text" id="newPatientCognome" name="new_patient_cognome" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientTelefono" class="form-label">Telefono *</label>
+                                    <input type="tel" id="newPatientTelefono" name="new_patient_telefono" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientEmail" class="form-label">Email</label>
+                                    <input type="email" id="newPatientEmail" name="new_patient_email" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
+                                    <input type="date" id="newPatientDataNascita" name="new_patient_data_nascita" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientCodiceFiscale" class="form-label">Codice Fiscale</label>
+                                    <input type="text" id="newPatientCodiceFiscale" name="new_patient_codice_fiscale" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">Sesso</label>
+                                    <select id="newPatientSesso" name="new_patient_sesso" class="form-control form-select">
+                                        <option value="">Seleziona</option>
+                                        <option value="M">Maschio</option>
+                                        <option value="F">Femmina</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sezione Esami -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Selezione Esami</h4>
+            </div>
+            <div class="card-body">
+                <div class="exams-selection">
+                    <div class="form-row">
+                        <div class="form-col-2">
+                            <div class="form-group">
+                                <label for="categoria" class="form-label">Categoria Esami *</label>
+                                <select id="categoria" name="categoria_id" class="form-control form-select" required>
+                                    <option value="">Seleziona una categoria</option>
+                                    <?php foreach($categorie_esami_lab as $categoria): ?>
+                                        <option value="<?php echo $categoria['id']; ?>" data-esami='<?php echo json_encode($categoria['esami']); ?>'>
+                                            <?php echo $categoria['nome']; ?>
+                                        </option>
+
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-col-2">
+                            <div class="form-group">
+                                <label class="form-label">Esami Disponibili</label>
+                                <div id="esamiDisponibili" class="esami-container">
+                                    <p class="text-muted">Seleziona prima una categoria</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Esami selezionati -->
+                    <div id="esamiSelezionati" class="selected-exams" style="display: none;">
+                        <h5>Esami Selezionati</h5>
+                        <div id="esamiSelezionatiList" class="selected-exams-list">
+                            <!-- Lista dinamica -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sezione Dettagli Prenotazione -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Dettagli Prenotazione</h4>
+            </div>
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
+                            <input type="date" id="dataRichiesta" name="data_richiesta" class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
+                        </div>
+                    </div>
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
+                            <input type="date" id="dataPrelievo" name="data_prelievo" class="form-control" min="<?php echo date('Y-m-d'); ?>">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label for="medicoRichiedente" class="form-label">Medico Richiedente *</label>
+                            <select id="medicoRichiedente" name="medico_richiedente" class="form-control form-select" required>
+                                <option value="">Seleziona medico</option>
+                                <?php foreach($medici_richiedenti as $medico): ?>
+                                    <option value="<?php echo $medico; ?>"><?php echo $medico; ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label for="priorita" class="form-label">Priorità</label>
+                            <select id="priorita" name="priorita" class="form-control form-select">
+                                <option value="normale">Normale</option>
+                                <option value="urgente">Urgente</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteClinica" class="form-label">Note Cliniche</label>
+                    <textarea id="noteClinica" name="note_clinica" class="form-control" rows="3" placeholder="Eventuali note cliniche per il laboratorio..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="indicazioniPaziente" class="form-label">Indicazioni per il Paziente</label>
+                    <textarea id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2" placeholder="Istruzioni particolari per la preparazione..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riepilogo e Costi -->
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">Riepilogo e Costi</h4>
+            </div>
+            <div class="card-body">
+                <div id="costRiepilogo" class="cost-summary" style="display: none;">
+                    <div class="summary-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Esame</th>
+                                    <th>Tempo Elaborazione</th>
+                                    <th>Costo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryTableBody">
+                                <!-- Contenuto dinamico -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <th colspan="2">Totale</th>
+                                    <th id="totalCost">€0.00</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="preparation-instructions" id="preparationInstructions">
+                        <h5>Istruzioni per la Preparazione</h5>
+                        <div id="preparationList">
+                            <!-- Lista dinamica -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata" class="form-check-input">
+                        <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura Immediatamente</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" id="inviaPromemoria" name="invia_promemoria" class="form-check-input" checked>
+                        <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al Paziente</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Azioni -->
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i>
+                Annulla
+            </button>
+            <button type="button" class="btn btn-outline-primary" onclick="saveAsDraft()">
+                <i class="fas fa-save"></i>
+                Salva come Bozza
+            </button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-check"></i>
+                Prenota Esami
+            </button>
+        </div>
+    </div>
+</form>
+
+<style>
+.form-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.patient-options {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.patient-section {
+    transition: var(--transition);
+}
+
+.patient-search {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.search-result-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.search-result-item:hover {
+    background: var(--background-color);
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.result-name {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.result-info {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.selected-patient {
+    margin-top: 15px;
+}
+
+.patient-card {
+    background: rgba(208, 17, 35, 0.05);
+    border: 2px solid rgba(208, 17, 35, 0.2);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.patient-details h5 {
+    margin: 0 0 8px 0;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.patient-details p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.patient-details i {
+    width: 16px;
+    color: var(--primary-color);
+}
+
+.esami-container {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.exam-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.exam-item:hover {
+    border-color: var(--primary-color);
+    background: rgba(208, 17, 35, 0.02);
+}
+
+.exam-item input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+.exam-details {
+    flex: 1;
+}
+
+.exam-name {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.exam-info {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.exam-info span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.exam-cost {
+    font-weight: 600;
+    color: var(--success-color);
+    font-size: 14px;
+}
+
+.selected-exams {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(40, 167, 69, 0.05);
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    border-radius: var(--border-radius);
+}
+
+.selected-exams h5 {
+    color: var(--success-color);
+    margin-bottom: 15px;
+}
+
+.selected-exam-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: white;
+    border-radius: var(--border-radius);
+    margin-bottom: 8px;
+    border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.selected-exam-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.selected-exam-name {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.selected-exam-details {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.remove-exam-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.cost-summary {
+    background: var(--background-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-table {
+    margin-bottom: 20px;
+}
+
+.total-row {
+    background: var(--primary-color);
+    color: white;
+}
+
+.total-row th {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.preparation-instructions {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    border-radius: var(--border-radius);
+    padding: 15px;
+}
+
+.preparation-instructions h5 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.preparation-item {
+    background: white;
+    padding: 10px;
+    border-radius: var(--border-radius);
+    margin-bottom: 8px;
+    border-left: 4px solid var(--warning-color);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 25px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+@media (max-width: 768px) {
+    .patient-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .patient-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .exam-info {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .selected-exam-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+// Gestione selezione paziente
+document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const existingSection = document.getElementById('existingPatientSection');
+        const newSection = document.getElementById('newPatientSection');
+
+        if (this.value === 'existing') {
+            existingSection.style.display = 'block';
+            newSection.style.display = 'none';
+            clearNewPatientForm();
+        } else {
+            existingSection.style.display = 'none';
+            newSection.style.display = 'block';
+            clearPatientSelection();
+        }
+    });
+});
+
+// Dati pazienti
+const pazientiData = <?php echo json_encode($pazienti_esistenti); ?>;
+let esamiSelezionati = [];
+
+// Ricerca pazienti
+document.getElementById('patientSearch').addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase().trim();
+    const resultsContainer = document.getElementById('searchResults');
+
+    if (searchTerm.length < 2) {
+        resultsContainer.style.display = 'none';
+        return;
+    }
+
+    const filteredPatients = pazientiData.filter(patient =>
+        patient.nome.toLowerCase().includes(searchTerm) ||
+        patient.cognome.toLowerCase().includes(searchTerm) ||
+        patient.telefono.includes(searchTerm) ||
+        (patient.email && patient.email.toLowerCase().includes(searchTerm))
+    );
+
+    displaySearchResults(filteredPatients);
+});
+
+function displaySearchResults(patients) {
+    const resultsContainer = document.getElementById('searchResults');
+
+    if (patients.length === 0) {
+        resultsContainer.innerHTML = '<div class="search-result-item">Nessun paziente trovato</div>';
+        resultsContainer.style.display = 'block';
+        return;
+    }
+
+    const html = patients.map(patient => `
+        <div class="search-result-item" onclick="selectPatient(${patient.id})">
+            <div class="result-name">${patient.nome} ${patient.cognome}</div>
+            <div class="result-info">Tel: ${patient.telefono} | Email: ${patient.email || 'Non specificata'}</div>
+        </div>
+    `).join('');
+
+    resultsContainer.innerHTML = html;
+    resultsContainer.style.display = 'block';
+}
+
+function selectPatient(patientId) {
+    const patient = pazientiData.find(p => p.id === patientId);
+    if (!patient) return;
+
+    document.getElementById('searchResults').style.display = 'none';
+    document.getElementById('patientSearch').value = '';
+
+    document.getElementById('selectedPatientId').value = patient.id;
+    document.getElementById('selectedPatientName').textContent = `${patient.nome} ${patient.cognome}`;
+    document.getElementById('selectedPatientPhone').textContent = patient.telefono;
+    document.getElementById('selectedPatientEmail').textContent = patient.email || 'Non specificata';
+    document.getElementById('selectedPatientInfo').style.display = 'block';
+}
+
+function clearPatientSelection() {
+    document.getElementById('selectedPatientInfo').style.display = 'none';
+    document.getElementById('selectedPatientId').value = '';
+    document.getElementById('patientSearch').value = '';
+    document.getElementById('searchResults').style.display = 'none';
+}
+
+function clearNewPatientForm() {
+    const newPatientInputs = document.querySelectorAll('#newPatientSection input, #newPatientSection select');
+    newPatientInputs.forEach(input => input.value = '');
+}
+
+// Gestione categorie ed esami
+document.getElementById('categoria').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const esamiContainer = document.getElementById('esamiDisponibili');
+
+    if (!this.value) {
+        esamiContainer.innerHTML = '<p class="text-muted">Seleziona prima una categoria</p>';
+        return;
+    }
+
+    const esami = JSON.parse(selectedOption.getAttribute('data-esami') || '[]');
+
+    const html = esami.map(esame => `
+        <div class="exam-item">
+            <input type="checkbox" id="esame_${esame.id}" value="${esame.id}" onchange="toggleEsame(${esame.id})">
+            <div class="exam-details">
+                <div class="exam-name">${esame.nome}</div>
+                <div class="exam-info">
+                    <span><i class="fas fa-euro-sign"></i> €${esame.costo.toFixed(2)}</span>
+                    <span><i class="fas fa-clock"></i> ${esame.tempo_elaborazione}</span>
+                </div>
+                <div class="exam-preparation">
+                    <small><i class="fas fa-info-circle"></i> ${esame.preparazione}</small>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    esamiContainer.innerHTML = html;
+});
+
+function toggleEsame(esameId) {
+    const checkbox = document.getElementById(`esame_${esameId}`);
+    const categoriaSelect = document.getElementById('categoria');
+    const selectedOption = categoriaSelect.options[categoriaSelect.selectedIndex];
+    const esami = JSON.parse(selectedOption.getAttribute('data-esami') || '[]');
+    const esame = esami.find(e => e.id === esameId);
+
+    if (!esame) return;
+
+    if (checkbox.checked) {
+        // Aggiungi esame
+        esamiSelezionati.push(esame);
+    } else {
+        // Rimuovi esame
+        esamiSelezionati = esamiSelezionati.filter(e => e.id !== esameId);
+    }
+
+    updateSelectedExams();
+    updateCostSummary();
+}
+
+function updateSelectedExams() {
+    const container = document.getElementById('esamiSelezionati');
+    const list = document.getElementById('esamiSelezionatiList');
+
+    if (esamiSelezionati.length === 0) {
+        container.style.display = 'none';
+        return;
+    }
+
+    container.style.display = 'block';
+
+    const html = esamiSelezionati.map(esame => `
+        <div class="selected-exam-item">
+            <div class="selected-exam-info">
+                <div class="selected-exam-name">${esame.nome}</div>
+                <div class="selected-exam-details">€${esame.costo.toFixed(2)} - ${esame.tempo_elaborazione}</div>
+            </div>
+            <button type="button" class="remove-exam-btn" onclick="removeEsame(${esame.id})" title="Rimuovi">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    `).join('');
+
+    list.innerHTML = html;
+}
+
+function removeEsame(esameId) {
+    // Deseleziona checkbox
+    const checkbox = document.getElementById(`esame_${esameId}`);
+    if (checkbox) {
+        checkbox.checked = false;
+    }
+
+    // Rimuovi dalla lista
+    esamiSelezionati = esamiSelezionati.filter(e => e.id !== esameId);
+    updateSelectedExams();
+    updateCostSummary();
+}
+
+function updateCostSummary() {
+    const container = document.getElementById('costRiepilogo');
+
+    if (esamiSelezionati.length === 0) {
+        container.style.display = 'none';
+        return;
+    }
+
+    container.style.display = 'block';
+
+    // Aggiorna tabella costi
+    const tbody = document.getElementById('summaryTableBody');
+    const html = esamiSelezionati.map(esame => `
+        <tr>
+            <td>${esame.nome}</td>
+            <td>${esame.tempo_elaborazione}</td>
+            <td>€${esame.costo.toFixed(2)}</td>
+        </tr>
+    `).join('');
+    tbody.innerHTML = html;
+
+    // Calcola totale
+    const totale = esamiSelezionati.reduce((sum, esame) => sum + esame.costo, 0);
+    document.getElementById('totalCost').textContent = `€${totale.toFixed(2)}`;
+
+    // Aggiorna istruzioni preparazione
+    updatePreparationInstructions();
+}
+
+function updatePreparationInstructions() {
+    const container = document.getElementById('preparationList');
+    const preparazioni = [...new Set(esamiSelezionati.map(e => e.preparazione))];
+
+    const html = preparazioni.map(prep => `
+        <div class="preparation-item">
+            <i class="fas fa-exclamation-triangle"></i>
+            ${prep}
+        </div>
+    `).join('');
+
+    container.innerHTML = html;
+}
+
+// Nascondi risultati ricerca quando si clicca fuori
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.patient-search')) {
+        document.getElementById('searchResults').style.display = 'none';
+    }
+});
+
+// Gestione form submission
+document.getElementById('nuovoEsameForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (!validateExamForm()) {
+        return;
+    }
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+
+    // Aggiungi esami selezionati
+    data.esami_selezionati = esamiSelezionati;
+
+    console.log('Dati esame:', data);
+    alert('Esami prenotati con successo! (simulazione)');
+
+    window.location.href = 'index.php?page=esami';
+});
+
+function validateExamForm() {
+    const patientType = document.querySelector('input[name="patient_type"]:checked').value;
+
+    if (patientType === 'existing') {
+        if (!document.getElementById('selectedPatientId').value) {
+            alert('Seleziona un paziente esistente');
+            return false;
+        }
+    } else {
+        const requiredFields = ['newPatientNome', 'newPatientCognome', 'newPatientTelefono'];
+        for (let fieldId of requiredFields) {
+            if (!document.getElementById(fieldId).value.trim()) {
+                alert('Compila tutti i campi obbligatori del nuovo paziente');
+                document.getElementById(fieldId).focus();
+                return false;
+            }
+        }
+    }
+
+    if (esamiSelezionati.length === 0) {
+        alert('Seleziona almeno un esame');
+        return false;
+    }
+
+    const requiredFields = ['dataRichiesta', 'medicoRichiedente'];
+    for (let fieldId of requiredFields) {
+        if (!document.getElementById(fieldId).value) {
+            alert('Compila tutti i campi obbligatori');
+            document.getElementById(fieldId).focus();
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function saveAsDraft() {
+    alert('Esami salvati come bozza (simulazione)');
+}
+
+// Imposta data minima a oggi
+document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
+document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
+</script>
+ </div>
+ @endsection

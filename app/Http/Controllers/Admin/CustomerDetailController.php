@@ -19,27 +19,27 @@ class CustomerDetailController extends Controller
         if (!$customers) {
             return redirect()->to('/admin/404');
         }
-       
+
         $doctor = DoctorInfo::get();
 
         $documentsData = DB::select('
-        SELECT 
+        SELECT
         d.id,
-        d.customer_first_name, 
-        d.customer_last_name, 
-        d.document_number, 
+        d.customer_first_name,
+        d.customer_last_name,
+        d.document_number,
         d.document_suffix,
         date_format(d.document_create_date,"%d.%m.%Y") as  document_create_date,
-        round(d.stamp_amount, 2) as stamp_amount, 
-        round(dt.TotalDocument, 2) as TotalDocument, 
-        round(cdi.amount, 2) as paid_from_customer, 
-        cdi.is_stamp_covered 
-      from 
-        documents as d 
-        INNER JOIN documents_totals as dt ON dt.document_id = d.id 
-        LEFT JOIN cml_document_insurances as cdi ON cdi.document_id = d.id 
-      WHERE 
-        d.document_is_delete = 0 
+        round(d.stamp_amount, 2) as stamp_amount,
+        round(dt.TotalDocument, 2) as TotalDocument,
+        round(cdi.amount, 2) as paid_from_customer,
+        cdi.is_stamp_covered
+      from
+        documents as d
+        INNER JOIN documents_totals as dt ON dt.document_id = d.id
+        LEFT JOIN cml_document_insurances as cdi ON cdi.document_id = d.id
+      WHERE
+        d.document_is_delete = 0
         AND d.customer_id = ?
         ',[$docId]);
 
@@ -53,13 +53,43 @@ class CustomerDetailController extends Controller
     public function customerSearch(Request $request)
     {
         $fiscal_code =  $request->fiscal_code;
-        
+
         $customerData = DB::table('customers')
         ->select('customers.first_name','customers.last_name','customer_address.city','customer_address.state','customer_address.country','customers.vat_number','customers.fiscal_code','customer_address.address_line_1','customer_address.zip','customers.id as customer_id', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
         ->leftJoin('customer_address','customer_address.customer_id','=','customers.id')->where('customers.fiscal_code',$fiscal_code)->where('customers.is_deleted',0)->first();
-       
+
         return response()->json([
             'status'=> 200,
+            'data'=>$customerData
+        ]);
+    }
+
+    public function customerSearchByTexts(Request $request)
+    {
+        $searchText = $request->search_text;
+
+        $customerData = DB::table('customers')
+        ->select('customers.first_name','customers.last_name','customers.phone1','customers.email','customers.id as customer_id')
+        ->where(function($query) use ($searchText) {
+            $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
+                  ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
+                  ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%");
+        })
+        ->where('customers.is_deleted', 0)
+        ->limit(10)
+        ->get();
+        if ($customerData->isEmpty()) {
+            return response()->json([
+                'status'=> 404,
+                'success'=> false,
+                'message'=> 'No customer found'
+            ]);
+        }
+
+        return response()->json([
+            'status'=> 200,
+            'success'=> true,
+            'message'=> 'Customer data retrieved successfully',
             'data'=>$customerData
         ]);
     }

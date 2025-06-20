@@ -13,11 +13,16 @@ use App\Http\Controllers\Admin\DoctorServiceController;
 use App\Http\Controllers\Admin\DocumentController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\CustomerDetailController;
+use App\Http\Controllers\Admin\ExamController;
+use App\Http\Controllers\Admin\MedicalController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\Admin\TsListController;
 use App\Http\Controllers\Admin\PaymentbyservController;
+use App\Http\Controllers\Admin\VisitController;
 
-
+Route::get('/testdsdfsdfs', function () {
+    echo "Test route is working!";
+});
 Route::get('/', function () {
     // dd(Session::get('email'));
     if (Session::get('email')) {
@@ -48,7 +53,10 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
         Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
         Route::get('logout', [AuthController::class, 'logout']);
-
+        Route::resource('visit', VisitController::class);
+        Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
+    Route::resource('exams', ExamController::class);
+    Route::get('patient_search', [CustomerDetailController::class, 'customerSearchByTexts'])->name('patient-search');
         // ..................... Specialization  Module ..........................//
         Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
         Route::get('specialist_Search', [SpecializationController::class, 'specialistSearch'])->name('specialist_Search');
@@ -63,6 +71,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('doctor_store', [DoctorController::class, 'store'])->name('add-doctor');
         Route::post('doctor_edit', [DoctorController::class, 'edit'])->name('edit-doctor');
         Route::post('doctors_delete', [DoctorController::class, 'delete_new'])->name('delete_doctors');
+        Route::get('doctor_specialization', [DoctorController::class, 'getDoctorSpecialization'])->name('doctor-specialization');
 
 
         // ................. Patient information  module ..........................//
@@ -73,7 +82,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
         Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
 
-       
+
 
 
         // patient payment module
@@ -145,17 +154,17 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
 
       Route::get('patient_export', [PatientController::class, 'exportPaitent'])->name('patient_export');
-      
+
       Route::get('payment-export/{docId}/{month}/{year}/{date}', [PaymentController::class, 'exportXLSData'])->name('exportXLSData');
- 
+
       Route::get('exportXLSDataService/{docId}/{month}/{year}/{date}', [PaymentbyservController::class, 'exportXLSDataService'])->name('exportXLSDataService');
-  
+
 
       // TS list management:::::
       Route::get('ts-list/{month}/{year}/{date}', [TsListController::class, 'index'])->name('ts-list');
-    
+
       Route::get('ts-send', [TsListController::class, 'sendToTs'])->name('ts-send');
-      
+
       Route::get('/download-xml/{document_id}/{xml_file}/{document_date}', [TsListController::class, 'downloadXml'])->name('download-xml');
 
       Route::get('/download-outcome/{document_id}/{xml_file}/{document_date}', [TsListController::class, 'downloadNotification'])->name('download-xml');
@@ -163,7 +172,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
       Route::get('/manage-files-temp', [TsListController::class, 'manageFileTemp']);
 
-      
+
     }
 
 

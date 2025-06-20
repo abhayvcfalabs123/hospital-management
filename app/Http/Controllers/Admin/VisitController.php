@@ -1,0 +1,207 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\VisitRequest;
+use App\Models\Appointment;
+use App\Models\Customer;
+use App\Models\CustomerAddress;
+use App\Models\DoctorInfo;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class VisitController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function filterSearch(Request $request)
+    {
+
+        $searchText = $request->searchText;
+        $appointmentDate = $request->appointment_date;
+        $status = $request->status;
+        $doctorId = $request->doctor_id;
+        $query = Appointment::with(['customer', 'doctor', 'specialization'])
+            ->where('company_id', 1)
+            ->whereNull('deleted_at');
+        if ($searchText) {
+            $query->where(function ($q) use ($searchText) {
+                $q->whereHas('customer', function ($q) use ($searchText) {
+                    $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
+                })->orWhereHas('doctor', function ($q) use ($searchText) {
+                    $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
+                })
+                ->orWhereHas('specialization', function ($q) use ($searchText) {
+                    $q->where('name', 'LIKE', '%' . $searchText . '%');
+                });
+            });
+        }
+        if ($appointmentDate && $appointmentDate !== 'all') {
+            $query->whereDate('appointment_date', $appointmentDate);
+        }
+        if ($status && $status !== 'all') {
+            $query->where('status', $status);
+        }
+        if ($doctorId  && $doctorId !== 'all') {
+            $query->where('doctor_id', $doctorId);
+        }
+        $appointments = $query->get();
+
+        $view = view('admin.visit.table', compact('appointments'))->render();
+        return response()->json([
+            'status' => 200,
+            'view' => $view,
+            'message' => 'Appointments fetched successfully',
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+     public function index()
+    {
+        $doctors = DoctorInfo::whereNull('deleted_at')
+            ->select('id', 'first_name', 'last_name')
+            ->get();
+    return view('admin.visit.index', compact('doctors'));
+    }
+    public function create()
+    {
+
+        $customers= Customer::where('is_deleted', '0')
+            ->select('id', 'first_name', 'last_name')
+            ->get();
+        $doctors=DoctorInfo::whereNull('deleted_at')
+            ->select('id', 'first_name', 'last_name')
+            ->get();
+
+    return view('admin.visit.create', compact('customers', 'doctors'));
+}
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(VisitRequest $request)
+{
+    try {
+        DB::beginTransaction();
+
+        if ($request->patient_type === 'new') {
+            $customer = Customer::create([
+                'company_name'       => $request->new_patient_surname . ' ' . $request->new_patient_name,
+                'first_name'         => $request->new_patient_name,
+                'last_name'          => $request->new_patient_surname,
+                'date_of_birth'      => $request->new_patient_date_of_birth,
+                'place_of_birth'     => $request->new_patient_place_of_birth,
+                'province_of_birth'  => $request->new_patient_province,
+                'gender'             => $request->new_patient_gender,
+                'email_pec'          => $request->new_patient_email,
+                'fiscal_code'        => $request->new_patient_tax_code,
+                'recipient_code'     => $request->new_patient_es_code ?? null,
+                'phone1'             => $request->new_patient_phone,
+                'companies_id'       => 1,
+            ]);
+
+            CustomerAddress::create([
+                'address_line_1' => $request->new_patient_address,
+                'zip'            => $request->new_patient_postal_code,
+                'city'           => $request->new_patient_city,
+                'state'          => $request->new_patient_province,
+                'country'        => $request->new_patient_country,
+                'customer_id'    => $customer->id,
+            ]);
+        }
+
+        $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
+
+        Appointment::create([
+            'doctor_id'         => $request->doctor_id,
+            'customer_id'       => $customerId,
+            'specialization_id' => $request->specialization_id,
+            'company_id'        => 1,
+            'appointment_date'  => $request->appointment_date,
+            'appointment_time'  => $request->appointment_time,
+            'visit_type'        => $request->visit_type,
+            'notes'             => $request->note,
+            'cost'              => $request->cost,
+            'status'            => 'booked',
+            'created_by'        => auth()->id(),
+        ]);
+
+        DB::commit();
+
+        return response()->json([
+            'status' => 200,
+            'success' => true,
+            'message' => 'Appointment created successfully',
+        ]);
+    } catch (\Exception $e) {
+        DB::rollBack();
+
+        return response()->json([
+            'status' => 500,
+            'message' => 'Internal Server Error',
+            'success' => false,
+            'error' => $e->getMessage(),
+        ], 500);
+    }
+}
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

@@ -7,8 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Specialization;
 use App\Models\Category;
-
-
+use App\Models\DoctorService;
 
 class DoctorController extends Controller
 {
@@ -134,6 +133,26 @@ class DoctorController extends Controller
          'id'=> $id
       ]);
 
+   }
+
+   public function getDoctorSpecialization(Request $request)
+   {
+       $specializations = DoctorService::with('specialization')
+           ->where('doctor_id', $request->doctor_id)
+           ->whereHas('specialization', function ($query) {
+               $query->where('is_deleted', '0');
+           })
+           ->get();
+        if ($specializations->isEmpty()) {
+           return response()->json([
+               'status' => 404,
+               'message' => __('messages.No_specialization_found')
+           ]);
+       }
+       return response()->json([
+           'status' => 200,
+           'data' => $specializations
+       ]);
    }
 
 }

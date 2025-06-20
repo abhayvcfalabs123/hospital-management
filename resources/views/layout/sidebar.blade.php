@@ -10,7 +10,7 @@
 
     <div class="sidebar-inner">
        <div class="sidebar-list-item">
-   
+
           <div class="account-user-avatar">
              <a href="">
                 <span>
@@ -40,7 +40,7 @@
                   {{ __('messages.patient_information') }}
                 </a>
                 </li>
-            
+
              <li>
                 <a href="{{route('document',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
                   {{ __('messages.document') }}
@@ -61,6 +61,32 @@
                   Servizi erogati
                 </a>
              </li>
+              <li>
+                <a href="{{route('visit.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus-circle"></i> </span>
+                  Nuova Visita
+                </a>
+             </li>
+              <li>
+                <a href="{{route('visit.index')}}"><span class="fa_icon"><i class="fa-solid fa-user-md"></i> </span>
+                   Lista Visite
+                </a>
+             </li>
+             <li>
+                <a href="{{route('medical_calendar.index')}}"><span class="fa_icon"><i class="fa-solid fa-calendar-alt"></i> </span>
+                  Calendario Medico
+                </a>
+             </li>
+              <li>
+                <a href="{{route('exams.index')}}"><span class="fa_icon"><i class="fa-solid fa-flask"></i> </span>
+                  Esami
+                </a>
+             </li>
+              <li>
+                <a href="{{route('exams.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
+                  Nuovo Esame
+                </a>
+             </li>
+
 
 
              <!-- <li>
@@ -68,11 +94,11 @@
                   {{ __('messages.manage_ts_status_link') }}
                 </a>
                 </li>
-            
-             <li> -->
-          
 
-             
+             <li> -->
+
+
+
           </ul>
        </div>
     </div>
