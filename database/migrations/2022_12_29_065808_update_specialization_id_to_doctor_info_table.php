@@ -27,11 +27,14 @@ return new class extends Migration
      */
     public function down()
     {
+        if (!Schema::hasTable('doctor_info')) {
+
         Schema::table('doctor_info', function (Blueprint $table) {
             //
             $table->integer('specialization_id');
             $table->foreign('specialization_id')->references('id')->on('categories')->onDelete('cascade');
 
         });
+    }
     }
 };

@@ -57,7 +57,11 @@ Route::group(["middleware" => ["authCheck"]], function () {
         Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
     Route::resource('exams', ExamController::class);
     Route::get('patient_search', [CustomerDetailController::class, 'customerSearchByTexts'])->name('patient-search');
-        // ..................... Specialization  Module ..........................//
+    Route::get('medical-calendar',[MedicalController::class,'index'])->name('medical_calendar.index') ;
+
+    Route::post('doctor-appointments',[MedicalController::class,'doctorAppointments'])->name('doctor.appointments');
+
+    // ..................... Specialization  Module ..........................//
         Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
         Route::get('specialist_Search', [SpecializationController::class, 'specialistSearch'])->name('specialist_Search');
         Route::post('specialist_store', [SpecializationController::class, 'store'])->name('specialist_store');

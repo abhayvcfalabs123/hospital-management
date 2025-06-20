@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Appointment;
+use App\Models\DoctorInfo;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class MedicalController extends Controller
+{
+    public function index()
+    {
+        $doctors = DoctorInfo::query()
+        ->whereHas('appointments')
+        ->get();
+            return view('admin.medical_calendar.index', compact('doctors'));
+    }
+    public function doctorAppointments(Request $request)
+    {
+        try {
+
+            $startDate = Carbon::parse($request->current_date)->startOfMonth()->toDateString();
+            $endDate = Carbon::parse($request->current_date)->endOfMonth()->toDateString();
+            $appointments = Appointment::query()
+                ->with('customer')
+                ->whereBetween('appointment_date', [$startDate, $endDate])
+                ->where('doctor_id', $request->doctor_id)
+                ->get()
+                ->groupBy('appointment_date')
+                ->sortKeys();
+            return response()->json(['data' => $appointments, 'message' => __('record_found')]);
+        } catch (\Throwable $th) {
+            info($th->getMessage());
+            return response()->json(['data' => null, 'message' => __('messages.No_records_found')], 400);
+        }
+    }
+}

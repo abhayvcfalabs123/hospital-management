@@ -17,10 +17,10 @@ return new class extends Migration
             Schema::create('appointments', function (Blueprint $table) {
                 $table->id();
 
-                $table->foreignId('doctor_id')->constrained('doctor_info')->onDelete('cascade');
-                $table->foreignId('customer_id')->constrained('customers')->onDelete('cascade');
-                $table->foreignId('specialization_id')->constrained('categories')->onDelete('cascade');
-                $table->foreignId('company_id')->constrained('companies')->onDelete('cascade');
+                $table->integer('doctor_id');
+                $table->integer('customer_id');
+                $table->integer('specialization_id');
+                $table->integer('company_id');
 
                 $table->date('appointment_date');
                 $table->time('appointment_time');
@@ -29,7 +29,7 @@ return new class extends Migration
                 $table->text('notes')->nullable();
                 $table->decimal('cost', 10, 2)->nullable();
                 $table->string('status')->nullable();
-                $table->string('created_by')->nullable();
+                $table->integer('created_by')->nullable();
 
                 $table->timestamps();
                 $table->softDeletes();
