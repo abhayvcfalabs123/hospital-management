@@ -1,0 +1,89 @@
+@php
+function getStatoRefertosBadge($stato)
+    {
+        switch ($stato) {
+            case 'in_progress':
+                return '<span class="badge badge-warning"><i class="fas fa-hourglass-half"></i> In Elaborazione</span>';
+            case 'ready':
+                return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Pronto</span>';
+            case 'completed':
+                return '<span class="badge badge-info"><i class="fas fa-hand-holding"></i> Consegnato</span>';
+            case 'ritirato':
+                return '<span class="badge badge-primary"><i class="fas fa-user-check"></i> Ritirato</span>';
+            default:
+                return '<span class="badge badge-secondary">Sconosciuto</span>';
+        }
+    }
+@endphp
+<div class="table-container">
+                <table class="table table-striped" id="refertiTable">
+                    <thead>
+                        <tr>
+                            <th>Numero</th>
+                            <th>Paziente</th>
+                            <th>Dottore</th>
+                            <th>Tipo Esame</th>
+                            <th>Data Esame</th>
+                            <th>Data Referto</th>
+                            <th>Stato</th>
+                            <th>Urgenza</th>
+                            <th>Arizono</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                        @if ($exams->isNotEmpty())
+                        @foreach ($exams as $exam)
+                        <td>{{ $loop->iteration }}</td>
+                        <td>{{ $exam->customer->first_name . ' ' . $exam->customer->last_name }}</td>
+                        <td>{{ $exam->doctor->first_name . ' ' . $exam->doctor->last_name }}</td>
+                        <td>
+                            @foreach ($exam->examTypes as $type)
+                            <span class="exam-type">
+                                <font style="vertical-align: inherit;">
+                                    <font style="vertical-align: inherit;">{{ $type->name }}</font>
+                                </font>
+                            </span>
+                            @endforeach
+                        </td>
+                        <td>{{ $exam->requested_date }}</td>
+                        <td>{{ $exam->schedule_date }}</td>
+                        <td>{!! getStatoRefertosBadge( $exam->status)  !!}</td>
+                        <td>{{ $exam->priority }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a class="btn btn-info btn-sm" href="{{ route('exams.show', $exam->id) }}" title="Visualizza">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+
+                                <button class="btn btn-primary btn-sm" onclick="downloadReport(4)" title="Download">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn btn-success btn-sm" onclick="printReport(4)" title="Stampa">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                                <a class="btn btn-warning btn-sm" href="{{ route('exams.edit', $exam->id) }}" title="Modifica">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button class="btn btn-info btn-sm" onclick="sendReportNotification(4)" title="Notifica Paziente">
+                                    <i class="fas fa-bell"></i>
+                                </button>
+                                <a class="btn btn-danger btn-sm delete-exam-btn" data-id="{{ $exam->id }}" title="Delete Exam">
+    <i style="color:#fff" class="fas fa-trash"></i>
+</a>
+
+                            </div>
+                        </td>
+                        </td>
+
+                        </tr>
+                        @endforeach
+                        @endif
+                       
+
+                    </tbody>
+                  
+                </table>
+            </div>
