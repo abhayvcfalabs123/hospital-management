@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CreateExamRequest;
+use App\Http\Requests\UpdateExamRequest;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DoctorInfo;
 use App\Models\Exam;
 use App\Models\ExamCategory;
+use App\Models\ExamTypes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -48,7 +51,6 @@ class ExamController extends Controller
      */
     public function store(Request $request)
     {
-
         try {
             DB::beginTransaction();
 
@@ -61,7 +63,7 @@ class ExamController extends Controller
                     'place_of_birth'     => $request->new_patient_place_of_birth,
                     'province_of_birth'  => $request->new_patient_province,
                     'gender'             => $request->new_patient_gender,
-                    'email_pec'          => $request->new_patient_email,
+                    'email'          => $request->new_patient_email,
                     'fiscal_code'        => $request->new_patient_tax_code,
                     'recipient_code'     => $request->new_patient_es_code ?? null,
                     'phone1'             => $request->new_patient_phone,
@@ -78,21 +80,19 @@ class ExamController extends Controller
                 ]);
             }
 
-            $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
-
+            $customerId = $request->patient_type === 'new' ? $customer->id : $request->customer_id;
             $exam =  Exam::create([
-                'requesting_doctor_id' => $request->medico_richiedente,
+                'requesting_doctor_id' => $request->doctor_id,
                 'customer_id'       => $customerId,
                 'company_id'        => 1,
-                'exam_category_id'        => $request->categoria_id,
-                'requested_date'  => $request->data_richiesta,
-                'schedule_date'  => $request->data_prelievo,
-                'visit_type'        => $request->visit_type,
-                'notes'             => $request->note_clinica,
-                'status'             => "ready", // ready , in_process, delivered
+                'exam_category_id'        => $request->exam_category_id,
+                'requested_date'  => $request->requested_date,
+                'schedule_date'  => $request->scheduled_date,
+                'note'             => $request->note,
+                'status'             => "in_progress", // ready , in_process, delivered
 
-                "instructions" => $request->indicazioni_paziente,
-                "priority" => $request->priorita,
+                "instructions" => $request->instructions,
+                "priority" => $request->priority,
                 'created_by'        => auth()->id(),
             ]);
 
@@ -130,7 +130,61 @@ class ExamController extends Controller
      */
     public function show($id)
     {
-        //
+        $exam = Exam::with(['customer', 'doctor', 'examCategory', 'examTypes'])
+            ->where('id', $id)
+            ->whereNull('deleted_at')
+            ->first();
+        // dd($exam);    
+
+        if (!$exam) {
+            return response()->json([
+                'status' => 404,
+                'message' => __('messages.No_records_found'),
+                'success' => false,
+            ], 404);
+        }
+
+        return view('admin.exams.show', compact('exam'));
+    }
+
+    public function examFilterSearch(Request $request){
+
+        $searchText = $request->searchText;
+        $examDate = $request->exam_date;
+        $status = $request->status;
+        $prority = $request->priority;
+
+        $query = Exam::with(['examTypes', 'customer', 'doctor', 'examCategory'])
+            ->where('company_id', 1)
+            ->whereNull('deleted_at');
+        if ($searchText) {
+            $query->where(function ($q) use ($searchText) {
+                $q->whereHas('customer', function ($q) use ($searchText) {
+                    $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
+                })->orWhereHas('doctor', function ($q) use ($searchText) {
+                    $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
+                });
+            });
+        }
+        if ($examDate && $examDate !== 'all') {
+            $query->whereDate('schedule_date', $examDate);
+        }
+        if ($status && $status !== 'all') {
+            $query->where('status', $status);
+        }
+        if ($prority  && $prority !== 'all') {
+            $query->where('priority', $prority);
+        }
+        $exams = $query->get();
+        $view = view('admin.exams.table', compact('exams'))->render();
+        return response()->json([
+            'status' => 200,
+            'view' => $view,
+            'message' => 'Exam fetched successfully',
+        ]);
+
     }
 
     /**
@@ -141,8 +195,38 @@ class ExamController extends Controller
      */
     public function edit($id)
     {
-        //
+        $exam = Exam::with(['customer', 'doctor', 'examCategory', 'examTypes'])
+            ->where('id', $id)
+            ->whereNull('deleted_at')
+            ->first();
+    
+        if (!$exam) {
+            return response()->json([
+                'status' => 404,
+                'message' => __('messages.No_records_found'),
+                'success' => false,
+            ], 404);
+        }
+    
+        $examCategories = ExamCategory::all();
+        $doctors = DoctorInfo::all();
+    
+        $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
+    
+        // Get all exam types for the exam's category
+        $examTypes = ExamTypes::where('exam_category_id', $exam->examCategory->id)->get();
+        // dd($selectedExamTypeIds);
+    
+        return view('admin.exams.edit', compact(
+            'exam',
+            'examCategories',
+            'doctors',
+            'examTypes',
+            'selectedExamTypeIds'
+        ));
     }
+    
+    
 
     /**
      * Update the specified resource in storage.
@@ -151,10 +235,45 @@ class ExamController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(UpdateExamRequest $request, $id)
     {
-        //
+        // dd($request);
+        try {
+            DB::beginTransaction();
+  
+            $exam = Exam::findOrFail($id);
+            $exam->update([
+                'customer_id' => $request->customer_id,
+                'requesting_doctor_id' => $request->requesting_doctor_id,
+                'exam_category_id' => $request->exam_category_id,
+                'requested_date' => $request->requested_date,
+                'schedule_date' => $request->scheduled_date,
+                'priority' => $request->priority,
+                'note' => $request->note,
+                'status' => $request->status,
+                'instructions' => $request->instructions
+            ]);
+            $exam->examTypes()->sync($request->exam_type ?? []); 
+
+            DB::commit();
+    
+            return response()->json([
+                'status' => 200,
+                'success' => true,
+                'message' => 'Exam updated successfully',
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+    
+            return response()->json([
+                'status' => 500,
+                'message' => 'Internal Server Error',
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
+    
 
     /**
      * Remove the specified resource from storage.
@@ -163,7 +282,20 @@ class ExamController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-    {
-        //
+{
+    try {
+        $appointment = Exam::findOrFail($id);
+        $appointment->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Exam  deleted successfully.',
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'An error occurred while deleting the exam.',
+        ], 500);
     }
+}
 }

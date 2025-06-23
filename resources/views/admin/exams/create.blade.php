@@ -89,7 +89,7 @@
                                             placeholder="Digita nome, cognome o telefono...">
                                         <div class="search-results" id="searchResults"></div>
                                     </div>
-                                    <input type="hidden" id="selectedPatientId" name="patient_id">
+                                    <input type="hidden" id="selectedPatientId" name="customer_id">
                                 </div>
 
                                 <div id="selectedPatientInfo" class="selected-patient" style="display: none;">
@@ -108,70 +108,99 @@
                                 </div>
                             </div>
 
-                            <!-- Creazione nuovo paziente -->
                             <div id="newPatientSection" class="patient-section" style="display: none;">
-                                <div class="form-row">
-                                    <div class="form-col-2">
-                                        <div class="form-group">
-                                            <label for="newPatientNome" class="form-label">Nome *</label>
-                                            <input type="text" id="newPatientNome" name="new_patient_nome"
-                                                class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-col-2">
-                                        <div class="form-group">
-                                            <label for="newPatientCognome" class="form-label">Cognome *</label>
-                                            <input type="text" id="newPatientCognome" name="new_patient_cognome"
-                                                class="form-control">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-row">
-                                    <div class="form-col-2">
-                                        <div class="form-group">
-                                            <label for="newPatientTelefono" class="form-label">Telefono *</label>
-                                            <input type="tel" id="newPatientTelefono" name="new_patient_telefono"
-                                                class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-col-2">
-                                        <div class="form-group">
-                                            <label for="newPatientEmail" class="form-label">Email</label>
-                                            <input type="email" id="newPatientEmail" name="new_patient_email"
-                                                class="form-control">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-row">
-                                    <div class="form-col-3">
-                                        <div class="form-group">
-                                            <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
-                                            <input type="date" id="newPatientDataNascita"
-                                                name="new_patient_data_nascita" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-col-3">
-                                        <div class="form-group">
-                                            <label for="newPatientCodiceFiscale" class="form-label">Codice Fiscale</label>
-                                            <input type="text" id="newPatientCodiceFiscale"
-                                                name="new_patient_codice_fiscale" class="form-control">
-                                        </div>
-                                    </div>
-                                    <div class="form-col-3">
-                                        <div class="form-group">
-                                            <label for="newPatientSesso" class="form-label">Sesso</label>
-                                            <select id="newPatientSesso" name="new_patient_sesso"
-                                                class="form-control form-select">
-                                                <option value="">Seleziona</option>
-                                                <option value="M">Maschio</option>
-                                                <option value="F">Femmina</option>
-                                            </select>
-                                        </div>
-                                    </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientNome" class="form-label">Nome *</label>
+                                    <input type="text" id="newPatientNome" name="new_patient_name" class="form-control"  >
                                 </div>
                             </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientCognome" class="form-label">Cognome *</label>
+                                    <input type="text" id="newPatientCognome" name="new_patient_surname" class="form-control"  >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientTelefono" class="form-label">Telefono *</label>
+                                    <input type="tel" id="newPatientTelefono" name="new_patient_phone" class="form-control"  >
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="newPatientEmail" class="form-label">Email</label>
+                                    <input type="email" id="newPatientEmail" name="new_patient_email" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
+                                    <input type="date" id="newPatientDataNascita" name="new_patient_date_of_birth" class="form-control">
+                                </div>
+                            </div>
+                             <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientDataNascita" class="form-label">Place of Birth</label>
+                                    <input type="text" id="newPatientDataNascita" name="new_patient_place_of_birth" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientCodiceFiscale" class="form-label">Codice Fiscale</label>
+                                    <input type="text" id="newPatientCodiceFiscale" name="new_patient_tax_code" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">Sesso</label>
+                                    <select id="newPatientSesso" name="new_patient_gender" class="form-control form-select">
+                                        <option value="">Seleziona</option>
+                                        <option value="M">Maschio</option>
+                                        <option value="F">Femmina</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                             <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">Postal Code</label>
+                                    <input type="text" id="newPatientSesso" name="new_patient_postal_code" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">City</label>
+                                    <input type="text" id="newPatientSesso" name="new_patient_city" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">Province</label>
+                                    <input type="text" id="newPatientSesso" name="new_patient_province" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-3">
+                                <div class="form-group">
+                                    <label for="newPatientSesso" class="form-label">Country</label>
+                                    <input type="text" id="newPatientSesso" name="new_patient_country" class="form-control">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPatientIndirizzo" class="form-label">Indirizzo</label>
+                            <input type="text" id="newPatientIndirizzo" name="new_patient_address" class="form-control">
+                        </div>
+                    </div>
                         </div>
                     </div>
                 </div>
@@ -187,7 +216,7 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <select id="categoria" name="categoria_id" class="form-control form-select">
+                                        <select id="categoria" name="exam_category_id" class="form-control form-select">
                                             <option value="">Seleziona una categoria</option>
                                             @foreach ($examCategories as $examCategory)
                                                 <option value="{{ $examCategory->id }}">
@@ -229,14 +258,14 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="date" id="dataRichiesta" name="data_richiesta" class="form-control"
+                                    <input type="date" id="dataRichiesta" name="requested_date" class="form-control"
                                         value="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                    <input type="date" id="dataPrelievo" name="data_prelievo" class="form-control"
+                                    <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
                                         min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
@@ -246,7 +275,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="medicoRichiedente" class="form-label">Medico Richiedente *</label>
-                                    <select id="medicoRichiedente" name="medico_richiedente"
+                                    <select id="medicoRichiedente" name="doctor_id"
                                         class="form-control form-select">
                                         <option value="">Seleziona medico</option>
                                         @if ($doctors->isNotEmpty())
@@ -263,9 +292,9 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="priorita" class="form-label">Priorità</label>
-                                    <select id="priorita" name="priorita" class="form-control form-select">
-                                        <option value="normale">Normale</option>
-                                        <option value="urgente">Urgente</option>
+                                    <select id="priorita" name="priority" class="form-control form-select">
+                                        <option value="normal">Normale</option>
+                                        <option value="urgent">Urgente</option>
                                     </select>
                                 </div>
                             </div>
@@ -273,13 +302,13 @@
 
                         <div class="form-group">
                             <label for="noteClinica" class="form-label">Note Cliniche</label>
-                            <textarea id="noteClinica" name="note_clinica" class="form-control" rows="3"
+                            <textarea id="noteClinica" name="note" class="form-control" rows="3"
                                 placeholder="Eventuali note cliniche per il laboratorio..."></textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="indicazioniPaziente" class="form-label">Indicazioni per il Paziente</label>
-                            <textarea id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2"
+                            <textarea id="indicazioniPaziente" name="instructions" class="form-control" rows="2"
                                 placeholder="Istruzioni particolari per la preparazione..."></textarea>
                         </div>
                     </div>
@@ -667,8 +696,7 @@
                 });
             });
 
-            // Dati pazienti
-            const pazientiData = <?php echo json_encode($pazienti_esistenti); ?>;
+           
             let esamiSelezionati = [];
 
             $('#patientSearch').on('input', function() {
@@ -751,81 +779,17 @@
 
                 const patientType = document.querySelector('input[name="patient_type"]:checked').value;
 
-                // Validate patient fields
-                if (patientType === 'existing') {
-                    const patientId = document.getElementById('selectedPatientId').value;
-                    if (!patientId) {
-                        isValid = false;
-                        showError('patientSearch', 'Seleziona un paziente esistente');
-                    }
-                } else if (patientType === 'new') {
-                    ['newPatientNome', 'newPatientCognome', 'newPatientTelefono'].forEach(id => {
-                        const input = document.getElementById(id);
-                        if (!input.value.trim()) {
-                            isValid = false;
-                            showError(id, 'Questo campo è obbligatorio');
-                        }
-                    });
-                }
 
-                // Validate exam category
-                const categoria = document.getElementById('categoria');
-                if (!categoria.value) {
-                    isValid = false;
-                    showError('categoria', 'Seleziona una categoria');
-                }
-
-                // Validate at least one exam is selected
-                const selectedExams = document.querySelectorAll('#esamiDisponibili input[type="checkbox"]:checked');
-                if (selectedExams.length === 0) {
-                    isValid = false;
-                    showGeneralError('esamiDisponibili', 'Seleziona almeno un esame');
-                }
-
-                // Validate request date
-                const dataRichiesta = document.getElementById('dataRichiesta');
-                if (!dataRichiesta.value) {
-                    isValid = false;
-                    showError('dataRichiesta', 'Data richiesta è obbligatoria');
-                }
-
-                // Validate requesting doctor
-                const medico = document.getElementById('medicoRichiedente');
-                if (!medico.value) {
-                    isValid = false;
-                    showError('medicoRichiedente', 'Seleziona un medico');
-                }
 
                 // If all valid, submit the form
                 if (!isValid) {
                     return;
                 }
 
-                // Helper: show field-specific error
-                function showError(id, message) {
-                    const input = document.getElementById(id);
-                    input.classList.add('is-invalid');
-                    const errorDiv = document.createElement('div');
-                    errorDiv.className = 'invalid-feedback';
-                    errorDiv.innerText = message;
-                    input.parentNode.appendChild(errorDiv);
-                }
-
-                // Helper: show general error (for checkboxes etc.)
-                function showGeneralError(containerId, message) {
-                    const container = document.getElementById(containerId);
-                    const errorDiv = document.createElement('div');
-                    errorDiv.className = 'text-danger mt-2 error-message';
-                    errorDiv.innerText = message;
-                    container.appendChild(errorDiv);
-                }
-
 
 
                 var $form = $('#newExamForm');
                 var data = $form.serialize();
-
-                // Clear previous validation errors
                 $form.find('.is-invalid').removeClass('is-invalid');
                 $form.find('.invalid-feedback').remove();
 
@@ -855,9 +819,9 @@
                         }
                     },
                     error: function(xhr) {
-                        const message = xhr.responseJSON?.message;
+                        const message = xhr.responseJSON?.errors;
 
-                        if (xhr.status === 400 && typeof message === 'object') {
+                        if (xhr.status === 422 && typeof message === 'object') {
                             toastr.options = {
                                 "closeButton": true,
                                 "progressBar": true
