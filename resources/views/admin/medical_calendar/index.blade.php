@@ -12,788 +12,791 @@
     {{ __('messages.document_title_Patient') }} | {{ __('messages.title') }}
 @endsection
 @section('content')
-    <?php
-    // Simulazione dati visite per medici
-    $dottori = [
-        1 => 'Dr. Bianchi',
-        2 => 'Dr.ssa Rossi',
-        3 => 'Dr. Lupoli',
-        4 => 'Dr.ssa Ferrari',
-    ];
-    
-    // Ottieni dottore corrente (in un'app reale da sessione/login)
-    $dottore_corrente_id = isset($_GET['dottore']) ? (int) $_GET['dottore'] : 1;
-    $dottore_corrente = $dottori[$dottore_corrente_id];
-    
-    // Simulazione visite del dottore corrente
-    $visite_dottore = [
-        [
-            'id' => 1,
-            'paziente_nome' => 'Mario Rossi',
-            'paziente_id' => 1,
-            'data_visita' => '2025-06-17',
-            'orario' => '09:00',
-            'durata' => 30,
-            'specializzazione' => 'Cardiologia',
-            'prestazioni' => ['Visita Cardiologica', 'ECG'],
-            'stato' => 'booked',
-            'telefono_paziente' => '333-1234567',
-            'note_prenotazione' => 'Prima visita - dolore al petto',
-            'referto_presente' => false,
-            'referto_testo' => null,
-        ],
-        [
-            'id' => 2,
-            'paziente_nome' => 'Elena Bianchi',
-            'paziente_id' => 2,
-            'data_visita' => '2025-06-17',
-            'orario' => '09:30',
-            'durata' => 45,
-            'specializzazione' => 'Cardiologia',
-            'prestazioni' => ['Ecocardiogramma'],
-            'stato' => 'present',
-            'telefono_paziente' => '333-2222222',
-            'note_prenotazione' => 'Controllo post-intervento',
-            'referto_presente' => false,
-            'referto_testo' => null,
-        ],
-        [
-            'id' => 3,
-            'paziente_nome' => 'Giuseppe Verdi',
-            'paziente_id' => 3,
-            'data_visita' => '2025-06-17',
-            'orario' => '10:15',
-            'durata' => 30,
-            'specializzazione' => 'Cardiologia',
-            'prestazioni' => ['Visita di Controllo'],
-            'stato' => 'completed',
-            'telefono_paziente' => '333-3333333',
-            'note_prenotazione' => 'Controllo terapia anticoagulante',
-            'referto_presente' => true,
-            'referto_testo' => 'Paziente in buone condizioni. Terapia anticoagulante ben tollerata. INR nei range terapeutici. Controllo tra 3 mesi.',
-        ],
-        [
-            'id' => 4,
-            'paziente_nome' => 'Anna Rossi',
-            'paziente_id' => 4,
-            'data_visita' => '2025-06-17',
-            'orario' => '11:00',
-            'durata' => 30,
-            'specializzazione' => 'Cardiologia',
-            'prestazioni' => ['Visita Cardiologica'],
-            'stato' => 'booked',
-            'telefono_paziente' => '333-4444444',
-            'note_prenotazione' => 'Paziente ipertesa - controllo pressione',
-            'referto_presente' => false,
-            'referto_testo' => null,
-        ],
-        [
-            'id' => 5,
-            'paziente_nome' => 'Roberto Neri',
-            'paziente_id' => 5,
-            'data_visita' => '2025-06-18',
-            'orario' => '14:00',
-            'durata' => 60,
-            'specializzazione' => 'Cardiologia',
-            'prestazioni' => ['Visita Cardiologica', 'Holter ECG'],
-            'stato' => 'booked',
-            'telefono_paziente' => '333-5555555',
-            'note_prenotazione' => 'Prima visita - palpitazioni',
-            'referto_presente' => false,
-            'referto_testo' => null,
-        ],
-    ];
-    
-    function getStatoVisitaBadge($stato)
-    {
-        switch ($stato) {
-            case 'booked':
-                return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Prenotato</span>';
-            case 'present':
-                return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
-            case 'completed':
-                return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completato</span>';
-            case 'cancelled':
-                return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Disdetto</span>';
-            default:
-                return '<span class="badge badge-secondary">Sconosciuto</span>';
+    <div class="dashboard-inner">
+        <?php
+        // Simulazione dati visite per medici
+        $dottori = [
+            1 => 'Dr. Bianchi',
+            2 => 'Dr.ssa Rossi',
+            3 => 'Dr. Lupoli',
+            4 => 'Dr.ssa Ferrari',
+        ];
+        
+        // Ottieni dottore corrente (in un'app reale da sessione/login)
+        $dottore_corrente_id = isset($_GET['dottore']) ? (int) $_GET['dottore'] : 1;
+        $dottore_corrente = $dottori[$dottore_corrente_id];
+        
+        // Simulazione visite del dottore corrente
+        $visite_dottore = [
+            [
+                'id' => 1,
+                'paziente_nome' => 'Mario Rossi',
+                'paziente_id' => 1,
+                'data_visita' => '2025-06-17',
+                'orario' => '09:00',
+                'durata' => 30,
+                'specializzazione' => 'Cardiologia',
+                'prestazioni' => ['Visita Cardiologica', 'ECG'],
+                'stato' => 'booked',
+                'telefono_paziente' => '333-1234567',
+                'note_prenotazione' => 'Prima visita - dolore al petto',
+                'referto_presente' => false,
+                'referto_testo' => null,
+            ],
+            [
+                'id' => 2,
+                'paziente_nome' => 'Elena Bianchi',
+                'paziente_id' => 2,
+                'data_visita' => '2025-06-17',
+                'orario' => '09:30',
+                'durata' => 45,
+                'specializzazione' => 'Cardiologia',
+                'prestazioni' => ['Ecocardiogramma'],
+                'stato' => 'present',
+                'telefono_paziente' => '333-2222222',
+                'note_prenotazione' => 'Controllo post-intervento',
+                'referto_presente' => false,
+                'referto_testo' => null,
+            ],
+            [
+                'id' => 3,
+                'paziente_nome' => 'Giuseppe Verdi',
+                'paziente_id' => 3,
+                'data_visita' => '2025-06-17',
+                'orario' => '10:15',
+                'durata' => 30,
+                'specializzazione' => 'Cardiologia',
+                'prestazioni' => ['Visita di Controllo'],
+                'stato' => 'completed',
+                'telefono_paziente' => '333-3333333',
+                'note_prenotazione' => 'Controllo terapia anticoagulante',
+                'referto_presente' => true,
+                'referto_testo' => 'Paziente in buone condizioni. Terapia anticoagulante ben tollerata. INR nei range terapeutici. Controllo tra 3 mesi.',
+            ],
+            [
+                'id' => 4,
+                'paziente_nome' => 'Anna Rossi',
+                'paziente_id' => 4,
+                'data_visita' => '2025-06-17',
+                'orario' => '11:00',
+                'durata' => 30,
+                'specializzazione' => 'Cardiologia',
+                'prestazioni' => ['Visita Cardiologica'],
+                'stato' => 'booked',
+                'telefono_paziente' => '333-4444444',
+                'note_prenotazione' => 'Paziente ipertesa - controllo pressione',
+                'referto_presente' => false,
+                'referto_testo' => null,
+            ],
+            [
+                'id' => 5,
+                'paziente_nome' => 'Roberto Neri',
+                'paziente_id' => 5,
+                'data_visita' => '2025-06-18',
+                'orario' => '14:00',
+                'durata' => 60,
+                'specializzazione' => 'Cardiologia',
+                'prestazioni' => ['Visita Cardiologica', 'Holter ECG'],
+                'stato' => 'booked',
+                'telefono_paziente' => '333-5555555',
+                'note_prenotazione' => 'Prima visita - palpitazioni',
+                'referto_presente' => false,
+                'referto_testo' => null,
+            ],
+        ];
+        
+        function getStatoVisitaBadge($stato)
+        {
+            switch ($stato) {
+                case 'booked':
+                    return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Prenotato</span>';
+                case 'present':
+                    return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
+                case 'completed':
+                    return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completato</span>';
+                case 'cancelled':
+                    return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Disdetto</span>';
+                default:
+                    return '<span class="badge badge-secondary">Sconosciuto</span>';
+            }
         }
-    }
-    ?>
+        ?>
 
-    <div class="page-header">
-        <h2 class="page-title">Calendario Visite - <?php echo $dottore_corrente; ?></h2>
-        <p class="page-subtitle">Gestisci le tue visite e inserisci i referti</p>
-    </div>
-
-    <div class="calendar-controls">
-        <div class="doctor-selector">
-            <label for="selectDoctor" class="form-label">Dottore:</label>
-            <select id="selectDoctor" class="form-control form-select" onchange="changeDottore(this.value)">
-
-                @if($doctors->isNotEmpty())
-                @foreach ($doctors as $doctor)
-                    <option value="{{ $doctor->id }}">{{ $doctor->first_name . ' ' . $doctor->last_name }}</option>
-                @endforeach
-                @endif
-            </select>
+        <div class="page-header">
+            <h2 class="page-title">Calendario Visite - <?php echo $dottore_corrente; ?></h2>
+            <p class="page-subtitle">Gestisci le tue visite e inserisci i referti</p>
         </div>
 
-        <div class="calendar-navigation">
-            <button class="btn btn-outline-primary" onclick="changeMonth(-1)">
-                <i class="fas fa-chevron-left"></i>
-                Mese Precedente
-            </button>
+        <div class="calendar-controls">
+            <div class="doctor-selector">
+                <label for="selectDoctor" class="form-label">Dottore:</label>
+                <select id="selectDoctor" class="form-control form-select" onchange="changeDottore(this.value)">
 
-            <div class="current-month" id="currentMonth">
-                Giugno 2025
+                    @if ($doctors->isNotEmpty())
+                        @foreach ($doctors as $doctor)
+                            <option value="{{ $doctor->id }}">{{ $doctor->first_name . ' ' . $doctor->last_name }}
+                            </option>
+                        @endforeach
+                    @endif
+                </select>
             </div>
 
-            <button class="btn btn-outline-primary" onclick="changeMonth(1)">
-                Mese Successivo
-                <i class="fas fa-chevron-right"></i>
-            </button>
+            <div class="calendar-navigation">
+                <button class="btn btn-outline-primary" onclick="changeMonth(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                    Mese Precedente
+                </button>
 
-            <button class="btn btn-primary" onclick="goToToday()">
-                <i class="fas fa-calendar-day"></i>
-                Oggi
-            </button>
-        </div>
-    </div>
+                <div class="current-month" id="currentMonth">
+                    Giugno 2025
+                </div>
 
-    <!-- Calendario mensile -->
-    <div class="calendar-container">
-        <div class="calendar-grid">
-            <!-- Header giorni della settimana -->
-            <div class="calendar-header">
-                <div class="day-header">Lun</div>
-                <div class="day-header">Mar</div>
-                <div class="day-header">Mer</div>
-                <div class="day-header">Gio</div>
-                <div class="day-header">Ven</div>
-                <div class="day-header">Sab</div>
-                <div class="day-header">Dom</div>
-            </div>
+                <button class="btn btn-outline-primary" onclick="changeMonth(1)">
+                    Mese Successivo
+                    <i class="fas fa-chevron-right"></i>
+                </button>
 
-            <!-- Giorni del mese -->
-            <div class="calendar-days" id="calendarDays">
-                <!-- Generato dinamicamente da JavaScript -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Dettaglio giorno selezionato -->
-    <div class="day-detail" id="dayDetail" style="display: none;">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title">Visite del <span id="selectedDate"></span></h4>
-                <button class="btn btn-outline-secondary btn-sm" onclick="closeDayDetail()">
-                    <i class="fas fa-times"></i>
-                    Chiudi
+                <button class="btn btn-primary" onclick="goToToday()">
+                    <i class="fas fa-calendar-day"></i>
+                    Oggi
                 </button>
             </div>
-            <div class="card-body">
-                <div id="dayVisits">
-                    <!-- Contenuto dinamico -->
+        </div>
+
+        <!-- Calendario mensile -->
+        <div class="calendar-container">
+            <div class="calendar-grid">
+                <!-- Header giorni della settimana -->
+                <div class="calendar-header">
+                    <div class="day-header">Lun</div>
+                    <div class="day-header">Mar</div>
+                    <div class="day-header">Mer</div>
+                    <div class="day-header">Gio</div>
+                    <div class="day-header">Ven</div>
+                    <div class="day-header">Sab</div>
+                    <div class="day-header">Dom</div>
+                </div>
+
+                <!-- Giorni del mese -->
+                <div class="calendar-days" id="calendarDays">
+                    <!-- Generato dinamicamente da JavaScript -->
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Modal per gestire visita -->
-    <div class="modal" id="visitModal">
-        <div class="modal-content large-modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Gestione Visita</h3>
-                <button class="modal-close" onclick="closeModal('visitModal')">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div id="visitContent">
-                    <!-- Contenuto dinamico -->
+        <!-- Dettaglio giorno selezionato -->
+        <div class="day-detail" id="dayDetail" style="display: none;">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">Visite del <span id="selectedDate"></span></h4>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="closeDayDetail()">
+                        <i class="fas fa-times"></i>
+                        Chiudi
+                    </button>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('visitModal')">Chiudi</button>
-                <div id="visitActions">
-                    <!-- Pulsanti dinamici -->
+                <div class="card-body">
+                    <div id="dayVisits">
+                        <!-- Contenuto dinamico -->
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Modal per inserire/modificare referto -->
-    <div class="modal" id="refertoModal">
-        <div class="modal-content large-modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Referto Visita</h3>
-                <button class="modal-close" onclick="closeModal('refertoModal')">&times;</button>
+        <!-- Modal per gestire visita -->
+        <div class="modal" id="visitModal">
+            <div class="modal-content large-modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">Gestione Visita</h3>
+                    <button class="modal-close" onclick="closeModal('visitModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="visitContent">
+                        <!-- Contenuto dinamico -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('visitModal')">Chiudi</button>
+                    <div id="visitActions">
+                        <!-- Pulsanti dinamici -->
+                    </div>
+                </div>
             </div>
-            <div class="modal-body">
-                <form id="refertoForm">
-                    <input type="hidden" id="visitId" name="visit_id">
+        </div>
 
-                    <div class="patient-summary" id="patientSummary">
-                        <!-- Info paziente -->
-                    </div>
+        <!-- Modal per inserire/modificare referto -->
+        <div class="modal" id="refertoModal">
+            <div class="modal-content large-modal">
+                <div class="modal-header">
+                    <h3 class="modal-title">Referto Visita</h3>
+                    <button class="modal-close" onclick="closeModal('refertoModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="refertoForm">
+                        <input type="hidden" id="visitId" name="visit_id">
 
-                    <div class="form-group">
-                        <label for="descrizioneVisita" class="form-label">Descrizione della Visita *</label>
-                        <textarea id="descrizioneVisita" name="descrizione_visita" class="form-control" rows="4" required
-                            placeholder="Descrivi l'esito della visita..."></textarea>
-                    </div>
+                        <div class="patient-summary" id="patientSummary">
+                            <!-- Info paziente -->
+                        </div>
 
-                    <div class="form-group">
-                        <label for="diagnosi" class="form-label">Diagnosi</label>
-                        <textarea id="diagnosi" name="diagnosi" class="form-control" rows="3"
-                            placeholder="Diagnosi o impressione clinica..."></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label for="descrizioneVisita" class="form-label">Descrizione della Visita *</label>
+                            <textarea id="descrizioneVisita" name="descrizione_visita" class="form-control" rows="4" required
+                                placeholder="Descrivi l'esito della visita..."></textarea>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="prescrizioni" class="form-label">Prescrizioni e Terapie</label>
-                        <textarea id="prescrizioni" name="prescrizioni" class="form-control" rows="4"
-                            placeholder="Farmaci prescritti, terapie consigliate, esami da effettuare..."></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label for="diagnosi" class="form-label">Diagnosi</label>
+                            <textarea id="diagnosi" name="diagnosi" class="form-control" rows="3"
+                                placeholder="Diagnosi o impressione clinica..."></textarea>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="noteAggiuntive" class="form-label">Note Aggiuntive</label>
-                        <textarea id="noteAggiuntive" name="note_aggiuntive" class="form-control" rows="2"
-                            placeholder="Eventuali note aggiuntive..."></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label for="prescrizioni" class="form-label">Prescrizioni e Terapie</label>
+                            <textarea id="prescrizioni" name="prescrizioni" class="form-control" rows="4"
+                                placeholder="Farmaci prescritti, terapie consigliate, esami da effettuare..."></textarea>
+                        </div>
 
-                    <div class="form-row">
-                        <div class="form-col-2">
-                            <div class="form-group">
-                                <label for="prossimoControllo" class="form-label">Prossimo Controllo</label>
-                                <input type="date" id="prossimoControllo" name="prossimo_controllo"
-                                    class="form-control">
+                        <div class="form-group">
+                            <label for="noteAggiuntive" class="form-label">Note Aggiuntive</label>
+                            <textarea id="noteAggiuntive" name="note_aggiuntive" class="form-control" rows="2"
+                                placeholder="Eventuali note aggiuntive..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="prossimoControllo" class="form-label">Prossimo Controllo</label>
+                                    <input type="date" id="prossimoControllo" name="prossimo_controllo"
+                                        class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label for="urgenzaControllo" class="form-label">Urgenza Controllo</label>
+                                    <select id="urgenzaControllo" name="urgenza_controllo"
+                                        class="form-control form-select">
+                                        <option value="normale">Normale</option>
+                                        <option value="importante">Importante</option>
+                                        <option value="urgente">Urgente</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                        <div class="form-col-2">
-                            <div class="form-group">
-                                <label for="urgenzaControllo" class="form-label">Urgenza Controllo</label>
-                                <select id="urgenzaControllo" name="urgenza_controllo" class="form-control form-select">
-                                    <option value="normale">Normale</option>
-                                    <option value="importante">Importante</option>
-                                    <option value="urgente">Urgente</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('refertoModal')">Annulla</button>
-                <button class="btn btn-success" onclick="saveReferto()">
-                    <i class="fas fa-save"></i>
-                    Salva Referto
-                </button>
-                <button class="btn btn-primary" onclick="saveAndPrint()">
-                    <i class="fas fa-print"></i>
-                    Salva e Stampa
-                </button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('refertoModal')">Annulla</button>
+                    <button class="btn btn-success" onclick="saveReferto()">
+                        <i class="fas fa-save"></i>
+                        Salva Referto
+                    </button>
+                    <button class="btn btn-primary" onclick="saveAndPrint()">
+                        <i class="fas fa-print"></i>
+                        Salva e Stampa
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <style>
-        .calendar-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding: 20px;
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .doctor-selector {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .doctor-selector label {
-            font-weight: 600;
-            color: var(--text-color);
-            margin-bottom: 0;
-        }
-
-        .calendar-navigation {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .current-month {
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--primary-color);
-            min-width: 150px;
-            text-align: center;
-        }
-
-        .calendar-container {
-            background: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 20px;
-            margin-bottom: 25px;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 1px;
-            background: var(--border-color);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-        }
-
-        .calendar-header {
-            display: contents;
-        }
-
-        .day-header {
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 10px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .calendar-days {
-            display: contents;
-        }
-
-        .calendar-day {
-            background: white;
-            min-height: 100px;
-            padding: 8px;
-            cursor: pointer;
-            transition: var(--transition);
-            position: relative;
-            border: 2px solid transparent;
-        }
-
-        .calendar-day:hover {
-            background: rgba(208, 17, 35, 0.05);
-        }
-
-        .calendar-day.today {
-            border-color: var(--primary-color);
-            background: rgba(208, 17, 35, 0.1);
-        }
-
-        .calendar-day.selected {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .calendar-day.other-month {
-            background: #f8f9fa;
-            color: var(--text-muted);
-        }
-
-        .day-number {
-            font-weight: 600;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .day-visits {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .visit-indicator {
-            background: var(--primary-color);
-            color: white;
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-size: 10px;
-            text-align: center;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .visit-indicator.present {
-            background: var(--warning-color);
-            color: #212529;
-        }
-
-        .visit-indicator.completed {
-            background: var(--success-color);
-        }
-
-        .day-detail {
-            margin-bottom: 25px;
-        }
-
-        .visit-card {
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            margin-bottom: 15px;
-            transition: var(--transition);
-        }
-
-        .visit-card:hover {
-            border-color: var(--primary-color);
-            box-shadow: var(--shadow);
-        }
-
-        .visit-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 15px;
-        }
-
-        .visit-time {
-            background: var(--primary-color);
-            color: white;
-            padding: 8px 12px;
-            border-radius: var(--border-radius);
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .visit-patient {
-            flex: 1;
-            margin-left: 15px;
-        }
-
-        .visit-patient h5 {
-            margin: 0 0 5px 0;
-            color: var(--text-color);
-        }
-
-        .visit-patient .patient-details {
-            color: var(--text-light);
-            font-size: 14px;
-        }
-
-        .visit-body {
-            margin-bottom: 15px;
-        }
-
-        .prestazioni-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-bottom: 10px;
-        }
-
-        .prestazione-tag {
-            background: rgba(23, 162, 184, 0.1);
-            color: var(--info-color);
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        .visit-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .patient-summary {
-            background: var(--background-color);
-            border-radius: var(--border-radius);
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-
-        .patient-summary h5 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        .patient-summary .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
-
-        .large-modal {
-            max-width: 800px;
-        }
-
-        @media (max-width: 768px) {
+        <style>
             .calendar-controls {
-                flex-direction: column;
-                gap: 15px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 25px;
+                padding: 20px;
+                background: white;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+            }
+
+            .doctor-selector {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .doctor-selector label {
+                font-weight: 600;
+                color: var(--text-color);
+                margin-bottom: 0;
             }
 
             .calendar-navigation {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
             }
 
             .current-month {
-                min-width: auto;
+                font-size: 20px;
+                font-weight: 600;
+                color: var(--primary-color);
+                min-width: 150px;
+                text-align: center;
             }
 
-            .calendar-day {
-                min-height: 80px;
-                padding: 5px;
+            .calendar-container {
+                background: white;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow);
+                padding: 20px;
+                margin-bottom: 25px;
             }
 
-            .day-number {
+            .calendar-grid {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: 1px;
+                background: var(--border-color);
+                border-radius: var(--border-radius);
+                overflow: hidden;
+            }
+
+            .calendar-header {
+                display: contents;
+            }
+
+            .day-header {
+                background: var(--primary-color);
+                color: white;
+                padding: 15px 10px;
+                text-align: center;
+                font-weight: 600;
                 font-size: 14px;
             }
 
+            .calendar-days {
+                display: contents;
+            }
+
+            .calendar-day {
+                background: white;
+                min-height: 100px;
+                padding: 8px;
+                cursor: pointer;
+                transition: var(--transition);
+                position: relative;
+                border: 2px solid transparent;
+            }
+
+            .calendar-day:hover {
+                background: rgba(208, 17, 35, 0.05);
+            }
+
+            .calendar-day.today {
+                border-color: var(--primary-color);
+                background: rgba(208, 17, 35, 0.1);
+            }
+
+            .calendar-day.selected {
+                background: var(--primary-color);
+                color: white;
+            }
+
+            .calendar-day.other-month {
+                background: #f8f9fa;
+                color: var(--text-muted);
+            }
+
+            .day-number {
+                font-weight: 600;
+                font-size: 16px;
+                margin-bottom: 5px;
+            }
+
+            .day-visits {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
             .visit-indicator {
-                font-size: 9px;
-                padding: 1px 3px;
+                background: var(--primary-color);
+                color: white;
+                padding: 2px 4px;
+                border-radius: 3px;
+                font-size: 10px;
+                text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .visit-indicator.present {
+                background: var(--warning-color);
+                color: #212529;
+            }
+
+            .visit-indicator.completed {
+                background: var(--success-color);
+            }
+
+            .day-detail {
+                margin-bottom: 25px;
+            }
+
+            .visit-card {
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius);
+                padding: 20px;
+                margin-bottom: 15px;
+                transition: var(--transition);
+            }
+
+            .visit-card:hover {
+                border-color: var(--primary-color);
+                box-shadow: var(--shadow);
             }
 
             .visit-header {
-                flex-direction: column;
-                gap: 10px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 15px;
+            }
+
+            .visit-time {
+                background: var(--primary-color);
+                color: white;
+                padding: 8px 12px;
+                border-radius: var(--border-radius);
+                font-weight: 600;
+                font-size: 16px;
             }
 
             .visit-patient {
-                margin-left: 0;
+                flex: 1;
+                margin-left: 15px;
+            }
+
+            .visit-patient h5 {
+                margin: 0 0 5px 0;
+                color: var(--text-color);
+            }
+
+            .visit-patient .patient-details {
+                color: var(--text-light);
+                font-size: 14px;
+            }
+
+            .visit-body {
+                margin-bottom: 15px;
+            }
+
+            .prestazioni-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-bottom: 10px;
+            }
+
+            .prestazione-tag {
+                background: rgba(23, 162, 184, 0.1);
+                color: var(--info-color);
+                padding: 4px 8px;
+                border-radius: 12px;
+                font-size: 12px;
+                font-weight: 500;
             }
 
             .visit-actions {
-                justify-content: center;
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
             }
-        }
-    </style>
 
-    <script>
-        let currentDate = new Date();
-        let selectedDate = null;
-        let visiteData = null;
+            .patient-summary {
+                background: var(--background-color);
+                border-radius: var(--border-radius);
+                padding: 15px;
+                margin-bottom: 20px;
+            }
 
-        document.addEventListener('DOMContentLoaded', function() {
-            doctorId = $("#selectDoctor").val();
-            changeDottore(doctorId);
-        });
+            .patient-summary h5 {
+                color: var(--primary-color);
+                margin-bottom: 10px;
+            }
 
-        function changeDottore(doctorId) {
-            fetchDoctorAppointmentDetail(doctorId, currentDate);
-        }
+            .patient-summary .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 5px;
+            }
 
-        function fetchDoctorAppointmentDetail(doctorId, currentDate) {
-            var url = "{{ route('doctor.appointments') }}";
-            var formattedDate = currentDate.toISOString().split('T')[0];
-            $.ajax({
-                url: url,
-                type: 'POST',
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    doctor_id: doctorId,
-                    current_date: formattedDate
-                },
-                success: function(response) {
-                    visiteData = response.data;
-                    generateCalendar(response.data);
+            .large-modal {
+                max-width: 800px;
+            }
 
+            @media (max-width: 768px) {
+                .calendar-controls {
+                    flex-direction: column;
+                    gap: 15px;
                 }
+
+                .calendar-navigation {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 10px;
+                }
+
+                .current-month {
+                    min-width: auto;
+                }
+
+                .calendar-day {
+                    min-height: 80px;
+                    padding: 5px;
+                }
+
+                .day-number {
+                    font-size: 14px;
+                }
+
+                .visit-indicator {
+                    font-size: 9px;
+                    padding: 1px 3px;
+                }
+
+                .visit-header {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+
+                .visit-patient {
+                    margin-left: 0;
+                }
+
+                .visit-actions {
+                    justify-content: center;
+                }
+            }
+        </style>
+
+        <script>
+            let currentDate = new Date();
+            let selectedDate = null;
+            let visiteData = null;
+
+            document.addEventListener('DOMContentLoaded', function() {
+                doctorId = $("#selectDoctor").val();
+                changeDottore(doctorId);
             });
 
-        }
-
-
-        function changeMonth(direction) {
-            currentDate.setMonth(currentDate.getMonth() + direction);
-            doctorId = $("#selectDoctor").val();
-            fetchDoctorAppointmentDetail(doctorId, currentDate);
-        }
-
-        function goToToday() {
-            currentDate = new Date();
-            doctorId = $("#selectDoctor").val();
-            // generateCalendar();
-            fetchDoctorAppointmentDetail(doctorId, currentDate);
-        }
-
-        function generateCalendar(cellData) {
-            closeDayDetail();
-            const year = currentDate.getFullYear();
-            const month = currentDate.getMonth();
-
-            // Aggiorna header mese
-            const monthNames = [
-                'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
-                'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
-            ];
-            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
-
-            // Genera i giorni
-            const firstDay = new Date(year, month, 1);
-            const lastDay = new Date(year, month + 1, 0);
-            const startDate = new Date(firstDay);
-            startDate.setDate(startDate.getDate() - (firstDay.getDay() || 7) + 1);
-
-            const calendarDays = document.getElementById('calendarDays');
-            calendarDays.innerHTML = '';
-
-            for (let i = 0; i < 42; i++) {
-                const cellDate = new Date(startDate.getTime()); // Clone the original date correctly
-                cellDate.setDate(cellDate.getDate() + i); // Now increment from the base
-
-                const formattedDate = cellDate.getFullYear() + '-' +
-                    String(cellDate.getMonth() + 1).padStart(2, '0') + '-' +
-                    String(cellDate.getDate()).padStart(2, '0');
-
-                const dayData = visiteData[formattedDate] || [];
-
-                const dayElement = createDayElement(cellDate, month, dayData);
-                calendarDays.appendChild(dayElement);
+            function changeDottore(doctorId) {
+                fetchDoctorAppointmentDetail(doctorId, currentDate);
             }
 
-        }
+            function fetchDoctorAppointmentDetail(doctorId, currentDate) {
+                var url = "{{ route('doctor.appointments') }}";
+                var formattedDate = currentDate.toISOString().split('T')[0];
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        doctor_id: doctorId,
+                        current_date: formattedDate
+                    },
+                    success: function(response) {
+                        visiteData = response.data;
+                        generateCalendar(response.data);
 
-        // function createDayElement(date, currentMonth,appointments = []) {
-        //     const dayElement = document.createElement('div');
-        //     dayElement.className = 'calendar-day';
+                    }
+                });
 
-        //     const isCurrentMonth = date.getMonth() === currentMonth;
-        //     const isToday = isDateToday(date);
-
-        //     if (!isCurrentMonth) {
-        //         dayElement.classList.add('other-month');
-        //     }
-
-        //     if (isToday) {
-        //         dayElement.classList.add('today');
-        //     }
-
-        //     const dateStr = date.toISOString().split('T')[0];
-        //     dayElement.setAttribute('data-date', dateStr);
-
-        //     // Numero del giorno
-        //     const dayNumber = document.createElement('div');
-        //     dayNumber.className = 'day-number';
-        //     dayNumber.textContent = date.getDate();
-        //     dayElement.appendChild(dayNumber);
-
-        //     // Visite del giorno
-        //     const dayVisits = document.createElement('div');
-        //     dayVisits.className = 'day-visits';
-
-        //     const visiteGiorno = visiteData.filter(v => v.data_visita === dateStr);
-        //     visiteGiorno.forEach(visita => {
-        //         const visitIndicator = document.createElement('div');
-        //         visitIndicator.className = `visit-indicator ${visita.stato}`;
-        //         visitIndicator.textContent = `${visita.orario} ${visita.paziente_nome}`;
-        //         dayVisits.appendChild(visitIndicator);
-        //     });
-
-        //     dayElement.appendChild(dayVisits);
-
-        //     // Click handler
-        //     dayElement.addEventListener('click', () => selectDay(date, dayElement));
-
-        //     return dayElement;
-        // }
-        function createDayElement(date, currentMonth, appointments = []) {
-            const dayElement = document.createElement('div');
-            dayElement.className = 'calendar-day';
-
-            const isCurrentMonth = date.getMonth() === currentMonth;
-            const isToday = isDateToday(date);
-
-            if (!isCurrentMonth) {
-                dayElement.classList.add('other-month');
             }
 
-            if (isToday) {
-                dayElement.classList.add('today');
+
+            function changeMonth(direction) {
+                currentDate.setMonth(currentDate.getMonth() + direction);
+                doctorId = $("#selectDoctor").val();
+                fetchDoctorAppointmentDetail(doctorId, currentDate);
             }
 
-            const dateStr = date.toISOString().split('T')[0];
-            dayElement.setAttribute('data-date', dateStr);
-
-            // Day number
-            const dayNumber = document.createElement('div');
-            dayNumber.className = 'day-number';
-            dayNumber.textContent = date.getDate();
-            dayElement.appendChild(dayNumber);
-
-            // Appointments
-            const dayVisits = document.createElement('div');
-            dayVisits.className = 'day-visits';
-
-            appointments.forEach(visita => {
-                const visitIndicator = document.createElement('div');
-                visitIndicator.className = `visit-indicator ${visita.status}`;
-                const customerName = visita.customer ?
-                    `${visita.customer.first_name} ${visita.customer.last_name}` :
-                    '';
-                visitIndicator.textContent = `${visita.appointment_time} - ${customerName}`;
-                dayVisits.appendChild(visitIndicator);
-            });
-
-            dayElement.appendChild(dayVisits);
-
-            dayElement.addEventListener('click', () => selectDay(date, dayElement));
-
-            return dayElement;
-        }
-
-
-        function isDateToday(date) {
-            const today = new Date();
-            return date.toDateString() === today.toDateString();
-        }
-
-        function selectDay(date, dayElement) {
-            // Rimuovi selezione precedente
-            document.querySelectorAll('.calendar-day.selected').forEach(el => {
-                el.classList.remove('selected');
-            });
-
-            // Seleziona nuovo giorno
-            dayElement.classList.add('selected');
-            selectedDate = date;
-
-            showDayDetail(date);
-        }
-
-        function showDayDetail(date) {
-            const dateStr = date.getFullYear() + '-' +
-                String(date.getMonth() + 1).padStart(2, '0') + '-' +
-                String(date.getDate()).padStart(2, '0');
-
-            const dayData = visiteData[dateStr] || [];
-
-            console.log("dayData", dayData);
-
-            document.getElementById('selectedDate').textContent = date.toLocaleDateString('it-IT', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-
-            const dayVisitsContainer = document.getElementById('dayVisits');
-
-            if (dayData.length === 0) {
-                dayVisitsContainer.innerHTML = '<p class="text-muted">Nessuna visita programmata per questo giorno.</p>';
-            } else {
-                dayVisitsContainer.innerHTML = dayData.map(visita => createVisitCard(visita)).join('');
+            function goToToday() {
+                currentDate = new Date();
+                doctorId = $("#selectDoctor").val();
+                // generateCalendar();
+                fetchDoctorAppointmentDetail(doctorId, currentDate);
             }
 
-            document.getElementById('dayDetail').style.display = 'block';
-        }
+            function generateCalendar(cellData) {
+                closeDayDetail();
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+
+                // Aggiorna header mese
+                const monthNames = [
+                    'Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+                    'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'
+                ];
+                document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+
+                // Genera i giorni
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const startDate = new Date(firstDay);
+                startDate.setDate(startDate.getDate() - (firstDay.getDay() || 7) + 1);
+
+                const calendarDays = document.getElementById('calendarDays');
+                calendarDays.innerHTML = '';
+
+                for (let i = 0; i < 42; i++) {
+                    const cellDate = new Date(startDate.getTime()); // Clone the original date correctly
+                    cellDate.setDate(cellDate.getDate() + i); // Now increment from the base
+
+                    const formattedDate = cellDate.getFullYear() + '-' +
+                        String(cellDate.getMonth() + 1).padStart(2, '0') + '-' +
+                        String(cellDate.getDate()).padStart(2, '0');
+
+                    const dayData = visiteData[formattedDate] || [];
+
+                    const dayElement = createDayElement(cellDate, month, dayData);
+                    calendarDays.appendChild(dayElement);
+                }
+
+            }
+
+            // function createDayElement(date, currentMonth,appointments = []) {
+            //     const dayElement = document.createElement('div');
+            //     dayElement.className = 'calendar-day';
+
+            //     const isCurrentMonth = date.getMonth() === currentMonth;
+            //     const isToday = isDateToday(date);
+
+            //     if (!isCurrentMonth) {
+            //         dayElement.classList.add('other-month');
+            //     }
+
+            //     if (isToday) {
+            //         dayElement.classList.add('today');
+            //     }
+
+            //     const dateStr = date.toISOString().split('T')[0];
+            //     dayElement.setAttribute('data-date', dateStr);
+
+            //     // Numero del giorno
+            //     const dayNumber = document.createElement('div');
+            //     dayNumber.className = 'day-number';
+            //     dayNumber.textContent = date.getDate();
+            //     dayElement.appendChild(dayNumber);
+
+            //     // Visite del giorno
+            //     const dayVisits = document.createElement('div');
+            //     dayVisits.className = 'day-visits';
+
+            //     const visiteGiorno = visiteData.filter(v => v.data_visita === dateStr);
+            //     visiteGiorno.forEach(visita => {
+            //         const visitIndicator = document.createElement('div');
+            //         visitIndicator.className = `visit-indicator ${visita.stato}`;
+            //         visitIndicator.textContent = `${visita.orario} ${visita.paziente_nome}`;
+            //         dayVisits.appendChild(visitIndicator);
+            //     });
+
+            //     dayElement.appendChild(dayVisits);
+
+            //     // Click handler
+            //     dayElement.addEventListener('click', () => selectDay(date, dayElement));
+
+            //     return dayElement;
+            // }
+            function createDayElement(date, currentMonth, appointments = []) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+
+                const isCurrentMonth = date.getMonth() === currentMonth;
+                const isToday = isDateToday(date);
+
+                if (!isCurrentMonth) {
+                    dayElement.classList.add('other-month');
+                }
+
+                if (isToday) {
+                    dayElement.classList.add('today');
+                }
+
+                const dateStr = date.toISOString().split('T')[0];
+                dayElement.setAttribute('data-date', dateStr);
+
+                // Day number
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = date.getDate();
+                dayElement.appendChild(dayNumber);
+
+                // Appointments
+                const dayVisits = document.createElement('div');
+                dayVisits.className = 'day-visits';
+
+                appointments.forEach(visita => {
+                    const visitIndicator = document.createElement('div');
+                    visitIndicator.className = `visit-indicator ${visita.status}`;
+                    const customerName = visita.customer ?
+                        `${visita.customer.first_name} ${visita.customer.last_name}` :
+                        '';
+                    visitIndicator.textContent = `${visita.appointment_time} - ${customerName}`;
+                    dayVisits.appendChild(visitIndicator);
+                });
+
+                dayElement.appendChild(dayVisits);
+
+                dayElement.addEventListener('click', () => selectDay(date, dayElement));
+
+                return dayElement;
+            }
 
 
-        function createVisitCard(visita) {
+            function isDateToday(date) {
+                const today = new Date();
+                return date.toDateString() === today.toDateString();
+            }
 
-            var fullName = visita.customer.first_name + " " + visita.customer.last_name;
-            return `
+            function selectDay(date, dayElement) {
+                // Rimuovi selezione precedente
+                document.querySelectorAll('.calendar-day.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+
+                // Seleziona nuovo giorno
+                dayElement.classList.add('selected');
+                selectedDate = date;
+
+                showDayDetail(date);
+            }
+
+            function showDayDetail(date) {
+                const dateStr = date.getFullYear() + '-' +
+                    String(date.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(date.getDate()).padStart(2, '0');
+
+                const dayData = visiteData[dateStr] || [];
+
+                console.log("dayData", dayData);
+
+                document.getElementById('selectedDate').textContent = date.toLocaleDateString('it-IT', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const dayVisitsContainer = document.getElementById('dayVisits');
+
+                if (dayData.length === 0) {
+                    dayVisitsContainer.innerHTML = '<p class="text-muted">Nessuna visita programmata per questo giorno.</p>';
+                } else {
+                    dayVisitsContainer.innerHTML = dayData.map(visita => createVisitCard(visita)).join('');
+                }
+
+                document.getElementById('dayDetail').style.display = 'block';
+            }
+
+
+            function createVisitCard(visita) {
+
+                var fullName = visita.customer.first_name + " " + visita.customer.last_name;
+                return `
         <div class="visit-card">
             <div class="visit-header">
                 <div class="visit-time">${visita.appointment_time}</div>
@@ -819,44 +822,44 @@
                     <i class="fas fa-eye"></i> Dettagli
                 </button>
                 ${visita.status === 'prenotato' ? `
-                                        <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
-                                            <i class="fas fa-user-check"></i> Segna Presente
-                                        </button>
-                                    ` : ''}
+                                                        <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
+                                                            <i class="fas fa-user-check"></i> Segna Presente
+                                                        </button>
+                                                    ` : ''}
                 ${visita.status === 'presente' ? `
-                                        <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
-                                            <i class="fas fa-check"></i> Completa
-                                        </button>
-                                    ` : ''}
+                                                        <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
+                                                            <i class="fas fa-check"></i> Completa
+                                                        </button>
+                                                    ` : ''}
                 ${visita.referto_presente ? `
-                                        <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
-                                            <i class="fas fa-edit"></i> Modifica Referto
-                                        </button>
-                                    ` : `
-                                        <button class="btn btn-primary btn-sm" onclick="createReferto(${visita.id})" ${visita.stato !== 'completato' ? 'disabled' : ''}>
-                                            <i class="fas fa-file-medical"></i> Crea Referto
-                                        </button>
-                                    `}
+                                                        <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
+                                                            <i class="fas fa-edit"></i> Modifica Referto
+                                                        </button>
+                                                    ` : `
+                                                        <button class="btn btn-primary btn-sm" onclick="createReferto(${visita.id})" ${visita.stato !== 'completato' ? 'disabled' : ''}>
+                                                            <i class="fas fa-file-medical"></i> Crea Referto
+                                                        </button>
+                                                    `}
             </div>
         </div>
     `;
-        }
+            }
 
-        function closeDayDetail() {
-            document.getElementById('dayDetail').style.display = 'none';
-            document.querySelectorAll('.calendar-day.selected').forEach(el => {
-                el.classList.remove('selected');
-            });
-        }
+            function closeDayDetail() {
+                document.getElementById('dayDetail').style.display = 'none';
+                document.querySelectorAll('.calendar-day.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+            }
 
-        function viewVisitDetails(visitId) {
-            const visita = getVisitById(visitId);
-        
-            var fullName = visita.customer.first_name + " " + visita.customer.last_name;
+            function viewVisitDetails(visitId) {
+                const visita = getVisitById(visitId);
 
-            if (!visita) return;
+                var fullName = visita.customer.first_name + " " + visita.customer.last_name;
 
-            const content = `
+                if (!visita) return;
+
+                const content = `
         <div class="visit-details">
             <h4>Dettagli Visita</h4>
             <div class="details-grid">
@@ -885,57 +888,57 @@
         </div>
     `;
 
-            document.getElementById('visitContent').innerHTML = content;
-            document.getElementById('visitActions').innerHTML = '';
-            showModal('visitModal');
-        }
-
-        function getVisitById(visitId) {
-            for (const date in visiteData) {
-                const visit = visiteData[date].find(v => v.id === visitId);
-                if (visit) return visit;
+                document.getElementById('visitContent').innerHTML = content;
+                document.getElementById('visitActions').innerHTML = '';
+                showModal('visitModal');
             }
-            return null; // not found
-        }
 
-        function markPresent(visitId) {
-            if (confirm('Confermi che il paziente è presente?')) {
-                // Aggiorna i dati locali (in un'app reale faresti una chiamata AJAX)
+            function getVisitById(visitId) {
+                for (const date in visiteData) {
+                    const visit = visiteData[date].find(v => v.id === visitId);
+                    if (visit) return visit;
+                }
+                return null; // not found
+            }
+
+            function markPresent(visitId) {
+                if (confirm('Confermi che il paziente è presente?')) {
+                    // Aggiorna i dati locali (in un'app reale faresti una chiamata AJAX)
+                    const visita = visiteData.find(v => v.id === visitId);
+                    if (visita) {
+                        visita.stato = 'present';
+                    }
+
+                    alert('Paziente segnato come presente');
+                    generateCalendar();
+                    if (selectedDate) {
+                        showDayDetail(selectedDate);
+                    }
+                }
+            }
+
+            function completeVisit(visitId) {
+                if (confirm('Confermi che la visita è stata completata?')) {
+                    const visita = visiteData.find(v => v.id === visitId);
+                    if (visita) {
+                        visita.stato = 'completed';
+                    }
+
+                    alert('Visita completata');
+                    generateCalendar();
+                    if (selectedDate) {
+                        showDayDetail(selectedDate);
+                    }
+                }
+            }
+
+            function createReferto(visitId) {
                 const visita = visiteData.find(v => v.id === visitId);
-                if (visita) {
-                    visita.stato = 'present';
-                }
+                if (!visita) return;
 
-                alert('Paziente segnato come presente');
-                generateCalendar();
-                if (selectedDate) {
-                    showDayDetail(selectedDate);
-                }
-            }
-        }
-
-        function completeVisit(visitId) {
-            if (confirm('Confermi che la visita è stata completata?')) {
-                const visita = visiteData.find(v => v.id === visitId);
-                if (visita) {
-                    visita.stato = 'completed';
-                }
-
-                alert('Visita completata');
-                generateCalendar();
-                if (selectedDate) {
-                    showDayDetail(selectedDate);
-                }
-            }
-        }
-
-        function createReferto(visitId) {
-            const visita = visiteData.find(v => v.id === visitId);
-            if (!visita) return;
-
-            // Popola form referto
-            document.getElementById('visitId').value = visitId;
-            document.getElementById('patientSummary').innerHTML = `
+                // Popola form referto
+                document.getElementById('visitId').value = visitId;
+                document.getElementById('patientSummary').innerHTML = `
         <h5>Paziente: ${visita.paziente_nome}</h5>
         <div class="summary-row">
             <span>Data Visita:</span>
@@ -951,85 +954,86 @@
         </div>
     `;
 
-            // Reset form
-            document.getElementById('refertoForm').reset();
-            document.getElementById('visitId').value = visitId;
+                // Reset form
+                document.getElementById('refertoForm').reset();
+                document.getElementById('visitId').value = visitId;
 
-            showModal('refertoModal');
-        }
-
-        function editReferto(visitId) {
-
-            console.log("VISIT ID ", visitId);
-            return;
-
-            // const visita = visiteData.find(v => v.id === visitId);
-            // if (!visita) return;
-
-            createReferto(visitId);
-
-            // Popola con dati esistenti
-            if (visita.referto_testo) {
-                document.getElementById('descrizioneVisita').value = visita.referto_testo;
+                showModal('refertoModal');
             }
-        }
 
-        function saveReferto() {
-            const form = document.getElementById('refertoForm');
-            const formData = new FormData(form);
+            function editReferto(visitId) {
 
-            if (!formData.get('descrizione_visita')) {
-                alert('La descrizione della visita è obbligatoria');
+                console.log("VISIT ID ", visitId);
                 return;
+
+                // const visita = visiteData.find(v => v.id === visitId);
+                // if (!visita) return;
+
+                createReferto(visitId);
+
+                // Popola con dati esistenti
+                if (visita.referto_testo) {
+                    document.getElementById('descrizioneVisita').value = visita.referto_testo;
+                }
             }
 
-            const visitId = parseInt(formData.get('visit_id'));
-            const visita = visiteData.find(v => v.id === visitId);
+            function saveReferto() {
+                const form = document.getElementById('refertoForm');
+                const formData = new FormData(form);
 
-            if (visita) {
-                visita.referto_presente = true;
-                visita.referto_testo = formData.get('descrizione_visita');
+                if (!formData.get('descrizione_visita')) {
+                    alert('La descrizione della visita è obbligatoria');
+                    return;
+                }
+
+                const visitId = parseInt(formData.get('visit_id'));
+                const visita = visiteData.find(v => v.id === visitId);
+
+                if (visita) {
+                    visita.referto_presente = true;
+                    visita.referto_testo = formData.get('descrizione_visita');
+                }
+
+                alert('Referto salvato con successo');
+                closeModal('refertoModal');
+
+                if (selectedDate) {
+                    showDayDetail(selectedDate);
+                }
             }
 
-            alert('Referto salvato con successo');
-            closeModal('refertoModal');
-
-            if (selectedDate) {
-                showDayDetail(selectedDate);
+            function saveAndPrint() {
+                saveReferto();
+                alert('Referto salvato e inviato alla stampa');
             }
-        }
 
-        function saveAndPrint() {
-            saveReferto();
-            alert('Referto salvato e inviato alla stampa');
-        }
-
-        function getStatoVisitaBadge(stato) {
-            switch (stato) {
-                case 'booked':
-                    return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Prenotato</span>';
-                case 'present':
-                    return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
-                case 'completed':
-                    return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completato</span>';
-                default:
-                    return '<span class="badge badge-secondary">Sconosciuto</span>';
+            function getStatoVisitaBadge(stato) {
+                switch (stato) {
+                    case 'booked':
+                        return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Prenotato</span>';
+                    case 'present':
+                        return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
+                    case 'completed':
+                        return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completato</span>';
+                    default:
+                        return '<span class="badge badge-secondary">Sconosciuto</span>';
+                }
             }
-        }
 
-        function showModal(modalId) {
-            document.getElementById(modalId).classList.add('show');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('show');
-        }
-
-        // Chiudi modal cliccando fuori
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('modal')) {
-                e.target.classList.remove('show');
+            function showModal(modalId) {
+                document.getElementById(modalId).classList.add('show');
             }
-        });
-    </script>
+
+            function closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('show');
+            }
+
+            // Chiudi modal cliccando fuori
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.classList.remove('show');
+                }
+            });
+        </script>
+    </div>
 @endsection
