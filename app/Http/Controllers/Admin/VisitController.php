@@ -9,6 +9,7 @@ use App\Models\Appointment;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DoctorInfo;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,6 +28,9 @@ class VisitController extends Controller
         $appointmentDate = $request->appointment_date;
         $status = $request->status;
         $doctorId = $request->doctor_id;
+
+
+
         $query = Appointment::with(['customer', 'doctor', 'specialization'])
             ->where('company_id', 1)
             ->whereNull('deleted_at');
@@ -39,9 +43,9 @@ class VisitController extends Controller
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
                 })
-                ->orWhereHas('specialization', function ($q) use ($searchText) {
-                    $q->where('name', 'LIKE', '%' . $searchText . '%');
-                });
+                    ->orWhereHas('specialization', function ($q) use ($searchText) {
+                        $q->where('name', 'LIKE', '%' . $searchText . '%');
+                    });
             });
         }
         if ($appointmentDate && $appointmentDate !== 'all') {
@@ -69,25 +73,46 @@ class VisitController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-     public function index()
+    public function index()
     {
         $doctors = DoctorInfo::whereNull('deleted_at')
             ->select('id', 'first_name', 'last_name')
             ->get();
-    return view('admin.visit.index', compact('doctors'));
+
+        $BookedTodayCount = Appointment::query()
+            ->whereDate('created_at', Carbon::today())
+            ->count();
+        $counts = Appointment::query()
+            ->select('status', DB::raw('count(*) as total'))
+            ->whereIn('status', ['present', 'completed', 'booked'])
+            ->groupBy('status')
+            ->pluck('total', 'status');
+        // Access counts
+        $presentCount = $counts['present'] ?? 0;
+        $completedCount = $counts['completed'] ?? 0;
+        $bookedCount = $counts['booked'] ?? 0;
+
+
+        return view('admin.visit.index', compact(
+            'doctors',
+            'BookedTodayCount',
+            'presentCount',
+            'completedCount',
+            'bookedCount'
+        ));
     }
     public function create()
     {
 
-        $customers= Customer::where('is_deleted', '0')
+        $customers = Customer::where('is_deleted', '0')
             ->select('id', 'first_name', 'last_name')
             ->get();
-        $doctors=DoctorInfo::whereNull('deleted_at')
+        $doctors = DoctorInfo::whereNull('deleted_at')
             ->select('id', 'first_name', 'last_name')
             ->get();
 
-    return view('admin.visit.create', compact('customers', 'doctors'));
-}
+        return view('admin.visit.create', compact('customers', 'doctors'));
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -96,70 +121,70 @@ class VisitController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(VisitRequest $request)
-{
-    try {
-        DB::beginTransaction();
+    {
+        try {
+            DB::beginTransaction();
 
-        if ($request->patient_type === 'new') {
-            $customer = Customer::create([
-                'company_name'       => $request->new_patient_surname . ' ' . $request->new_patient_name,
-                'first_name'         => $request->new_patient_name,
-                'last_name'          => $request->new_patient_surname,
-                'date_of_birth'      => $request->new_patient_date_of_birth,
-                'place_of_birth'     => $request->new_patient_place_of_birth,
-                'province_of_birth'  => $request->new_patient_province,
-                'gender'             => $request->new_patient_gender,
-                'email_pec'          => $request->new_patient_email,
-                'fiscal_code'        => $request->new_patient_tax_code,
-                'recipient_code'     => $request->new_patient_es_code ?? null,
-                'phone1'             => $request->new_patient_phone,
-                'companies_id'       => 1,
+            if ($request->patient_type === 'new') {
+                $customer = Customer::create([
+                    'company_name'       => $request->new_patient_surname . ' ' . $request->new_patient_name,
+                    'first_name'         => $request->new_patient_name,
+                    'last_name'          => $request->new_patient_surname,
+                    'date_of_birth'      => $request->new_patient_date_of_birth,
+                    'place_of_birth'     => $request->new_patient_place_of_birth,
+                    'province_of_birth'  => $request->new_patient_province,
+                    'gender'             => $request->new_patient_gender,
+                    'email_pec'          => $request->new_patient_email,
+                    'fiscal_code'        => $request->new_patient_tax_code,
+                    'recipient_code'     => $request->new_patient_es_code ?? null,
+                    'phone1'             => $request->new_patient_phone,
+                    'companies_id'       => 1,
+                ]);
+
+                CustomerAddress::create([
+                    'address_line_1' => $request->new_patient_address,
+                    'zip'            => $request->new_patient_postal_code,
+                    'city'           => $request->new_patient_city,
+                    'state'          => $request->new_patient_province,
+                    'country'        => $request->new_patient_country,
+                    'customer_id'    => $customer->id,
+                ]);
+            }
+
+            $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
+
+            Appointment::create([
+                'doctor_id'         => $request->doctor_id,
+                'customer_id'       => $customerId,
+                'specialization_id' => $request->specialization_id,
+                'company_id'        => 1,
+                'appointment_date'  => $request->appointment_date,
+                'appointment_time'  => $request->appointment_time,
+                'visit_type'        => $request->visit_type,
+                'notes'             => $request->note,
+                'cost'              => $request->cost,
+                'status'            => 'booked',
+                'created_by'        => auth()->id(),
             ]);
 
-            CustomerAddress::create([
-                'address_line_1' => $request->new_patient_address,
-                'zip'            => $request->new_patient_postal_code,
-                'city'           => $request->new_patient_city,
-                'state'          => $request->new_patient_province,
-                'country'        => $request->new_patient_country,
-                'customer_id'    => $customer->id,
+            DB::commit();
+
+            return response()->json([
+                'status' => 200,
+                'success' => true,
+                'message' => 'Appointment created successfully',
             ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'status' => 500,
+                'message' => 'Internal Server Error',
+                'success' => false,
+                'error' => $e->getMessage(),
+            ], 500);
         }
-
-        $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
-
-        Appointment::create([
-            'doctor_id'         => $request->doctor_id,
-            'customer_id'       => $customerId,
-            'specialization_id' => $request->specialization_id,
-            'company_id'        => 1,
-            'appointment_date'  => $request->appointment_date,
-            'appointment_time'  => $request->appointment_time,
-            'visit_type'        => $request->visit_type,
-            'notes'             => $request->note,
-            'cost'              => $request->cost,
-            'status'            => 'booked',
-            'created_by'        => auth()->id(),
-        ]);
-
-        DB::commit();
-
-        return response()->json([
-            'status' => 200,
-            'success' => true,
-            'message' => 'Appointment created successfully',
-        ]);
-    } catch (\Exception $e) {
-        DB::rollBack();
-
-        return response()->json([
-            'status' => 500,
-            'message' => 'Internal Server Error',
-            'success' => false,
-            'error' => $e->getMessage(),
-        ], 500);
     }
-}
 
 
     /**
@@ -183,7 +208,7 @@ class VisitController extends Controller
             ], 404);
         }
 
-       return view('admin.visit.show', compact('appointment'));
+        return view('admin.visit.show', compact('appointment'));
     }
 
     /**
@@ -224,33 +249,33 @@ class VisitController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(EditVisitRequest $request, $id)
-{
-    try {
-        $appointment = Appointment::findOrFail($id);
+    {
+        try {
+            $appointment = Appointment::findOrFail($id);
 
-        $appointment->update([
-            'appointment_date'    => $request->appointment_date,
-            'appointment_time'    => $request->appointment_time,
-            'doctor_id'           => $request->doctor_id,
-            'customer_id'         => $request->customer_id,
-            'status'              => $request->status,
-            'note'                => $request->note,
-            'specialization_id'   => $request->specialization_id,
-            'visit_type'          => $request->visit_type,
-            'cost'                => $request->cost
-        ]);
+            $appointment->update([
+                'appointment_date'    => $request->appointment_date,
+                'appointment_time'    => $request->appointment_time,
+                'doctor_id'           => $request->doctor_id,
+                'customer_id'         => $request->customer_id,
+                'status'              => $request->status,
+                'note'                => $request->note,
+                'specialization_id'   => $request->specialization_id,
+                'visit_type'          => $request->visit_type,
+                'cost'                => $request->cost
+            ]);
 
-        return response()->json([
-            'success'=>true,
-            'message'=>"Apointment Updated Successfully"
-        ]);
-    } catch (\Exception $e) {
-        return response()->json([
-            'success'=>false,
-            'message'=>"Something Wrong Occured"
-        ]);
+            return response()->json([
+                'success' => true,
+                'message' => "Apointment Updated Successfully"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => "Something Wrong Occured"
+            ]);
+        }
     }
-}
 
 
     /**
@@ -259,22 +284,34 @@ class VisitController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-   public function destroy($id)
-{
-    try {
-        $appointment = Appointment::findOrFail($id);
-        $appointment->delete();
+    public function destroy($id)
+    {
+        try {
+            $appointment = Appointment::findOrFail($id);
+            $appointment->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Appointment  deleted successfully.',
-        ]);
-    } catch (\Exception $e) {
-        return response()->json([
-            'success' => false,
-            'message' => 'An error occurred while deleting the appointment.',
-        ], 500);
+            return response()->json([
+                'success' => true,
+                'message' => 'Appointment  deleted successfully.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while deleting the appointment.',
+            ], 500);
+        }
     }
-}
 
+    public function updateAppointmentStatus(Request $request, $id)
+    {
+        try {
+            $appointment = Appointment::find($id);
+            $appointment->update([
+                'status' => $request->status
+            ]);
+            return response()->json(['success' => true, 'message' => 'Visita completata (simulazione).']);
+        } catch (\Throwable $th) {
+            return response()->json(['success' => false, 'message' => $th->getMessage()]);
+        }
+    }
 }

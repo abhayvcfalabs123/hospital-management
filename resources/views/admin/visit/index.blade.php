@@ -205,8 +205,7 @@
                         <i class="fas fa-calendar"></i>
                     </div>
                     <div class="stat-content">
-                        <span
-                            class="stat-number">{{ count(array_filter($visite, fn($v) => $v['stato'] == 'prenotato')) }}</span>
+                        <span class="stat-number">{{ $BookedTodayCount }}</span>
                         <span class="stat-label">Prenotate Oggi</span>
                     </div>
                 </div>
@@ -215,8 +214,8 @@
                         <i class="fas fa-user-check"></i>
                     </div>
                     <div class="stat-content">
-                        <span
-                            class="stat-number">{{ count(array_filter($visite, fn($v) => $v['stato'] == 'presente')) }}</span>
+                        <span {{-- class="stat-number">{{ count(array_filter($visite, fn($v) => $v['stato'] == 'presente')) }}</span> --}} class="stat-number">{{ $presentCount }}</span>
+
                         <span class="stat-label">Presenti</span>
                     </div>
                 </div>
@@ -225,8 +224,7 @@
                         <i class="fas fa-check-circle"></i>
                     </div>
                     <div class="stat-content">
-                        <span
-                            class="stat-number">{{ count(array_filter($visite, fn($v) => $v['stato'] == 'completato')) }}</span>
+                        <span class="stat-number">{{ $completedCount }}</span>
                         <span class="stat-label">Completate</span>
                     </div>
                 </div>
@@ -292,39 +290,39 @@
                     filterResults();
                 });
                 $(document).on('click', '#deleteAppointmentBtn', function() {
-        var appointmentId = $(this).data('id');
-        if (!appointmentId) {
-            return false;
-        }
+                    var appointmentId = $(this).data('id');
+                    if (!appointmentId) {
+                        return false;
+                    }
 
-        $.ajax({
-            url: "{{ route('visit.destroy', ':id') }}".replace(':id', appointmentId),
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            success: function(response) {
-                toastr.options = {
-                    "closeButton": true,
-                    "progressBar": true
-                };
-                if (response.success) {
-                    toastr.success(response.message);
-                    // Optionally, reload or remove row
-                } else {
-                    toastr.error(response.message);
-                }
-                filterResults();
-            },
-            error: function(xhr) {
-                toastr.options = {
-                    "closeButton": true,
-                    "progressBar": true
-                };
-                toastr.error("Something went wrong");
-            }
-        });
-    });
+                    $.ajax({
+                        url: "{{ route('visit.destroy', ':id') }}".replace(':id', appointmentId),
+                        method: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+                            toastr.options = {
+                                "closeButton": true,
+                                "progressBar": true
+                            };
+                            if (response.success) {
+                                toastr.success(response.message);
+                                // Optionally, reload or remove row
+                            } else {
+                                toastr.error(response.message);
+                            }
+                            filterResults();
+                        },
+                        error: function(xhr) {
+                            toastr.options = {
+                                "closeButton": true,
+                                "progressBar": true
+                            };
+                            toastr.error("Something went wrong");
+                        }
+                    });
+                });
 
             });
             let currentDate = new Date();
@@ -430,7 +428,17 @@
 
             function markAsPresent(id) {
                 if (confirm('Confermi che il paziente è presente?')) {
-                    alert('Paziente segnato come presente (simulazione)');
+                    $.ajax({
+                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
+                        type: "PUT",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            status: 'present'
+                        },
+                        success: function(response) {
+                            location.reload();
+                        }
+                    });
                     location.reload();
                 }
             }
@@ -480,15 +488,33 @@
 
             function completeVisit(id) {
                 if (confirm('Confermi che la visita è stata completata?')) {
-                    alert('Visita completata (simulazione)');
-                    location.reload();
+                    $.ajax({
+                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
+                        type: "PUT",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            status: 'completed'
+                        },
+                        success: function(response) {
+                            location.reload();
+                        }
+                    });
                 }
             }
 
             function cancelVisit(id) {
                 if (confirm('Sei sicuro di voler disdire questa visita?')) {
-                    alert('Visita disdetta (simulazione)');
-                    location.reload();
+                    $.ajax({
+                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
+                        type: "PUT",
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            status: 'cancelled'
+                        },
+                        success: function(response) {
+                            location.reload();
+                        }
+                    });
                 }
             }
 
