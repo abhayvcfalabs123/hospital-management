@@ -376,10 +376,10 @@
                         <i class="fas fa-arrow-left"></i>
                         Annulla
                     </button>
-                    <button type="button" class="btn btn-outline-primary" onclick="saveAsDraft()">
+                    {{-- <button type="button" class="btn btn-outline-primary" onclick="saveAsDraft()">
                         <i class="fas fa-save"></i>
                         Salva come Bozza
-                    </button>
+                    </button> --}}
                     <button type="button" class="btn btn-primary " id="examFormBtn">
                         <i class="fas fa-check"></i>
                         Prenota Esami

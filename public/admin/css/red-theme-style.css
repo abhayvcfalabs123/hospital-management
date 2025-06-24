@@ -71,6 +71,12 @@ a {
 .dashboard-header {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
     box-shadow: 4px 0px 4px rgb(43 45 55 / 5%);
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--primary-dark)
+    );
+    box-shadow: var(--shadow);
 }
 
 .ic-budght {
@@ -781,8 +787,6 @@ a {
     margin-left: 25px;
     vertical-align: middle;
 }
-.dashboard-inner
-{
-   padding: 15px;
-
+.dashboard-inner {
+    padding: 15px;
 }
