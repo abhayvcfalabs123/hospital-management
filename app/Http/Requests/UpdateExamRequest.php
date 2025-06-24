@@ -24,43 +24,52 @@ class UpdateExamRequest extends FormRequest
     public function rules()
     {
         return [
-            'customer_id' => 'required|exists:customers,id', 
-            'requesting_doctor_id' => 'required|exists:doctor_info,id', 
-            'exam_category_id' => 'required|exists:exam_categories,id', 
+            'customer_id' => 'required|exists:customers,id',
+            'requesting_doctor_id' => 'required|exists:doctor_info,id',
+            'exam_category_id' => 'required|exists:exam_categories,id',
             'exam_type' => 'required|array',
             'exam_type.*' => 'exists:exam_types,id',
-            'requested_date' => 'required|date|before_or_equal:scheduled_date', 
-            'scheduled_date' => 'required|date|after_or_equal:requested_date', 
-            'priority' => 'required', 
-            'note' => 'nullable|string|max:255', 
+            'requested_date' => 'required|date|before_or_equal:scheduled_date',
+            'scheduled_date' => 'required|date|after_or_equal:requested_date',
+            'priority' => 'required',
+            'note' => 'nullable|string|max:255',
             'instructions' => 'nullable|string|max:255',
-            'status'=>"required"
+            'status' => "required"
         ];
     }
     public function messages()
     {
         return [
-            'customer_id.required' => 'Customer ID is required.',
-            'customer_id.exists' => 'The selected customer does not exist.',
-            'doctor_id.required' => 'Doctor ID is required.',
-            'doctor_id.exists' => 'The selected doctor does not exist.',
-            'exam_category_id.required' => 'Exam category ID is required.',
-            'exam_category_id.exists' => 'The selected exam category does not exist.',
-            'exam_type.required' => 'At least one exam type must be selected.',
-            'exam_type.array' => 'Exam types must be an array.',
-            'exam_type.*.exists' => 'One or more selected exam types do not exist.',
-            'requested_date.required' => 'Requested date is required.',
-            'requested_date.date' => 'Requested date must be a valid date.',
-            'requested_date.before_or_equal' => 'Requested date must be before or equal to the scheduled date.',
-            'scheduled_date.required' => 'Scheduled date is required.',
-            'scheduled_date.date' => 'Scheduled date must be a valid date.',
-            'scheduled_date.after_or_equal' => 'Scheduled date must be after or equal to the requested date.',
-            'priority.required' => 'Priority is required.',
-            'priority.in' => 'Priority must be either "normale" or "alta".',
-            'note.string' => 'Note must be a string.',
-            'note.max' => 'Note can be at most 255 characters.',
-            'instructions.string' => 'Instructions must be a string.',
-            'instructions.max' => 'Instructions can be at most 255 characters.',
+            'customer_id.required' => 'Il paziente è obbligatorio.',
+            'customer_id.exists' => 'Il paziente selezionato non esiste.',
+
+            'requesting_doctor_id.required' => 'Il medico richiedente è obbligatorio.',
+            'requesting_doctor_id.exists' => 'Il medico richiedente selezionato non esiste.',
+
+            'exam_category_id.required' => 'La categoria dell\'esame è obbligatoria.',
+            'exam_category_id.exists' => 'La categoria dell\'esame selezionata non è valida.',
+
+            'exam_type.required' => 'Il tipo di esame è obbligatorio.',
+            'exam_type.array' => 'Il tipo di esame deve essere un array.',
+            'exam_type.*.exists' => 'Uno o più tipi di esame selezionati non sono validi.',
+
+            'requested_date.required' => 'La data richiesta è obbligatoria.',
+            'requested_date.date' => 'La data richiesta non è valida.',
+            'requested_date.before_or_equal' => 'La data richiesta deve essere precedente o uguale alla data programmata.',
+
+            'scheduled_date.required' => 'La data programmata è obbligatoria.',
+            'scheduled_date.date' => 'La data programmata non è valida.',
+            'scheduled_date.after_or_equal' => 'La data programmata deve essere uguale o successiva alla data richiesta.',
+
+            'priority.required' => 'La priorità è obbligatoria.',
+
+            'note.string' => 'La nota deve essere un testo.',
+            'note.max' => 'La nota non può superare i 255 caratteri.',
+
+            'instructions.string' => 'Le istruzioni devono essere un testo.',
+            'instructions.max' => 'Le istruzioni non possono superare i 255 caratteri.',
+
+            'status.required' => 'Lo stato è obbligatorio.',
         ];
     }
 }
