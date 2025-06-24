@@ -35,37 +35,35 @@
                  Specialization
                </a>
             </li> --}}
-             <li>
+             {{-- <li>
                 <a href="{{route('patient')}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-user-nurse"></i></span>
                   {{ __('messages.patient_information') }}
                 </a>
-                </li>
+                </li> --}}
 
-             <li>
+             {{-- <li>
                 <a href="{{route('document',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
                   {{ __('messages.document') }}
-                {{-- <a href="{{route('document',[1,1,2022,1])}}"><span class="fa_icon"><i class="fa-sharp fa-solid fa-file-invoice"></i></span>
-                    {{ __('messages.document') }} --}}
                 </a>
-            </li>
+            </li> --}}
 
-            <li>
+            {{-- <li>
                 <a href="{{route('payment',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),date('d')])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                   {{ __('messages.payment') }}
                 </a>
-             </li>
+             </li> --}}
 
 
-            <li>
+            {{-- <li>
                 <a href="{{route('paymentbyserv',[$companyData->last_type_of_document_loaded_id,date('m'),date('Y'),date('d')])}}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                   Servizi erogati
                 </a>
-             </li>
-              <li>
+             </li> --}}
+              {{-- <li>
                 <a href="{{route('visit.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus-circle"></i> </span>
                   Nuova Visita
                 </a>
-             </li>
+             </li> --}}
               <li>
                 <a href="{{route('visit.index')}}"><span class="fa_icon"><i class="fa-solid fa-user-md"></i> </span>
                    Lista Visite
@@ -81,11 +79,11 @@
                   Esami
                 </a>
              </li>
-              <li>
+              {{-- <li>
                 <a href="{{route('exams.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
                   Nuovo Esame
                 </a>
-             </li>
+             </li> --}}
 
 
 
