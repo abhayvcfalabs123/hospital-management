@@ -77,7 +77,7 @@ table{background-color:transparent;}
 </style>
  </head>
    <body>
-<div class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6"> <img src="https://cml.paciolo.cloud/admin/images/main_logo.png" alt="" height="60"></div>
+<div class="container"><div class="row"><div class="col-xs-12"><div class="grid invoice"><div class="grid-body"><div class="invoice-title"><div class="row"><div class="col-xs-6"> <img src="{{asset('cml_logo.png')}}" alt="" height="60"></div>
 	<div class="col-xs-6" style="text-align: right">
 	<address> <strong>CENTRO MEDICO LUCANO S.R.L. </strong><br> 85050 Tito (PZ) - Via Gerhard Rohlfs, 5 <br>
 		Tel. 0971 485316 <br> Cod.Fis. 01749550768 P.IVA 01749550768 <br>  </address>

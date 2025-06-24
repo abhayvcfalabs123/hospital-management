@@ -1247,7 +1247,7 @@
                         </div>
                     </section><a _ngcontent-tgk-c99="" _ngcontent-c3="" href="/login">
                         <div _ngcontent-tgk-c99="" _ngcontent-c3="" class="page-logo page-logo_auth"><img
-                            _ngcontent-yxf-c41="" width="300" src={{ asset('admin/images/main_logo.png') }}
+                            _ngcontent-yxf-c41="" width="300" src={{asset('cml_logo.png')}}
                             class="ng-tns-c41-0">
                         </div>
                     </a>

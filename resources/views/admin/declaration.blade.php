@@ -13,7 +13,7 @@
     <div title="header">
         <div class="declaration-header-wr" style="display:flex;justify-content: space-between; padding-bottom:20px; margin-bottom:10px;">
             <div class="declaration-headerlogo-wr">
-                <img src="https://cml.paciolo.cloud/admin/images/main_logo.png">
+                <img src="{{asset('cml_logo.png')}}">
                 <div class="declaration-header-heading-wr" style="text-align:center;"><br><br><br><br>
                     <h1>{{__('messages.document_declaration_pdf_title')}}</h1><br><br><br><br>
                 </div>

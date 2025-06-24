@@ -19,6 +19,8 @@ class DashboardController extends Controller
 {
     public function dashboard()
     {
+
+        return redirect(route('visit.index'));
         // dd('asdf');
         if(Auth::check()){
             $admin = Auth::user();

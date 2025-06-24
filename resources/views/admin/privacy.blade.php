@@ -75,9 +75,9 @@
 	<div class="logo-wr">
 		<a href="#">
 			@if($type==2)
-			<img src="{{ asset('admin/images/main_logo.png') }}">
+			<img src="{{asset('cml_logo.png')}}">
 			@else
-			<img src="https://cml.paciolo.cloud/admin/images/main_logo.png">
+			<img src="{{asset('cml_logo.png')}}">
 			@endif
           
          </a>

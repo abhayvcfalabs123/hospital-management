@@ -41,18 +41,17 @@
         integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-
+    <link rel="stylesheet" href="{{ asset('admin/css/red-theme-style.css') }}">
+    {{-- 
     @php
         use Illuminate\Support\Str;
 
         $currentRoute = Route::currentRouteName();
     @endphp
 
-    @if (Str::startsWith($currentRoute, 'visit.') ||
-            Str::startsWith($currentRoute, 'exams.') ||
-            Str::startsWith($currentRoute, 'medical_calendar.'))
+    @if (Str::startsWith($currentRoute, 'visit.') || Str::startsWith($currentRoute, 'exams.') || Str::startsWith($currentRoute, 'medical_calendar.'))
         <link rel="stylesheet" href="{{ asset('admin/css/red-theme-style.css') }}">
-    @endif
+    @endif --}}
 
 
     <title>@yield('title')</title>
