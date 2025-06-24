@@ -1,5 +1,5 @@
 @php
-function getStatoRefertosBadge($stato)
+    function getStatoRefertosBadge($stato)
     {
         switch ($stato) {
             case 'in_progress':
@@ -16,44 +16,45 @@ function getStatoRefertosBadge($stato)
     }
 @endphp
 <div class="table-container">
-                <table class="table table-striped" id="refertiTable">
-                    <thead>
-                        <tr>
-                            <th>Numero</th>
-                            <th>Paziente</th>
-                            <th>Dottore</th>
-                            <th>Tipo Esame</th>
-                            <th>Data Esame</th>
-                            <th>Data Referto</th>
-                            <th>Stato</th>
-                            <th>Urgenza</th>
-                            <th>Arizono</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                        @if ($exams->isNotEmpty())
-                        @foreach ($exams as $exam)
+    <table class="table table-striped" id="refertiTable">
+        <thead>
+            <tr>
+                <th>Numero</th>
+                <th>Paziente</th>
+                <th>Dottore</th>
+                <th>Tipo Esame</th>
+                <th>Data Esame</th>
+                <th>Data Referto</th>
+                <th>Stato</th>
+                <th>Urgenza</th>
+                <th>Arizono</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                @if ($exams->isNotEmpty())
+                    @foreach ($exams as $exam)
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $exam->customer->first_name . ' ' . $exam->customer->last_name }}</td>
                         <td>{{ $exam->doctor->first_name . ' ' . $exam->doctor->last_name }}</td>
                         <td>
                             @foreach ($exam->examTypes as $type)
-                            <span class="exam-type">
-                                <font style="vertical-align: inherit;">
-                                    <font style="vertical-align: inherit;">{{ $type->name }}</font>
-                                </font>
-                            </span>
+                                <span class="exam-type">
+                                    <font style="vertical-align: inherit;">
+                                        <font style="vertical-align: inherit;">{{ $type->name }}</font>
+                                    </font>
+                                </span>
                             @endforeach
                         </td>
                         <td>{{ $exam->requested_date }}</td>
                         <td>{{ $exam->schedule_date }}</td>
-                        <td>{!! getStatoRefertosBadge( $exam->status)  !!}</td>
+                        <td>{!! getStatoRefertosBadge($exam->status) !!}</td>
                         <td>{{ $exam->priority }}</td>
 
                         <td>
                             <div class="action-buttons">
-                                <a class="btn btn-info btn-sm" href="{{ route('exams.show', $exam->id) }}" title="Visualizza">
+                                <a class="btn btn-info btn-sm" href="{{ route('exams.show', $exam->id) }}"
+                                    title="Visualizza">
                                     <i class="fas fa-eye"></i>
                                 </a>
 
@@ -64,26 +65,51 @@ function getStatoRefertosBadge($stato)
                                 <button class="btn btn-success btn-sm" onclick="printReport(4)" title="Stampa">
                                     <i class="fas fa-print"></i>
                                 </button>
-                                <a class="btn btn-warning btn-sm" href="{{ route('exams.edit', $exam->id) }}" title="Modifica">
+                                <a class="btn btn-warning btn-sm" href="{{ route('exams.edit', $exam->id) }}"
+                                    title="Modifica">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <button class="btn btn-info btn-sm" onclick="sendReportNotification(4)" title="Notifica Paziente">
+                                <button class="btn btn-info btn-sm" onclick="sendReportNotification(4)"
+                                    title="Notifica Paziente">
                                     <i class="fas fa-bell"></i>
                                 </button>
-                                <a class="btn btn-danger btn-sm delete-exam-btn" data-id="{{ $exam->id }}" title="Delete Exam">
-    <i style="color:#fff" class="fas fa-trash"></i>
-</a>
+                                <a class="btn btn-danger btn-sm delete-exam-btn" data-id="{{ $exam->id }}"
+                                    title="Delete Exam">
+                                    <i style="color:#fff" class="fas fa-trash"></i>
+                                </a>
 
                             </div>
                         </td>
                         </td>
 
-                        </tr>
-                        @endforeach
-                        @endif
-                       
+            </tr>
+            @endforeach
+            @endif
 
-                    </tbody>
-                  
-                </table>
-            </div>
+
+        </tbody>
+
+    </table>
+    @if ($exams->hasPages())
+        <div class="pagination-wrapper d-flex justify-content-center mt-3">
+            <ul class="pagination">
+                <li class="page-item {{ $exams->onFirstPage() ? 'disabled' : '' }}">
+                    <a class="page-link" href="javascript:void(0)"
+                        onclick="filterExamResults({{ $exams->currentPage() - 1 }})">Previous</a>
+                </li>
+
+                @for ($i = 1; $i <= $exams->lastPage(); $i++)
+                    <li class="page-item {{ $exams->currentPage() == $i ? 'active' : '' }}">
+                        <a class="page-link" href="javascript:void(0)"
+                            onclick="filterExamResults({{ $i }})">{{ $i }}</a>
+                    </li>
+                @endfor
+
+                <li class="page-item {{ !$exams->hasMorePages() ? 'disabled' : '' }}">
+                    <a class="page-link" href="javascript:void(0)"
+                        onclick="filterExamResults({{ $exams->currentPage() + 1 }})">Next</a>
+                </li>
+            </ul>
+        </div>
+    @endif
+</div>

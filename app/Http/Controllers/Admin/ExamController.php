@@ -23,10 +23,30 @@ class ExamController extends Controller
      */
     public function index()
     {
+
+
         $exams = Exam::query()
             ->with(['examTypes', 'customer', 'doctor', 'examCategory'])
             ->get();
-        return view('admin.exams.index', compact('exams'));
+        $readyCounts = Exam::query()
+            ->where('status', 'ready')
+            ->count();
+        $toBeDeliveredCount = Exam::query()
+            ->whereNot('status', 'delivered')
+            ->count();
+        $urgentCount = Exam::query()
+            ->whereNot('priority', 'urgent')
+            ->count();
+
+
+
+
+        return view('admin.exams.index', compact(
+            'exams',
+            'readyCounts',
+            'toBeDeliveredCount',
+            'urgentCount'
+        ));
     }
 
     /**
@@ -147,12 +167,15 @@ class ExamController extends Controller
         return view('admin.exams.show', compact('exam'));
     }
 
-    public function examFilterSearch(Request $request){
+    public function examFilterSearch(Request $request)
+    {
 
         $searchText = $request->searchText;
         $examDate = $request->exam_date;
         $status = $request->status;
         $prority = $request->priority;
+        $perPage = 10;
+        $page = $request->page ?? 1;
 
         $query = Exam::with(['examTypes', 'customer', 'doctor', 'examCategory'])
             ->where('company_id', 1)
@@ -177,14 +200,13 @@ class ExamController extends Controller
         if ($prority  && $prority !== 'all') {
             $query->where('priority', $prority);
         }
-        $exams = $query->get();
+        $exams = $query->paginate($perPage, ['*'], 'page', $page);
         $view = view('admin.exams.table', compact('exams'))->render();
         return response()->json([
             'status' => 200,
             'view' => $view,
             'message' => 'Exam fetched successfully',
         ]);
-
     }
 
     /**
@@ -199,7 +221,7 @@ class ExamController extends Controller
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
-    
+
         if (!$exam) {
             return response()->json([
                 'status' => 404,
@@ -207,16 +229,16 @@ class ExamController extends Controller
                 'success' => false,
             ], 404);
         }
-    
+
         $examCategories = ExamCategory::all();
         $doctors = DoctorInfo::all();
-    
+
         $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
-    
+
         // Get all exam types for the exam's category
         $examTypes = ExamTypes::where('exam_category_id', $exam->examCategory->id)->get();
         // dd($selectedExamTypeIds);
-    
+
         return view('admin.exams.edit', compact(
             'exam',
             'examCategories',
@@ -225,8 +247,8 @@ class ExamController extends Controller
             'selectedExamTypeIds'
         ));
     }
-    
-    
+
+
 
     /**
      * Update the specified resource in storage.
@@ -240,7 +262,7 @@ class ExamController extends Controller
         // dd($request);
         try {
             DB::beginTransaction();
-  
+
             $exam = Exam::findOrFail($id);
             $exam->update([
                 'customer_id' => $request->customer_id,
@@ -253,10 +275,10 @@ class ExamController extends Controller
                 'status' => $request->status,
                 'instructions' => $request->instructions
             ]);
-            $exam->examTypes()->sync($request->exam_type ?? []); 
+            $exam->examTypes()->sync($request->exam_type ?? []);
 
             DB::commit();
-    
+
             return response()->json([
                 'status' => 200,
                 'success' => true,
@@ -264,7 +286,7 @@ class ExamController extends Controller
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-    
+
             return response()->json([
                 'status' => 500,
                 'message' => 'Internal Server Error',
@@ -273,7 +295,7 @@ class ExamController extends Controller
             ], 500);
         }
     }
-    
+
 
     /**
      * Remove the specified resource from storage.
@@ -282,20 +304,20 @@ class ExamController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-{
-    try {
-        $appointment = Exam::findOrFail($id);
-        $appointment->delete();
+    {
+        try {
+            $appointment = Exam::findOrFail($id);
+            $appointment->delete();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Exam  deleted successfully.',
-        ]);
-    } catch (\Exception $e) {
-        return response()->json([
-            'success' => false,
-            'message' => 'An error occurred while deleting the exam.',
-        ], 500);
+            return response()->json([
+                'success' => true,
+                'message' => 'Exam  deleted successfully.',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while deleting the exam.',
+            ], 500);
+        }
     }
-}
 }

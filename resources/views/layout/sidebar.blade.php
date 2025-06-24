@@ -25,11 +25,11 @@
                    <span>Pagamenti</span>
                 </a>
              </li> --}}
-             <li>
+             {{-- <li>
                 <a href="{{route('admin.dashboard')}}"><span class="fa_icon"><i class="fa-solid fa-house-user"></i> </span>
                   {{ __('messages.dashboard') }}
                 </a>
-             </li>
+             </li> --}}
              {{-- <li>
                <a href="{{ route('specialist_index')}}"><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i> </span>
                  Specialization
@@ -59,11 +59,11 @@
                   Servizi erogati
                 </a>
              </li> --}}
-              {{-- <li>
+              <li>
                 <a href="{{route('visit.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus-circle"></i> </span>
                   Nuova Visita
                 </a>
-             </li> --}}
+             </li>
               <li>
                 <a href="{{route('visit.index')}}"><span class="fa_icon"><i class="fa-solid fa-user-md"></i> </span>
                    Lista Visite
@@ -79,11 +79,11 @@
                   Esami
                 </a>
              </li>
-              {{-- <li>
+              <li>
                 <a href="{{route('exams.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
                   Nuovo Esame
                 </a>
-             </li> --}}
+             </li>
 
 
 

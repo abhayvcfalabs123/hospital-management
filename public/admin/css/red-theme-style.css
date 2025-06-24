@@ -35,18 +35,17 @@ a {
     outline: none !important;
 }
 
-
 .closeIcn {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
 }
-
 
 .overlay {
     background: rgba(0, 0, 0, 0.6);
 }
 
 /* table css start */
-.table th, .table td {
+.table th,
+.table td {
     padding: 12px 16px;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
@@ -69,16 +68,10 @@ a {
 /* table css end */
 /* header css start */
 
-
 .dashboard-header {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
     box-shadow: 4px 0px 4px rgb(43 45 55 / 5%);
 }
-
-
-
-
-
 
 .ic-budght {
     background-color: #ffa702;
@@ -95,8 +88,6 @@ a {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
 }
 
-
-
 .select-area .form-control {
     color: #133256;
     background-color: rgb(255 255 255 / 67%);
@@ -105,8 +96,6 @@ a {
 .btn-group.cust-header-dropdown {
     color: var(--primary-color);
 }
-
-
 
 .btn-group.cust-header-dropdown .dropdown-toggle {
     color: var(--primary-color) !important;
@@ -117,12 +106,9 @@ a {
     border-bottom: 1px solid #9ea1a2;
 }
 
-
-
 .sidebar-mobile-item .top-area > div + div:before {
     background: #d01123;
 }
-
 
 .app-sidebar {
     background-color: #f2f5f9;
@@ -137,13 +123,9 @@ a {
     color: #fff;
 }
 
-
-
 .sidebar-list-item .list-unstyled li a::before {
     background: url(../images/angle-right.svg) no-repeat center center;
 }
-
-
 
 .sidebar-list-item .list-unstyled li:hover a {
     color: #fff;
@@ -163,8 +145,6 @@ a {
 .account-user-avatar span {
     background: #fff;
 }
-
-
 
 /* sidebar css end */
 
@@ -217,7 +197,6 @@ a {
     color: #0d4257;
 }
 
-
 .btn-two-color .red-border {
     background: red;
 }
@@ -246,17 +225,11 @@ a {
     border-top-color: #f0f5f7;
 }
 
-
-
 /* section-payments-monthgrid css end */
 
 .section-filter-area {
     border-bottom: 1px solid #cfd0d1;
 }
-
-
-
-
 
 .table.table-payments td.color-blue-text {
     color: #d01123;
@@ -270,26 +243,10 @@ a {
     color: red;
 }
 
-
-
-
-
-
-
-
-
-
-
 .card-nav-button .nav-button-item .btn-active {
     background-color: #27bd68;
     border: 1px solid #27bd68;
 }
-
-
-
-
-
-
 
 .button-create a {
     font-size: 18px;
@@ -297,10 +254,6 @@ a {
     display: flex;
     align-items: center;
 }
-
-
-
-
 
 .card-bg-navy {
     background: #d01123;
@@ -310,41 +263,19 @@ a {
     background: #e6334a;
 }
 
-
-
-
-
-
-
 /* DELIVERY PAGE CSS end */
 .column-8 {
     flex: 1;
 }
-
-
 
 .nav-masthead > div:not(:last-child) {
     border-right: 1px solid #d3d4d5;
     color: #000000;
 }
 
-
-
-
 .lead-text {
     color: #d01123;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 .blue-color-bg {
     border-color: #d01123;
@@ -366,22 +297,9 @@ a {
     background-image: linear-gradient(to right, #6b83e7, #e6334a);
 }
 
-
-
 .light-brinjal-bg .icon-draggable {
     background-image: linear-gradient(to right, #5563e4, #d01123);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 .user-info a {
     color: #d01123;
@@ -394,7 +312,6 @@ a {
 .user-info p a {
     color: #d01123;
 }
-
 
 .border-blue,
 .border-blue .task-status {
@@ -411,15 +328,9 @@ a {
     color: #d01123;
 }
 
-
-
-
 .item-category-product:hover {
     border-color: #d01123;
 }
-
-
-
 
 .card-category-title {
     color: #d01123;
@@ -428,32 +339,18 @@ a {
 .category-text,
 .category-text a {
     color: #d01123;
-  
 }
-
-
-
-
-
-
 
 .btn-new-subcategory {
-
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
     color: #fff;
-  
 }
-
-
 
 .btn-new-subcategory:hover {
     color: #fff;
     background-image: linear-gradient(270deg, #d01123 0%, #e6334a 100%);
     box-shadow: 0px 3px 6px rgba(0, 0, 0, 33%);
 }
-
-
-
 
 .btn-save {
     color: #d01123;
@@ -469,54 +366,19 @@ a {
     color: #fff;
 }
 
-
 /* category product page css end */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .modal-form-col-left ul li .color-1 {
     background: #d01123;
 }
 
-
-
-
-
-
-
 /***********Modal css start end*********** */
 
 /* invoices-documents page css start */
 
-
-
-
-
-
-
-
-
-
-
 .table.table-documents td a {
     color: #d01123;
 }
-
-
-
 
 /* When the checkbox is checked, add a blue background */
 .check-container input:checked ~ .checkmark {
@@ -524,67 +386,35 @@ a {
     border-color: #d01123;
 }
 
-
-
-
-
-
 .block-header p,
 .block-header p a {
     color: #d01123;
 }
-
-
-
-
-
-
-
-
-
-
 
 .button-row-item .button-delete-association {
     background-image: linear-gradient(90deg, #ff5059 0%, #ef4459 100%);
     border-color: #ef4459;
 }
 
-
-
 .tag-area {
     border: 1px solid #d01123;
-  
 }
 
 .tab-lead {
     color: #d01123;
 }
 
-
 .btn-register-payment {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
-
-  
 }
-
-
-
 
 .button-box [class*="btn-"] {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
-  
 }
-
-
-
 
 /* invoices-documents page css end */
 
 /* payment modal css start */
-
-
-
-
 
 .payment-tabs li .tab-giroconto {
     color: #d01123;
@@ -593,9 +423,6 @@ a {
 .payment-tabs li .tab-composed {
     color: #d01123;
 }
-
-
-
 
 .field-payment.field-totale .input-group-text {
     border-color: #27bd68;
@@ -609,9 +436,6 @@ a {
     background-image: linear-gradient(90deg, #b00f1f 0%, #e6334a 100%);
 }
 
-
-
-
 .payment-tabs li .active.tab-giroconto {
     color: #d01123;
     border-color: #d01123;
@@ -622,24 +446,13 @@ a {
     border-color: #d01123;
 }
 
-
-
-
-
-
-
-
-
-
 /* ----------progress css start--------------------- */
 .progress.position-relative {
     background-color: #e9ecef;
-   
 }
 
 .progress-bar {
     background-image: linear-gradient(90deg, #d01123 0%, #e6334a 100%);
-  
 }
 
 .progress-text {
@@ -772,8 +585,6 @@ a {
 
 /* End of style.css */
 
-
-
 /* Custom CSSS */
 .btn-primary {
     background: var(--primary-color);
@@ -822,7 +633,6 @@ a {
     color: white;
 }
 
-
 .badge {
     display: inline-flex;
     align-items: center;
@@ -869,16 +679,19 @@ a {
     display: flex;
     flex-wrap: wrap;
 }
-.btn-info:hover, .btn-info:focus {
+.btn-info:hover,
+.btn-info:focus {
     background: #138496 !important;
 }
-.btn-warning:hover, .btn-warning:focus {
+.btn-warning:hover,
+.btn-warning:focus {
     background: #e0a800 !important;
 }
-.btn-danger:hover,.btn-danger:active {
+.btn-danger:hover,
+.btn-danger:active {
     background: #c82333 !important;
 }
-.btn-success:hover{
+.btn-success:hover {
     background: var(--success-color) !important;
     color: white;
 }
@@ -886,10 +699,6 @@ a {
     display: inline-block;
     margin: 2px 0;
 }
-
-
-
-
 
 .btn-outline-primary {
     background: transparent;
@@ -902,7 +711,6 @@ a {
     border-color: var(--primary-color);
     color: white;
 }
-
 
 .btn-outline-info {
     color: var(--info-color);
@@ -949,7 +757,7 @@ a {
     border-radius: var(--border-radius);
 }
 .search-box .form-control:focus {
-        border-color: var(--primary-color);
+    border-color: var(--primary-color);
 }
 
 .card-header {
@@ -957,3 +765,19 @@ a {
     border-bottom: 1px solid var(--border-color);
 }
 
+.patient-options .form-check {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 15px; /* space between options */
+}
+
+.form-check-input {
+    margin: 0;
+    vertical-align: middle;
+    accent-color: red; /* optional if you want red radios like in the screenshot */
+}
+
+.form-check-label {
+    margin-left: 25px;
+    vertical-align: middle;
+}

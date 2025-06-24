@@ -39,7 +39,7 @@ class CreateExamRequest extends FormRequest
             'priority' => 'required', 
             'note' => 'nullable|string|max:255', 
             'instructions' => 'nullable|string|max:255',
-            'status'=>"required"
+            // 'status'=>"required"
         ];
 
 

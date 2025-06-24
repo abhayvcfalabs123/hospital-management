@@ -443,7 +443,7 @@
                 }
             }
 
-            function filterResults() {
+            function filterResults(page = 1) {
                 const searchTerm = $('#searchInput').val().toLowerCase().trim();
                 const filterDate = $('#filterDate').val() ?? 'all';
                 const filterStatus = $('#filterStatus').val() ?? 'all';
@@ -455,6 +455,7 @@
                         searchText: searchTerm,
                         appointment_date: filterDate,
                         status: filterStatus,
+                        page: page,
                         doctor_id: filterDoctor,
                         _token: '{{ csrf_token() }}'
                     },
@@ -592,7 +593,7 @@
 
             // Inizializza
             document.addEventListener('DOMContentLoaded', function() {
-                updateDateDisplay();
+                // updateDateDisplay();
             });
         </script>
     </div>

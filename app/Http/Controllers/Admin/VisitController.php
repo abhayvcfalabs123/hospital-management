@@ -24,10 +24,13 @@ class VisitController extends Controller
     public function filterSearch(Request $request)
     {
 
+
         $searchText = $request->searchText;
         $appointmentDate = $request->appointment_date;
         $status = $request->status;
         $doctorId = $request->doctor_id;
+        $perPage = 10;
+        $page = $request->page ?? 1;
 
 
 
@@ -57,7 +60,7 @@ class VisitController extends Controller
         if ($doctorId  && $doctorId !== 'all') {
             $query->where('doctor_id', $doctorId);
         }
-        $appointments = $query->get();
+        $appointments = $query->paginate($perPage, ['*'], 'page', $page);
 
         $view = view('admin.visit.table', compact('appointments'))->render();
         return response()->json([
@@ -75,6 +78,7 @@ class VisitController extends Controller
 
     public function index()
     {
+
         $doctors = DoctorInfo::whereNull('deleted_at')
             ->select('id', 'first_name', 'last_name')
             ->get();
