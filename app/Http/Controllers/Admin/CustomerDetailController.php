@@ -73,11 +73,14 @@ class CustomerDetailController extends Controller
             $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
                   ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
                   ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
-                  ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%");
+                  ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%")
+                  ->orwhereRaw("CONCAT(customers.first_name, ' ', customers.last_name) LIKE ?", ["%{$searchText}%"]);
+
                   
         })
         ->where('customers.is_deleted', 0)
-        ->limit(10)
+        ->limit(50)
+        ->orderBy('created_at', 'desc')
         ->get();
         if ($customerData->isEmpty()) {
             return response()->json([
