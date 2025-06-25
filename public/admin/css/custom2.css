@@ -707,6 +707,9 @@ body {
     gap: 15px;
     margin-bottom: 20px;
 }
+.date-navigation button{
+    border-radius: var(--border-radius);
+}
 
 .date-nav-btn {
     background: none;

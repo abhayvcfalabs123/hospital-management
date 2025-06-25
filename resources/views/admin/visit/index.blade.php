@@ -172,7 +172,7 @@
             </div>
 
             <div class="doctor-filter">
-                <label for="filterDoctor" class="form-label">Dottore:</label>
+                <label for="filterDoctor" class="form-label text-center">Dottore:</label>
                 <select class="form-control form-select" id="filterDoctor">
                     <option selected value="all">All</option>
                     @foreach ($doctors as $doctor)

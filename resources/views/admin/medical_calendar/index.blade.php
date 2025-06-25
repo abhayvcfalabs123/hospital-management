@@ -330,6 +330,9 @@
                 align-items: center;
                 gap: 15px;
             }
+            .calendar-navigation button{
+                border-radius: var(--border-radius);
+            }
 
             .current-month {
                 font-size: 20px;
