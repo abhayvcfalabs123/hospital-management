@@ -86,7 +86,7 @@
                                     <label for="existingPatient" class="form-label">Cerca Paziente</label>
                                     <div class="patient-search">
                                         <input type="text" id="patientSearch" class="form-control"
-                                            placeholder="Digita nome, cognome o telefono...">
+                                            placeholder="Digita nome,fiscal code, cognome o telefono...">
                                         <div class="search-results" id="searchResults"></div>
                                     </div>
                                     <input type="hidden" id="selectedPatientId" name="customer_id">
@@ -98,6 +98,8 @@
                                             <h5 id="selectedPatientName"></h5>
                                             <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone"></span></p>
                                             <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail"></span></p>
+                                            <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode"></span></p>
+                                            <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress"></span></p>
                                         </div>
                                         <button type="button" class="btn btn-outline-primary btn-sm"
                                             onclick="clearPatientSelection()">
@@ -262,42 +264,17 @@
                                         value="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
-                            <div class="form-col-2">
+                            <!-- <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
                                     <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
                                         min="<?php echo date('Y-m-d'); ?>">
                                 </div>
-                            </div>
+                            </div> -->
                         </div>
 
                         <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="medicoRichiedente" class="form-label">Medico Richiedente *</label>
-                                    <select id="medicoRichiedente" name="doctor_id"
-                                        class="form-control form-select">
-                                        <option value="">Seleziona medico</option>
-                                        @if ($doctors->isNotEmpty())
-                                            @foreach ($doctors as $doc)
-                                                <option {{ app('request')->input('doc_id') == $doc->id ? 'selected' : '' }}
-                                                    value="{{ $doc->id }}">
-                                                    {{ $doc->first_name . ' ' . $doc->last_name }}
-                                                </option>
-                                            @endforeach
-                                        @endif
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="priorita" class="form-label">Priorità</label>
-                                    <select id="priorita" name="priority" class="form-control form-select">
-                                        <option value="normal">Normale</option>
-                                        <option value="urgent">Urgente</option>
-                                    </select>
-                                </div>
-                            </div>
+                          
                         </div>
 
                         <div class="form-group">
@@ -734,36 +711,58 @@
                 }
 
                 const html = $.map(patients, function(patient) {
-                    return `
-            <div class="search-result-item" data-id="${patient.customer_id}">
-                <div class="result-name">${patient.first_name} ${patient.last_name}</div>
-                <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
-            </div>
-        `;
-                }).join('');
+    return `
+        <div class="search-result-item" data-id="${patient.id}">
+            <div class="result-name">${patient.first_name} ${patient.last_name}</div>
+            <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
+            <div class="result-fiscal">Fiscal Code: ${patient.fiscal_code ?? 'Non specificata'}</div>
+            <div class="result-address">Address: ${patient.customer_address ? patient.customer_address.address_line_1 + ' ' + patient.customer_address.city : 'Non specificata'}</div>
+        </div>
+    `;
+}).join('');
+
 
                 $resultsContainer.html(html).show();
             }
 
             $(document).on('click', '.search-result-item', function() {
-                // Assuming patient data is available in the clicked element's data attributes
-                // If not, you might need to fetch it separately or modify the HTML structure to include it
-                const patient = {
-                    id: $(this).data('id'),
-                    nome: $(this).find('.result-name').text().split(' ')[0],
-                    cognome: $(this).find('.result-name').text().split(' ')[1],
-                    telefono: $(this).find('.result-info').text().split('|')[0].replace('Tel: ', '').trim(),
-                    email: $(this).find('.result-info').text().split('|')[1]?.replace('Email: ', '').trim() ||
-                        'Non specificata'
-                };
-                $('#searchResults').hide();
-                $('#patientSearch').val('');
-                $('#selectedPatientId').val(patient.id);
-                $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
-                $('#selectedPatientPhone').text(patient.telefono);
-                $('#selectedPatientEmail').text(patient.email || 'Non specificata');
-                $('#selectedPatientInfo').show();
-            });
+    const $item = $(this);
+
+    const fullName = $item.find('.result-name').text().trim();
+    const [nome, ...lastParts] = fullName.split(' ');
+    const cognome = lastParts.join(' ');
+
+    const infoText = $item.find('.result-info').text();
+    const [telPart, emailPart] = infoText.split('|');
+
+    const telefono = telPart?.replace('Tel: ', '').trim() ?? '';
+    const email = emailPart?.replace('Email: ', '').trim() ?? 'Non specificata';
+
+    const fiscalCode = $item.find('.result-fiscal').text().replace('Fiscal Code: ', '').trim();
+    const address = $item.find('.result-address').text().replace('Address: ', '').trim();
+
+    const patient = {
+        id: $item.data('id'),
+        nome,
+        cognome,
+        telefono,
+        email,
+        fiscal_code: fiscalCode,
+        address
+    };
+
+    // Hide search results and fill in the selected patient's info
+    $('#searchResults').hide();
+    $('#patientSearch').val('');
+    $('#selectedPatientId').val(patient.id);
+    $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
+    $('#selectedPatientPhone').text(patient.telefono);
+    $('#selectedPatientEmail').text(patient.email);
+    $('#selectedPatientAddress').text(patient.address);
+    $('#selectedPatientFiscalCode').text(patient.fiscal_code);
+    $('#selectedPatientInfo').show();
+});
+
 
 
 
@@ -846,6 +845,17 @@
                                         $input.after($error);
                                     }
                                 }
+                                
+                                if (fieldName === 'customer_id') {
+            const $visibleField = $('#patientSearch');
+            $visibleField.addClass('is-invalid');
+
+            if ($visibleField.next('.invalid-feedback').length === 0) {
+                $visibleField.after(
+                    $('<div class="invalid-feedback"></div>').text(messages[0])
+                );
+            }
+        }
                             });
                         } else {
                             toastr.options = {

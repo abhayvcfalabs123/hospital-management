@@ -166,7 +166,7 @@ class VisitController extends Controller
                 'appointment_time'  => $request->appointment_time,
                 'visit_type'        => $request->visit_type,
                 'notes'             => $request->note,
-                'cost'              => $request->cost,
+                // 'cost'              => $request->cost,
                 'status'            => 'booked',
                 'created_by'        => auth()->id(),
             ]);
@@ -176,14 +176,14 @@ class VisitController extends Controller
             return response()->json([
                 'status' => 200,
                 'success' => true,
-                'message' => 'Appointment created successfully',
+                'message' => "Appuntamento creato con successo",
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
 
             return response()->json([
                 'status' => 500,
-                'message' => 'Internal Server Error',
+                'message' => "Errore interno del server",
                 'success' => false,
                 'error' => $e->getMessage(),
             ], 500);
@@ -200,7 +200,9 @@ class VisitController extends Controller
     public function show($id)
     {
 
-        $appointment = Appointment::with(['customer', 'doctor', 'specialization'])
+        $appointment = Appointment::with(['customer'=>function($customerQuery) {
+                $customerQuery->with('customerAddress');
+            }, 'doctor', 'specialization'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -223,7 +225,9 @@ class VisitController extends Controller
      */
     public function edit($id)
     {
-        $appointment = Appointment::with(['customer', 'doctor', 'specialization'])
+        $appointment = Appointment::with(['customer'=>function($customerQuery) {
+            $customerQuery->with('customerAddress');
+        }, 'doctor', 'specialization'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -266,7 +270,7 @@ class VisitController extends Controller
                 'note'                => $request->note,
                 'specialization_id'   => $request->specialization_id,
                 'visit_type'          => $request->visit_type,
-                'cost'                => $request->cost
+                // 'cost'                => $request->cost
             ]);
 
             return response()->json([

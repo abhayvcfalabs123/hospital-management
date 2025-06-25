@@ -19,7 +19,7 @@ return new class extends Migration
                 $table->integer('created_by');
                 $table->integer('company_id');
                 $table->integer('customer_id');
-                $table->integer('requesting_doctor_id');
+                $table->integer('requesting_doctor_id')->nullable();
                 $table->integer('exam_category_id');
                 $table->date('requested_date')->nullable();
                 $table->date('schedule_date')->nullable();

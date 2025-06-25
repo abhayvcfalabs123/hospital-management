@@ -165,14 +165,14 @@
                 </select>
             </div>
 
-            <div class="urgency-filter">
+            <!-- <div class="urgency-filter">
                 <label for="filterUrgency" class="form-label">Urgenza:</label>
                 <select class="form-control form-select" id="filterUrgency">
                     <option value="all">Tutti</option>
                     <option value="urgent">Solo Urgenti</option>
                     <option value="normal">Solo Normali</option>
                 </select>
-            </div>
+            </div> -->
 
             <div class="actions">
                 <button class="btn btn-primary" onclick="showUploadReportModal()">
@@ -596,7 +596,7 @@
             $(document).ready(function() {
 
                 filterExamResults();
-                $(document).on('input change', '#searchInput, #filterDate, #filterStatus, #filterUrgency', function() {
+                $(document).on('input change', '#searchInput, #filterDate, #filterStatus', function() {
                     filterExamResults();
                 });
             });
@@ -643,7 +643,7 @@
                 const searchTerm = $('#searchInput').val().toLowerCase().trim();
                 const filterDate = $('#filterDate').val() ?? 'all';
                 const filterStatus = $('#filterStatus').val() ?? 'all';
-                const priority = $('#filterUrgency').val() ?? 'all';
+                // const priority = $('#filterUrgency').val() ?? 'all';
                 $.ajax({
                     url: "{{ route('exam.filters') }}",
                     method: 'GET',
@@ -652,7 +652,6 @@
                         exam_date: filterDate,
                         status: filterStatus,
                         page: page,
-                        priority: priority,
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {

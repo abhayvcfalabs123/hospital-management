@@ -3,15 +3,15 @@
     {
         switch ($stato) {
             case 'booked':
-                return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Booked</span>';
+                return '<span class="badge badge-info"><i class="fas fa-calendar"></i> Prenotato</span>';
             case 'present':
-                return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Present</span>';
+                return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
             case 'completed':
                 return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completed</span>';
-            case 'canceled':
-                return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Canceled</span>';
-            case 'no_show':
-                return '<span class="badge badge-secondary"><i class="fas fa-user-times"></i> No Show</span>';
+            case 'cancelled':
+                return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Disdetto</span>';
+            case 'absent':
+                return '<span class="badge badge-secondary"><i class="fas fa-user-times"></i> Assente</span>';
             default:
                 return '<span class="badge badge-secondary">Unknown</span>';
         }
@@ -86,7 +86,7 @@
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <a class="btn btn-danger btn-sm" id="deleteAppointmentBtn"
-                                    data-id={{ $appointment->id }} href="javascript:void(0)" title="Modifica">
+                                    data-id="{{ $appointment->id }}" href="javascript:void(0)" title="Deleta">
                                     <i class="fas fa-trash"></i>
                                 </a>
                             </div>

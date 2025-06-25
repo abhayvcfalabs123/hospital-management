@@ -52,8 +52,10 @@ $orari_disponibili = [
                             <div class="patient-card">
                                 <div class="patient-details">
                                     <h5 id="selectedPatientName">{{ $appointment->customer->first_name }} {{ $appointment->customer->last_name }}</h5>
-                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $appointment->customer->phone1 }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email }}</span></p>
+                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $appointment->customer->phone1??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $appointment->customer->fiscal_code??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$appointment->customer->customerAddress?$appointment->customer->customerAddress->address_line_1." ".$appointment->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>
 
                             </div>
@@ -85,13 +87,13 @@ $orari_disponibili = [
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="doctor" class="form-label">Dottore *</label>
-                            <input type="text" id="doctor" name="doctor" value="{{ $appointment->doctor->first_name }} {{ $appointment->doctor->last_name }}"  class="form-control" required>
+                            <input readonly  type="text" id="doctor" name="doctor" value="{{ $appointment->doctor->first_name }} {{ $appointment->doctor->last_name }}"  class="form-control" required>
                         </div>
                     </div>
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="specializzazione" class="form-label">Specializzazione *</label>
-                            <input type="text" id="specializzazione" name="specialization" value="{{ $appointment->specialization->name }}" class="form-control" required>
+                            <input readonly type="text" id="specializzazione" name="specialization" value="{{ $appointment->specialization->name }}" class="form-control" required>
                         </div>
                     </div>
                 </div>
@@ -100,31 +102,31 @@ $orari_disponibili = [
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                            <input type="text" id="dataAppuntamento" name="appointment_date"  value="{{ $appointment->appointment_date }}" class="form-control"   min="<?php echo date('Y-m-d'); ?>">
+                            <input readonly type="text" id="dataAppuntamento" name="appointment_date"  value="{{ $appointment->appointment_date }}" class="form-control"   min="<?php echo date('Y-m-d'); ?>">
                         </div>
                     </div>
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="orarioAppuntamento" class="form-label">Orario *</label>
-                            <input type="text" id="orarioAppuntamento" name="appointment_time" value="{{ $appointment->appointment_time }}" class="form-control" required>
+                            <input readonly type="text" id="orarioAppuntamento" name="appointment_time" value="{{ $appointment->appointment_time }}" class="form-control" required>
                         </div>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="tipoVisita" class="form-label">Tipo di Visita</label>
-                     <input type="text" id="tipoVisita" name="visit_type" value="{{ $appointment->visit_type }}" class="form-control" placeholder="Tipo di visita (es. Controllo, Urgenza, etc.)">
+                     <input readonly type="text" id="tipoVisita" name="visit_type" value="{{ $appointment->visit_type }}" class="form-control" placeholder="Tipo di visita (es. Controllo, Urgenza, etc.)">
                 </div>
 
                 <div class="form-group">
                     <label for="note" class="form-label">Note</label>
-                    <textarea id="note" name="note" class="form-control" rows="3" placeholder="Note aggiuntive sull'appuntamento...">{{ $appointment->notes }}</textarea>
+                    <textarea readonly id="note" name="note" class="form-control" rows="3" placeholder="Note aggiuntive sull'appuntamento...">{{ $appointment->notes }}</textarea>
                 </div>
 
-                <div class="form-group">
+                <!-- <div class="form-group">
                     <label for="costo" class="form-label">Costo (€)</label>
-                    <input type="number" id="costo" name="cost" value="{{ $appointment->cost }}" class="form-control" min="0" step="0.01" placeholder="0.00">
-                </div>
+                    <input readonly type="number" id="costo" name="cost" value="{{ $appointment->cost }}" class="form-control" min="0" step="0.01" placeholder="0.00">
+                </div> -->
             </div>
         </div>
 

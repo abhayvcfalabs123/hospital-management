@@ -21,12 +21,9 @@
             <tr>
                 <th>Numero</th>
                 <th>Paziente</th>
-                <th>Dottore</th>
                 <th>Tipo Esame</th>
-                <th>Data Esame</th>
                 <th>Data Referto</th>
                 <th>Stato</th>
-                <th>Urgenza</th>
                 <th>Arizono</th>
             </tr>
         </thead>
@@ -36,7 +33,6 @@
                     @foreach ($exams as $exam)
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $exam->customer->first_name . ' ' . $exam->customer->last_name }}</td>
-                        <td>{{ $exam->doctor->first_name . ' ' . $exam->doctor->last_name }}</td>
                         <td>
                             @foreach ($exam->examTypes as $type)
                                 <span class="exam-type">
@@ -47,9 +43,7 @@
                             @endforeach
                         </td>
                         <td>{{ $exam->requested_date }}</td>
-                        <td>{{ $exam->schedule_date }}</td>
                         <td>{!! getStatoRefertosBadge($exam->status) !!}</td>
-                        <td>{{ $exam->priority }}</td>
 
                         <td>
                             <div class="action-buttons">

@@ -10,4 +10,10 @@ class Customer extends Model
     use HasFactory;
     protected $guarded = [];
     public $table = 'customers';
+    public function customerAddress()
+    {
+        return $this->hasOne(CustomerAddress::class, 'customer_id', 'id');
+    }
+    
+
 }

@@ -26,7 +26,7 @@ class ExamController extends Controller
 
 
         $exams = Exam::query()
-            ->with(['examTypes', 'customer', 'doctor', 'examCategory'])
+            ->with(['examTypes', 'customer', 'examCategory'])
             ->get();
         $readyCounts = Exam::query()
             ->where('status', 'ready')
@@ -58,9 +58,9 @@ class ExamController extends Controller
     {
 
         $examCategories = ExamCategory::all();
-        $doctors = DoctorInfo::all();
+        // $doctors = DoctorInfo::all();
         // dd($examCategories);
-        return view('admin.exams.create', compact('examCategories', 'doctors'));
+        return view('admin.exams.create', compact('examCategories'));
     }
 
     /**
@@ -102,17 +102,17 @@ class ExamController extends Controller
 
             $customerId = $request->patient_type === 'new' ? $customer->id : $request->customer_id;
             $exam =  Exam::create([
-                'requesting_doctor_id' => $request->doctor_id,
+                // 'requesting_doctor_id' => $request->doctor_id,
                 'customer_id'       => $customerId,
                 'company_id'        => 1,
                 'exam_category_id'        => $request->exam_category_id,
                 'requested_date'  => $request->requested_date,
-                'schedule_date'  => $request->scheduled_date,
+                // 'schedule_date'  => $request->scheduled_date,
                 'note'             => $request->note,
                 'status'             => "in_progress", // ready , in_process, delivered
 
                 "instructions" => $request->instructions,
-                "priority" => $request->priority,
+                // "priority" => $request->priority,
                 'created_by'        => auth()->id(),
             ]);
 
@@ -150,7 +150,10 @@ class ExamController extends Controller
      */
     public function show($id)
     {
-        $exam = Exam::with(['customer', 'doctor', 'examCategory', 'examTypes'])
+        $exam = Exam::with(['customer'=>function($customerQuery) {
+                $customerQuery->with('customerAddress');
+            }
+        , 'examCategory', 'examTypes'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -173,19 +176,16 @@ class ExamController extends Controller
         $searchText = $request->searchText;
         $examDate = $request->exam_date;
         $status = $request->status;
-        $prority = $request->priority;
+        // $prority = $request->priority;
         $perPage = 10;
         $page = $request->page ?? 1;
 
-        $query = Exam::with(['examTypes', 'customer', 'doctor', 'examCategory'])
+        $query = Exam::with(['examTypes', 'customer', 'examCategory'])
             ->where('company_id', 1)
             ->whereNull('deleted_at');
         if ($searchText) {
             $query->where(function ($q) use ($searchText) {
                 $q->whereHas('customer', function ($q) use ($searchText) {
-                    $q->where('first_name', 'LIKE', '%' . $searchText . '%')
-                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
-                })->orWhereHas('doctor', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
                 });
@@ -197,9 +197,9 @@ class ExamController extends Controller
         if ($status && $status !== 'all') {
             $query->where('status', $status);
         }
-        if ($prority  && $prority !== 'all') {
-            $query->where('priority', $prority);
-        }
+        // if ($prority  && $prority !== 'all') {
+        //     $query->where('priority', $prority);
+        // }
         $exams = $query->paginate($perPage, ['*'], 'page', $page);
         $view = view('admin.exams.table', compact('exams'))->render();
         return response()->json([
@@ -217,7 +217,9 @@ class ExamController extends Controller
      */
     public function edit($id)
     {
-        $exam = Exam::with(['customer', 'doctor', 'examCategory', 'examTypes'])
+        $exam = Exam::with(['customer'=>function($customerQuery) {
+                $customerQuery->with('customerAddress');
+            }, 'examCategory', 'examTypes'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -231,7 +233,7 @@ class ExamController extends Controller
         }
 
         $examCategories = ExamCategory::all();
-        $doctors = DoctorInfo::all();
+        // $doctors = DoctorInfo::all();
 
         $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
 
@@ -242,7 +244,6 @@ class ExamController extends Controller
         return view('admin.exams.edit', compact(
             'exam',
             'examCategories',
-            'doctors',
             'examTypes',
             'selectedExamTypeIds'
         ));
@@ -266,11 +267,11 @@ class ExamController extends Controller
             $exam = Exam::findOrFail($id);
             $exam->update([
                 'customer_id' => $request->customer_id,
-                'requesting_doctor_id' => $request->requesting_doctor_id,
+                // 'requesting_doctor_id' => $request->requesting_doctor_id,
                 'exam_category_id' => $request->exam_category_id,
                 'requested_date' => $request->requested_date,
-                'schedule_date' => $request->scheduled_date,
-                'priority' => $request->priority,
+                // 'schedule_date' => $request->scheduled_date,
+                // 'priority' => $request->priority,
                 'note' => $request->note,
                 'status' => $request->status,
                 'instructions' => $request->instructions

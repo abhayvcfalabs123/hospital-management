@@ -33,7 +33,7 @@ class EditVisitRequest extends FormRequest
             'note' => 'nullable|string|max:500',
             'specialization_id' => 'required|exists:categories,id',
             'visit_type' => 'required',
-            'cost' => 'required|numeric|min:0',
+            // 'cost' => 'required|numeric|min:0',
         ];
     }
     public function messages()
@@ -61,9 +61,9 @@ class EditVisitRequest extends FormRequest
 
             'visit_type.required' => 'Il tipo di visita è obbligatorio.',
 
-            'cost.required' => 'Il costo è obbligatorio.',
-            'cost.numeric' => 'Il costo deve essere un numero.',
-            'cost.min' => 'Il costo non può essere negativo.',
+            // 'cost.required' => 'Il costo è obbligatorio.',
+            // 'cost.numeric' => 'Il costo deve essere un numero.',
+            // 'cost.min' => 'Il costo non può essere negativo.',
         ];
     }
 }

@@ -148,13 +148,14 @@
             <div class="status-filter">
                 <label for="filterStatus" class="form-label">Stato:</label>
                 <select class="form-control form-select" id="filterStatus">
-                    <option selected value="all">All</option>
-                    <option value="">Tutti gli stati</option>
-                    <option value="booked">Prenotato</option>
-                    <option value="presente">Presente</option>
-                    <option value="completato">Completato</option>
-                    <option value="disdetto">Disdetto</option>
-                    <option value="non_presentato">Non Presentato</option>
+                    <!-- <option selected value="all">All</option> -->
+                    <option value="all">Tutti gli stati</option>
+<option value="booked">Prenotato</option>
+<option value="present">Presente</option>
+<option value="completed">Completato</option>
+<option value="cancelled">Disdetto</option>
+<option value="absent">Non Presentato</option>
+
                 </select>
             </div>
 

@@ -68,12 +68,13 @@ class CustomerDetailController extends Controller
     {
         $searchText = $request->search_text;
 
-        $customerData = DB::table('customers')
-        ->select('customers.first_name','customers.last_name','customers.phone1','customers.email','customers.id as customer_id')
+        $customerData = Customer::with('customerAddress')
         ->where(function($query) use ($searchText) {
             $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
                   ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
-                  ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%");
+                  ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
+                  ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%");
+                  
         })
         ->where('customers.is_deleted', 0)
         ->limit(10)

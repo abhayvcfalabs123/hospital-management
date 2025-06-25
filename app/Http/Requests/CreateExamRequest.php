@@ -30,13 +30,13 @@ class CreateExamRequest extends FormRequest
 
         $rules = [
             'patient_type' => 'required|in:new,existing',
-            'doctor_id' => 'required|exists:doctor_info,id',
+            // 'doctor_id' => 'required|exists:doctor_info,id',
             'exam_category_id' => 'required|exists:exam_categories,id',
             'exam_type' => 'required|array',
             'exam_type.*' => 'exists:exam_types,id',
-            'requested_date' => 'required|date|before_or_equal:scheduled_date',
-            'scheduled_date' => 'required|date|after_or_equal:requested_date',
-            'priority' => 'required',
+            'requested_date' => 'required|date',
+            // 'scheduled_date' => 'required|date|after_or_equal:requested_date',
+            // 'priority' => 'required',
             'note' => 'nullable|string|max:255',
             'instructions' => 'nullable|string|max:255',
             // 'status'=>"required"
@@ -53,9 +53,9 @@ class CreateExamRequest extends FormRequest
                 'new_patient_place_of_birth' => 'required|string|max:255',
                 'new_patient_tax_code'       => 'nullable|string|max:50',
                 'new_patient_gender'         => 'required',
-                'new_patient_postal_code'    => 'required|string|max:10',
+                'new_patient_postal_code'    => 'required|digits:5',
                 'new_patient_city'           => 'required|string|max:100',
-                'new_patient_province'       => 'required|string|max:100',
+                'new_patient_province'       => 'required|string|size:2',
                 'new_patient_country'        => 'required|string|max:100',
                 'new_patient_address'        => 'required|string|max:255',
             ]);
@@ -72,8 +72,8 @@ class CreateExamRequest extends FormRequest
             'patient_type.required' => 'Il tipo di paziente è obbligatorio.',
             'patient_type.in' => 'Il tipo di paziente selezionato non è valido.',
 
-            'doctor_id.required' => 'Il medico è obbligatorio.',
-            'doctor_id.exists' => 'Il medico selezionato non esiste.',
+            // 'doctor_id.required' => 'Il medico è obbligatorio.',
+            // 'doctor_id.exists' => 'Il medico selezionato non esiste.',
 
             'exam_category_id.required' => 'La categoria dell\'esame è obbligatoria.',
             'exam_category_id.exists' => 'La categoria dell\'esame selezionata non è valida.',
@@ -86,11 +86,11 @@ class CreateExamRequest extends FormRequest
             'requested_date.date' => 'La data richiesta non è valida.',
             'requested_date.before_or_equal' => 'La data richiesta deve essere precedente o uguale alla data programmata.',
 
-            'scheduled_date.required' => 'La data programmata è obbligatoria.',
-            'scheduled_date.date' => 'La data programmata non è valida.',
-            'scheduled_date.after_or_equal' => 'La data programmata deve essere uguale o successiva alla data richiesta.',
+            // 'scheduled_date.required' => 'La data programmata è obbligatoria.',
+            // 'scheduled_date.date' => 'La data programmata non è valida.',
+            // 'scheduled_date.after_or_equal' => 'La data programmata deve essere uguale o successiva alla data richiesta.',
 
-            'priority.required' => 'La priorità è obbligatoria.',
+            // 'priority.required' => 'La priorità è obbligatoria.',
 
             'note.max' => 'La nota non può superare i 255 caratteri.',
             'instructions.max' => 'Le istruzioni non possono superare i 255 caratteri.',
@@ -107,8 +107,12 @@ class CreateExamRequest extends FormRequest
             'new_patient_tax_code.max' => 'Il codice fiscale non può superare i 50 caratteri.',
             'new_patient_gender.required' => 'Il genere è obbligatorio.',
             'new_patient_postal_code.required' => 'Il CAP è obbligatorio.',
+            'new_patient_postal_code.required' => 'Il CAP è obbligatorio.',
+            'new_patient_postal_code.digits'   => 'Il CAP deve contenere esattamente 5 cifre numeriche.',
             'new_patient_city.required' => 'La città è obbligatoria.',
             'new_patient_province.required' => 'La provincia è obbligatoria.',
+            'new_patient_province.string' => 'La provincia deve essere una stringa.',
+            'new_patient_province.size' => 'La provincia deve essere composta esattamente da 2 caratteri.',
             'new_patient_country.required' => 'Il paese è obbligatorio.',
             'new_patient_address.required' => 'L\'indirizzo è obbligatorio.',
 

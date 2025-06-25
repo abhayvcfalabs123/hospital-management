@@ -24,10 +24,10 @@ class Exam extends Model
     {
         return $this->belongsTo(Customer::class);
     }
-      public function doctor()
-    {
-        return $this->belongsTo(DoctorInfo::class,'requesting_doctor_id','id');
-    }
+    //   public function doctor()
+    // {
+    //     return $this->belongsTo(DoctorInfo::class,'requesting_doctor_id','id');
+    // }
     public function examCategory()
     {
         return $this->belongsTo(ExamCategory::class);

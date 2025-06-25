@@ -73,6 +73,8 @@
                                     <h5 id="selectedPatientName">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
                                     <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1 }}</span></p>
                                     <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email }}</span></p>
+                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$exam->customer->customerAddress?$exam->customer->customerAddress->address_line_1." ".$exam->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>
 
                             </div>
@@ -150,49 +152,13 @@
                         <h4 class="card-title">Dettagli Prenotazione</h4>
                     </div>
                     <div class="card-body">
+
                         <div class="form-row">
-                            <div class="form-col-2">
+                        <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
                                     <input type="date" id="dataRichiesta" name="requested_date" class="form-control"
                                         value="{{$exam->requested_date}}">
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                    <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
-                                        value="{{$exam->schedule_date}}"
-                                        min="<?php echo date('Y-m-d'); ?>">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="medicoRichiedente" class="form-label">Medico Richiedente *</label>
-                                    <select id="medicoRichiedente" name="requesting_doctor_id"
-                                        class="form-control form-select">
-                                        <option value="">Seleziona medico</option>
-                                        @if ($doctors->isNotEmpty())
-                                            @foreach ($doctors as $doc)
-                                                <option  @selected($exam->requesting_doctor_id==$doc->id)
-                                                    value="{{ $doc->id }}">
-                                                    {{ $doc->first_name . ' ' . $doc->last_name }}
-                                                </option>
-                                            @endforeach
-                                        @endif
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="priorita" class="form-label">Priorità</label>
-                                    <select id="priorita" name="priority" class="form-control form-select">
-                                        <option @selected($exam->priority=='normal')  value="normal">Normale</option>
-                                        <option @selected($exam->priority=='urgent') value="urgent">Urgente</option>
-                                    </select>
                                 </div>
                             </div>
                             <div class="form-col-2">
@@ -607,71 +573,8 @@
             const pazientiData = <?php echo json_encode($pazienti_esistenti); ?>;
             let esamiSelezionati = [];
 
-            $('#patientSearch').on('input', function() {
-                // Mostra i risultati se il campo di ricerca è attivo
-                if (this.value.length >= 2) {
-                    document.getElementById('searchResults').style.display = 'block';
-                }
-                $.ajax({
-                    url: "{{ route('patient-search') }}",
-                    type: 'GET',
-                    data: {
-                        search_text: this.value
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            displaySearchResults(response.data);
-                        } else {
-                            $('#searchResults').html(
-                                '<div class="search-result-item">Errore nella ricerca</div>');
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        $('#searchResults').html(
-                            '<div class="search-result-item">Errore nella richiesta</div>');
-                    }
-                });
-            });
+         
 
-            function displaySearchResults(patients) {
-                const $resultsContainer = $('#searchResults');
-
-                if (patients.length === 0) {
-                    $resultsContainer.html('<div class="search-result-item">Nessun paziente trovato</div>').show();
-                    return;
-                }
-
-                const html = $.map(patients, function(patient) {
-                    return `
-            <div class="search-result-item" data-id="${patient.customer_id}">
-                <div class="result-name">${patient.first_name} ${patient.last_name}</div>
-                <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
-            </div>
-        `;
-                }).join('');
-
-                $resultsContainer.html(html).show();
-            }
-
-            $(document).on('click', '.search-result-item', function() {
-                // Assuming patient data is available in the clicked element's data attributes
-                // If not, you might need to fetch it separately or modify the HTML structure to include it
-                const patient = {
-                    id: $(this).data('id'),
-                    nome: $(this).find('.result-name').text().split(' ')[0],
-                    cognome: $(this).find('.result-name').text().split(' ')[1],
-                    telefono: $(this).find('.result-info').text().split('|')[0].replace('Tel: ', '').trim(),
-                    email: $(this).find('.result-info').text().split('|')[1]?.replace('Email: ', '').trim() ||
-                        'Non specificata'
-                };
-                $('#searchResults').hide();
-                $('#patientSearch').val('');
-                $('#selectedPatientId').val(patient.id);
-                $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
-                $('#selectedPatientPhone').text(patient.telefono);
-                $('#selectedPatientEmail').text(patient.email || 'Non specificata');
-                $('#selectedPatientInfo').show();
-            });
 
 
 
@@ -701,19 +604,9 @@
                     showGeneralError('esamiDisponibili', 'Seleziona almeno un esame');
                 }
 
-                // Validate request date
-                const dataRichiesta = document.getElementById('dataRichiesta');
-                if (!dataRichiesta.value) {
-                    isValid = false;
-                    showError('dataRichiesta', 'Data richiesta è obbligatoria');
-                }
+    
 
-                // Validate requesting doctor
-                const medico = document.getElementById('medicoRichiedente');
-                if (!medico.value) {
-                    isValid = false;
-                    showError('medicoRichiedente', 'Seleziona un medico');
-                }
+            
 
                 // If all valid, submit the form
                 if (!isValid) {
@@ -815,25 +708,13 @@
 
 
 
-            function selectPatient(patientId) {
-                const patient = pazientiData.find(p => p.id === patientId);
-                if (!patient) return;
-
-                document.getElementById('searchResults').style.display = 'none';
-                document.getElementById('patientSearch').value = '';
-
-                document.getElementById('selectedPatientId').value = patient.id;
-                document.getElementById('selectedPatientName').textContent = `${patient.nome} ${patient.cognome}`;
-                document.getElementById('selectedPatientPhone').textContent = patient.telefono;
-                document.getElementById('selectedPatientEmail').textContent = patient.email || 'Non specificata';
-                document.getElementById('selectedPatientInfo').style.display = 'block';
-            }
+        
 
             function clearPatientSelection() {
                 document.getElementById('selectedPatientInfo').style.display = 'none';
                 document.getElementById('selectedPatientId').value = '';
                 document.getElementById('patientSearch').value = '';
-                document.getElementById('searchResults').style.display = 'none';
+                // document.getElementById('searchResults').style.display = 'none';
             }
 
             function clearNewPatientForm() {
@@ -996,12 +877,7 @@
                 container.innerHTML = html;
             }
 
-            // Nascondi risultati ricerca quando si clicca fuori
-            document.addEventListener('click', function(e) {
-                if (!e.target.closest('.patient-search')) {
-                    document.getElementById('searchResults').style.display = 'none';
-                }
-            });
+          
 
             // Gestione form submission
             // document.getElementById('newExamForm').addEventListener('submit', function(e) {
@@ -1082,7 +958,7 @@
 
             // Imposta data minima a oggi
             document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
-            document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
+          
         </script>
     </div>
 @endsection

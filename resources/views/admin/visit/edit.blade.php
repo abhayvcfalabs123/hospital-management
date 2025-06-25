@@ -44,8 +44,10 @@ $orari_disponibili = [
                             <div class="patient-card">
                                 <div class="patient-details">
                                     <h5 id="selectedPatientName">{{ $appointment->customer->first_name }} {{ $appointment->customer->last_name }}</h5>
-                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $appointment->customer->phone1 }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email }}</span></p>
+                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $appointment->customer->phone1??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $appointment->customer->fiscal_code??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$appointment->customer->customerAddress?$appointment->customer->customerAddress->address_line_1." ".$appointment->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>
                             <input type="hidden" name="customer_id" id="selectedPatientId" value="{{ $appointment->customer->id }}">
                             </div>
@@ -100,7 +102,6 @@ $orari_disponibili = [
                                 <option value="">Seleziona una specializzazione</option>
                             </select>
                         </div>
-                                <option value="">Prima seleziona un dottore</option>
                             </select>
                         </div>
                     </div>
@@ -161,11 +162,11 @@ $orari_disponibili = [
                     <label for="note" class="form-label">Note</label>
                     <textarea id="note" name="note" class="form-control" rows="3" placeholder="Note aggiuntive sull'appuntamento...">{{ $appointment->notes }}</textarea>
                 </div>
-
+<!-- 
                 <div class="form-group">
                     <label for="costo" class="form-label">Costo (€)</label>
                     <input type="number" id="costo" name="cost" value="{{ $appointment->cost }}" class="form-control" min="0" step="0.01" placeholder="0.00">
-                </div>
+                </div> -->
             </div>
         </div>
 
@@ -496,9 +497,9 @@ $('#saveAppointmentBtn').on('click', function(e) {
             }
         },
         error: function(xhr) {
-            const message = xhr.responseJSON?.message;
+            const message = xhr.responseJSON?.errors;
 
-            if (xhr.status === 400 && typeof message === 'object') {
+            if (xhr.status === 422 && typeof message === 'object') {
                  toastr.options =
     {
        "closeButton" : true,

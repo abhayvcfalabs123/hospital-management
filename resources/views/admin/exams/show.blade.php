@@ -35,8 +35,10 @@
                             <div class="patient-card">
                                 <div class="patient-details">
                                     <h5 id="selectedPatientName">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
-                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1 }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email }}</span></p>
+                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$exam->customer->customerAddress?$exam->customer->customerAddress->address_line_1." ".$exam->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>
 
                             </div>
@@ -58,7 +60,7 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label for="categoria" class="form-label">Categoria Esami *</label>
-                                       <input class="form-control" type="text" value="{{$exam->examCategory->title}}">
+                                       <input readonly class="form-control" type="text" value="{{$exam->examCategory->title}}">
                                     </div>
                                 </div>
                                 <div class="form-col-2">
@@ -103,46 +105,22 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="date" id="dataRichiesta" name="data_richiesta" class="form-control"
+                                    <input readonly type="date" id="dataRichiesta" name="data_richiesta" class="form-control"
                                         value="{{$exam->requested_date}}">
                                 </div>
                             </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                    <input value="{{$exam->schedule_date}}" type="date" id="dataPrelievo" name="data_prelievo" class="form-control"
-                                        min="<?php echo date('Y-m-d'); ?>">
-                                </div>
-                            </div>
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="medicoRichiedente" class="form-label">Medico Richiedente *</label>
-                                    <input disabled class="input-group"  type="text" name="" value="{{$exam->doctor->first_name.' '.$exam->doctor->last_name}}" id="">
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="priorita" class="form-label">Priorità</label>
-                                    <select id="priorita" name="priorita" class="form-control form-select">
-                                        <option  @selected($exam->priority=='normal') value="normal">Normale</option>
-                                        <option @selected($exam->priority=='urgent') value="urgent">Urgente</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="form-group">
                             <label for="noteClinica" class="form-label">Note Cliniche</label>
-                            <textarea  value="" id="noteClinica" name="note_clinica" class="form-control" rows="3"
+                            <textarea readonly value="" id="noteClinica" name="note_clinica" class="form-control" rows="3"
                                 placeholder="Eventuali note cliniche per il laboratorio...">{{$exam->note}}</textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="indicazioniPaziente" class="form-label">Indicazioni per il Paziente</label>
-                            <textarea   id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2"
+                            <textarea readonly  id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2"
                                 placeholder="Istruzioni particolari per la preparazione...">{{$exam->instructions}}</textarea>
                         </div>
                     </div>
@@ -184,23 +162,23 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
                                     class="form-check-input">
                                 <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
                                     Immediatamente</label>
                             </div>
-                        </div>
+                        </div> -->
 
-                        <div class="form-group">
+                        <!-- <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
                                     class="form-check-input" checked>
                                 <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
                                     Paziente</label>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
 
