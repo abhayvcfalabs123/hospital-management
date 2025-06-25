@@ -160,7 +160,7 @@
             </div>
 
             <div class="status-filter">
-                <label for="filterStatus" class="form-label">Stato:</label>
+                <label for="filterStatus" class="form-label text-center">Stato:</label>
                 <select class="form-control form-select" id="filterStatus">
                     <option value="all">Tutti gli stati</option>
                     <option value="in_progress">In Elaborazione</option>
