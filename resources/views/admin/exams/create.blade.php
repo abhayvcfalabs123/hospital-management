@@ -86,7 +86,7 @@
                                     <label for="existingPatient" class="form-label">Cerca Paziente</label>
                                     <div class="patient-search">
                                         <input type="text" id="patientSearch" class="form-control"
-                                            placeholder="Digita nome,fiscal code, cognome o telefono...">
+                                            placeholder="Digita nome, cognome, codice fiscale o telefono...">
                                         <div class="search-results" id="searchResults"></div>
                                     </div>
                                     <input type="hidden" id="selectedPatientId" name="customer_id">

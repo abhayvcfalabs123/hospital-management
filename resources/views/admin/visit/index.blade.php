@@ -128,16 +128,28 @@
         @endphp
 
 
-        <div class="page-header">
+        <div class="page-header" style="display: flex;justify-content:space-between">
+            <div>
             <h2 class="page-title">Prenotazioni Visite Specialistiche</h2>
             <p class="page-subtitle">Gestisci tutte le visite specialistiche prenotate</p>
+            </div>
+           
+            <div class="actions" style="margin-right: 45px;margin-top:20px">
+                <a href="{{ route('visit.create') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    Nuova Visita
+                </a>
+            </div>
         </div>
 
         <div class="filters">
+        <div>
+                <label class="form-label" style="visibility: hidden;" for="">Search By</label>
             <div class="search-box">
                 <input type="text" class="form-control" placeholder="Cerca paziente, dottore o specializzazione..."
                     id="searchInput">
                 <i class="fas fa-search"></i>
+            </div>
             </div>
 
             <div class="date-filter">
@@ -169,18 +181,16 @@
                 </select>
             </div>
 
-            <div class="actions">
-                <a href="{{ route('visit.create') }}" class="btn btn-primary">
-                    <i class="fas fa-plus"></i>
-                    Nuova Visita
-                </a>
-            </div>
+            
         </div>
 
         <div class="date-navigation">
             <button class="date-nav-btn" onclick="changeDate(-1)">
+          
                 <i class="fas fa-chevron-left"></i>
+               
                 Giorno Precedente
+                <i class="fas fa-calendar-day"></i>
             </button>
 
             <div class="date-display" id="currentDateDisplay">
@@ -188,6 +198,7 @@
             </div>
 
             <button class="date-nav-btn" onclick="changeDate(1)">
+            <i class="fas fa-calendar-day"></i>
                 Giorno Successivo
                 <i class="fas fa-chevron-right"></i>
             </button>

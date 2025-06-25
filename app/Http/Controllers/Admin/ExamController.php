@@ -189,6 +189,9 @@ class ExamController extends Controller
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
                 });
+            })
+            ->orWhereHas('examTypes', function ($q) use ($searchText) {
+                $q->where('name', 'LIKE', '%' . $searchText . '%');
             });
         }
         if ($examDate && $examDate !== 'all') {

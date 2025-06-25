@@ -143,8 +143,10 @@
 
             <div class="calendar-navigation">
                 <button class="btn btn-outline-primary" onclick="changeMonth(-1)">
+
                     <i class="fas fa-chevron-left"></i>
                     Mese Precedente
+                    <i class="fas fa-calendar-day"></i>
                 </button>
 
                 <div class="current-month" id="currentMonth">
@@ -152,6 +154,7 @@
                 </div>
 
                 <button class="btn btn-outline-primary" onclick="changeMonth(1)">
+                <i class="fas fa-calendar-day"></i>
                     Mese Successivo
                     <i class="fas fa-chevron-right"></i>
                 </button>

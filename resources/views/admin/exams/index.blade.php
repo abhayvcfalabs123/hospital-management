@@ -143,11 +143,16 @@
         </div>
 
         <div class="filters">
+            <div>
+            <label class="form-label" style="visibility: hidden;" for="">Search By</label>
             <div class="search-box">
                 <input type="text" class="form-control" placeholder="Cerca per  paziente o tipo esame..."
                     id="searchInput">
                 <i class="fas fa-search"></i>
             </div>
+
+            </div>
+      
 
             <div class="date-filter">
                 <label for="filterDate" class="form-label">Data:</label>
@@ -173,8 +178,11 @@
                     <option value="normal">Solo Normali</option>
                 </select>
             </div> -->
+            
 
-            <div class="actions">
+            <div class="actions ml-3">
+                <label for="" style="visibility: hidden;">Report Upload</label>
+                <br>
                 <button class="btn btn-primary" onclick="showUploadReportModal()">
                     <i class="fas fa-upload"></i>
                     Carica Referto

@@ -60,6 +60,8 @@ class VisitController extends Controller
         if ($doctorId  && $doctorId !== 'all') {
             $query->where('doctor_id', $doctorId);
         }
+         $query->orderBy('appointment_date', 'desc')
+            ->orderBy('appointment_time', 'desc');
         $appointments = $query->paginate($perPage, ['*'], 'page', $page);
 
         $view = view('admin.visit.table', compact('appointments'))->render();
