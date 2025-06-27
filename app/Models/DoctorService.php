@@ -21,4 +21,8 @@ class DoctorService extends Model
     {
         return $this->belongsTo(Category::class,'sub_specialization','id');
     }
+    public function doctor()
+    {
+        return $this->belongsTo(DoctorInfo::class, 'doctor_id', 'id');
+    }
 }

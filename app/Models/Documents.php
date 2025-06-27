@@ -10,5 +10,9 @@ class Documents extends Model
     use HasFactory;
     protected $table = 'documents';
     protected $guarded = [];
+    public function products()
+    {
+        return $this->hasMany(DocumentProduct::class, 'document_id', 'id');
+    }
 
 }

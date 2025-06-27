@@ -140,7 +140,7 @@ class VisitController extends Controller
                     'place_of_birth'     => $request->new_patient_place_of_birth,
                     'province_of_birth'  => $request->new_patient_province,
                     'gender'             => $request->new_patient_gender,
-                    'email_pec'          => $request->new_patient_email,
+                    'email'          => $request->new_patient_email,
                     'fiscal_code'        => $request->new_patient_tax_code,
                     'recipient_code'     => $request->new_patient_es_code ?? null,
                     'phone1'             => $request->new_patient_phone,

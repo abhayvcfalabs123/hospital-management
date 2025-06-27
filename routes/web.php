@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\CustomerDetailController;
 use App\Http\Controllers\Admin\ExamController;
 use App\Http\Controllers\Admin\ExamTypesController;
+use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\MedicalController;
 use App\Http\Controllers\LangController;
 use App\Http\Controllers\Admin\TsListController;
@@ -64,6 +65,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::get('medical-calendar', [MedicalController::class, 'index'])->name('medical_calendar.index');
 
             Route::post('doctor-appointments', [MedicalController::class, 'doctorAppointments'])->name('doctor.appointments');
+            Route::get('/doctor-by-category', [InvoiceController::class, 'doctorByCategory'])->name('doctor.by.category');
+            Route::resource('invoices',InvoiceController::class);
 
             // ..................... Specialization  Module ..........................//
             Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');
@@ -90,7 +93,6 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::post('patient_edit', [PatientController::class, 'edit'])->name('patient_edit');
             Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
             Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
-
 
 
 
@@ -160,7 +162,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('customer_detail/{docId}', [CustomerDetailController::class, 'index'])->name('customer_detail');
             Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
-
+           Route::post('customer_store', [CustomerDetailController::class, 'store'])->name('customer_store');
 
             Route::get('patient_export', [PatientController::class, 'exportPaitent'])->name('patient_export');
 

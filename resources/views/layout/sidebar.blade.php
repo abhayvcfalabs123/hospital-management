@@ -74,16 +74,24 @@
                   Calendario Medico
                 </a>
              </li>
+             <li>
+                <a href="{{route('exams.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
+                  Nuovo Esame
+                </a>
+             </li>
               <li>
                 <a href="{{route('exams.index')}}"><span class="fa_icon"><i class="fa-solid fa-flask"></i> </span>
                   Esami
                 </a>
              </li>
-              <li>
-                <a href="{{route('exams.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
-                  Nuovo Esame
+             
+             <li>
+                <a href="{{route('invoices.create')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
+                  Nuovo Invoice
                 </a>
              </li>
+          
+             
 
 
 

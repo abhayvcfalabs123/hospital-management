@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreCustomerRequest;
 use Illuminate\Http\Request;
 
 use App\Models\DoctorInfo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Customer;
+use App\Models\CustomerAddress;
 
 class CustomerDetailController extends Controller
 {
@@ -63,11 +65,64 @@ class CustomerDetailController extends Controller
             'data'=>$customerData
         ]);
     }
+    public function store(StoreCustomerRequest $request)
+    {
+        try {
+            DB::beginTransaction();
+    
+            $customer = Customer::create([
+                'company_name'       => $request->last_name . ' ' . $request->first_name,
+                'first_name'         => $request->first_name,
+                'last_name'          => $request->last_name,
+                'date_of_birth'      => $request->date_of_birth,
+                'place_of_birth'     => $request->place_of_birth,
+                'province_of_birth'  => $request->province_of_birth,
+                'gender'             => $request->gender,
+                'email'              => $request->email,
+                'fiscal_code'        => $request->fiscal_code,
+                'recipient_code'     => $request->new_patient_es_code ?? null,
+                'phone1'             => $request->phone,
+                'companies_id'       => 1,
+            ]);
+    
+            CustomerAddress::create([
+                'address_line_1' => $request->address,
+                'zip'            => $request->postal_code,
+                'city'           => $request->city,
+                'state'          => $request->province,
+                'country'        => $request->country,
+                'customer_id'    => $customer->id,
+            ]);
+    
+            DB::commit();
+    
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'id' => $customer->id,
+                    'full_name' => $customer->first_name . ' ' . $customer->last_name,
+                    'fiscal_code' => $customer->fiscal_code,
+                    'phone' => $customer->phone1,
+                ],
+                'message' => __('Customer created successfully.')
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+    
+            return response()->json([
+                'success' => false,
+                'message' => __('Failed to save customer.')
+            ], 500);
+        }
+    }
+    
 
     public function customerSearchByTexts(Request $request)
     {
+        // dd("this");
         $searchText = $request->search_text;
-
+    
+        
         $customerData = Customer::with('customerAddress')
         ->where(function($query) use ($searchText) {
             $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
