@@ -186,7 +186,7 @@
                                 <option value="">Seleziona conto</option>
                                 @if (!empty($wallets))
                                 @foreach ($wallets as $wallet)
-                                <option value="{{$wallet->id}}">{{$wallet->name}}</option>
+                                <option value="{{$wallet->id}}">{{$wallet->payment}}</option>
                                 @endforeach
                                 @endif
 
@@ -204,7 +204,7 @@
             </div>
             <div class="card-body">
                 <div class="form-check">
-                    <input type="checkbox" id="hasAssicurazione" name="has_insurance" class="form-check-input" onchange="toggleAssicurazione()">
+                <input type="checkbox" id="hasAssicurazione" name="has_insurance" value="1" class="form-check-input" onchange="toggleAssicurazione()">
                     <label for="hasAssicurazione" class="form-check-label">Cliente coperto da assicurazione</label>
                 </div>
 
@@ -853,7 +853,7 @@
 
                         const doctor = item.doctor;
                         if (!doctor) return '';
-                        return `<option data-service-id="${item.id}" value="${doctor.id}">${doctor.first_name} ${doctor.last_name}</option>`;
+                        return `<option data-amount="${item.amount}"  data-service-id="${item.id}" value="${doctor.id}">${doctor.first_name} ${doctor.last_name}</option>`;
                     }).join('');
 
                     $doctorSelect.html(`<option value="">Select</option>${options}`);
@@ -869,7 +869,7 @@
             serviceCounter++;
             const $container = $('#prestazioniContainer');
             $container.find('.prestazioni-vuoto').remove();
-            console.log("clicked");
+            // console.log("clicked");
 
             const html = `
         <div class="service-item" data-id="${serviceCounter}">
@@ -917,7 +917,7 @@
                                 name="services[${serviceCounter}][vat]" 
                                 onchange="calculateTotals()">
                             <option value="">Select</option>    
-                          ${vats.map(s => `<option value="${s.value}">${s.name}</option>`).join('')}
+                          ${vats.map(s => `<option ${s.id==43?'selected':''} value="${s.value}">${s.name}</option>`).join('')}
                         </select>
                     </div>
                 </div>
@@ -932,13 +932,38 @@
                 width: '100%'
             });
             $(`#doctor_${serviceCounter}`).select2({
-                width: '100%'
-            });
+    width: '100%'
+}).on('select2:select', function (e) {
+    const selectedOption = $(this).find('option:selected');
+    const amount = selectedOption.data('amount');
+    const serviceId = selectedOption.data('service-id');
 
-            calculateTotals();
+    const $formRow = $(this).closest('.form-row');
+
+    // Set price
+    const $priceInput = $formRow.find('.price-input');
+    if (amount) {
+        $priceInput.val(amount).trigger('change');
+    }
+
+    // Set hidden doctor_id (already included)
+    $(`#doctor_id_${serviceCounter}`).val($(this).val());
+
+    // Also set or create a hidden input for service_id
+    let $serviceIdInput = $formRow.find(`#service_id_${serviceCounter}`);
+    if ($serviceIdInput.length === 0) {
+        $(`<input type="hidden" name="services[${serviceCounter}][service_id]" id="service_id_${serviceCounter}">`)
+            .appendTo($formRow)
+            .val(serviceId);
+    } else {
+        $serviceIdInput.val(serviceId);
+    }
+});
+
         }
 
 
+        
 
 
         function saveCustomer() {
@@ -1192,7 +1217,7 @@
                         const fullName = p.first_name + " " + p.last_name;
                         const fiscalCode = p.fiscal_code || 'Non specificata';
                         const phoneNo = p.phone1 || 'Non specificato';
-                        console.log(fullName, fiscalCode, phoneNo);
+                        // console.log(fullName, fiscalCode, phoneNo);
                         return `
                     <div class="cliente-item" onclick="selezionaCliente(${p.id}, '${fullName}', '${fiscalCode}', '${phoneNo}')">
                         <h5>${fullName}</h5>

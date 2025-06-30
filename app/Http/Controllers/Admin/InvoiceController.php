@@ -43,7 +43,7 @@ class InvoiceController extends Controller
         $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
         $payment_mode = DB::select('SELECT * FROM payment_mode');
     
-        $wallets = DB::table('wallet_types')->where('status', '1')->get();    
+        $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();  
         $documentTypes = DocumentType::first();
         return view('admin.invoices.create', compact('totalInvoices','documentTypes', 'specializations','vats', 'payment_mode', 'insurances', 'wallets'));
 
@@ -124,7 +124,7 @@ class InvoiceController extends Controller
                     // 'description'      => $sp['service_name'],
                     'doctor_id'        => $sp['doctor'],
                     // 'doc_info_id'      => $sp['doc_info_id'] ?? null,
-                    // 'service_id'       => $sp['service_id'],
+                    'service_id'       => $sp['service_id'],
                     // 'doctor_name'      => $sp['doctor_name'],
                     // 'service_name'     => $sp['service_name'],
                 ]);
@@ -162,7 +162,7 @@ class InvoiceController extends Controller
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
-        if ($request->has_insurance && $request->has_insurance=="on") {
+        if ($request->has_insurance && $request->has_insurance==1) {
             DB::table('cml_document_insurances')->updateOrInsert(
                 [
                     'document_id' => $document->id

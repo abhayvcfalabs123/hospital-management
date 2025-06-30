@@ -22,30 +22,39 @@ class StoreInvoiceRequest extends FormRequest
      * @return array<string, mixed>
      */
     public function rules()
-{
-    return [
-        'document_type'              => 'required', 
-        'document_create_date'              => 'required|date',
-        'document_number'   => 'required|string|max:50',
-        'customer_id'       => 'required|integer|exists:customers,id',
-
-        'services'                          => 'required|array|min:1',
-        'services.*.specialization'         => 'required|integer|exists:categories,id',
-        'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
-        'services.*.price'                  => 'required|numeric|min:0',
-        'services.*.vat'                    => 'required',
-
-        'payment_mode'      => 'required|integer',
-        'payment_date'      => 'required|date',
-        'account_type_id'   => 'required|integer',
-
-        'has_insurance'                    => 'nullable|in:on',
-        'insurance_id'                     => 'required_if:has_insurance,on',
-        'insurance_number'                 => 'required_if:has_insurance,on|string|max:50',
-        'deductible_amount'                => 'required_if:has_insurance,on|numeric|min:0',
-        'is_stamp'      => 'nullable|in:on',
-    ];
-}
+    {
+        $rules = [
+            'document_type'              => 'required', 
+            'document_create_date'      => 'required|date',
+            'document_number'           => 'required|string|max:50',
+            'customer_id'               => 'required|integer|exists:customers,id',
+    
+            'services'                          => 'required|array|min:1',
+            'services.*.specialization'         => 'required|integer|exists:categories,id',
+            'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
+            'services.*.price'                  => 'required|numeric|min:0',
+            'services.*.vat'                    => 'required',
+    
+            'payment_mode'      => 'required|integer',
+            'payment_date'      => 'required|date',
+            'account_type_id'   => 'required|integer',
+            'is_stamp'          => 'nullable|in:on',
+            'has_insurance'     => 'nullable|in:1', // always define it here
+        ];
+    
+        if ( $this->input('has_insurance') &&  $this->input('has_insurance') == 1) {
+            $rules['insurance_id']       = 'required|integer';
+            $rules['insurance_number']   = 'required|string|max:50';
+            $rules['deductible_amount']  = 'required|numeric|min:0';
+        } else {
+            $rules['insurance_id']       = 'nullable';
+            $rules['insurance_number']   = 'nullable';
+            $rules['deductible_amount']  = 'nullable';
+        }
+    
+        return $rules;
+    }
+    
 public function messages()
 {
     return [
