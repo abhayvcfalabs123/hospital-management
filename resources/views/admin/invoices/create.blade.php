@@ -1048,57 +1048,58 @@
         }
 
         function calculateTotals() {
-            const $prestazioniItems = $('.service-item');
+    const $prestazioniItems = $('.service-item');
 
-            let imponibile = 0;
-            let nonImponibile = 0;
-            let totaleIva = 0;
+    let imponibile = 0;
+    let nonImponibile = 0;
+    let totaleIva = 0;
 
-            $prestazioniItems.each(function() {
-                const $item = $(this);
-                const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-                const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+    $prestazioniItems.each(function () {
+        const $item = $(this);
+        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
+        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
 
-                if (ivaPerc === 0) {
-                    nonImponibile += prezzo;
-                } else {
-                    imponibile += prezzo;
-                    totaleIva += prezzo * (ivaPerc / 100);
-                }
-            });
-
-            const bollo = 2.00;
-            const totaleDocumento = imponibile + nonImponibile + totaleIva + bollo;
-
-            let importoAssicurazione = 0;
-            let totaleDaPagare = totaleDocumento;
-
-            const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-            const $assItem = $('#caricoAssicurazione');
-
-            if (hasAssicurazione) {
-                const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
-                const copreBollo = $('#copreBollo').is(':checked');
-
-                importoAssicurazione = Math.max(0, totaleDocumento - franchigia - (copreBollo ? 0 : bollo));
-                totaleDaPagare = totaleDocumento - importoAssicurazione;
-
-                $assItem.show();
-            } else {
-                $assItem.hide();
-            }
-
-            // Update UI
-            $('#imponibile').text(`€${imponibile.toFixed(2)}`);
-            $('#nonImponibile').text(`€${nonImponibile.toFixed(2)}`);
-            $('#totaleIva').text(`€${totaleIva.toFixed(2)}`);
-            $('#bollo').text(`€${bollo.toFixed(2)}`);
-            $('#totaleDocumento').text(`€${totaleDocumento.toFixed(2)}`);
-            $('#importoAssicurazione').text(`€${importoAssicurazione.toFixed(2)}`);
-
-            $('#totaleDaPagare').text(`€${totaleDaPagare.toFixed(2)}`);
-            $('#final_amount').val(importoAssicurazione.toFixed(2));
+        if (ivaPerc === 0) {
+            nonImponibile += prezzo;
+        } else {
+            imponibile += prezzo;
+            totaleIva += prezzo * (ivaPerc / 100);
         }
+    });
+
+    const baseAmount = imponibile + nonImponibile + totaleIva;
+    let bollo = baseAmount > 77.47 ? 2.00 : 0.00;
+
+    let totaleDocumento = baseAmount + bollo;
+    let importoAssicurazione = 0;
+    let totaleDaPagare = totaleDocumento;
+
+    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
+    const $assItem = $('#caricoAssicurazione');
+
+    if (hasAssicurazione) {
+        const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
+        const copreBollo = $('#copreBollo').is(':checked');
+
+        importoAssicurazione = Math.max(0, totaleDocumento - franchigia - (copreBollo ? 0 : bollo));
+        totaleDaPagare = totaleDocumento - importoAssicurazione;
+
+        $assItem.show();
+    } else {
+        $assItem.hide();
+    }
+
+    // Update UI
+    $('#imponibile').text(`€${imponibile.toFixed(2)}`);
+    $('#nonImponibile').text(`€${nonImponibile.toFixed(2)}`);
+    $('#totaleIva').text(`€${totaleIva.toFixed(2)}`);
+    $('#bollo').text(`€${bollo.toFixed(2)}`);
+    $('#totaleDocumento').text(`€${totaleDocumento.toFixed(2)}`);
+    $('#importoAssicurazione').text(`€${importoAssicurazione.toFixed(2)}`);
+    $('#totaleDaPagare').text(`€${totaleDaPagare.toFixed(2)}`);
+    $('#final_amount').val(importoAssicurazione.toFixed(2));
+}
+
 
 
         $(document).on('click', '#save-invoice-btn', function(e) {

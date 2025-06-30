@@ -36,4 +36,5 @@ class MedicalController extends Controller
             return response()->json(['data' => null, 'message' => __('messages.No_records_found')], 400);
         }
     }
+   
 }
