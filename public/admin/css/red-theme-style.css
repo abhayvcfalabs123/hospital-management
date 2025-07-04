@@ -117,20 +117,24 @@ a {
 }
 
 .app-sidebar {
-    background-color: #f2f5f9;
+      background-color: white;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 .sidebar-list-item .list-unstyled li a,
 .account-user-avatar a {
     color: #d01123;
-    border-bottom: 1px solid #9ea1a2;
+    margin-left: 15px;
+
+    /* border-bottom: 1px solid #9ea1a2; */
 }
 
 .sidebar-list-item .list-unstyled li.active a {
     color: #fff;
+    margin-left: 10px;
 }
 
 .sidebar-list-item .list-unstyled li a::before {
-    background: url(../images/angle-right.svg) no-repeat center center;
+    /* background: url(../images/angle-right.svg) no-repeat center center; */
 }
 
 .sidebar-list-item .list-unstyled li:hover a {

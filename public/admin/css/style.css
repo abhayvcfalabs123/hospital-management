@@ -436,7 +436,7 @@ h6 {
     align-items: center;
     width: 100%;
     padding: 12px 43px 12px 20px;
-    border-bottom: 1px solid #9ea1a2;
+    /* border-bottom: 1px solid #9ea1a2; */
     position: relative;
 }
 
@@ -481,7 +481,7 @@ h6 {
 .sidebar-list-item .list-unstyled li a::before {
     position: absolute;
     content: "";
-    background: url(../images/angle-right.svg) no-repeat center center;
+    /* background: url(../images/angle-right.svg) no-repeat center center; */
     right: 10px;
     width: 15px;
     margin-top: -5px;
