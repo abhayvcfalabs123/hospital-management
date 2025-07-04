@@ -173,7 +173,7 @@ class ExamController extends Controller
 
     public function examFilterSearch(Request $request)
     {
-
+        // dd($request->all());
         $searchText = $request->searchText;
         $examDate = $request->exam_date;
         $status = $request->status;
@@ -188,7 +188,8 @@ class ExamController extends Controller
             $query->where(function ($q) use ($searchText) {
                 $q->whereHas('customer', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
-                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
+                        ->orWhere('last_name', 'LIKE', '%' . $searchText . '%')
+                          ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%');
                 });
             })
             ->orWhereHas('examTypes', function ($q) use ($searchText) {
@@ -196,7 +197,7 @@ class ExamController extends Controller
             });
         }
         if ($examDate && $examDate !== 'all') {
-            $query->whereDate('schedule_date', $examDate);
+            $query->whereDate('requested_date', $examDate);
         }
         if ($status && $status !== 'all') {
             $query->where('status', $status);
@@ -204,6 +205,7 @@ class ExamController extends Controller
         // if ($prority  && $prority !== 'all') {
         //     $query->where('priority', $prority);
         // }
+        $query->orderBy('requested_date', 'ASC');
         $exams = $query->paginate($perPage, ['*'], 'page', $page);
         $view = view('admin.exams.table', compact('exams'))->render();
         return response()->json([

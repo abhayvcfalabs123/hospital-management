@@ -167,7 +167,7 @@
                                 <option value="">Seleziona</option>
                                 @if (!empty($payment_mode))
                                 @foreach ($payment_mode as $mode)
-                                <option value="{{$mode->id}}">{{$mode->name}}</option>
+                                <option @selected($mode->id==10) value="{{$mode->id}}">{{$mode->name}}</option>
                                 @endforeach
                                 @endif
                             </select>
@@ -186,7 +186,7 @@
                                 <option value="">Seleziona conto</option>
                                 @if (!empty($wallets))
                                 @foreach ($wallets as $wallet)
-                                <option value="{{$wallet->id}}">{{$wallet->payment}}</option>
+                                <option @selected($wallet->id==1) value="{{$wallet->id}}">{{$wallet->payment}}</option>
                                 @endforeach
                                 @endif
 
@@ -204,7 +204,7 @@
             </div>
             <div class="card-body">
                 <div class="form-check">
-                <input type="checkbox" id="hasAssicurazione" name="has_insurance" value="1" class="form-check-input" onchange="toggleAssicurazione()">
+                    <input type="checkbox" id="hasAssicurazione" name="has_insurance" value="1" class="form-check-input" onchange="toggleAssicurazione()">
                     <label for="hasAssicurazione" class="form-check-label">Cliente coperto da assicurazione</label>
                 </div>
 
@@ -932,38 +932,38 @@
                 width: '100%'
             });
             $(`#doctor_${serviceCounter}`).select2({
-    width: '100%'
-}).on('select2:select', function (e) {
-    const selectedOption = $(this).find('option:selected');
-    const amount = selectedOption.data('amount');
-    const serviceId = selectedOption.data('service-id');
+                width: '100%'
+            }).on('select2:select', function(e) {
+                const selectedOption = $(this).find('option:selected');
+                const amount = selectedOption.data('amount');
+                const serviceId = selectedOption.data('service-id');
 
-    const $formRow = $(this).closest('.form-row');
+                const $formRow = $(this).closest('.form-row');
 
-    // Set price
-    const $priceInput = $formRow.find('.price-input');
-    if (amount) {
-        $priceInput.val(amount).trigger('change');
-    }
+                // Set price
+                const $priceInput = $formRow.find('.price-input');
+                if (amount) {
+                    $priceInput.val(amount).trigger('change');
+                }
 
-    // Set hidden doctor_id (already included)
-    $(`#doctor_id_${serviceCounter}`).val($(this).val());
+                // Set hidden doctor_id (already included)
+                $(`#doctor_id_${serviceCounter}`).val($(this).val());
 
-    // Also set or create a hidden input for service_id
-    let $serviceIdInput = $formRow.find(`#service_id_${serviceCounter}`);
-    if ($serviceIdInput.length === 0) {
-        $(`<input type="hidden" name="services[${serviceCounter}][service_id]" id="service_id_${serviceCounter}">`)
-            .appendTo($formRow)
-            .val(serviceId);
-    } else {
-        $serviceIdInput.val(serviceId);
-    }
-});
+                // Also set or create a hidden input for service_id
+                let $serviceIdInput = $formRow.find(`#service_id_${serviceCounter}`);
+                if ($serviceIdInput.length === 0) {
+                    $(`<input type="hidden" name="services[${serviceCounter}][service_id]" id="service_id_${serviceCounter}">`)
+                        .appendTo($formRow)
+                        .val(serviceId);
+                } else {
+                    $serviceIdInput.val(serviceId);
+                }
+            });
 
         }
 
 
-        
+
 
 
         function saveCustomer() {
@@ -1046,7 +1046,6 @@
 
             calculateTotals();
         }
-
         function calculateTotals() {
     const $prestazioniItems = $('.service-item');
 
@@ -1079,9 +1078,9 @@
 
     if (hasAssicurazione) {
         const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
-        const copreBollo = $('#copreBollo').is(':checked');
 
-        importoAssicurazione = Math.max(0, totaleDocumento - franchigia - (copreBollo ? 0 : bollo));
+        // Since copreBollo does NOT exist, assume bollo is NOT covered
+        importoAssicurazione = Math.max(0, totaleDocumento - franchigia - bollo);
         totaleDaPagare = totaleDocumento - importoAssicurazione;
 
         $assItem.show();
@@ -1089,16 +1088,21 @@
         $assItem.hide();
     }
 
+    // Format Euro with comma decimal and thousand separator
+    const formatEuro = (value) =>
+        '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
     // Update UI
-    $('#imponibile').text(`€${imponibile.toFixed(2)}`);
-    $('#nonImponibile').text(`€${nonImponibile.toFixed(2)}`);
-    $('#totaleIva').text(`€${totaleIva.toFixed(2)}`);
-    $('#bollo').text(`€${bollo.toFixed(2)}`);
-    $('#totaleDocumento').text(`€${totaleDocumento.toFixed(2)}`);
-    $('#importoAssicurazione').text(`€${importoAssicurazione.toFixed(2)}`);
-    $('#totaleDaPagare').text(`€${totaleDaPagare.toFixed(2)}`);
-    $('#final_amount').val(importoAssicurazione.toFixed(2));
+    $('#imponibile').text(formatEuro(imponibile));
+    $('#nonImponibile').text(formatEuro(nonImponibile));
+    $('#totaleIva').text(formatEuro(totaleIva));
+    $('#bollo').text(formatEuro(bollo));
+    $('#totaleDocumento').text(formatEuro(totaleDocumento));
+    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
+    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+    $('#final_amount').val(totaleDaPagare.toFixed(2));
 }
+
 
 
 
@@ -1122,10 +1126,10 @@
                 success: function(response) {
                     if (response.success) {
                         toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            }
-                        toastr.success('Fattura salvata con successo!');  
+                            "closeButton": true,
+                            "progressBar": true
+                        }
+                        toastr.success('Fattura salvata con successo!');
 
                         setTimeout(() => {
                             window.location.href = `{{ route('invoices.create') }}`;
@@ -1164,11 +1168,12 @@
                         }
 
                         // Show general alert
-                      toastr.options = {
+                        toastr.options = {
                             "closeButton": true,
                             "progressBar": true
                         }
-                        toastr.error('Per favore, correggi i campi evidenziati.');
+                        toastr.warning('Dati non validi. Per favore, correggi i campi evidenziati.');
+
                     } else {
                         toastr.options = {
                             "closeButton": true,

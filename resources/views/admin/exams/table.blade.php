@@ -29,10 +29,17 @@
         </thead>
         <tbody>
             <tr>
-                @if ($exams->isNotEmpty())
+                @if ($exams->isNotEmpty() && count($exams) > 0)
                     @foreach ($exams as $exam)
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $exam->customer->first_name . ' ' . $exam->customer->last_name }}</td>
+                        <td>
+
+                        <div class="patient-info d-flex flex-column">
+                                                <strong>{{ $exam?->customer?->first_name && $exam?->customer?->last_name?$exam->customer->first_name. ' '.$exam->customer->last_name:'N/A' }}</strong>
+                        <small>{{$exam?->customer?->fiscal_code}}</small>
+                        
+                    </div>
+                        </td>
                         <td>
                             @foreach ($exam->examTypes as $type)
                                 <span class="exam-type">
