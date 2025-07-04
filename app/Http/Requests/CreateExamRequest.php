@@ -51,7 +51,7 @@ class CreateExamRequest extends FormRequest
                 'new_patient_email'          => 'required|email|max:255|unique:customers,email_pec',
                 'new_patient_date_of_birth'  => 'required|date',
                 'new_patient_place_of_birth' => 'required|string|max:255',
-                'new_patient_tax_code'       => 'nullable|string|max:50',
+                'new_patient_tax_code'       => 'nullable|string|size:16',
                 'new_patient_gender'         => 'required',
                 'new_patient_postal_code'    => 'required|digits:5',
                 'new_patient_city'           => 'required|string|max:100',
