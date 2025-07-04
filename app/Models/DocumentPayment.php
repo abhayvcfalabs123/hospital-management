@@ -11,4 +11,13 @@ class DocumentPayment extends Model
     protected $table = 'document_payments';
     protected $guarded = [];
 
+    public function walletItem()
+    {
+        return $this->belongsTo(WalletItem::class, 'wallet_id', 'id');
+    }
+    public function paymentMode()
+    {
+        return $this->belongsTo(PaymentMode::class, 'payment_mode_id', 'id');
+    }
+
 }

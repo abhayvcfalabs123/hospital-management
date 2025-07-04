@@ -90,6 +90,11 @@
                   Nuovo Invoice
                 </a>
              </li>
+             <li>
+                <a href="{{route('invoices.index')}}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
+                  Lista Invoice
+                </a>
+             </li>
           
              
 

@@ -67,6 +67,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::post('doctor-appointments', [MedicalController::class, 'doctorAppointments'])->name('doctor.appointments');
             Route::get('/doctor-by-category', [InvoiceController::class, 'doctorByCategory'])->name('doctor.by.category');
             Route::resource('invoices',InvoiceController::class);
+            Route::get('invoice-filters',[InvoiceController::class, 'invoiceFilterSearch'])->name('invoices.filters');
 
             // ..................... Specialization  Module ..........................//
             Route::get('specialist_index', [SpecializationController::class, 'index'])->name('specialist_index');

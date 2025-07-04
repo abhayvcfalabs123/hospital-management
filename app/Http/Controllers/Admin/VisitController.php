@@ -145,6 +145,7 @@ class VisitController extends Controller
                     'recipient_code'     => $request->new_patient_es_code ?? null,
                     'phone1'             => $request->new_patient_phone,
                     'companies_id'       => 1,
+                    'email_pec'=>$request->new_patient_email
                 ]);
 
                 CustomerAddress::create([

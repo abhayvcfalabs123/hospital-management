@@ -11,4 +11,9 @@ class DocumentInsurances extends Model
     protected $table = 'cml_document_insurances';
     protected $guarded = [];
 
+    public function insuranceType()
+    {
+        return $this->belongsTo(Insurance::class, 'insurance_id', 'id');
+    }
+
 }

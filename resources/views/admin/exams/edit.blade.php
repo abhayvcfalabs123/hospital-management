@@ -72,7 +72,7 @@
                                 <div class="patient-details">
                                     <h5 id="selectedPatientName">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
                                     <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1 }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email }}</span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email_pec }}</span></p>
                                     <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code??'Non specificata' }}</span></p>
                                     <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$exam->customer->customerAddress?$exam->customer->customerAddress->address_line_1." ".$exam->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>

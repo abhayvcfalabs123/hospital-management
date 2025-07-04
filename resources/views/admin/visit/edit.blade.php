@@ -45,7 +45,7 @@ $orari_disponibili = [
                                 <div class="patient-details">
                                     <h5 id="selectedPatientName">{{ $appointment->customer->first_name }} {{ $appointment->customer->last_name }}</h5>
                                     <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $appointment->customer->phone1??'Non specificata' }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email??'Non specificata' }}</span></p>
+                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $appointment->customer->email_pec??'Non specificata' }}</span></p>
                                     <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $appointment->customer->fiscal_code??'Non specificata' }}</span></p>
                                     <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$appointment->customer->customerAddress?$appointment->customer->customerAddress->address_line_1." ".$appointment->customer->customerAddress->city:'Non specificata' }} </span></p>
                                 </div>

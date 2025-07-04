@@ -714,7 +714,7 @@
     return `
         <div class="search-result-item" data-id="${patient.id}">
             <div class="result-name">${patient.first_name} ${patient.last_name}</div>
-            <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
+            <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email_pec ?? 'Non specificata'}</div>
             <div class="result-fiscal">Fiscal Code: ${patient.fiscal_code ?? 'Non specificata'}</div>
             <div class="result-address">Address: ${patient.customer_address ? patient.customer_address.address_line_1 + ' ' + patient.customer_address.city : 'Non specificata'}</div>
         </div>
@@ -757,7 +757,7 @@
     $('#selectedPatientId').val(patient.id);
     $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
     $('#selectedPatientPhone').text(patient.telefono);
-    $('#selectedPatientEmail').text(patient.email);
+    $('#selectedPatientEmail').text(patient.email_pec);
     $('#selectedPatientAddress').text(patient.address);
     $('#selectedPatientFiscalCode').text(patient.fiscal_code);
     $('#selectedPatientInfo').show();
@@ -880,7 +880,7 @@
                 document.getElementById('selectedPatientId').value = patient.id;
                 document.getElementById('selectedPatientName').textContent = `${patient.nome} ${patient.cognome}`;
                 document.getElementById('selectedPatientPhone').textContent = patient.telefono;
-                document.getElementById('selectedPatientEmail').textContent = patient.email || 'Non specificata';
+                document.getElementById('selectedPatientEmail').textContent = patient.email_pec || 'Non specificata';
                 document.getElementById('selectedPatientInfo').style.display = 'block';
             }
 

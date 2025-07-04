@@ -281,7 +281,7 @@ function displaySearchResults(patients) {
         return `
             <div class="search-result-item" data-id="${patient.customer_id}">
                 <div class="result-name">${patient.first_name} ${patient.last_name}</div>
-                <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
+                <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email_pec ?? 'Non specificata'}</div>
             </div>
         `;
     }).join('');

@@ -11,4 +11,13 @@ class DocumentProduct extends Model
     protected $table = 'document_products';
     protected $guarded = [];
 
+    public function  doctor()
+    {
+        return $this->belongsTo(DoctorInfo::class, 'doctor_id', 'id');
+    }
+    public function service()
+    {
+        return $this->belongsTo(DoctorService::class, 'service_id', 'id');
+    }
+
 }

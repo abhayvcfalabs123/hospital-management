@@ -463,7 +463,7 @@
     return `
         <div class="search-result-item" data-id="${patient.id}">
             <div class="result-name">${patient.first_name} ${patient.last_name}</div>
-            <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email ?? 'Non specificata'}</div>
+            <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email_pec ?? 'Non specificata'}</div>
             <div class="result-fiscal">Fiscal Code: ${patient.fiscal_code ?? 'Non specificata'}</div>
             <div class="result-address">Address: ${patient.customer_address ? patient.customer_address.address_line_1 + ' ' + patient.customer_address.city : 'Non specificata'}</div>
         </div>

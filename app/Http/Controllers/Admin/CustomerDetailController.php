@@ -78,7 +78,7 @@ class CustomerDetailController extends Controller
                 'place_of_birth'     => $request->place_of_birth,
                 'province_of_birth'  => $request->province_of_birth,
                 'gender'             => $request->gender,
-                'email'              => $request->email,
+                'email_pec'              => $request->email,
                 'fiscal_code'        => $request->fiscal_code,
                 'recipient_code'     => $request->new_patient_es_code ?? null,
                 'phone1'             => $request->phone,

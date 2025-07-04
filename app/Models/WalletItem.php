@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class WalletItem extends Model
+{
+    protected $table = 'wallet_items';
+    protected $guarded = ['id'];
+    use HasFactory;
+    
+}

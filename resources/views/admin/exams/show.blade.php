@@ -733,7 +733,7 @@
                 document.getElementById('selectedPatientId').value = patient.id;
                 document.getElementById('selectedPatientName').textContent = `${patient.nome} ${patient.cognome}`;
                 document.getElementById('selectedPatientPhone').textContent = patient.telefono;
-                document.getElementById('selectedPatientEmail').textContent = patient.email || 'Non specificata';
+                document.getElementById('selectedPatientEmail').textContent = patient.email_pec || 'Non specificata';
                 document.getElementById('selectedPatientInfo').style.display = 'block';
             }
 

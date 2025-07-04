@@ -10,6 +10,8 @@ use App\Models\DocumentPayment;
 use App\Models\DocumentProduct;
 use App\Models\Documents;
 use App\Models\DocumentType;
+use App\Models\PaymentMode;
+use Dom\Document;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,8 +24,51 @@ class InvoiceController extends Controller
      */
     public function index()
     {
-        //
+        $totalInvoices = Documents::where('document_type', 1)
+            ->where('document_is_delete', 0)
+            ->count();
+    
+        $paidInvoices = Documents::where('document_type', 1)
+            ->where('document_is_delete', 0)
+            ->whereHas('documentPayments', function ($q) {
+                $q->where('payment_status', 1); // Paid
+            })
+            ->count();
+    
+        $unpaidInvoices = Documents::where('document_type', 1)
+            ->where('document_is_delete', 0)
+            ->whereHas('documentPayments', function ($q) {
+                $q->where('payment_status', 0); // Unpaid
+            })
+            ->count();
+    
+        $totalPaidAmount = Documents::where('document_type', 1)
+            ->where('document_is_delete', 0)
+            ->whereHas('documentPayments', function ($q) {
+                $q->where('payment_status', 1);
+            })
+            ->sum('document_amount');
+    
+        $totalDueAmount = Documents::where('document_type', 1)
+            ->where('document_is_delete', 0)
+            ->whereHas('documentPayments', function ($q) {
+                $q->where('payment_status', 0);
+            })
+            ->sum('document_amount');
+    
+        $documentTypes = DocumentType::all();
+        //  dd($totalPaidAmount);
+    
+        return view('admin.invoices.index', compact(
+            'documentTypes',
+            'totalInvoices',
+            'paidInvoices',
+            'unpaidInvoices',
+            'totalPaidAmount',
+            'totalDueAmount'
+        ));
     }
+    
 
     /**
      * Show the form for creating a new resource.
@@ -49,6 +94,69 @@ class InvoiceController extends Controller
 
 
     }
+
+    public function invoiceFilterSearch(Request $request)
+{
+    $searchTerm = trim($request->searchTerm);
+    $filterDateFrom = $request->filterDateFrom;
+    $filterDateTo = $request->filterDateTo;
+    $filterStatus = $request->filterStatus;
+    $filterType= $request->filterType;
+
+    $perPage = $request->perPage ?? 15;
+    $page = $request->page ?? 1;
+
+    $query = Documents::with(['customer','documentType','documentPayments','documentPaymentTransactions'=>function($q){
+        $q->with('paymentMode');
+    }])
+        ->where('document_type', 1)
+        ->where('document_is_delete', 0);
+
+    // Search filter
+    $query->when($searchTerm, function ($q) use ($searchTerm) {
+        $q->where(function ($q) use ($searchTerm) {
+            $q->whereHas('customer', function ($q2) use ($searchTerm) {
+                $q2->where('first_name', 'LIKE', "%{$searchTerm}%")
+                   ->orWhere('last_name', 'LIKE', "%{$searchTerm}%")
+                   ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$searchTerm}%"]);
+            })->orWhere('document_number', 'like', "%{$searchTerm}%")
+              ->orWhere('document_amount', 'like', "%{$searchTerm}%");
+        });
+    });
+
+    // Date filter
+    $query->when($filterDateFrom && $filterDateTo, function ($q) use ($filterDateFrom, $filterDateTo) {
+        $q->whereBetween('document_create_date', [$filterDateFrom, $filterDateTo]);
+    })->when($filterDateFrom && !$filterDateTo, function ($q) use ($filterDateFrom) {
+        $q->where('document_create_date', '>=', $filterDateFrom);
+    })->when(!$filterDateFrom && $filterDateTo, function ($q) use ($filterDateTo) {
+        $q->where('document_create_date', '<=', $filterDateTo);
+    });
+
+    $filterStatus !== 'all' ? $query->whereHas('documentPayments', fn($q) => $q->where('payment_status', $filterStatus === 'paid' ? 1 : 0)) : null;
+
+    if ($filterType && $filterType !== 'all') {
+        $query->where('document_type', $filterType);
+    }
+
+    
+
+    // Optional ordering
+    $query->orderBy('document_create_date', 'desc');
+
+    // Paginate
+    $invoices = $query->paginate($perPage, ['*'], 'page', $page);
+
+    // Render view
+    $view = view('admin.invoices.table', compact('invoices'))->render();
+
+    return response()->json([
+        'status' => 200,
+        'view' => $view,
+        'message' => 'Invoices fetched successfully',
+    ]);
+}
+
     public function doctorByCategory(Request $request)
     {
         $categoryId = $request->category_id;
@@ -155,7 +263,7 @@ class InvoiceController extends Controller
                 "document_payment_id" => $payment->id,
                 "transfar"=> 0,
                 "relate_document"=>1,
-                // "payment_date" => $request->expiry_date,
+                "payment_date" => $request->payment_date,
                 "wallet_id" => $request->account_type_id ? $request->account_type_id : null,
                 "payment_mode_id" => $request->payment_mode,
                 "amount" => (float) ($request->final_amount),
@@ -206,7 +314,22 @@ class InvoiceController extends Controller
      */
     public function show($id)
     {
-        //
+        $invoice=Documents::with(['customer', 'documentType', 'products'=>function ($query){
+            $query->with(['doctor', 'service'=>function($subquery) {
+                $subquery->with( 'specialization','doctor');
+            }]);
+        }, 'documentPayments'=>function($subquery){
+            $subquery->with('paymentMode','walletItem');
+        }, 'documentPaymentTransactions' => function($q) {
+            $q->with('paymentMode');
+        },'insurance'=>function($query){
+            $query->with('insuranceType');
+        }])->where('id', $id)
+        ->where('document_is_delete', 0)
+        ->first();
+        // dd($invoice?->insurance);
+
+         return view('admin.invoices.show', compact('invoice'));
     }
 
     /**
@@ -239,7 +362,17 @@ class InvoiceController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-    {
-        //
+{
+    $invoice = Documents::findOrFail($id);
+
+    try {
+        $invoice->document_is_delete = 1;
+        $invoice->save();
+
+        return response()->json(['success' => true, 'message' => 'Invoice deleted successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' =>$e->getMessage()], 500);
     }
+}
+
 }

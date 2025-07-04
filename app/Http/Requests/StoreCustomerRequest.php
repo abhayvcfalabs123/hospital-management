@@ -27,7 +27,7 @@ class StoreCustomerRequest extends FormRequest
                 'first_name'           => 'required|string|max:255',
                 'last_name'        => 'required|string|max:255',
                 'phone'          => 'required|string|max:20',
-                'email'          => 'required|email|max:255|unique:customers,email',
+                'email'          => 'required|email|max:255|unique:customers,email_pec',
                 'date_of_birth'  => 'required|date',
                 'place_of_birth' => 'required|string|max:255',
                 'province_of_birth' => 'required|string|max:255',
