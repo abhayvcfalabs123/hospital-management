@@ -107,7 +107,7 @@ function getStatoFatturaBadge($stato) {
                         </a>
 
                         </a>
-                        <a class="btn btn-primary btn-sm" href="http://127.0.0.1:8001/admin/visit/4/edit" title="Modifica">
+                        <a class="btn btn-primary btn-sm" href="{{ route('invoices.edit', ['invoice' => $invoice->id]) }}" title="Modifica">
                             <i class="fas fa-edit"></i>
                         </a>
                         <a href="javascript:void(0)"

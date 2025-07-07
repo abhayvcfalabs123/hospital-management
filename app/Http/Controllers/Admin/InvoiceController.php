@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreInvoiceRequest;
+use App\Http\Requests\UpdateExamRequest;
+use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Category;
 use App\Models\DoctorService;
 use App\Models\DocumentPayment;
@@ -12,6 +14,7 @@ use App\Models\Documents;
 use App\Models\DocumentType;
 use App\Models\PaymentMode;
 use Dom\Document;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -27,38 +30,38 @@ class InvoiceController extends Controller
         $totalInvoices = Documents::where('document_type', 1)
             ->where('document_is_delete', 0)
             ->count();
-    
+
         $paidInvoices = Documents::where('document_type', 1)
             ->where('document_is_delete', 0)
             ->whereHas('documentPayments', function ($q) {
                 $q->where('payment_status', 1); // Paid
             })
             ->count();
-    
+
         $unpaidInvoices = Documents::where('document_type', 1)
             ->where('document_is_delete', 0)
             ->whereHas('documentPayments', function ($q) {
                 $q->where('payment_status', 0); // Unpaid
             })
             ->count();
-    
+
         $totalPaidAmount = Documents::where('document_type', 1)
             ->where('document_is_delete', 0)
             ->whereHas('documentPayments', function ($q) {
                 $q->where('payment_status', 1);
             })
             ->sum('document_amount');
-    
+
         $totalDueAmount = Documents::where('document_type', 1)
             ->where('document_is_delete', 0)
             ->whereHas('documentPayments', function ($q) {
                 $q->where('payment_status', 0);
             })
             ->sum('document_amount');
-    
+
         $documentTypes = DocumentType::all();
         //  dd($totalPaidAmount);
-    
+
         return view('admin.invoices.index', compact(
             'documentTypes',
             'totalInvoices',
@@ -68,7 +71,7 @@ class InvoiceController extends Controller
             'totalDueAmount'
         ));
     }
-    
+
 
     /**
      * Show the form for creating a new resource.
@@ -77,9 +80,9 @@ class InvoiceController extends Controller
      */
     public function create()
     {
-        $totalInvoices=Documents::where('document_type', 1)
+        $totalInvoices = Documents::where('document_type', 1)
             ->count();
-        $specializations=Category::where('status', 1)
+        $specializations = Category::where('status', 1)
             ->where('is_deleted', 0)
             ->select('id', 'name')
             ->get();
@@ -87,80 +90,78 @@ class InvoiceController extends Controller
 
         $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
         $payment_mode = DB::select('SELECT * FROM payment_mode');
-    
-        $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();  
+
+        $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
         $documentTypes = DocumentType::first();
-        return view('admin.invoices.create', compact('totalInvoices','documentTypes', 'specializations','vats', 'payment_mode', 'insurances', 'wallets'));
-
-
+        return view('admin.invoices.create', compact('totalInvoices', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets'));
     }
 
     public function invoiceFilterSearch(Request $request)
-{
-    $searchTerm = trim($request->searchTerm);
-    $filterDateFrom = $request->filterDateFrom;
-    $filterDateTo = $request->filterDateTo;
-    $filterStatus = $request->filterStatus;
-    $filterType= $request->filterType;
+    {
+        $searchTerm = trim($request->searchTerm);
+        $filterDateFrom = $request->filterDateFrom;
+        $filterDateTo = $request->filterDateTo;
+        $filterStatus = $request->filterStatus;
+        $filterType = $request->filterType;
 
-    $perPage = $request->perPage ?? 15;
-    $page = $request->page ?? 1;
+        $perPage = $request->perPage ?? 15;
+        $page = $request->page ?? 1;
 
-    $query = Documents::with(['customer','documentType','documentPayments','documentPaymentTransactions'=>function($q){
-        $q->with('paymentMode');
-    }])
-        ->where('document_type', 1)
-        ->where('document_is_delete', 0);
+        $query = Documents::with(['customer', 'documentType', 'documentPayments', 'documentPaymentTransactions' => function ($q) {
+            $q->with('paymentMode');
+        }])
+            ->where('document_type', 1)
+            ->where('document_is_delete', 0);
 
-    // Search filter
-    $query->when($searchTerm, function ($q) use ($searchTerm) {
-        $q->where(function ($q) use ($searchTerm) {
-            $q->whereHas('customer', function ($q2) use ($searchTerm) {
-                $q2->where('first_name', 'LIKE', "%{$searchTerm}%")
-                   ->orWhere('last_name', 'LIKE', "%{$searchTerm}%")
-                   ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$searchTerm}%"]);
-            })->orWhere('document_number', 'like', "%{$searchTerm}%")
-              ->orWhere('document_amount', 'like', "%{$searchTerm}%");
+        // Search filter
+        $query->when($searchTerm, function ($q) use ($searchTerm) {
+            $q->where(function ($q) use ($searchTerm) {
+                $q->whereHas('customer', function ($q2) use ($searchTerm) {
+                    $q2->where('first_name', 'LIKE', "%{$searchTerm}%")
+                        ->orWhere('last_name', 'LIKE', "%{$searchTerm}%")
+                        ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$searchTerm}%"]);
+                })->orWhere('document_number', 'like', "%{$searchTerm}%")
+                    ->orWhere('document_amount', 'like', "%{$searchTerm}%");
+            });
         });
-    });
 
-    // Date filter
-    $query->when($filterDateFrom && $filterDateTo, function ($q) use ($filterDateFrom, $filterDateTo) {
-        $q->whereBetween('document_create_date', [$filterDateFrom, $filterDateTo]);
-    })->when($filterDateFrom && !$filterDateTo, function ($q) use ($filterDateFrom) {
-        $q->where('document_create_date', '>=', $filterDateFrom);
-    })->when(!$filterDateFrom && $filterDateTo, function ($q) use ($filterDateTo) {
-        $q->where('document_create_date', '<=', $filterDateTo);
-    });
+        // Date filter
+        $query->when($filterDateFrom && $filterDateTo, function ($q) use ($filterDateFrom, $filterDateTo) {
+            $q->whereBetween('document_create_date', [$filterDateFrom, $filterDateTo]);
+        })->when($filterDateFrom && !$filterDateTo, function ($q) use ($filterDateFrom) {
+            $q->where('document_create_date', '>=', $filterDateFrom);
+        })->when(!$filterDateFrom && $filterDateTo, function ($q) use ($filterDateTo) {
+            $q->where('document_create_date', '<=', $filterDateTo);
+        });
 
-    $filterStatus !== 'all' ? $query->whereHas('documentPayments', fn($q) => $q->where('payment_status', $filterStatus === 'paid' ? 1 : 0)) : null;
+        $filterStatus !== 'all' ? $query->whereHas('documentPayments', fn($q) => $q->where('payment_status', $filterStatus === 'paid' ? 1 : 0)) : null;
 
-    if ($filterType && $filterType !== 'all') {
-        $query->where('document_type', $filterType);
+        if ($filterType && $filterType !== 'all') {
+            $query->where('document_type', $filterType);
+        }
+
+
+
+        // Optional ordering
+        $query->orderBy('document_create_date', 'desc');
+
+        // Paginate
+        $invoices = $query->paginate($perPage, ['*'], 'page', $page);
+
+        // Render view
+        $view = view('admin.invoices.table', compact('invoices'))->render();
+
+        return response()->json([
+            'status' => 200,
+            'view' => $view,
+            'message' => 'Invoices fetched successfully',
+        ]);
     }
-
-    
-
-    // Optional ordering
-    $query->orderBy('document_create_date', 'desc');
-
-    // Paginate
-    $invoices = $query->paginate($perPage, ['*'], 'page', $page);
-
-    // Render view
-    $view = view('admin.invoices.table', compact('invoices'))->render();
-
-    return response()->json([
-        'status' => 200,
-        'view' => $view,
-        'message' => 'Invoices fetched successfully',
-    ]);
-}
 
     public function doctorByCategory(Request $request)
     {
         $categoryId = $request->category_id;
-    
+
         $doctors = DoctorService::where('sub_specialization', $categoryId)
             ->with([
                 'doctor' => function ($query) {
@@ -168,14 +169,14 @@ class InvoiceController extends Controller
                 }
             ])
             ->get();
-    
+
         if ($doctors->isEmpty()) {
-            return response()->json(['data' => null, 'message' => __('messages.No_records_found')], 400);
+            return response()->json(['data' => null, 'message' => __('messages.No_records_found')], 404);
         }
-    
+
         return response()->json(['data' => $doctors, 'message' => __('record_found')]);
     }
-    
+
     /**
      * Store a newly created resource in storage.
      *
@@ -185,7 +186,7 @@ class InvoiceController extends Controller
     public function store(StoreInvoiceRequest $request)
     {
         DB::beginTransaction();
-    
+
         try {
             // 1. Create Document
             $document = Documents::create([
@@ -194,7 +195,7 @@ class InvoiceController extends Controller
                 'user_id'                  => auth()->id(),
                 'document_create_date'     => $request->document_create_date,
                 'document_number'          => $request->document_number,
-                'document_type'            => $request->document_type??1,
+                'document_type'            => $request->document_type ?? 1,
                 'customer_recipient_code'  => '',
                 'sdi_trans_format'         => '',
                 'sdi_tp'                   => '',
@@ -208,7 +209,7 @@ class InvoiceController extends Controller
                 'created_at'               => now(),
                 'updated_at'               => now(),
             ]);
-    
+
             // 2. Add Document Products
             foreach ($request->services as $sp) {
                 $document->products()->create([
@@ -231,15 +232,15 @@ class InvoiceController extends Controller
                     'updated_at'       => now(),
                     // 'description'      => $sp['service_name'],
                     'doctor_id'        => $sp['doctor'],
-                    // 'doc_info_id'      => $sp['doc_info_id'] ?? null,
+                    'doc_info_id'      => $sp['doctor'] ?? null,
                     'service_id'       => $sp['service_id'],
                     // 'doctor_name'      => $sp['doctor_name'],
                     // 'service_name'     => $sp['service_name'],
                 ]);
             }
-    
+
             // 3. Add Payment Info
-            $payment=DocumentPayment::create([
+            $payment = DocumentPayment::create([
                 "document_id"         => $document->id,
                 "expire_date"         => now()->addDays(30),
                 "wallet_id"           => $request->account_type_id ?? null,
@@ -261,8 +262,8 @@ class InvoiceController extends Controller
                 "customer_id" => $request->customer_id,
                 "document_id" => $document->id,
                 "document_payment_id" => $payment->id,
-                "transfar"=> 0,
-                "relate_document"=>1,
+                "transfar" => 0,
+                "relate_document" => 1,
                 "payment_date" => $request->payment_date,
                 "wallet_id" => $request->account_type_id ? $request->account_type_id : null,
                 "payment_mode_id" => $request->payment_mode,
@@ -270,35 +271,33 @@ class InvoiceController extends Controller
                 'created_at' => now(),
                 'updated_at' => now()
             ]);
-        if ($request->has_insurance && $request->has_insurance==1) {
-            DB::table('cml_document_insurances')->updateOrInsert(
-                [
-                    'document_id' => $document->id
-                ],
-                [
-                    'insurance_id' => $request->insurance_id ?? null,
-                    'amount' => $request->deductible_amount ?? 0,
-                    'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
-                    'insurance_number' => $request->insurance_number,
-                    'created_at' => date('Y-m-d H:i:s'),
-                    'updated_at' => date('Y-m-d H:i:s')
-                ]
-            );
+            if ($request->has_insurance && $request->has_insurance == 1) {
+                DB::table('cml_document_insurances')->updateOrInsert(
+                    [
+                        'document_id' => $document->id
+                    ],
+                    [
+                        'insurance_id' => $request->insurance_id ?? null,
+                        'amount' => $request->deductible_amount ?? 0,
+                        'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                        'insurance_number' => $request->insurance_number,
+                        'created_at' => date('Y-m-d H:i:s'),
+                        'updated_at' => date('Y-m-d H:i:s')
+                    ]
+                );
+            }
 
-        }   
 
-        
-    
+
             DB::commit();
-    
+
             return response()->json([
                 'success' => true,
                 'message' => __('Invoice created successfully.')
             ]);
-    
         } catch (\Exception $e) {
             DB::rollBack();
-    
+
             return response()->json([
                 'success' => false,
                 'message' => __('Error creating invoice: ') . $e->getMessage()
@@ -314,22 +313,22 @@ class InvoiceController extends Controller
      */
     public function show($id)
     {
-        $invoice=Documents::with(['customer', 'documentType', 'products'=>function ($query){
-            $query->with(['doctor', 'service'=>function($subquery) {
-                $subquery->with( 'specialization','doctor');
+        $invoice = Documents::with(['customer', 'documentType', 'products' => function ($query) {
+            $query->with(['doctor', 'service' => function ($subquery) {
+                $subquery->with('specialization', 'doctor');
             }]);
-        }, 'documentPayments'=>function($subquery){
-            $subquery->with('paymentMode','walletItem');
-        }, 'documentPaymentTransactions' => function($q) {
+        }, 'documentPayments' => function ($subquery) {
+            $subquery->with('paymentMode', 'walletItem');
+        }, 'documentPaymentTransactions' => function ($q) {
             $q->with('paymentMode');
-        },'insurance'=>function($query){
+        }, 'insurance' => function ($query) {
             $query->with('insuranceType');
         }])->where('id', $id)
-        ->where('document_is_delete', 0)
-        ->first();
+            ->where('document_is_delete', 0)
+            ->first();
         // dd($invoice?->insurance);
 
-         return view('admin.invoices.show', compact('invoice'));
+        return view('admin.invoices.show', compact('invoice'));
     }
 
     /**
@@ -340,7 +339,34 @@ class InvoiceController extends Controller
      */
     public function edit($id)
     {
-        //
+        $invoice = Documents::with(['customer', 'documentType', 'products' => function ($query) {
+            $query->with(['doctor', 'service' => function ($subquery) {
+                $subquery->with('specialization', 'doctor');
+            }]);
+        }, 'documentPayments' => function ($subquery) {
+            $subquery->with('paymentMode', 'walletItem');
+        }, 'documentPaymentTransactions' => function ($q) {
+            $q->with('paymentMode');
+        }, 'insurance' => function ($query) {
+            $query->with('insuranceType');
+        }])->where('id', $id)
+            ->where('document_is_delete', 0)
+            ->first();
+        // dd($invoice?->documentPaymentTransactions?->payment_date);
+
+        $specializations = Category::where('status', 1)
+            ->where('is_deleted', 0)
+            ->select('id', 'name')
+            ->get();
+
+        $vats = DB::select('SELECT * FROM vats WHERE is_delete = 0');
+
+        $insurances = DB::select('SELECT * FROM cml_insurances WHERE is_deleted = 0');
+        $payment_mode = DB::select('SELECT * FROM payment_mode');
+
+        $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
+        $documentTypes = DocumentType::first();
+        return view('admin.invoices.edit', compact('invoice', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets'));
     }
 
     /**
@@ -350,10 +376,116 @@ class InvoiceController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+ 
+    
+     public function update(UpdateInvoiceRequest $request, $id)
+     {
+         try {
+             DB::beginTransaction();
+     
+             $document = Documents::findOrFail($id);
+             $document->update([
+                 'customer_id' => $request->customer_id,
+                 'document_type' => $request->document_type,
+                 'document_create_date' => $request->document_create_date,
+                 'document_number' => $request->document_number,
+             ]);
+     
+             // Step 1: Get existing product IDs for this document
+             $existingProductIds = DocumentProduct::where('document_id', $id)->pluck('id')->toArray();
+     
+             // Step 2: Track IDs from the request
+             $submittedProductIds = [];
+     
+             foreach ($request->services as $service) {
+                 if (!empty($service['product_id'])) {
+                     $submittedProductIds[] = (int) $service['product_id'];
+                 }
+     
+                 $product = DocumentProduct::find($service['product_id'] ?? null);
+     
+                 if ($product) {
+                     $product->update([
+                         'doctor_id' => $service['doctor'],
+                         'price' => (float) $service['price'],
+                         'vat' => $service['vat'],
+                         'total_vat' => (float) $service['vat'],
+                         'total_withoutvat' => (float) $service['price'],
+                         'total' => (float) $service['price'],
+                         'service_id' => $service['service_id'],
+                     ]);
+                 } else {
+                     DocumentProduct::create([
+                         'code' => '',
+                         'product_id' => null,
+                         'document_id' => $document->id,
+                         'price' => (float) $service['price'],
+                         'quantity' => 1,
+                         'vat' => $service['vat'],
+                         'discount' => 0,
+                         'price_discounted' => (float) $service['price'],
+                         'total_vat' => (float) $service['vat'],
+                         'total_withoutvat' => (float) $service['price'],
+                         'u_measure' => null,
+                         'total' => (float) $service['price'],
+                         'type' => 1,
+                         'created_at' => now(),
+                         'updated_at' => now(),
+                         'doctor_id' => $service['doctor'],
+                         'doc_info_id' => $service['doctor'] ?? null,
+                         'service_id' => $service['service_id'],
+                     ]);
+                 }
+             }
+     
+             // Step 3: Delete removed products
+             $idsToDelete = array_diff($existingProductIds, $submittedProductIds);
+             if (!empty($idsToDelete)) {
+                 DocumentProduct::whereIn('id', $idsToDelete)->delete();
+             }
+     
+             // Payment update...
+             $payment = DocumentPayment::where('document_id', $id)->first();
+             if ($payment) {
+                 $payment->update([
+                     "wallet_id" => $request->account_type_id ?? null,
+                     "payment_mode_id" => $request->payment_mode,
+                     "amount" => (float) $request->final_amount,
+                 ]);
+             }
+     
+             // Insurance handling...
+             if ($request->has_insurance && $request->has_insurance == 1) {
+                 DB::table('cml_document_insurances')->updateOrInsert(
+                     ['document_id' => $document->id],
+                     [
+                         'insurance_id' => $request->insurance_id ?? null,
+                         'amount' => $request->deductible_amount ?? 0,
+                         'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                         'insurance_number' => $request->insurance_number,
+                         'created_at' => now(),
+                         'updated_at' => now()
+                     ]
+                 );
+             } else {
+                 DB::table('cml_document_insurances')->where('document_id', $document->id)->delete();
+             }
+     
+             DB::commit();
+     
+             return response()->json(['success' => true, 'message' => __('Invoice updated successfully')]);
+         } catch (Exception $e) {
+             DB::rollBack();
+     
+             return response()->json([
+                 'success' => false,
+                 'message' => __('Error in updating invoice: ') . $e->getMessage()
+             ], 500);
+         }
+     }
+     
+    
+
 
     /**
      * Remove the specified resource from storage.
@@ -362,17 +494,16 @@ class InvoiceController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-{
-    $invoice = Documents::findOrFail($id);
+    {
+        $invoice = Documents::findOrFail($id);
 
-    try {
-        $invoice->document_is_delete = 1;
-        $invoice->save();
+        try {
+            $invoice->document_is_delete = 1;
+            $invoice->save();
 
-        return response()->json(['success' => true, 'message' => 'Invoice deleted successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' =>$e->getMessage()], 500);
+            return response()->json(['success' => true, 'message' => 'Invoice deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
-}
-
 }

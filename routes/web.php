@@ -50,6 +50,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
             //custom route
 
             Route::post('customer_search', [CustomerDetailController::class, 'customerSearch'])->name('customer-search');
+            Route::delete('delete-customer/{id}', [CustomerDetailController::class, 'deleteCustomer'])->name('delete-customer');
 
             Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
             Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
@@ -76,6 +77,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::post('specialist_edit', [SpecializationController::class, 'edit'])->name('specialist_edit');
             Route::post('specialist_update', [SpecializationController::class, 'update'])->name('specialist_update');
             Route::post('specialist_delete', [SpecializationController::class, 'delete'])->name('specialist_delete');
+            Route::get('patient-index',[CustomerDetailController::class,'customerList'])->name('patient.index');
+            Route::get('patient-filters',[CustomerDetailController::class,'filterCustomers'])->name('patient.filters');
 
             //........................... Doctor Module ...........................//
             Route::get('doctor', [DoctorController::class, 'index'])->name('doctor');

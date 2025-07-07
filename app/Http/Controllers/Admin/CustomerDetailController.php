@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCustomerRequest;
+use App\Models\Appointment;
 use Illuminate\Http\Request;
 
 use App\Models\DoctorInfo;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use Illuminate\Support\Carbon;
 
 class CustomerDetailController extends Controller
 {
@@ -152,5 +154,84 @@ class CustomerDetailController extends Controller
             'data'=>$customerData
         ]);
     }
+
+    public function customerList(Request $request)
+    {
+        $baseQuery = Customer::where('is_deleted', 0);
+
+        $totalCustomers = (clone $baseQuery)->count();
+        $maleCustomers = (clone $baseQuery)->where('gender', 'male')->count();
+        $femaleCustomers = (clone $baseQuery)->where('gender', 'female')->count();
+        $todayAppointmentPatients = Appointment::whereDate('appointment_date', now()->toDateString())
+            ->where('status', '!=', 'cancelled')
+            ->count();
+        // dd($todayAppointmentPatients);    
+    
+        return view('admin.patient.patient_list', compact(
+            'totalCustomers',
+            'maleCustomers',
+            'femaleCustomers',
+            'todayAppointmentPatients'
+        ));
+    }
+
+
+
+public function filterCustomers(Request $request)
+{
+    $searchText = $request->searchText;
+    $ageRange = $request->filterAge;
+    $perPage = 10;
+    $page = $request->page ?? 1;
+
+    $query = $query = Customer::with(['customerAddress', 'lastAppointment'])
+    ->select('customers.*')
+    ->where('is_deleted', 0);
+
+
+    // Apply search
+    if ($searchText) {
+        $query->where(function ($q) use ($searchText) {
+            $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+              ->orWhere('last_name', 'LIKE', '%' . $searchText . '%')
+              ->orWhere('phone1', 'LIKE', '%' . $searchText . '%')
+              ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%')
+              ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%$searchText%"]);
+        });
+    }
+
+    // Filter by age range
+    if ($ageRange && $ageRange !== 'all') {
+        [$minAge, $maxAge] = explode('-', $ageRange);
+        $query->whereNotNull('date_of_birth')
+              ->whereBetween(DB::raw('TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())'), [(int)$minAge, (int)$maxAge]);
+    }
+    $customers = $query->orderBy('created_at', 'DESC')
+                       ->paginate($perPage, ['*'], 'page', $page);
+
+    $view = view('admin.patient.table', compact('customers'))->render();
+
+    return response()->json([
+        'status' => 200,
+        'success' => true,
+        'message' => 'Filtered customers retrieved successfully',
+        'data' => $customers,
+        'view' => $view,
+    ]);
+}
+public function deleteCustomer($id)
+{
+    $customer = Customer::findOrFail($id);
+
+    try {
+        $customer->is_deleted = 1;
+        $customer->save();
+
+        return response()->json(['success' => true, 'message' => 'Customer deleted successfully']);
+    } catch (\Exception $e) {
+        return response()->json(['success' => false, 'message' =>$e->getMessage()], 500);
+    }
+}
+
 
 }

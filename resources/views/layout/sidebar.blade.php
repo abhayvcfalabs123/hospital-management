@@ -57,6 +57,14 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                <li class="nav-section">
                   <span class="nav-section-title">Gestione</span>
                </li>
+               <li class="{{ request()->routeIs('patient.index') ? 'active' : '' }}">
+               <a href="{{ route('patient.index') }}"><span class="fa_icon"><i class="fas fa-users"></i>
+                     </span>
+                     Lista Patient
+                  </a>
+
+               </li>
+             
                <li class="{{ request()->routeIs('invoices.create') ? 'active' : '' }}">
                   <a href="{{ route('invoices.create') }}"><span class="fa_icon"><i class="fa-solid fa-plus"></i>
                      </span>
@@ -68,6 +76,7 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                      </span>
                      Lista Invoice
                   </a>
+                
                </li>
             </ul>
         </div>
