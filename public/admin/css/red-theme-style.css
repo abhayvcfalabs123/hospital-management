@@ -123,7 +123,7 @@ a {
 .sidebar-list-item .list-unstyled li a,
 .account-user-avatar a {
     color: #d01123;
-    margin-left: 15px;
+    padding-left: 15px;
 
     /* border-bottom: 1px solid #9ea1a2; */
 }
