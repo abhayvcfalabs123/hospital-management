@@ -56,7 +56,7 @@ class CreateExamRequest extends FormRequest
                 'new_patient_postal_code'    => 'required|digits:5',
                 'new_patient_city'           => 'required|string|max:100',
                 'new_patient_province'       => 'required|string|size:2',
-                'new_patient_country'        => 'required|string|max:100',
+                'new_patient_country'        => 'required|string|size:2',
                 'new_patient_address'        => 'required|string|max:255',
             ]);
         } else {
@@ -113,7 +113,11 @@ class CreateExamRequest extends FormRequest
             'new_patient_province.required' => 'La provincia è obbligatoria.',
             'new_patient_province.string' => 'La provincia deve essere una stringa.',
             'new_patient_province.size' => 'La provincia deve essere composta esattamente da 2 caratteri.',
-            'new_patient_country.required' => 'Il paese è obbligatorio.',
+          'new_patient_country.required' => 'Il campo paese è obbligatorio.',
+'new_patient_country.string'   => 'Il campo paese deve essere una stringa.',
+'new_patient_country.size'     => 'Il campo paese deve contenere esattamente 2 caratteri.',
+
+
             'new_patient_address.required' => 'L\'indirizzo è obbligatorio.',
 
             'customer_id.required' => 'Il paziente esistente è obbligatorio.',
