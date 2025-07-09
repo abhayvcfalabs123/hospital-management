@@ -103,7 +103,7 @@
 
     <div class="filters">
         <div class="search-box">
-        <label class="form-label" style="visibility: hidden;" for="">Search By</label>
+        <label class="form-label text-center"  for="">Cerca</label>
             <div class="search-box">
                 <input type="text" class="form-control" placeholder="Cerca per nome, cognome, telefono o codice fiscale..."
                     id="searchInput">
@@ -135,7 +135,8 @@
 
 
         <div class="actions">
-            <button class="btn btn-primary" onclick="showAddPatientModal()">
+            <h2 style="visibility:hidden;text-align:left" >New</h2>
+            <button class="btn btn-primary mb-3" onclick="showAddPatientModal()">
                 <i class="fas fa-user-plus"></i>
                 Nuovo Paziente
             </button>

@@ -13,31 +13,22 @@
 @endsection
 @section('content')
     <div class="dashboard-inner">
-        @php
+    @php
+    $clientTimezone = 'Europe/Rome'; 
 
-            $orari_disponibili = [
-                '08:00',
-                '08:30',
-                '09:00',
-                '09:30',
-                '10:00',
-                '10:30',
-                '11:00',
-                '11:30',
-                '12:00',
-                '12:30',
-                '14:00',
-                '14:30',
-                '15:00',
-                '15:30',
-                '16:00',
-                '16:30',
-                '17:00',
-                '17:30',
-                '18:00',
-                '18:30',
-            ];
-        @endphp
+    $orari_disponibili = [];
+    for ($h = 0; $h < 24; $h++) {
+        foreach ([0, 30] as $m) {
+            $orari_disponibili[] = str_pad($h, 2, '0', STR_PAD_LEFT) . ':' . str_pad($m, 2, '0', STR_PAD_LEFT);
+        }
+    }
+    $now = \Carbon\Carbon::now($clientTimezone);
+    $minutes = $now->minute <= 30 ? 30 : 60;
+    $nextTime = $now->copy()->setMinutes(0)->addMinutes($minutes)->format('H:i');
+@endphp
+
+
+
 
         <div class="page-header">
             <h2 class="page-title">Nuovo Appuntamento</h2>
@@ -245,20 +236,21 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                                    <input type="date" id="dataAppuntamento" name="appointment_date"
+                                    <input type="date" id="dataAppuntamento" name="appointment_date" value="{{date('Y-m-d')}}"
                                         class="form-control" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="orarioAppuntamento" class="form-label">Orario *</label>
-                                    <select id="orarioAppuntamento" name="appointment_time"
-                                        class="form-control form-select">
-                                        <option value="">Seleziona un orario</option>
-                                        @foreach ($orari_disponibili as $orario)
-                                            <option value="{{ $orario }}">{{ $orario }}</option>
-                                        @endforeach
-                                    </select>
+                                    <select id="orarioAppuntamento" name="appointment_time" class="form-control form-select">
+    <option value="">Seleziona un orario</option>
+    @foreach ($orari_disponibili as $orario)
+        <option value="{{ $orario }}" {{ $orario === $nextTime ? 'selected' : '' }}>
+            {{ $orario }}
+        </option>
+    @endforeach
+</select>
                                 </div>
                             </div>
                         </div>

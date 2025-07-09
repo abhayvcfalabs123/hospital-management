@@ -101,9 +101,14 @@ function getStatoFatturaBadge($stato) {
                 </td>
 
                 <td>
+               
                     <div class="action-buttons">
+
                         <a class="btn btn-info btn-sm" href="{{route('invoices.show',['invoice'=>$invoice->id])}}" title="Dettagli">
                             <i class="fas fa-eye"></i>
+                        </a>
+                        <a class="btn btn-info btn-sm" href="{{route('print',['id'=>$invoice->id])}}" title="Dettagli">
+                        <i class="fa-solid fa-print"></i>
                         </a>
 
                         </a>

@@ -31,7 +31,7 @@ class UpdateInvoiceRequest extends FormRequest
     
             'services'                          => 'required|array|min:1',
             'services.*.specialization'         => 'required|integer|exists:categories,id',
-            'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
+            // 'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
             'services.*.price'                  => 'required|numeric|min:0',
             'services.*.vat'                    => 'required',
     

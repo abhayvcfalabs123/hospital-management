@@ -164,7 +164,7 @@
                         <div class="form-group">
                             <label class="form-label">Modalità di Pagamento</label>
                             <select class="form-control form-select" name="payment_mode">
-                                <option value="">Seleziona</option>
+                                <!-- <option value="">Seleziona</option> -->
                                 @if (!empty($payment_mode))
                                 @foreach ($payment_mode as $mode)
                                 <option @selected($mode->id==10) value="{{$mode->id}}">{{$mode->name}}</option>
@@ -183,7 +183,7 @@
                         <div class="form-group">
                             <label class="form-label">Conto</label>
                             <select class="form-control form-select" name="account_type_id">
-                                <option value="">Seleziona conto</option>
+                                <!-- <option value="">Seleziona conto</option> -->
                                 @if (!empty($wallets))
                                 @foreach ($wallets as $wallet)
                                 <option @selected($wallet->id==1) value="{{$wallet->id}}">{{$wallet->payment}}</option>
@@ -214,7 +214,7 @@
                             <div class="form-group">
                                 <label class="form-label">Assicurazione</label>
                                 <select class="form-control form-select" name="insurance_id">
-                                    <option value="">Seleziona assicurazione</option>
+                                    <!-- <option value="">Seleziona assicurazione</option> -->
                                     @if (!empty($insurances))
                                     @foreach ($insurances as $insurance)
                                     <option value="{{ $insurance->id }}">{{ $insurance->name }}</option>
@@ -347,7 +347,7 @@
                         <div class="form-col-2">
                             <div class="form-group">
                                 <label class="form-label">Codice Fiscale</label>
-                                <input type="text" class="form-control" name="fiscal_code">
+                                <input type="text" class="form-control modal_fiscal_code" name="fiscal_code">
 
                             </div>
                         </div>
@@ -917,7 +917,7 @@
                                 name="services[${serviceCounter}][vat]" 
                                 onchange="calculateTotals()">
                             <option value="">Select</option>    
-                          ${vats.map(s => `<option ${s.id==43?'selected':''} value="${s.value}">${s.name}</option>`).join('')}
+                          ${vats.map(s => `<option ${s.id==35?'selected':''} value="${s.value}">${s.name}</option>`).join('')}
                         </select>
                     </div>
                 </div>
@@ -1187,6 +1187,7 @@
 
         // Gestione modals
         function chiudiModal(id) {
+            $('.modal_fiscal_code').val('');
             document.getElementById(id).classList.remove('show');
         }
         $(document).on('change', '.price-input, .vat-select, #hasAssicurazione, #copreBollo, [name="deductible_amount"]', function() {
@@ -1295,6 +1296,7 @@
                     if (!response || !response.data || response.data.length === 0) {
                         // Cliente non trovato, apri popup nuovo cliente con autocompilazione
                         compilaDatiDaCodiceFiscale(cf);
+                        $('.modal_fiscal_code').val(cf);
                         nuovoCliente();
                         return;
                     }

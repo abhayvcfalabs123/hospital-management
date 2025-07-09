@@ -144,7 +144,7 @@
 
         <div class="filters">
             <div>
-            <label class="form-label" style="visibility: hidden;" for="">Search By</label>
+            <label class="form-label text-center"  for="">Cerca</label>
             <div class="search-box">
                 <input type="text" class="form-control" placeholder="Cerca per  paziente o tipo esame..."
                     id="searchInput">

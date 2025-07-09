@@ -217,7 +217,7 @@
 
     <div class="filters">
         <div>
-            <label class="form-label" style="visibility: hidden;" for="">Search By</label>
+        <label class="form-label text-center"  for="">Cerca</label> 
             <div class="search-box">
                 <input type="text" class="form-control" placeholder="Cerca per numero, paziente o importo..."
                     id="searchInput">
@@ -228,15 +228,15 @@
 
         <div class="date-filter">
             <label for="filterDateFrom" class="form-label">Da:</label>
-            <input type="date" name="filterDateFrom" class="form-control" id="filterDateFrom">
+            <input type="date" name="filterDateFrom" class="form-control" id="filterDateFrom" value="{{date('Y-m-d')}}">
         </div>
 
         <div class="date-filter">
             <label for="filterDateTo" class="form-label">A:</label>
-            <input type="date" name="filterDateTo" class="form-control" id="filterDateTo">
+            <input type="date" name="filterDateTo" class="form-control" id="filterDateTo" value="{{date('Y-m-d')}}">
         </div>
 
-        <div class="status-filter">
+        <div class="status-filter d-none">
             <label for="filterStatus" class="form-label">Stato:</label>
             <select name="filterStatus" class="form-control form-select" id="filterStatus">
                 <option value="all">Tutti</option>
@@ -330,10 +330,10 @@
         <div class="card-header">
             <h4 class="card-title">Elenco Fatture e Ricevute</h4>
             <div class="card-actions">
-                <button class="btn btn-outline-primary btn-sm" onclick="showBulkActions()">
+                <!-- <button class="btn btn-outline-primary btn-sm" onclick="showBulkActions()">
                     <i class="fas fa-tasks"></i>
                     Azioni Multiple
-                </button>
+                </button> -->
                 <button class="btn btn-outline-success btn-sm" onclick="exportInvoices()">
                     <i class="fas fa-download"></i>
                     Esporta
@@ -584,7 +584,7 @@
                 </div>
 
                 <div class="modal-body text-center">
-                    Sei sicuro di voler eliminare questo fattura?
+                    Sei sicuro di voler eliminare questa fattura?
                 </div>
 
                 <div class="modal-footer justify-content-center border-0">
@@ -1089,6 +1089,25 @@
             });
 
         });
+        function exportInvoices() {
+    const searchTerm = $('#searchInput').val().toLowerCase().trim();
+    const filterDateFrom = $('#filterDateFrom').val() || '';
+    const filterDateTo = $('#filterDateTo').val() || '';
+    const filterStatus = $('#filterStatus').val() || 'all';
+    const documentType = $('#filterType').val() || 'all';
+
+    const exportUrl = new URL("{{ route('export-invoice') }}", window.location.origin);
+
+    exportUrl.searchParams.append('searchTerm', searchTerm);
+    exportUrl.searchParams.append('filterDateFrom', filterDateFrom);
+    exportUrl.searchParams.append('filterDateTo', filterDateTo);
+    exportUrl.searchParams.append('filterStatus', filterStatus);
+    exportUrl.searchParams.append('filterType', documentType);
+
+    // Redirect to URL to download the file
+    window.location.href = exportUrl.toString();
+}
+
 
         function invoiceFilters(page = 1) {
             const searchTerm = $('#searchInput').val().toLowerCase().trim();
@@ -1395,10 +1414,10 @@
             }
         }
 
-        // Altre funzioni
-        function exportInvoices() {
-            alert('Esportazione fatture in Excel (simulazione)');
-        }
+        // // Altre funzioni
+        // function exportInvoices() {
+        //     alert('Esportazione fatture in Excel (simulazione)');
+        // }
 
         function generateReport() {
             alert('Generazione report fatturazione (simulazione)');

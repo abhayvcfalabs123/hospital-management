@@ -14,7 +14,7 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
             <div class="account-user-avatar">
                 <a href="">
                     <span>
-                        <img src={{ asset('admin/images/ic-menu-1.svg') }}>
+                        <img src={{ asset('admin/images/admin.svg') }}>
                     </span>
                     {{ Session::get('email') }}
                 </a>
@@ -58,7 +58,7 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                   <span class="nav-section-title">Gestione</span>
                </li>
                <li class="{{ request()->routeIs('patient.index') ? 'active' : '' }}">
-               <a href="{{ route('patient.index') }}"><span class="fa_icon"><i class="fas fa-users"></i>
+               <a href="{{ route('patient.index') }}"><span class="fa_icon mr-2"><i class="fas fa-users"></i>
                      </span>
                      Lista Patient
                   </a>
@@ -66,15 +66,15 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                </li>
              
                <li class="{{ request()->routeIs('invoices.create') ? 'active' : '' }}">
-                  <a href="{{ route('invoices.create') }}"><span class="fa_icon"><i class="fa-solid fa-plus"></i>
+                  <a href="{{ route('invoices.create') }}"><span class="fa_icon mr-2"><i class="fa-solid fa-plus"></i>
                      </span>
-                     Nuovo Invoice
+                     Nuovo Fattura
                   </a>
                </li>
                <li class="{{ request()->routeIs('invoices.index') ? 'active' : '' }}">
                   <a href="{{ route('invoices.index') }}"><span class="fa_icon"><i class="fa-solid fa-file-invoice"></i>
                      </span>
-                     Lista Invoice
+                     Lista Fattura
                   </a>
                 
                </li>

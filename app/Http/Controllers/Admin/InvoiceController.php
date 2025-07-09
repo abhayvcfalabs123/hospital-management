@@ -157,6 +157,56 @@ class InvoiceController extends Controller
             'message' => 'Invoices fetched successfully',
         ]);
     }
+    public function exportInvoicesToXLS(Request $request)
+{
+    $searchTerm = trim($request->searchTerm);
+    $filterDateFrom = $request->filterDateFrom;
+    $filterDateTo = $request->filterDateTo;
+    $filterStatus = $request->filterStatus;
+    $filterType = $request->filterType;
+
+    $query = Documents::with(['customer', 'documentType', 'documentPayments', 'documentPaymentTransactions.paymentMode'])
+        ->where('document_type', 1)
+        ->where('document_is_delete', 0);
+
+    $query->when($searchTerm, function ($q) use ($searchTerm) {
+        $q->where(function ($q) use ($searchTerm) {
+            $q->whereHas('customer', function ($q2) use ($searchTerm) {
+                $q2->where('first_name', 'LIKE', "%{$searchTerm}%")
+                    ->orWhere('last_name', 'LIKE', "%{$searchTerm}%")
+                    ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$searchTerm}%"]);
+            })->orWhere('document_number', 'like', "%{$searchTerm}%")
+              ->orWhere('document_amount', 'like', "%{$searchTerm}%");
+        });
+    });
+
+    $query->when($filterDateFrom && $filterDateTo, fn($q) => $q->whereBetween('document_create_date', [$filterDateFrom, $filterDateTo]))
+        ->when($filterDateFrom && !$filterDateTo, fn($q) => $q->where('document_create_date', '>=', $filterDateFrom))
+        ->when(!$filterDateFrom && $filterDateTo, fn($q) => $q->where('document_create_date', '<=', $filterDateTo));
+
+    if ($filterStatus !== 'all') {
+        $query->whereHas('documentPayments', fn($q) => $q->where('payment_status', $filterStatus === 'paid' ? 1 : 0));
+    }
+
+    if ($filterType && $filterType !== 'all') {
+        $query->where('document_type', $filterType);
+    }
+
+    $invoices = $query->get();
+
+    // Summaries
+    $totalAmount = $invoices->sum('document_amount');
+
+    // Set headers for download
+    header("Content-Type: application/vnd.ms-excel");
+    header("Content-Disposition: attachment; filename=invoices_export.xls");
+    header("Pragma: no-cache");
+    header("Expires: 0");
+
+    echo view('admin.invoices.export', compact('invoices', 'totalAmount'));
+    exit;
+}
+
 
     public function doctorByCategory(Request $request)
     {

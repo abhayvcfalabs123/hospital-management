@@ -50,7 +50,7 @@ function getEta($data_nascita)
                                     </span>
                     
                     @elseif ($customer->gender && $customer->gender=="female")
-                    <span class="gender-badge gender-m">
+                    <span class="gender-badge gender-f">
                                         <i class="fas fa-mars"></i>
                                         Femmina
                                     </span>
