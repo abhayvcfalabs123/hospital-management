@@ -96,7 +96,7 @@
             <ul class="pagination">
                 <li class="page-item {{ $exams->onFirstPage() ? 'disabled' : '' }}">
                     <a class="page-link" href="javascript:void(0)"
-                        onclick="filterExamResults({{ $exams->currentPage() - 1 }})">Previous</a>
+                        onclick="filterExamResults({{ $exams->currentPage() - 1 }})">Precedente</a>
                 </li>
 
                 @for ($i = 1; $i <= $exams->lastPage(); $i++)
@@ -108,7 +108,7 @@
 
                 <li class="page-item {{ !$exams->hasMorePages() ? 'disabled' : '' }}">
                     <a class="page-link" href="javascript:void(0)"
-                        onclick="filterExamResults({{ $exams->currentPage() + 1 }})">Next</a>
+                        onclick="filterExamResults({{ $exams->currentPage() + 1 }})">Successivo</a>
                 </li>
             </ul>
         </div>

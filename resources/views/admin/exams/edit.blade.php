@@ -674,7 +674,7 @@
                                 "closeButton": true,
                                 "progressBar": true
                             }
-                            toastr.error("Invalid Data");
+                            toastr.error("Per favore, verifica i dati inseriti e riprova.");
                             // Handle validation errors from message object
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);

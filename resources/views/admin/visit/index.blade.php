@@ -6,6 +6,18 @@
         width: calc(100% - 410px);
         flex: 0 0 auto;
     }
+    #confirmPresenceModal .modal-dialog,#completeVisitModal .modal-dialog,#cancelVisitModal .modal-dialog {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0;
+    }
+    /* #deleteAppointmentModal .btn-close {
+        width: 1.5rem;
+        height: 1.5rem;
+        background-size: 1.5rem;
+    } */
 </style>
 
 @section('title')
@@ -274,7 +286,7 @@
         <div class="modal-content border-0">
             <div class="modal-header border-0 justify-content-center">
                 <h5 class="modal-title text-center w-100" id="confirmPresenceLabel">Conferma Presenza</h5>
-                <button type="button" class="close btn" data-bs-dismiss="modal" aria-label="Chiudi">
+                <button type="button" class="close btn btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -282,12 +294,54 @@
                 Confermi che il paziente è presente?
             </div>
             <div class="modal-footer justify-content-center border-0">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" class="btn btn-secondary btn-close" data-bs-dismiss="modal">Annulla</button>
                 <button type="button" class="btn btn-success" id="confirmPresenceBtn">Conferma</button>
             </div>
         </div>
     </div>
 </div>
+<!-- Complete Visit Modal -->
+<div class="modal fade" id="completeVisitModal" tabindex="-1" aria-labelledby="completeVisitLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 justify-content-center">
+                <h5 class="modal-title text-center w-100" id="completeVisitLabel">Conferma Completamento</h5>
+                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                Confermi che la visita è stata completata?
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-secondary btn-close" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" class="btn btn-success" id="confirmCompleteVisitBtn">Conferma</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Visit Modal -->
+<div class="modal fade" id="cancelVisitModal" tabindex="-1" aria-labelledby="cancelVisitLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 justify-content-center">
+                <h5 class="modal-title text-center w-100" id="cancelVisitLabel">Conferma Disdetta</h5>
+                <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                Sei sicuro di voler disdire questa visita?
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-secondary btn-close" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" class="btn btn-danger" id="confirmCancelVisitBtn">Disdici</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 
         <!-- Modal per visualizzare referto -->
@@ -316,7 +370,10 @@
         <div class="modal-content border-0">
             <div class="modal-header border-0 justify-content-center">
                 <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+                <button style="border: none;background:transparent" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
+    &times;
+</button>
+
             </div>
 
             <div class="modal-body text-center">
@@ -324,7 +381,7 @@
             </div>
 
             <div class="modal-footer justify-content-center border-0">
-                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" class="btn btn-success btn-close" data-bs-dismiss="modal">Annulla</button>
                 <button type="button" id="confirmAppointmentDeleteBtn" class="btn btn-danger">Elimina</button>
             </div>
         </div>
@@ -335,6 +392,19 @@
 
 
         <script>
+            
+            $('#deleteAppointmentModal .btn-close').click(function() {
+                $('#deleteAppointmentModal').modal('hide');
+            });
+            $('#confirmPresenceModal .btn-close').click(function() {
+                $('#confirmPresenceModal').modal('hide');
+            });
+            $('#completeVisitModal .btn-close').click(function() {
+                $('#completeVisitModal').modal('hide');
+            });
+            $('#cancelVisitModal .btn-close').click(function() {
+                $('#cancelVisitModal').modal('hide');
+            });
             $(document).ready(function () {
               
     let selectedAppointmentId = null;
@@ -403,7 +473,7 @@
                 updateDateDisplay();
                 filterResults();
             }
-            let selectedVisitId = null;
+            var selectedVisitId = null;
 
 // Trigger the modal when button is clicked
 function markAsPresent(id) {
@@ -431,6 +501,63 @@ setTimeout(() => filterResults(), 1500);
         error: function () {
             $('#confirmPresenceModal').modal('hide');
             alert('Errore durante l\'aggiornamento dello stato.');
+        }
+    });
+});
+var selectedVisitId = null;
+
+// Complete Visit
+function completeVisit(id) {
+    selectedVisitId = id;
+    $('#completeVisitModal').modal('show');
+}
+
+$('#confirmCompleteVisitBtn').on('click', function () {
+    if (!selectedVisitId) return;
+
+    $.ajax({
+        url: "{{ route('visit.update-status', ':id') }}".replace(':id', selectedVisitId),
+        type: "PUT",
+        data: {
+            _token: "{{ csrf_token() }}",
+            status: 'completed'
+        },
+        success: function (response) {
+            $('#completeVisitModal').modal('hide');
+            toastr.success('Visita completata!');
+            setTimeout(() => filterResults(), 1500);
+        },
+        error: function () {
+            $('#completeVisitModal').modal('hide');
+            toastr.error("Errore durante il completamento della visita.");
+        }
+    });
+});
+
+// Cancel Visit
+function cancelVisit(id) {
+    selectedVisitId = id;
+    $('#cancelVisitModal').modal('show');
+}
+
+$('#confirmCancelVisitBtn').on('click', function () {
+    if (!selectedVisitId) return;
+
+    $.ajax({
+        url: "{{ route('visit.update-status', ':id') }}".replace(':id', selectedVisitId),
+        type: "PUT",
+        data: {
+            _token: "{{ csrf_token() }}",
+            status: 'cancelled'
+        },
+        success: function (response) {
+            $('#cancelVisitModal').modal('hide');
+            toastr.success('Visita disdetta!');
+            setTimeout(() => filterResults(), 1500);
+        },
+        error: function () {
+            $('#cancelVisitModal').modal('hide');
+            toastr.error("Errore durante la disdetta della visita.");
         }
     });
 });
@@ -569,37 +696,37 @@ setTimeout(() => filterResults(), 1500);
                 });
             }
 
-            function completeVisit(id) {
-                if (confirm('Confermi che la visita è stata completata?')) {
-                    $.ajax({
-                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
-                        type: "PUT",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            status: 'completed'
-                        },
-                        success: function(response) {
-                            location.reload();
-                        }
-                    });
-                }
-            }
+            // function completeVisit(id) {
+            //     if (confirm('Confermi che la visita è stata completata?')) {
+            //         $.ajax({
+            //             url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
+            //             type: "PUT",
+            //             data: {
+            //                 _token: "{{ csrf_token() }}",
+            //                 status: 'completed'
+            //             },
+            //             success: function(response) {
+            //                 location.reload();
+            //             }
+            //         });
+            //     }
+            // }
 
-            function cancelVisit(id) {
-                if (confirm('Sei sicuro di voler disdire questa visita?')) {
-                    $.ajax({
-                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
-                        type: "PUT",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            status: 'cancelled'
-                        },
-                        success: function(response) {
-                            location.reload();
-                        }
-                    });
-                }
-            }
+            // function cancelVisit(id) {
+            //     if (confirm('Sei sicuro di voler disdire questa visita?')) {
+            //         $.ajax({
+            //             url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
+            //             type: "PUT",
+            //             data: {
+            //                 _token: "{{ csrf_token() }}",
+            //                 status: 'cancelled'
+            //             },
+            //             success: function(response) {
+            //                 location.reload();
+            //             }
+            //         });
+            //     }
+            // }
 
             function editVisit(id) {
                 window.location.href = `index.php?page=nuovo-appuntamento&edit=${id}`;

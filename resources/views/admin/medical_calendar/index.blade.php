@@ -123,7 +123,7 @@
         ?>
 
         <div class="page-header">
-            <h2 class="page-title">Calendario Visite - <?php echo $dottore_corrente; ?></h2>
+            <h2 class="page-title">Calendario Visite </h2>
             <p class="page-subtitle">Gestisci le tue visite e inserisci i referti</p>
         </div>
 

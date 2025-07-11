@@ -347,18 +347,18 @@
             <div class="modal-content border-0">
                 <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
                     <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
-                    <button  class="close-exam-modal" style="border:none !important" type="button" class="" data-bs-dismiss="modal" aria-label="Chiudi">
+                    <button   style="border:none !important" type="button" class="btn-close"  aria-label="Chiudi">
                         <span aria-hidden="true">&times;</span>
                     </button>
 
                 </div>
 
                 <div class="modal-body text-center">
-                    Sei sicuro di voler eliminare questa fattura?
+                    Sei sicuro di voler eliminare questa esami?
                 </div>
 
                 <div class="modal-footer justify-content-center border-0">
-                    <button type="button"  class="btn btn-success close-exam-modal" data-bs-dismiss="modal">Annulla</button>
+                    <button type="button"  class="btn btn-success close-exam-modal btn-close" data-bs-dismiss="modal">Annulla</button>
                     <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Elimina</button>
                 </div>
             </div>
@@ -414,6 +414,13 @@
 
 
         <style>
+          #deleteExamModal .modal-dialog {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0;
+    }
             .reports-stats {
                 margin-bottom: 25px;
             }
@@ -600,6 +607,9 @@
         </style>
 
         <script>
+             $('#deleteExamModal .btn-close').click(function() {
+                $('#deleteExamModal').modal('hide');
+            });
             $(document).ready(function() {
 
                 filterExamResults();

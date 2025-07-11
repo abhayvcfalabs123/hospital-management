@@ -1024,49 +1024,54 @@ ORDER BY
 
     public function printPDF($id)
     {
-
-        $document = Documents::where('id', $id)->first();
-        $company = Company::where('id', $document->company_id)->first();
+        $document = Documents::findOrFail($id);
+        $company = Company::find($document->company_id);
         $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
-        $cutomer = Customer::where('id', $document->customer_id)->first();
+        $customer = Customer::find($document->customer_id);
         $document_payments = DocumentPayment::where('document_id', $id)->first();
-        $payment_mode = PaymentMode::where('id', $document_payments->payment_mode_id)->first();
+        $payment_mode = $document_payments ? PaymentMode::find($document_payments->payment_mode_id) : null;
         $documentstatol = DocumentsTotal::where('document_id', $id)->first();
         $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
-        $documentInsuranceName = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
         $documentproduct = DocumentProduct::where('document_id', $id)->get();
-        $amountproduct = DocumentProduct::where('document_id', $id)->first();
-        $total = [];
-        $vat = [];
-        $wthoutvats = [];
-        foreach ($documentproduct as $item) {
-            $total[] = $item->total;
-            $vat[] = $item->total_vat;
-            $wthoutvats[] = $item->total_withoutvat;
-        }
-        $totalvalue = array_sum($total);
-        $totalvat = array_sum($vat);
-        $wthoutvat = array_sum($wthoutvats);
-        $totalDocument = ($document->stamp_amount ?? 0) + $totalvalue;
+    
+        // Totals
+        $total = $documentproduct->pluck('total')->sum();
+        $totalvat = $documentproduct->pluck('total_vat')->sum();
+        $wthoutvat = $documentproduct->pluck('total_withoutvat')->sum();
+        $stampAmount = $document->stamp_amount ?? 0;
+        $totalDocument = $stampAmount + $total;
+    
+        // Insurance & Customer payments
         $customerPaid = $documentinsurance->amount ?? 0;
-
-        $insuranceAmount = (float) ($totalvalue - $customerPaid);
- 
-
-        if (!$documentinsurance->is_stamp_covered) {
-            $customerPaid = $customerPaid + ($document->stamp_amount ?? 0);
+        $insuranceAmount = $total - $customerPaid;
+    
+        if ($documentinsurance) {
+            $insurance = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
+            $documentInsuranceName = $insurance->name ?? '';
+            if ($documentinsurance->is_stamp_covered) {
+                $insuranceAmount += $stampAmount;
+            } else {
+                $customerPaid += $stampAmount;
+            }
         } else {
-            $insuranceAmount = $insuranceAmount + ($document->stamp_amount ?? 0);
+            $documentInsuranceName = '';
         }
-
-      
-
-
-
-        $documentInsuranceName = $documentInsuranceName ? $documentInsuranceName->name : '';
-        $document_type = DocumentType::where('id', $document->document_type)->first();
-        return view('admin.newinvoice', compact('documentproduct', 'wthoutvat', 'document', 'insuranceAmount', 'customerPaid', 'documentInsuranceName', 'document_type','payment_mode','documentinsurance'));
+    
+        $document_type = DocumentType::find($document->document_type);
+    
+        return view('admin.newinvoice', compact(
+            'documentproduct',
+            'wthoutvat',
+            'document',
+            'insuranceAmount',
+            'customerPaid',
+            'documentInsuranceName',
+            'document_type',
+            'payment_mode',
+            'documentinsurance'
+        ));
     }
+    
 
 
     function printDecPDF(Request $request)

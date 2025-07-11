@@ -236,6 +236,7 @@
                                             <p class="text-muted">Seleziona prima una categoria</p>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
 
@@ -767,7 +768,7 @@
     $('#selectedPatientId').val(patient.id);
     $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
     $('#selectedPatientPhone').text(patient.telefono);
-    $('#selectedPatientEmail').text(patient.email_pec);
+    $('#selectedPatientEmail').text(patient.email);
     $('#selectedPatientAddress').text(patient.address);
     $('#selectedPatientFiscalCode').text(patient.fiscal_code);
     $('#selectedPatientInfo').show();
@@ -835,7 +836,7 @@
                                 "closeButton": true,
                                 "progressBar": true
                             }
-                            toastr.error("Invalid Data");
+                            toastr.error("Per favore, verifica i dati inseriti e riprova.");
                             // Handle validation errors from message object
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);
@@ -844,6 +845,15 @@
                                 if ($input.length === 0) {
                                     const convertedName = fieldName.replace(/\./g, '_');
                                     $input = $form.find(`[name="${convertedName}"]`);
+                                }
+                                if (fieldName=='exam_type'){
+                                    const $container = $('#esamiDisponibili');
+                $container.addClass('is-invalid');
+
+                if ($container.find('.invalid-feedback').length === 0) {
+                    const $error = $('<div class="invalid-feedback d-block mt-1"></div>').text(messages[0]);
+                    $container.append($error);
+                }
                                 }
 
                                 if ($input.length > 0) {

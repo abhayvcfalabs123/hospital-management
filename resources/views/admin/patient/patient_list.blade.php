@@ -292,7 +292,7 @@
         </div>
     </div>
     <div class="modal fade" id="deleteCustomerModal" tabindex="-1" aria-labelledby="deleteExamLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0">
                 <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
                     <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
@@ -318,6 +318,13 @@
         .patient-stats {
             margin-bottom: 25px;
         }
+        #deleteCustomerModal .modal-dialog {
+        position: fixed !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0;
+    }
 
         .stats-row {
             display: grid;
