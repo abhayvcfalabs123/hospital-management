@@ -124,6 +124,7 @@
                             <h5 id="nomeCliente"></h5>
                             <p><i class="fas fa-id-card"></i> <span id="cfCliente"></span></p>
                             <p><i class="fas fa-phone"></i> <span id="telCliente"></span></p>
+                            <p><i class="fas fa-solid fa-location-dot"></i><span id="addressCliente"></span></p>
                         </div>
                         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="cambiaCliente()">
                             <i class="fas fa-edit"></i> Cambia
@@ -397,7 +398,7 @@
                     <div class="form-row">
                         <div class="form-col-2">
                             <div class="form-group">
-                                <label class="form-label">Provincia Residenza</label>
+                                <label class="form-label">Provincia Residenza (PZ)</label>
                                 <input type="text" class="form-control" name="province" style="text-transform:uppercase">
                             </div>
                         </div>
@@ -409,7 +410,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Stato Residenza</label>
+                        <label class="form-label">Stato Residenza (IT)</label>
                         <input type="text" class="form-control" name="state" value="Italia">
                     </div>
                     <div class="form-row">
@@ -769,12 +770,13 @@
             document.getElementById('modalNuovoCliente').classList.add('show');
         }
 
-        function selezionaCliente(id, nome, cf, tel) {
+        function selezionaCliente(id, nome, cf, tel,address) {
             document.getElementById('clienteId').value = id;
             document.getElementById('nomeCliente').textContent = nome;
             document.getElementById('cfCliente').textContent = cf;
             document.getElementById('telCliente').textContent = tel;
             document.getElementById('fiscalCode').value = cf;
+            document.getElementById('addressCliente').textContent = address??'N/A';
             document.getElementById('clienteSelezionato').style.display = 'flex';
             chiudiModal('modalClienti');
         }
@@ -784,25 +786,7 @@
             document.getElementById('clienteId').value = '';
         }
 
-        // function salvaCliente() {
-        //     const form = document.getElementById('formNuovoCliente');
-        //     const formData = new FormData(form);
-
-        //     if (!formData.get('nome') || !formData.get('cognome') || !formData.get('cf')) {
-        //         alert('Compila tutti i campi obbligatori');
-        //         return;
-        //     }
-
-        //     const nome = formData.get('nome') + ' ' + formData.get('cognome');
-        //     const cf = formData.get('cf');
-        //     const tel = formData.get('telefono');
-        //     const id = Date.now();
-
-        //     selezionaCliente(id, nome, cf, tel);
-        //     form.reset();
-        //     chiudiModal('modalNuovoCliente');
-        //     alert('Cliente salvato!');
-        // }
+   
         function buildSearchableSelect(id, options, placeholder, onChange) {
             return `
         <div class="searchable-select" data-select-id="${id}">
@@ -882,7 +866,7 @@
             <div class="form-row">
                 <div class="form-col-2">
                     <div class="form-group">
-                        <label class="form-label">Specialization</label>
+                        <label class="form-label">Specializzazione</label>
                         <select class="form-control specialization-select" 
                                 name="services[${serviceCounter}][specialization]" 
                                 id="specialization_${serviceCounter}" 
@@ -894,7 +878,7 @@
                 </div>
                 <div class="form-col-4">
                     <div class="form-group">
-                        <label class="form-label">Doctor</label>
+                        <label class="form-label">Medico</label>
                         <select class="form-control doctor-select" 
                                 name="services[${serviceCounter}][doctor]" 
                                 id="doctor_${serviceCounter}">
@@ -904,7 +888,7 @@
                 </div>
                 <div class="form-col-2">
                     <div class="form-group">
-                        <label class="form-label">Price (€)</label>
+                        <label class="form-label">Prezzo (€)</label>
                         <input type="number" class="form-control price-input" 
                                name="services[${serviceCounter}][price]" 
                                step="0.01" onchange="calculateTotals()">
@@ -912,11 +896,11 @@
                 </div>
                 <div class="form-col-2">
                     <div class="form-group">
-                        <label class="form-label">VAT</label>
+                        <label class="form-label">IVA</label>
                         <select class="form-control vat-select" 
                                 name="services[${serviceCounter}][vat]" 
                                 onchange="calculateTotals()">
-                            <option value="">Select</option>    
+                            <option value="">Seleziona</option>    
                           ${vats.map(s => `<option ${s.id==35?'selected':''} value="${s.value}">${s.name}</option>`).join('')}
                         </select>
                     </div>
@@ -929,10 +913,12 @@
 
             // Apply Select2 to the newly added selects
             $(`#specialization_${serviceCounter}`).select2({
-                width: '100%'
+                width: '100%',
+                  placeholder: 'Seleziona'
             });
             $(`#doctor_${serviceCounter}`).select2({
-                width: '100%'
+                width: '100%',
+                  placeholder: 'Seleziona'
             }).on('select2:select', function(e) {
                 const selectedOption = $(this).find('option:selected');
                 const amount = selectedOption.data('amount');
@@ -987,10 +973,10 @@
                     alertBox
                         .removeClass('d-none')
                         .addClass('alert alert-success')
-                        .html('Customer Registered Successfully!');
+                        .html('Paziente registrato con successo!');
 
-                    // Append data via your helper
-                    selezionaCliente(response.data.id, response.data.full_name, response.data.fiscal_code, response.data.phone);
+                    // Append data via your saveCustomerhelper
+                    selezionaCliente(response.data.id, response.data.full_name, response.data.fiscal_code, response.data.phone,response.data.full_address);
 
                     // Close modal after short delay
                     setTimeout(() => {
@@ -1013,13 +999,13 @@
                         alertBox
                             .removeClass('d-none')
                             .addClass('alert-danger')
-                            .html('Please correct the highlighted fields.');
+                            .html('Per favore compila i campi necessari');
 
                     } else {
                         alertBox
                             .removeClass('d-none')
                             .addClass('alert-danger')
-                            .html('Something went wrong. Please try again later.');
+                            .html('Qualcosa è andato storto. Per favore riprova più tardi.');
 
                     }
                 }
@@ -1132,7 +1118,7 @@
                         toastr.success('Fattura salvata con successo!');
 
                         setTimeout(() => {
-                            window.location.href = `{{ route('invoices.create') }}`;
+                            window.location.href = `{{ route('invoices.index') }}`;
                         }, 2000);
                     } else {
                         toastr.options = {
@@ -1224,9 +1210,20 @@
                         const fullName = p.first_name + " " + p.last_name;
                         const fiscalCode = p.fiscal_code || 'Non specificata';
                         const phoneNo = p.phone1 || 'Non specificato';
+                        const address = p.customer_address || {};
+    const addressLine1 = address.address_line_1 ?? '';
+    const city = address.city ?? '';
+    const province = address.state ?? '';
+    const country = address.country ?? '';
+    const postalCode = address.zip ?? '';
+
+    const fullAddress = [addressLine1, city, province, country, postalCode]
+        .filter(part => part.trim() !== '')
+        .join(', ');
+                        
                         // console.log(fullName, fiscalCode, phoneNo);
                         return `
-                    <div class="cliente-item" onclick="selezionaCliente(${p.id}, '${fullName}', '${fiscalCode}', '${phoneNo}')">
+                    <div class="cliente-item" onclick="selezionaCliente(${p.id}, '${fullName}', '${fiscalCode}', '${phoneNo}','${fullAddress}')">
                         <h5>${fullName}</h5>
                         <p>CF: ${fiscalCode}</p>
                         <p>Tel: ${phoneNo}</p>
@@ -1306,8 +1303,18 @@
                     const fullName = cliente.first_name + " " + cliente.last_name;
                     const fiscalCode = cliente.fiscal_code || 'Non specificato';
                     const phoneNo = cliente.phone1 || 'Non specificato';
+                    const address = cliente.customer_address || {};
+    const addressLine1 = address.address_line_1 ?? '';
+    const city = address.city ?? '';
+    const province = address.state ?? '';
+    const country = address.country ?? '';
+    const postalCode = address.zip ?? '';
 
-                    selezionaCliente(cliente.id, fullName, fiscalCode, phoneNo);
+    const fullAddress = [addressLine1, city, province, country, postalCode]
+        .filter(part => part.trim() !== '')
+        .join(', ');
+
+                    selezionaCliente(cliente.id, fullName, fiscalCode, phoneNo,fullAddress);
                     $('#codiceFiscaleInput').val('');
                 },
                 error: function() {

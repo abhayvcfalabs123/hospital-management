@@ -573,7 +573,7 @@
         </div>
     </div>
     <div class="modal fade" id="deleteExamModal" tabindex="-1" aria-labelledby="deleteExamLabel" aria-hidden="true">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered mx-auto">
             <div class="modal-content border-0">
                 <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
                     <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
@@ -598,6 +598,11 @@
 
 
     <style>
+        .modal-dialog {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
         .invoices-stats {
             margin-bottom: 25px;
         }

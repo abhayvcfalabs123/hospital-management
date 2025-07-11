@@ -87,7 +87,7 @@ class CustomerDetailController extends Controller
                 'companies_id'       => 1,
             ]);
     
-            CustomerAddress::create([
+            $address=CustomerAddress::create([
                 'address_line_1' => $request->address,
                 'zip'            => $request->postal_code,
                 'city'           => $request->city,
@@ -97,6 +97,13 @@ class CustomerDetailController extends Controller
             ]);
     
             DB::commit();
+            $fullAddress = collect([
+                $address->address_line_1,
+                $address->city,
+                $address->state,
+                $address->country,
+                $address->zip,
+            ])->filter()->implode(', ');
     
             return response()->json([
                 'success' => true,
@@ -105,6 +112,7 @@ class CustomerDetailController extends Controller
                     'full_name' => $customer->first_name . ' ' . $customer->last_name,
                     'fiscal_code' => $customer->fiscal_code,
                     'phone' => $customer->phone1,
+                    'full_address' => $fullAddress,
                 ],
                 'message' => __('Customer created successfully.')
             ]);

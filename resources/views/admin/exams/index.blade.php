@@ -342,7 +342,28 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="deleteExamModal" tabindex="-1" aria-labelledby="deleteExamLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered mx-auto">
+            <div class="modal-content border-0">
+                <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
+                    <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
+                    <button  class="close-exam-modal" style="border:none !important" type="button" class="" data-bs-dismiss="modal" aria-label="Chiudi">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
 
+                </div>
+
+                <div class="modal-body text-center">
+                    Sei sicuro di voler eliminare questa fattura?
+                </div>
+
+                <div class="modal-footer justify-content-center border-0">
+                    <button type="button"  class="btn btn-success close-exam-modal" data-bs-dismiss="modal">Annulla</button>
+                    <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Elimina</button>
+                </div>
+            </div>
+        </div>
+    </div>
         <!-- Modal per segnare come consegnato -->
         <div class="modal" id="deliveryModal">
             <div class="modal-content">
@@ -613,7 +634,7 @@
 
                         if (response.success) {
                             toastr.success(response.message);
-                            setTimeout(() => window.location.reload(), 2000);
+                            setTimeout(() =>filterExamResults() , 2000);
                         } else {
                             toastr.error(response.message);
                         }

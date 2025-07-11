@@ -47,7 +47,7 @@ class VisitRequest extends FormRequest
                 'new_patient_postal_code'    => 'required|digits:5',
                 'new_patient_city'           => 'required|string|max:100',
                 'new_patient_province'       => 'required|string|size:2',
-                'new_patient_country'        => 'required|string|max:100',
+                'new_patient_country'        => 'required|string|size:2',
                 'new_patient_address'        => 'required|string|max:255',
             ]);
         } else {
@@ -126,7 +126,8 @@ class VisitRequest extends FormRequest
         
             'new_patient_country.required' => 'Il paese è obbligatorio.',
             'new_patient_country.string' => 'Il paese deve essere una stringa.',
-            'new_patient_country.max' => 'Il paese non può superare i 100 caratteri.',
+            // 'new_patient_country.max' => 'Il paese non può superare i 100 caratteri.',
+            'new_patient_country.size'     => 'Il campo paese deve contenere esattamente 2 caratteri.',
         
             'new_patient_address.required' => 'L\'indirizzo è obbligatorio.',
             'new_patient_address.string' => 'L\'indirizzo deve essere una stringa.',

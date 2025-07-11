@@ -135,7 +135,7 @@
                 <div class="form-row">
                     <div class="form-col-2">
                         <div class="form-group">
-                            <label class="form-label">Specialization</label>
+                            <label class="form-label">Specializzazione</label>
                             <select class="form-control specialization-select"
                                 name="services[{{ $serviceCounter }}][specialization]"
                                 id="specialization_{{ $serviceCounter }}"
@@ -160,7 +160,7 @@
                             ->get();
                             }
                             @endphp
-                            <label class="form-label">Doctor</label>
+                            <label class="form-label">Medico</label>
                             <select class="form-control doctor-select"
                                 name="services[{{ $serviceCounter }}][doctor]"
                                 data-counter="{{ $serviceCounter }}"
@@ -176,7 +176,7 @@
                     </div>
                     <div class="form-col-2">
                         <div class="form-group">
-                            <label class="form-label">Price (€)</label>
+                            <label class="form-label">Prezzo (€)</label>
                             <input type="number" class="form-control price-input"
                                 name="services[{{ $serviceCounter }}][price]"
                                 value="{{ $product->price }}"
@@ -186,7 +186,7 @@
                     </div>
                     <div class="form-col-2">
                         <div class="form-group">
-                            <label class="form-label">VAT</label>
+                            <label class="form-label">IVA</label>
                             <select class="form-control vat-select"
                                 name="services[{{ $serviceCounter }}][vat]"
                                 onchange="calculateTotals()">
@@ -872,7 +872,7 @@
         <div class="form-row">
             <div class="form-col-2">
                 <div class="form-group">
-                    <label class="form-label">Specialization</label>
+                    <label class="form-label">Specializzazione</label>
                     <select class="form-control specialization-select"
                             name="services[${serviceCounter}][specialization]"
                             id="specialization_${serviceCounter}"
@@ -885,7 +885,7 @@
 
             <div class="form-col-4">
                 <div class="form-group">
-                    <label class="form-label">Doctor</label>
+                    <label class="form-label">Medico</label>
                     <select class="form-control doctor-select"
                             name="services[${serviceCounter}][doctor]"
                             id="doctor_${serviceCounter}">
@@ -896,7 +896,7 @@
 
             <div class="form-col-2">
                 <div class="form-group">
-                    <label class="form-label">Price (€)</label>
+                    <label class="form-label">Prezzo (€)</label>
                     <input type="number" class="form-control price-input"
                            name="services[${serviceCounter}][price]"
                            id="price_${serviceCounter}"
@@ -907,11 +907,11 @@
 
             <div class="form-col-2">
                 <div class="form-group">
-                    <label class="form-label">VAT</label>
+                    <label class="form-label">IVA</label>
                     <select class="form-control vat-select"
                             name="services[${serviceCounter}][vat]"
                             onchange="calculateTotals()">
-                        <option value="">Select</option>
+                        <option value="">Selezonia</option>
                         ${vats.map(v => `<option value="${v.value}" ${v.id == 43 ? 'selected' : ''}>${v.name}</option>`).join('')}
                     </select>
                 </div>
@@ -924,8 +924,8 @@
     $container.append(html);
 
     // Apply Select2 to new selects
-    $(`#specialization_${serviceCounter}`).select2({ width: '100%' });
-    $(`#doctor_${serviceCounter}`).select2({ width: '100%' });
+    $(`#specialization_${serviceCounter}`).select2({ width: '100%',placeholder:'Seleziona' });
+    $(`#doctor_${serviceCounter}`).select2({ width: '100%',placeholder:'Seleziona' });
 
     // Handle doctor change
     $(`#doctor_${serviceCounter}`).on('select2:select', function (e) {

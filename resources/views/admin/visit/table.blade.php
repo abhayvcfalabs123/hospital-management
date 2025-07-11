@@ -85,7 +85,7 @@
                                     href="{{ route('visit.edit', ['visit' => $appointment->id]) }}" title="Modifica">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a class="btn btn-danger btn-sm" id="deleteAppointmentBtn"
+                                <a class="btn btn-danger btn-sm deleteAppointmentBtn" 
                                     data-id="{{ $appointment->id }}" href="javascript:void(0)" title="Deleta">
                                     <i class="fas fa-trash"></i>
                                 </a>

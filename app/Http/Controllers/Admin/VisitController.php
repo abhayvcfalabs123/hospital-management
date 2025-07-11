@@ -303,12 +303,13 @@ class VisitController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Appointment  deleted successfully.',
+                'message' => 'Appuntamento eliminato con successo.',
             ]);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'An error occurred while deleting the appointment.',
+                'message' => 'Si è verificato un errore durante l\'eliminazione dell\'appuntamento.',
+
             ], 500);
         }
     }

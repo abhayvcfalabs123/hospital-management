@@ -318,12 +318,12 @@ class ExamController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' => 'Exam  deleted successfully.',
+                'message' => 'Esame eliminato con successo.',
             ]);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'An error occurred while deleting the exam.',
+                'message' => 'Si è verificato un errore durante l\'eliminazione dell\'esame.',
             ], 500);
         }
     }

@@ -268,6 +268,27 @@
 
             </div>
         </div>
+        <!-- Confirm Presence Modal -->
+<div class="modal fade" id="confirmPresenceModal" tabindex="-1" aria-labelledby="confirmPresenceLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 justify-content-center">
+                <h5 class="modal-title text-center w-100" id="confirmPresenceLabel">Conferma Presenza</h5>
+                <button type="button" class="close btn" data-bs-dismiss="modal" aria-label="Chiudi">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                Confermi che il paziente è presente?
+            </div>
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" class="btn btn-success" id="confirmPresenceBtn">Conferma</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
         <!-- Modal per visualizzare referto -->
         <div class="modal" id="refertoModal">
@@ -290,10 +311,74 @@
                 </div>
             </div>
         </div>
+        <div class="modal fade" id="deleteAppointmentModal" tabindex="-1" aria-labelledby="deleteAppointmentLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"> <!-- Ensures it's vertically and horizontally centered -->
+        <div class="modal-content border-0">
+            <div class="modal-header border-0 justify-content-center">
+                <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+            </div>
+
+            <div class="modal-body text-center">
+                Sei sicuro di voler eliminare questo appuntamento?
+            </div>
+
+            <div class="modal-footer justify-content-center border-0">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Annulla</button>
+                <button type="button" id="confirmAppointmentDeleteBtn" class="btn btn-danger">Elimina</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 
 
         <script>
+            $(document).ready(function () {
+              
+    let selectedAppointmentId = null;
+
+    // Show modal when delete button is clicked
+    $(document).on('click', '.deleteAppointmentBtn', function () {
+        selectedAppointmentId = $(this).data('id');
+        $('#deleteAppointmentModal').modal('show');
+    });
+
+    // On confirm delete
+    $('#confirmAppointmentDeleteBtn').on('click', function () {
+        if (!selectedAppointmentId) return;
+
+        $.ajax({
+            url: "{{ route('visit.destroy', ':id') }}".replace(':id', selectedAppointmentId),
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            success: function (response) {
+                $('#deleteAppointmentModal').modal('hide');
+
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "timeOut": 2000
+                };
+
+                if (response.success) {
+                    toastr.success(response.message);
+                    setTimeout(() => filterResults(), 2000); // Refresh appointment list
+                } else {
+                    toastr.error(response.message);
+                }
+            },
+            error: function () {
+                $('#deleteAppointmentModal').modal('hide');
+                toastr.error("Si è verificato un errore. Riprova.");
+            }
+        });
+    });
+});
+
             document.addEventListener('DOMContentLoaded', function() {
                 // Inizializza la data corrente
                 filterResults();
@@ -301,43 +386,11 @@
                 $(document).on('input change', '#searchInput, #filterDate, #filterStatus, #filterDoctor', function() {
                     filterResults();
                 });
-                $(document).on('click', '#deleteAppointmentBtn', function() {
-                    var appointmentId = $(this).data('id');
-                    if (!appointmentId) {
-                        return false;
-                    }
-
-                    $.ajax({
-                        url: "{{ route('visit.destroy', ':id') }}".replace(':id', appointmentId),
-                        method: 'DELETE',
-                        headers: {
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                        },
-                        success: function(response) {
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            };
-                            if (response.success) {
-                                toastr.success(response.message);
-                                // Optionally, reload or remove row
-                            } else {
-                                toastr.error(response.message);
-                            }
-                            filterResults();
-                        },
-                        error: function(xhr) {
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            };
-                            toastr.error("Something went wrong");
-                        }
-                    });
-                });
-
             });
             let currentDate = new Date();
+           
+
+           
 
             function changeDate(days) {
                 currentDate.setDate(currentDate.getDate() + days);
@@ -350,6 +403,38 @@
                 updateDateDisplay();
                 filterResults();
             }
+            let selectedVisitId = null;
+
+// Trigger the modal when button is clicked
+function markAsPresent(id) {
+    selectedVisitId = id;
+    $('#confirmPresenceModal').modal('show');
+}
+
+// When user confirms
+$('#confirmPresenceBtn').on('click', function () {
+    if (!selectedVisitId) return;
+
+    $.ajax({
+        url: "{{ route('visit.update-status', ':id') }}".replace(':id', selectedVisitId),
+        type: "PUT",
+        data: {
+            _token: "{{ csrf_token() }}",
+            status: 'present'
+        },
+        success: function (response) {
+            $('#confirmPresenceModal').modal('hide');
+            toastr.success('Presenza confermata!');
+setTimeout(() => filterResults(), 1500);
+
+        },
+        error: function () {
+            $('#confirmPresenceModal').modal('hide');
+            alert('Errore durante l\'aggiornamento dello stato.');
+        }
+    });
+});
+
 
             function updateDateDisplay() {
                 const dateStr = currentDate.toLocaleDateString('it-IT');
@@ -438,22 +523,7 @@
                 alert(`Visualizzazione dettagli visita ID: ${id} (simulazione)`);
             }
 
-            function markAsPresent(id) {
-                if (confirm('Confermi che il paziente è presente?')) {
-                    $.ajax({
-                        url: "{{ route('visit.update-status', ':id') }}".replace(':id', id),
-                        type: "PUT",
-                        data: {
-                            _token: "{{ csrf_token() }}",
-                            status: 'present'
-                        },
-                        success: function(response) {
-                            location.reload();
-                        }
-                    });
-                    location.reload();
-                }
-            }
+          
 
             function filterResults(page = 1) {
                 const searchTerm = $('#searchInput').val().toLowerCase().trim();
