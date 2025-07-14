@@ -80,7 +80,7 @@ class CustomerDetailController extends Controller
                 'date_of_birth'      => $request->date_of_birth,
                 'place_of_birth'     => $request->place_of_birth,
                 'province_of_birth'  => $request->province_of_birth,
-                'gender'             => $request->gender,
+                'gender' => in_array(strtolower($request->gender), ['m', 'male']) ? 'male' : (in_array(strtolower($request->gender), ['f', 'female']) ? 'female' : null),
                 'email_pec'              => $request->email,
                 'fiscal_code'        => $request->fiscal_code,
                 'recipient_code'     => $request->new_patient_es_code ?? null,
@@ -267,7 +267,8 @@ class CustomerDetailController extends Controller
                 'date_of_birth'      => $request->date_of_birth,
                 'place_of_birth'     => $request->place_of_birth,
                 'province_of_birth'  => $request->province_of_birth,
-                'gender'             => $request->gender,
+                              'gender' => in_array(strtolower($request->gender), ['m', 'male']) ? 'male' : (in_array(strtolower($request->gender), ['f', 'female']) ? 'female' : null),
+
                 'email_pec'          => $request->email,
                 'fiscal_code'        => $request->fiscal_code,
                 'recipient_code'     => $request->new_patient_es_code ?? null,

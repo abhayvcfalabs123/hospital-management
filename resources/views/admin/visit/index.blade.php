@@ -249,7 +249,7 @@
                     </div>
                     <div class="stat-content">
                         <span class="stat-number">{{ $completedCount }}</span>
-                        <span class="stat-label">Completate</span>
+                        <span class="stat-label">Completato</span>
                     </div>
                 </div>
                 <div class="stat-item">

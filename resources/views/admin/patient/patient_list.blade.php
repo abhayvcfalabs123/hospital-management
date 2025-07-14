@@ -112,14 +112,14 @@
             </div>
 
             <!-- <div class="status-filter">
-                                                <label for="filterStatus" class="form-label">Stato:</label>
-                                                <select class="form-control form-select" id="filterStatus">
-                                                    <option value="">Tutti gli stati</option>
-                                                    <option value="attivo">Attivo</option>
-                                                    <option value="inattivo">Inattivo</option>
-                                                    <option value="deceduto">Deceduto</option>
-                                                </select>
-                                            </div> -->
+                                                    <label for="filterStatus" class="form-label">Stato:</label>
+                                                    <select class="form-control form-select" id="filterStatus">
+                                                        <option value="">Tutti gli stati</option>
+                                                        <option value="attivo">Attivo</option>
+                                                        <option value="inattivo">Inattivo</option>
+                                                        <option value="deceduto">Deceduto</option>
+                                                    </select>
+                                                </div> -->
 
             <div class="age-filter">
                 <label for="filterAge" class="form-label">Età:</label>
@@ -301,7 +301,7 @@
         </div> --}}
 
         <div class="modal" id="addPatientModal"role="dialog">
-         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h3>Nuovo Cliente</h3>
@@ -354,11 +354,11 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Genere</label>
+                                <label class="form-label">Sesso</label>
                                 <select class="form-control form-select" name="gender">
                                     <option value="">Seleziona</option>
-                                    <option value="uomo">Uomo</option>
-                                    <option value="donna">Donna</option>
+                                    <option value="M">Maschio</option>
+                                    <option value="F">Femmina</option>
                                 </select>
                             </div>
                             <div class="form-row">
@@ -420,123 +420,123 @@
         </div>
 
         <div class="modal" id="editPatientModal">
-         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+            <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
 
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3>Modifica Cliente</h3>
-                    <button class="modal-close" onclick="closeModal('editPatientModal')">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <form id="formEditCliente">
-                        @csrf
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Nome</label>
-                                    <input type="text" class="form-control" name="first_name">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Modifica Cliente</h3>
+                        <button class="modal-close" onclick="closeModal('editPatientModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formEditCliente">
+                            @csrf
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Nome</label>
+                                        <input type="text" class="form-control" name="first_name">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Cognome</label>
+                                        <input type="text" class="form-control" name="last_name">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Cognome</label>
-                                    <input type="text" class="form-control" name="last_name">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Codice Fiscale</label>
-                                    <input type="text" class="form-control modal_fiscal_code" name="fiscal_code">
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Codice Fiscale</label>
+                                        <input type="text" class="form-control modal_fiscal_code" name="fiscal_code">
 
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Data di Nascita</label>
+                                        <input type="date" class="form-control" name="date_of_birth">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Data di Nascita</label>
-                                    <input type="date" class="form-control" name="date_of_birth">
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Luogo di Nascita</label>
+                                        <input type="text" class="form-control" name="place_of_birth">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Provincia di Nascita</label>
+                                        <input type="text" class="form-control" name="province_of_birth">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Luogo di Nascita</label>
-                                    <input type="text" class="form-control" name="place_of_birth">
+                            <div class="form-group">
+                                <label class="form-label">Sesso</label>
+                                <select class="form-control form-select" name="gender">
+                                    <option value="">Seleziona</option>
+                                    <option value="M">Maschio</option>
+                                    <option value="F">Femmina</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Indirizzo Residenza</label>
+                                        <input type="text" class="form-control" name="address">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Città Residenza</label>
+                                        <input type="text" class="form-control" name="city">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Provincia di Nascita</label>
-                                    <input type="text" class="form-control" name="province_of_birth">
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Provincia Residenza (PZ)</label>
+                                        <input type="text" class="form-control" name="province"
+                                            style="text-transform:uppercase">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">CAP Residenza</label>
+                                        <input type="text" class="form-control" name="postal_code">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Genere</label>
-                            <select class="form-control form-select" name="gender">
-                                <option value="">Seleziona</option>
-                                <option value="uomo">Uomo</option>
-                                <option value="donna">Donna</option>
-                            </select>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Indirizzo Residenza</label>
-                                    <input type="text" class="form-control" name="address">
+                            <div class="form-group">
+                                <label class="form-label">Stato Residenza (IT)</label>
+                                <input type="text" class="form-control" name="state" value="IT">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Telefono</label>
+                                        <input type="tel" class="form-control" name="phone">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" name="email">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Città Residenza</label>
-                                    <input type="text" class="form-control" name="city">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Provincia Residenza (PZ)</label>
-                                    <input type="text" class="form-control" name="province"
-                                        style="text-transform:uppercase">
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">CAP Residenza</label>
-                                    <input type="text" class="form-control" name="postal_code">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Stato Residenza (IT)</label>
-                            <input type="text" class="form-control" name="state" value="IT">
-                        </div>
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Telefono</label>
-                                    <input type="tel" class="form-control" name="phone">
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" class="form-control" name="email">
-                                </div>
-                            </div>
-                        </div>
-                    </form>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="closeModal('editPatientModal')">Annulla</button>
+                        <button class="btn btn-primary" onclick="saveEditedCustomer()">Salva</button>
+                    </div>
+                    <div id="customerFormAlert" class="alert alert-danger mt-2 d-none" role="alert"></div>
                 </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" onclick="closeModal('editPatientModal')">Annulla</button>
-                    <button class="btn btn-primary" onclick="saveEditedCustomer()">Salva</button>
-                </div>
-                <div id="customerFormAlert" class="alert alert-danger mt-2 d-none" role="alert"></div>
             </div>
-         </div>
         </div>
 
         <div class="modal fade" id="deleteCustomerModal" tabindex="-1" aria-labelledby="deleteExamLabel"
@@ -722,9 +722,9 @@
             }
 
             /* .modal-dialog {
-                margin-left: auto !important;
-                margin-right: auto !important;
-            } */
+                    margin-left: auto !important;
+                    margin-right: auto !important;
+                } */
 
             #addPatientModal .modal-dialog {
                 /* position: fixed !important; */
@@ -969,7 +969,13 @@
                         form.find('[name="date_of_birth"]').val(data.date_of_birth || '');
                         form.find('[name="place_of_birth"]').val(data.place_of_birth || '');
                         form.find('[name="province_of_birth"]').val(data.province_of_birth || '');
-                        form.find('[name="gender"]').val(data.gender || '');
+                        if (data.gender === 'F' || data.gender === 'female') {
+                            form.find('[name="gender"]').val('F');
+                        } else if (data.gender === 'M' || data.gender === 'male') {
+                            form.find('[name="gender"]').val('M');
+                        } else {
+                            form.find('[name="gender"]').val('');
+                        }
 
                         // Address fields from CustomerAddress
                         if (data.customer_address) {
@@ -1021,7 +1027,13 @@
                         form.find('[name="date_of_birth"]').val(data.date_of_birth || '');
                         form.find('[name="place_of_birth"]').val(data.place_of_birth || '');
                         form.find('[name="province_of_birth"]').val(data.province_of_birth || '');
-                        form.find('[name="gender"]').val(data.gender || '');
+                        if (data.gender === 'F' || data.gender === 'female') {
+                            form.find('[name="gender"]').val('F');
+                        } else if (data.gender === 'M' || data.gender === 'male') {
+                            form.find('[name="gender"]').val('M');
+                        } else {
+                            form.find('[name="gender"]').val('');
+                        }
 
                         if (data.customer_address) {
                             form.find('[name="address"]').val(data.customer_address.address_line_1 || '');
