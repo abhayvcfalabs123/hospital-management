@@ -1096,7 +1096,7 @@
                         "closeButton": true,
                         "progressBar": true
                     }
-                    toastr.warning('Dati non validi. Per favore, correggi i campi evidenziati.');
+                    toastr.warning('Si prega di compilare i campi obbligatori.');
 
                 } else {
                     toastr.options = {
