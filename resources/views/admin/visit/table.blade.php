@@ -7,7 +7,7 @@
             case 'present':
                 return '<span class="badge badge-warning"><i class="fas fa-user-check"></i> Presente</span>';
             case 'completed':
-                return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completed</span>';
+                return '<span class="badge badge-success"><i class="fas fa-check-circle"></i> Completato</span>';
             case 'cancelled':
                 return '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Disdetto</span>';
             case 'absent':
