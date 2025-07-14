@@ -674,7 +674,7 @@
                                 "closeButton": true,
                                 "progressBar": true
                             }
-                            toastr.error("Per favore, verifica i dati inseriti e riprova.");
+                            toastr.error("Si prega di compilare i campi obbligatori.");
                             // Handle validation errors from message object
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);

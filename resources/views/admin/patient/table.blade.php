@@ -75,12 +75,12 @@ function getEta($data_nascita)
 
                 <td>
                     <div class="action-buttons">
-                        <a class="btn btn-info btn-sm"  href="javascript:void(0)" title="Dettagli">
+                        <button class="btn btn-info btn-sm"  onclick="viewPatient({{ $customer->id }})" href="javascript:void(0)" title="Dettagli">
                             <i class="fas fa-eye"></i>
-                        </a>
-                        <a class="btn btn-primary btn-sm" href="javascript:void(0)" title="Modifica">
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="editPatient({{ $customer->id }})" title="Modifica">
                             <i class="fas fa-edit"></i>
-                        </a>
+                        </button>
                         <a href="javascript:void(0)" class="btn btn-danger btn-sm delete-customer-btn"
    data-id="{{ $customer->id }}"
    data-url="{{ route('delete-customer', ['id' => $customer->id]) }}"

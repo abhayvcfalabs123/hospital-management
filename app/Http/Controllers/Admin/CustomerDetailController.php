@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCustomerRequest;
+use App\Http\Requests\UpdateCustomerRequest;
 use App\Models\Appointment;
 use Illuminate\Http\Request;
 
@@ -45,13 +46,13 @@ class CustomerDetailController extends Controller
       WHERE
         d.document_is_delete = 0
         AND d.customer_id = ?
-        ',[$docId]);
+        ', [$docId]);
 
-        foreach($documentsData as $iit){
+        foreach ($documentsData as $iit) {
             $iit->doctors = DB::select('SELECT doctor_name, service_name FROM document_products WHERE document_id = ?', [$iit->id]);
         }
 
-        return view('admin.customerdetail.index', compact('documentsData', 'doctor','customers'));
+        return view('admin.customerdetail.index', compact('documentsData', 'doctor', 'customers'));
     }
 
     public function customerSearch(Request $request)
@@ -59,19 +60,19 @@ class CustomerDetailController extends Controller
         $fiscal_code =  $request->fiscal_code;
 
         $customerData = DB::table('customers')
-        ->select('customers.first_name','customers.last_name','customer_address.city','customer_address.state','customer_address.country','customers.vat_number','customers.fiscal_code','customer_address.address_line_1','customer_address.zip','customers.id as customer_id', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
-        ->leftJoin('customer_address','customer_address.customer_id','=','customers.id')->where('customers.fiscal_code',$fiscal_code)->where('customers.is_deleted',0)->first();
+            ->select('customers.first_name', 'customers.last_name', 'customer_address.city', 'customer_address.state', 'customer_address.country', 'customers.vat_number', 'customers.fiscal_code', 'customer_address.address_line_1', 'customer_address.zip', 'customers.id as customer_id', 'customers.is_signed_privacy', 'customers.fiscal_code', 'customers.company_name')
+            ->leftJoin('customer_address', 'customer_address.customer_id', '=', 'customers.id')->where('customers.fiscal_code', $fiscal_code)->where('customers.is_deleted', 0)->first();
 
         return response()->json([
-            'status'=> 200,
-            'data'=>$customerData
+            'status' => 200,
+            'data' => $customerData
         ]);
     }
     public function store(StoreCustomerRequest $request)
     {
         try {
             DB::beginTransaction();
-    
+
             $customer = Customer::create([
                 'company_name'       => $request->last_name . ' ' . $request->first_name,
                 'first_name'         => $request->first_name,
@@ -86,8 +87,8 @@ class CustomerDetailController extends Controller
                 'phone1'             => $request->phone,
                 'companies_id'       => 1,
             ]);
-    
-            $address=CustomerAddress::create([
+
+            $address = CustomerAddress::create([
                 'address_line_1' => $request->address,
                 'zip'            => $request->postal_code,
                 'city'           => $request->city,
@@ -95,7 +96,7 @@ class CustomerDetailController extends Controller
                 'country'        => $request->country,
                 'customer_id'    => $customer->id,
             ]);
-    
+
             DB::commit();
             $fullAddress = collect([
                 $address->address_line_1,
@@ -104,7 +105,7 @@ class CustomerDetailController extends Controller
                 $address->country,
                 $address->zip,
             ])->filter()->implode(', ');
-    
+
             return response()->json([
                 'success' => true,
                 'data' => [
@@ -118,48 +119,46 @@ class CustomerDetailController extends Controller
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-    
+
             return response()->json([
                 'success' => false,
                 'message' => __('Failed to save customer.')
             ], 500);
         }
     }
-    
+
 
     public function customerSearchByTexts(Request $request)
     {
         // dd("this");
         $searchText = $request->search_text;
-    
-        
-        $customerData = Customer::with('customerAddress')
-        ->where(function($query) use ($searchText) {
-            $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
-                  ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
-                  ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
-                  ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%")
-                  ->orwhereRaw("CONCAT(customers.first_name, ' ', customers.last_name) LIKE ?", ["%{$searchText}%"]);
 
-                  
-        })
-        ->where('customers.is_deleted', 0)
-        ->limit(50)
-        ->orderBy('created_at', 'desc')
-        ->get();
+
+        $customerData = Customer::with('customerAddress')
+            ->where(function ($query) use ($searchText) {
+                $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
+                    ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
+                    ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
+                    ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%")
+                    ->orwhereRaw("CONCAT(customers.first_name, ' ', customers.last_name) LIKE ?", ["%{$searchText}%"]);
+            })
+            ->where('customers.is_deleted', 0)
+            ->limit(50)
+            ->orderBy('created_at', 'desc')
+            ->get();
         if ($customerData->isEmpty()) {
             return response()->json([
-                'status'=> 404,
-                'success'=> false,
-                'message'=> 'No customer found'
+                'status' => 404,
+                'success' => false,
+                'message' => 'No customer found'
             ]);
         }
 
         return response()->json([
-            'status'=> 200,
-            'success'=> true,
-            'message'=> 'Customer data retrieved successfully',
-            'data'=>$customerData
+            'status' => 200,
+            'success' => true,
+            'message' => 'Customer data retrieved successfully',
+            'data' => $customerData
         ]);
     }
 
@@ -174,7 +173,7 @@ class CustomerDetailController extends Controller
             ->where('status', '!=', 'cancelled')
             ->count();
         // dd($todayAppointmentPatients);    
-    
+
         return view('admin.patient.patient_list', compact(
             'totalCustomers',
             'maleCustomers',
@@ -185,61 +184,144 @@ class CustomerDetailController extends Controller
 
 
 
-public function filterCustomers(Request $request)
-{
-    $searchText = $request->searchText;
-    $ageRange = $request->filterAge;
-    $perPage = 10;
-    $page = $request->page ?? 1;
+    public function filterCustomers(Request $request)
+    {
+        $searchText = $request->searchText;
+        $ageRange = $request->filterAge;
+        $perPage = 10;
+        $page = $request->page ?? 1;
 
-    $query = $query = Customer::with(['customerAddress', 'lastAppointment'])
-    ->select('customers.*')
-    ->where('is_deleted', 0);
+        $query = $query = Customer::with(['customerAddress', 'lastAppointment'])
+            ->select('customers.*')
+            ->where('is_deleted', 0);
 
 
-    // Apply search
-    if ($searchText) {
-        $query->where(function ($q) use ($searchText) {
-            $q->where('first_name', 'LIKE', '%' . $searchText . '%')
-              ->orWhere('last_name', 'LIKE', '%' . $searchText . '%')
-              ->orWhere('phone1', 'LIKE', '%' . $searchText . '%')
-              ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%')
-              ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%$searchText%"]);
-        });
+        // Apply search
+        if ($searchText) {
+            $query->where(function ($q) use ($searchText) {
+                $q->where('first_name', 'LIKE', '%' . $searchText . '%')
+                    ->orWhere('last_name', 'LIKE', '%' . $searchText . '%')
+                    ->orWhere('phone1', 'LIKE', '%' . $searchText . '%')
+                    ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%')
+                    ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%$searchText%"]);
+            });
+        }
+
+        // Filter by age range
+        if ($ageRange && $ageRange !== 'all') {
+            [$minAge, $maxAge] = explode('-', $ageRange);
+            $query->whereNotNull('date_of_birth')
+                ->whereBetween(DB::raw('TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())'), [(int)$minAge, (int)$maxAge]);
+        }
+        $customers = $query->orderBy('created_at', 'DESC')
+            ->paginate($perPage, ['*'], 'page', $page);
+
+        $view = view('admin.patient.table', compact('customers'))->render();
+
+        return response()->json([
+            'status' => 200,
+            'success' => true,
+            'message' => 'Filtered customers retrieved successfully',
+            'data' => $customers,
+            'view' => $view,
+        ]);
+    }
+    public function deleteCustomer($id)
+    {
+        $customer = Customer::findOrFail($id);
+
+        try {
+            $customer->is_deleted = 1;
+            $customer->save();
+
+            return response()->json(['success' => true, 'message' => 'Customer deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        }
     }
 
-    // Filter by age range
-    if ($ageRange && $ageRange !== 'all') {
-        [$minAge, $maxAge] = explode('-', $ageRange);
-        $query->whereNotNull('date_of_birth')
-              ->whereBetween(DB::raw('TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())'), [(int)$minAge, (int)$maxAge]);
+    public function show(Customer $customer, Request $request)
+    {
+        $customer->load('customerAddress');
+
+        if (!$customer) {
+            return response()->json(['status' => 404, 'message' => 'Customer not found'], 404);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'data' => $customer,
+            'message' => 'Customer details retrieved successfully'
+        ]);
     }
-    $customers = $query->orderBy('created_at', 'DESC')
-                       ->paginate($perPage, ['*'], 'page', $page);
 
-    $view = view('admin.patient.table', compact('customers'))->render();
+    public function update(UpdateCustomerRequest $request, Customer $customer)
+    {
+        try {
+            DB::beginTransaction();
 
-    return response()->json([
-        'status' => 200,
-        'success' => true,
-        'message' => 'Filtered customers retrieved successfully',
-        'data' => $customers,
-        'view' => $view,
-    ]);
-}
-public function deleteCustomer($id)
-{
-    $customer = Customer::findOrFail($id);
+            $customer->update([
+                'company_name'       => $request->last_name . ' ' . $request->first_name,
+                'first_name'         => $request->first_name,
+                'last_name'          => $request->last_name,
+                'date_of_birth'      => $request->date_of_birth,
+                'place_of_birth'     => $request->place_of_birth,
+                'province_of_birth'  => $request->province_of_birth,
+                'gender'             => $request->gender,
+                'email_pec'          => $request->email,
+                'fiscal_code'        => $request->fiscal_code,
+                'recipient_code'     => $request->new_patient_es_code ?? null,
+                'phone1'             => $request->phone,
+            ]);
 
-    try {
-        $customer->is_deleted = 1;
-        $customer->save();
+            $address = CustomerAddress::where('customer_id', $customer->id)->first();
+            if ($address) {
+                $address->update([
+                    'address_line_1' => $request->address,
+                    'zip'            => $request->postal_code,
+                    'city'           => $request->city,
+                    'state'          => $request->province,
+                    'country'        => $request->country,
+                ]);
+            } else {
+                CustomerAddress::create([
+                    'address_line_1' => $request->address,
+                    'zip'            => $request->postal_code,
+                    'city'           => $request->city,
+                    'state'          => $request->province,
+                    'country'        => $request->country,
+                    'customer_id'    => $customer->id,
+                ]);
+            }
 
-        return response()->json(['success' => true, 'message' => 'Customer deleted successfully']);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'message' =>$e->getMessage()], 500);
+            DB::commit();
+
+            $fullAddress = collect([
+                $request->address,
+                $request->city,
+                $request->province,
+                $request->country,
+                $request->postal_code,
+            ])->filter()->implode(', ');
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'id' => $customer->id,
+                    'full_name' => $customer->first_name . ' ' . $customer->last_name,
+                    'fiscal_code' => $customer->fiscal_code,
+                    'phone' => $customer->phone1,
+                    'full_address' => $fullAddress,
+                ],
+                'message' => __('Paziente aggiornato con successo.')
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => __('Impossibile aggiornare il paziente.')
+            ], 500);
+        }
     }
-}
-
-
 }

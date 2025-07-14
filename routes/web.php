@@ -168,7 +168,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::get('customer_detail/{docId}', [CustomerDetailController::class, 'index'])->name('customer_detail');
             Route::post('document_search', [CustomerDetailController::class, 'documentsearch'])->name('document-search');
            Route::post('customer_store', [CustomerDetailController::class, 'store'])->name('customer_store');
+           Route::put('customer_update/{customer}', [CustomerDetailController::class, 'update'])->name('customer_update');
 
+           Route::get('customer_show/{customer}', [CustomerDetailController::class, 'show'])->name('customer_show');
             Route::get('patient_export', [PatientController::class, 'exportPaitent'])->name('patient_export');
 
             Route::get('payment-export/{docId}/{month}/{year}/{date}', [PaymentController::class, 'exportXLSData'])->name('exportXLSData');

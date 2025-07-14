@@ -112,14 +112,14 @@
             </div>
 
             <!-- <div class="status-filter">
-                <label for="filterStatus" class="form-label">Stato:</label>
-                <select class="form-control form-select" id="filterStatus">
-                    <option value="">Tutti gli stati</option>
-                    <option value="attivo">Attivo</option>
-                    <option value="inattivo">Inattivo</option>
-                    <option value="deceduto">Deceduto</option>
-                </select>
-            </div> -->
+                                                <label for="filterStatus" class="form-label">Stato:</label>
+                                                <select class="form-control form-select" id="filterStatus">
+                                                    <option value="">Tutti gli stati</option>
+                                                    <option value="attivo">Attivo</option>
+                                                    <option value="inattivo">Inattivo</option>
+                                                    <option value="deceduto">Deceduto</option>
+                                                </select>
+                                            </div> -->
 
             <div class="age-filter">
                 <label for="filterAge" class="form-label">Età:</label>
@@ -208,7 +208,8 @@
         </div>
 
         <!-- Modal per aggiungere nuovo paziente -->
-       <div class="modal fade" id="addPatientModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        {{-- <div class="modal fade" id="addPatientModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-lg mx-auto" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -221,7 +222,8 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label for="modalNome" class="form-label">Nome *</label>
-                                        <input type="text" id="modalNome" name="nome" class="form-control" required>
+                                        <input type="text" id="modalNome" name="nome" class="form-control"
+                                            required>
                                     </div>
                                 </div>
                                 <div class="form-col-2">
@@ -296,6 +298,245 @@
                     </div>
                 </div>
             </div>
+        </div> --}}
+
+        <div class="modal" id="addPatientModal"role="dialog">
+         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Nuovo Cliente</h3>
+                        <button class="modal-close" onclick="closeModal('addPatientModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formNuovoCliente">
+                            @csrf
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Nome</label>
+                                        <input type="text" class="form-control" name="first_name">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Cognome</label>
+                                        <input type="text" class="form-control" name="last_name">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Codice Fiscale</label>
+                                        <input type="text" class="form-control modal_fiscal_code" name="fiscal_code">
+
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Data di Nascita</label>
+                                        <input type="date" class="form-control" name="date_of_birth">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Luogo di Nascita</label>
+                                        <input type="text" class="form-control" name="place_of_birth">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Provincia di Nascita</label>
+                                        <input type="text" class="form-control" name="province_of_birth">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Genere</label>
+                                <select class="form-control form-select" name="gender">
+                                    <option value="">Seleziona</option>
+                                    <option value="uomo">Uomo</option>
+                                    <option value="donna">Donna</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Indirizzo Residenza</label>
+                                        <input type="text" class="form-control" name="address">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Città Residenza</label>
+                                        <input type="text" class="form-control" name="city">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Provincia Residenza (PZ)</label>
+                                        <input type="text" class="form-control" name="province"
+                                            style="text-transform:uppercase">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">CAP Residenza</label>
+                                        <input type="text" class="form-control" name="postal_code">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Stato Residenza (IT)</label>
+                                <input type="text" class="form-control" name="state" value="IT">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Telefono</label>
+                                        <input type="tel" class="form-control" name="phone">
+                                    </div>
+                                </div>
+                                <div class="form-col-2">
+                                    <div class="form-group">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" name="email">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="closeModal('addPatientModal')">Annulla</button>
+                        <button class="btn btn-primary" onclick="saveCustomer()">Salva</button>
+                    </div>
+                    <div id="customerFormAlert" class="alert alert-danger mt-2 d-none" role="alert"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="editPatientModal">
+         <div class="modal-dialog modal-dialog-centered modal-xl" role="document">
+
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Modifica Cliente</h3>
+                    <button class="modal-close" onclick="closeModal('editPatientModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditCliente">
+                        @csrf
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Nome</label>
+                                    <input type="text" class="form-control" name="first_name">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Cognome</label>
+                                    <input type="text" class="form-control" name="last_name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Codice Fiscale</label>
+                                    <input type="text" class="form-control modal_fiscal_code" name="fiscal_code">
+
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Data di Nascita</label>
+                                    <input type="date" class="form-control" name="date_of_birth">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Luogo di Nascita</label>
+                                    <input type="text" class="form-control" name="place_of_birth">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Provincia di Nascita</label>
+                                    <input type="text" class="form-control" name="province_of_birth">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Genere</label>
+                            <select class="form-control form-select" name="gender">
+                                <option value="">Seleziona</option>
+                                <option value="uomo">Uomo</option>
+                                <option value="donna">Donna</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Indirizzo Residenza</label>
+                                    <input type="text" class="form-control" name="address">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Città Residenza</label>
+                                    <input type="text" class="form-control" name="city">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Provincia Residenza (PZ)</label>
+                                    <input type="text" class="form-control" name="province"
+                                        style="text-transform:uppercase">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">CAP Residenza</label>
+                                    <input type="text" class="form-control" name="postal_code">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stato Residenza (IT)</label>
+                            <input type="text" class="form-control" name="state" value="IT">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Telefono</label>
+                                    <input type="tel" class="form-control" name="phone">
+                                </div>
+                            </div>
+                            <div class="form-col-2">
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" name="email">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal('editPatientModal')">Annulla</button>
+                    <button class="btn btn-primary" onclick="saveEditedCustomer()">Salva</button>
+                </div>
+                <div id="customerFormAlert" class="alert alert-danger mt-2 d-none" role="alert"></div>
+            </div>
+         </div>
         </div>
 
         <div class="modal fade" id="deleteCustomerModal" tabindex="-1" aria-labelledby="deleteExamLabel"
@@ -480,6 +721,20 @@
                 margin-bottom: 3px;
             }
 
+            /* .modal-dialog {
+                margin-left: auto !important;
+                margin-right: auto !important;
+            } */
+
+            #addPatientModal .modal-dialog {
+                /* position: fixed !important; */
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                margin: 0;
+            }
+
+
             @media (max-width: 768px) {
                 .patient-info {
                     flex-direction: column;
@@ -519,6 +774,7 @@
             $('.close-customer-modal').on('click', function() {
                 $('#deleteCustomerModal').modal('hide');
             });
+
             function closeModal(modalId) {
                 $('#' + modalId).modal('hide');
             }
@@ -572,6 +828,65 @@
 
 
             });
+
+
+            function saveCustomer() {
+                const form = $('#formNuovoCliente');
+                const formData = form.serialize();
+                const alertBox = $('#customerFormAlert');
+
+
+                form.find('.text-danger').remove();
+                alertBox.addClass('d-none').empty();
+
+
+                $.ajax({
+                    url: "{{ route('customer_store') }}",
+                    method: "POST",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        alertBox
+                            .removeClass('d-none')
+                            .addClass('alert alert-success')
+                            .html('Paziente registrato con successo!');
+
+                        // Append data via your saveCustomerhelper
+
+                        // Close modal after short delay
+                        closeModal('addPatientModal');
+                        toastr.success("Paziente registrato con successo!");
+                        filterCustomers();
+                    },
+                    error: function(xhr) {
+                        if (xhr.status === 422) {
+                            const errors = xhr.responseJSON.errors;
+
+                            // Inline errors
+                            for (const field in errors) {
+                                const input = form.find(`[name="${field}"]`);
+                                if (input.length) {
+                                    input.after(`<div class="text-danger">${errors[field][0]}</div>`);
+                                }
+                            }
+
+                            alertBox
+                                .removeClass('d-none')
+                                .addClass('alert-danger')
+                                .html('Per favore compila i campi necessari');
+
+                        } else {
+                            alertBox
+                                .removeClass('d-none')
+                                .addClass('alert-danger')
+                                .html('Qualcosa è andato storto. Per favore riprova più tardi.');
+
+                        }
+                    }
+                });
+            }
 
             function filterCustomers(page = 1) {
                 const searchTerm = $('#searchInput').val().trim();
@@ -636,11 +951,159 @@
 
             // Funzioni azioni
             function viewPatient(id) {
-                alert(`Visualizzazione dettagli paziente ID: ${id} (simulazione)`);
+                $.ajax({
+                    url: "{{ route('customer_show', '') }}/" + id, // Adjust route name if needed
+                    method: "GET",
+                    success: function(response) {
+                        // Assuming response contains patient data in JSON format
+                        const data = response.data;
+                        console.log(data);
+
+                        const modal = $('#addPatientModal');
+                        const form = modal.find('#formNuovoCliente');
+
+                        // Fill form fields with data
+                        form.find('[name="first_name"]').val(data.first_name || '');
+                        form.find('[name="last_name"]').val(data.last_name || '');
+                        form.find('[name="fiscal_code"]').val(data.fiscal_code || '');
+                        form.find('[name="date_of_birth"]').val(data.date_of_birth || '');
+                        form.find('[name="place_of_birth"]').val(data.place_of_birth || '');
+                        form.find('[name="province_of_birth"]').val(data.province_of_birth || '');
+                        form.find('[name="gender"]').val(data.gender || '');
+
+                        // Address fields from CustomerAddress
+                        if (data.customer_address) {
+                            form.find('[name="address"]').val(data.customer_address.address_line_1 || '');
+                            form.find('[name="postal_code"]').val(data.customer_address.zip || '');
+                            form.find('[name="city"]').val(data.customer_address.city || '');
+                            form.find('[name="province"]').val(data.customer_address.state || '');
+                            form.find('[name="state"]').val(data.customer_address.country || 'IT');
+                        } else {
+                            form.find('[name="address"]').val('');
+                            form.find('[name="postal_code"]').val('');
+                            form.find('[name="city"]').val('');
+                            form.find('[name="province"]').val('');
+                            form.find('[name="state"]').val('IT');
+                        }
+
+                        form.find('[name="phone"]').val(data.phone1 || '');
+                        form.find('[name="email"]').val(data.email_pec || '');
+
+                        // Disable all fields for view-only
+                        form.find('input, select, textarea').prop('disabled', true);
+
+                        // Hide save button, show only close
+                        modal.find('.btn-primary').hide();
+                        modal.find('.btn-secondary').text('Chiudi');
+
+                        // Show modal
+                        modal.modal('show');
+                    },
+                    error: function(xhr) {
+                        toastr.error('Errore nel recupero dei dati del paziente.');
+                    }
+                });
             }
 
             function editPatient(id) {
-                alert(`Modifica paziente ID: ${id} (simulazione)`);
+                $.ajax({
+                    url: "{{ route('customer_show', '') }}/" + id,
+                    method: "GET",
+                    success: function(response) {
+                        const data = response.data;
+                        const modal = $('#editPatientModal');
+                        const form = modal.find('#formEditCliente');
+
+                        // Fill form fields with data
+                        form.find('[name="first_name"]').val(data.first_name || '');
+                        form.find('[name="last_name"]').val(data.last_name || '');
+                        form.find('[name="fiscal_code"]').val(data.fiscal_code || '');
+                        form.find('[name="date_of_birth"]').val(data.date_of_birth || '');
+                        form.find('[name="place_of_birth"]').val(data.place_of_birth || '');
+                        form.find('[name="province_of_birth"]').val(data.province_of_birth || '');
+                        form.find('[name="gender"]').val(data.gender || '');
+
+                        if (data.customer_address) {
+                            form.find('[name="address"]').val(data.customer_address.address_line_1 || '');
+                            form.find('[name="postal_code"]').val(data.customer_address.zip || '');
+                            form.find('[name="city"]').val(data.customer_address.city || '');
+                            form.find('[name="province"]').val(data.customer_address.state || '');
+                            form.find('[name="state"]').val(data.customer_address.country || 'IT');
+                        } else {
+                            form.find('[name="address"]').val('');
+                            form.find('[name="postal_code"]').val('');
+                            form.find('[name="city"]').val('');
+                            form.find('[name="province"]').val('');
+                            form.find('[name="state"]').val('IT');
+                        }
+
+                        form.find('[name="phone"]').val(data.phone1 || '');
+                        form.find('[name="email"]').val(data.email_pec || '');
+
+                        // Enable fields for editing
+                        form.find('input, select, textarea').prop('disabled', false);
+
+                        // Store id for update
+                        form.data('customer-id', id);
+
+                        // Show modal
+                        modal.modal('show');
+                    },
+                    error: function(xhr) {
+                        toastr.error('Errore nel recupero dei dati del paziente.');
+                    }
+                });
+            }
+
+            // Save edited patient
+            function saveEditedCustomer() {
+                const modal = $('#editPatientModal');
+                const form = modal.find('#formEditCliente');
+                const customerId = form.data('customer-id');
+                const formData = form.serialize();
+                const alertBox = $('#editCustomerFormAlert');
+
+                form.find('.text-danger').remove();
+                alertBox.addClass('d-none').empty();
+
+                $.ajax({
+                    url: "{{ route('customer_update', '') }}/" + customerId,
+                    method: "POST",
+                    data: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                        'X-HTTP-Method-Override': 'PUT'
+                    },
+                    success: function(response) {
+                        alertBox
+                            .removeClass('d-none')
+                            .addClass('alert alert-success')
+                            .html('Paziente aggiornato con successo!');
+                        modal.modal('hide');
+                        toastr.success("Paziente aggiornato con successo!");
+                        filterCustomers();
+                    },
+                    error: function(xhr) {
+                        if (xhr.status === 422) {
+                            const errors = xhr.responseJSON.errors;
+                            for (const field in errors) {
+                                const input = form.find(`[name="${field}"]`);
+                                if (input.length) {
+                                    input.after(`<div class="text-danger">${errors[field][0]}</div>`);
+                                }
+                            }
+                            alertBox
+                                .removeClass('d-none')
+                                .addClass('alert-danger')
+                                .html('Per favore compila i campi necessari');
+                        } else {
+                            alertBox
+                                .removeClass('d-none')
+                                .addClass('alert-danger')
+                                .html('Qualcosa è andato storto. Per favore riprova più tardi.');
+                        }
+                    }
+                });
             }
 
             function newAppointment(id) {
@@ -653,6 +1116,7 @@
 
             function showAddPatientModal() {
                 // showModal('addPatientModal');
+                $('#formNuovoCliente')[0].reset();
                 $('#addPatientModal').modal('show');
             }
 
