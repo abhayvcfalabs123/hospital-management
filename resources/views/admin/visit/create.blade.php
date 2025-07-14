@@ -664,7 +664,7 @@
                                 "closeButton": true,
                                 "progressBar": true
                             }
-                            toastr.refertoModalerror("Si prega di compilare tutti i campi obbligatori.");
+                            toastr.error("Si prega di compilare tutti i campi obbligatori.");
                             // Handle validation errors from message object
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);
