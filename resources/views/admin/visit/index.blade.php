@@ -370,7 +370,7 @@
         <div class="modal-content border-0">
             <div class="modal-header border-0 justify-content-center">
                 <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
-                <button style="border: none;background:transparent" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
+                <button style="border: none;background:transparent;font-size:19px" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi">
     &times;
 </button>
 

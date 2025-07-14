@@ -226,7 +226,7 @@
                         <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                    class="form-check-input">
+                                    class="form-check-input" @if($exam->is_instant_invoice) checked @endif>
                                 <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
                                     Immediatamente</label>
                             </div>
@@ -235,7 +235,7 @@
                         <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                    class="form-check-input" checked>
+                                    class="form-check-input" @if($exam->send_reminder) checked @endif>
                                 <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
                                     Paziente</label>
                             </div>

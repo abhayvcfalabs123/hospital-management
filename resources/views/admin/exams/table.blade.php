@@ -28,17 +28,17 @@
             </tr>
         </thead>
         <tbody>
-            <tr>
-                @if ($exams->isNotEmpty() && count($exams) > 0)
-                    @foreach ($exams as $exam)
+            @if ($exams->isNotEmpty() && count($exams) > 0)
+                @foreach ($exams as $exam)
+                    <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>
 
-                        <div class="patient-info d-flex flex-column">
-                                                <strong>{{ $exam?->customer?->first_name && $exam?->customer?->last_name?$exam->customer->first_name. ' '.$exam->customer->last_name:'N/A' }}</strong>
-                        <small>{{$exam?->customer?->fiscal_code}}</small>
-                        
-                    </div>
+                            <div class="patient-info d-flex flex-column">
+                                <strong>{{ $exam?->customer?->first_name && $exam?->customer?->last_name ? $exam->customer->first_name . ' ' . $exam->customer->last_name : 'N/A' }}</strong>
+                                <small>{{ $exam?->customer?->fiscal_code }}</small>
+
+                            </div>
                         </td>
                         <td>
                             @foreach ($exam->examTypes as $type)
@@ -83,9 +83,15 @@
                         </td>
                         </td>
 
-            </tr>
-            @endforeach
-            @endif
+                    </tr>
+                @endforeach
+            
+            @else
+                    
+                <tr>
+                    <td colspan="6" class="text-center">Nessun esame trovato.</td>
+                </tr>
+                @endif
 
 
         </tbody>

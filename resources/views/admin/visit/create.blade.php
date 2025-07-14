@@ -13,19 +13,19 @@
 @endsection
 @section('content')
     <div class="dashboard-inner">
-    @php
-    $clientTimezone = 'Europe/Rome'; 
+        @php
+            $clientTimezone = 'Europe/Rome';
 
-    $orari_disponibili = [];
-    for ($h = 0; $h < 24; $h++) {
-        foreach ([0, 30] as $m) {
-            $orari_disponibili[] = str_pad($h, 2, '0', STR_PAD_LEFT) . ':' . str_pad($m, 2, '0', STR_PAD_LEFT);
-        }
-    }
-    $now = \Carbon\Carbon::now($clientTimezone);
-    $minutes = $now->minute <= 30 ? 30 : 60;
-    $nextTime = $now->copy()->setMinutes(0)->addMinutes($minutes)->format('H:i');
-@endphp
+            $orari_disponibili = [];
+            for ($h = 0; $h < 24; $h++) {
+                foreach ([0, 30] as $m) {
+                    $orari_disponibili[] = str_pad($h, 2, '0', STR_PAD_LEFT) . ':' . str_pad($m, 2, '0', STR_PAD_LEFT);
+                }
+            }
+            $now = \Carbon\Carbon::now($clientTimezone);
+            $minutes = $now->minute <= 30 ? 30 : 60;
+            $nextTime = $now->copy()->setMinutes(0)->addMinutes($minutes)->format('H:i');
+        @endphp
 
 
 
@@ -78,8 +78,10 @@
                                             <h5 id="selectedPatientName"></h5>
                                             <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone"></span></p>
                                             <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail"></span></p>
-                                            <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode"></span></p>
-                                            <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress"></span></p>
+                                            <p><i class="fas fa-solid fa-id-card"></i> <span
+                                                    id="selectedPatientFiscalCode"></span></p>
+                                            <p><i class="fas fa-solid fa-location-dot"></i> <span
+                                                    id="selectedPatientAddress"></span></p>
                                         </div>
                                         <button type="button" class="btn btn-outline-primary btn-sm"
                                             onclick="clearPatientSelection()">
@@ -136,7 +138,7 @@
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
-                                            <label for="newPatientDataNascita" class="form-label">Place of Birth</label>
+                                            <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
                                             <input type="text" id="newPatientDataNascita"
                                                 name="new_patient_place_of_birth" class="form-control">
                                         </div>
@@ -236,21 +238,23 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                                    <input type="date" id="dataAppuntamento" name="appointment_date" value="{{date('Y-m-d')}}"
-                                        class="form-control" min="<?php echo date('Y-m-d'); ?>">
+                                    <input type="date" id="dataAppuntamento" name="appointment_date"
+                                        value="{{ date('Y-m-d') }}" class="form-control" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="orarioAppuntamento" class="form-label">Orario *</label>
-                                    <select id="orarioAppuntamento" name="appointment_time" class="form-control form-select">
-    <option value="">Seleziona un orario</option>
-    @foreach ($orari_disponibili as $orario)
-        <option value="{{ $orario }}" {{ $orario === $nextTime ? 'selected' : '' }}>
-            {{ $orario }}
-        </option>
-    @endforeach
-</select>
+                                    <select id="orarioAppuntamento" name="appointment_time"
+                                        class="form-control form-select">
+                                        <option value="">Seleziona un orario</option>
+                                        @foreach ($orari_disponibili as $orario)
+                                            <option value="{{ $orario }}"
+                                                {{ $orario === $nextTime ? 'selected' : '' }}>
+                                                {{ $orario }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -272,10 +276,10 @@
                         </div>
 
                         <!-- <div class="form-group">
-                            <label for="costo" class="form-label">Costo (€)</label>
-                            <input type="number" id="costo" name="cost" class="form-control" min="0"
-                                step="0.01" placeholder="0.00">
-                        </div> -->
+                                <label for="costo" class="form-label">Costo (€)</label>
+                                <input type="number" id="costo" name="cost" class="form-control" min="0"
+                                    step="0.01" placeholder="0.00">
+                            </div> -->
                     </div>
                 </div>
 
@@ -349,7 +353,9 @@
                 margin-bottom: 2px;
             }
 
-            .result-info ,.result-fiscal, .result-address {
+            .result-info,
+            .result-fiscal,
+            .result-address {
                 font-size: 12px;
                 color: var(--text-light);
             }
@@ -421,6 +427,10 @@
         </style>
 
         <script>
+            document.getElementById('dataAppuntamento').addEventListener('keydown', function(e) {
+                e.preventDefault();
+            });
+
             // Gestione della selezione del tipo di paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
                 radio.addEventListener('change', function() {
@@ -453,16 +463,16 @@
 
                 const html = $.map(patients, function(patient) {
                     const address = patient.customer_address || {};
-    const addressLine1 = address.address_line_1 ?? '';
-    const city = address.city ?? '';
-    const province = address.state ?? '';
-    const country = address.country ?? '';
-    const postalCode = address.zip ?? '';
+                    const addressLine1 = address.address_line_1 ?? '';
+                    const city = address.city ?? '';
+                    const province = address.state ?? '';
+                    const country = address.country ?? '';
+                    const postalCode = address.zip ?? '';
 
-    const fullAddress = [addressLine1, city, province, country, postalCode]
-        .filter(part => part.trim() !== '')
-        .join(', ');
-    return `
+                    const fullAddress = [addressLine1, city, province, country, postalCode]
+                        .filter(part => part.trim() !== '')
+                        .join(', ');
+                    return `
         <div class="search-result-item" data-id="${patient.id}">
             <div class="result-name">${patient.first_name} ${patient.last_name}</div>
             <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email_pec ?? 'Non specificata'}</div>
@@ -470,53 +480,53 @@
             <div class="result-address">Indirizzo: ${fullAddress || 'Non specificata'}</div>
         </div>
     `;
-}).join('');
+                }).join('');
 
                 $resultsContainer.html(html).show();
             }
 
             // Use jQuery event delegation to attach the click handler for dynamically added items
             $(document).on('click', '.search-result-item', function() {
-    const $item = $(this);
-    if ($item.hasClass('no-item')) {
+                const $item = $(this);
+                if ($item.hasClass('no-item')) {
                     $('#searchResults').hide();
-                    return; 
+                    return;
                 }
 
-    const fullName = $item.find('.result-name').text().trim();
-    const [nome, ...lastParts] = fullName.split(' ');
-    const cognome = lastParts.join(' ');
+                const fullName = $item.find('.result-name').text().trim();
+                const [nome, ...lastParts] = fullName.split(' ');
+                const cognome = lastParts.join(' ');
 
-    const infoText = $item.find('.result-info').text();
-    const [telPart, emailPart] = infoText.split('|');
+                const infoText = $item.find('.result-info').text();
+                const [telPart, emailPart] = infoText.split('|');
 
-    const telefono = telPart?.replace('Tel: ', '').trim() ?? '';
-    const email = emailPart?.replace('Email: ', '').trim() ?? 'Non specificata';
+                const telefono = telPart?.replace('Tel: ', '').trim() ?? '';
+                const email = emailPart?.replace('Email: ', '').trim() ?? 'Non specificata';
 
-    const fiscalCode = $item.find('.result-fiscal').text().replace('Fiscal Code: ', '').trim();
-    const address = $item.find('.result-address').text().replace('Address: ', '').trim();
+                const fiscalCode = $item.find('.result-fiscal').text().replace('Fiscal Code: ', '').trim();
+                const address = $item.find('.result-address').text().replace('Address: ', '').trim();
 
-    const patient = {
-        id: $item.data('id'),
-        nome,
-        cognome,
-        telefono,
-        email,
-        fiscal_code: fiscalCode,
-        address
-    };
+                const patient = {
+                    id: $item.data('id'),
+                    nome,
+                    cognome,
+                    telefono,
+                    email,
+                    fiscal_code: fiscalCode,
+                    address
+                };
 
-    // Hide search results and fill in the selected patient's info
-    $('#searchResults').hide();
-    $('#patientSearch').val('');
-    $('#selectedPatientId').val(patient.id);
-    $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
-    $('#selectedPatientPhone').text(patient.telefono);
-    $('#selectedPatientEmail').text(patient.email);
-    $('#selectedPatientAddress').text(patient.address);
-    $('#selectedPatientFiscalCode').text(patient.fiscal_code);
-    $('#selectedPatientInfo').show();
-});
+                // Hide search results and fill in the selected patient's info
+                $('#searchResults').hide();
+                $('#patientSearch').val('');
+                $('#selectedPatientId').val(patient.id);
+                $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
+                $('#selectedPatientPhone').text(patient.telefono);
+                $('#selectedPatientEmail').text(patient.email);
+                $('#selectedPatientAddress').text(patient.address);
+                $('#selectedPatientFiscalCode').text(patient.fiscal_code);
+                $('#selectedPatientInfo').show();
+            });
 
 
 
@@ -654,7 +664,7 @@
                                 "closeButton": true,
                                 "progressBar": true
                             }
-                            toastr.error("Dati non validi");
+                            toastr.refertoModalerror("Si prega di compilare tutti i campi obbligatori.");
                             // Handle validation errors from message object
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);
@@ -675,15 +685,16 @@
                                     }
                                 }
                                 if (fieldName === 'patient_id') {
-            const $visibleField = $('#patientSearch');
-            $visibleField.addClass('is-invalid');
+                                    const $visibleField = $('#patientSearch');
+                                    $visibleField.addClass('is-invalid');
 
-            if ($visibleField.next('.invalid-feedback').length === 0) {
-                $visibleField.after(
-                    $('<div class="invalid-feedback"></div>').text(messages[0])
-                );
-            }
-        }
+                                    if ($visibleField.next('.invalid-feedback').length === 0) {
+                                        $visibleField.after(
+                                            $('<div class="invalid-feedback"></div>').text(
+                                                messages[0])
+                                        );
+                                    }
+                                }
 
                             });
                         } else {

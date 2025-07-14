@@ -46,7 +46,7 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                </li>
                <li class="{{ request()->routeIs('exams.create') ? 'active' : '' }}">
                   <a href="{{ route('exams.create') }}"><span class="fa_icon"><i class="fa-solid fa-plus"></i> </span>
-                     Nuovo Esame
+                     Nuova Esame
                   </a>
                </li>
                <li class="{{ request()->routeIs('exams.index') ? 'active' : '' }}">

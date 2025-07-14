@@ -577,7 +577,7 @@
             <div class="modal-content border-0">
                 <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
                     <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
-                    <button  class="close-exam-modal" style="border:none !important" type="button" class="" data-bs-dismiss="modal" aria-label="Chiudi">
+                    <button  class="close-exam-modal" style="border:none !important;font-size:19px" type="button" class="" data-bs-dismiss="modal" aria-label="Chiudi">
                         <span aria-hidden="true">&times;</span>
                     </button>
 

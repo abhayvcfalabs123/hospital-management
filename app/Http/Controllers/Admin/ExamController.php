@@ -71,6 +71,7 @@ class ExamController extends Controller
      */
     public function store(CreateExamRequest $request)
     {
+
         try {
             DB::beginTransaction();
 
@@ -88,7 +89,7 @@ class ExamController extends Controller
                     'recipient_code'     => $request->new_patient_es_code ?? null,
                     'phone1'             => $request->new_patient_phone,
                     'companies_id'       => 1,
-                    'email_pec'=>$request->new_patient_email
+                    'email_pec' => $request->new_patient_email
                 ]);
 
                 CustomerAddress::create([
@@ -110,6 +111,8 @@ class ExamController extends Controller
                 'requested_date'  => $request->requested_date,
                 // 'schedule_date'  => $request->scheduled_date,
                 'note'             => $request->note,
+                "is_instant_invoice" => ($request->crea_fattura_immediata === 'on'),
+                "send_reminder" => ($request->invia_promemoria === 'on'),
                 'status'             => "in_progress", // ready , in_process, delivered
 
                 "instructions" => $request->instructions,
@@ -151,10 +154,13 @@ class ExamController extends Controller
      */
     public function show($id)
     {
-        $exam = Exam::with(['customer'=>function($customerQuery) {
+        $exam = Exam::with([
+            'customer' => function ($customerQuery) {
                 $customerQuery->with('customerAddress');
-            }
-        , 'examCategory', 'examTypes'])
+            },
+            'examCategory',
+            'examTypes'
+        ])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -189,12 +195,12 @@ class ExamController extends Controller
                 $q->whereHas('customer', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%')
-                          ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%');
+                        ->orWhere('fiscal_code', 'LIKE', '%' . $searchText . '%');
                 });
             })
-            ->orWhereHas('examTypes', function ($q) use ($searchText) {
-                $q->where('name', 'LIKE', '%' . $searchText . '%');
-            });
+                ->orWhereHas('examTypes', function ($q) use ($searchText) {
+                    $q->where('name', 'LIKE', '%' . $searchText . '%');
+                });
         }
         if ($examDate && $examDate !== 'all') {
             $query->whereDate('requested_date', $examDate);
@@ -223,9 +229,9 @@ class ExamController extends Controller
      */
     public function edit($id)
     {
-        $exam = Exam::with(['customer'=>function($customerQuery) {
-                $customerQuery->with('customerAddress');
-            }, 'examCategory', 'examTypes'])
+        $exam = Exam::with(['customer' => function ($customerQuery) {
+            $customerQuery->with('customerAddress');
+        }, 'examCategory', 'examTypes'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -279,6 +285,8 @@ class ExamController extends Controller
                 // 'schedule_date' => $request->scheduled_date,
                 // 'priority' => $request->priority,
                 'note' => $request->note,
+                "is_instant_invoice" => ($request->crea_fattura_immediata === 'on'),
+                "send_reminder" => ($request->invia_promemoria === 'on'),
                 'status' => $request->status,
                 'instructions' => $request->instructions
             ]);

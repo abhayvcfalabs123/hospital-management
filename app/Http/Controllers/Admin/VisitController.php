@@ -270,7 +270,7 @@ class VisitController extends Controller
                 'doctor_id'           => $request->doctor_id,
                 'customer_id'         => $request->customer_id,
                 'status'              => $request->status,
-                'note'                => $request->note,
+                'notes'                => $request->note,
                 'specialization_id'   => $request->specialization_id,
                 'visit_type'          => $request->visit_type,
                 // 'cost'                => $request->cost
