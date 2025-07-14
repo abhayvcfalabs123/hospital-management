@@ -113,6 +113,7 @@
                                                 <label>{{ __('messages.postal_code') }}</label>
                                                 <input class="form-control" type="text" id="postal_code"
                                                     name="postal_code" placeholder="{{ __('messages.postal_code') }}"
+                                                    maxlength="5" pattern="\d{5}"
                                                     value="{{ old('postal_code') }}">
 
                                             </div>
@@ -135,6 +136,7 @@
                                                 <label>{{ __('messages.province') }}</label>
                                                 <input class="form-control" type="text" id="province"
                                                     name="province" placeholder="{{ __('messages.province') }}"
+                                                    maxlength="2" pattern="[A-Z]{2}"
                                                     value="{{ old('province') }}">
 
                                             </div>
@@ -143,6 +145,7 @@
                                             <div class="filed-box">
                                                 <label>{{ __('messages.country') }}(IT)</label>
                                                 <input class="form-control" value="IT" type="text" id="country" name="country"
+                                                    maxlength="2" pattern="[A-Z]{2}"
                                                     placeholder="{{ __('messages.country') }}IT" value="{{ old('country') }}">
                                             </div>
                                         </div>

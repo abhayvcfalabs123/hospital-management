@@ -166,13 +166,15 @@
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">CAP</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_postal_code"
-                                                class="form-control">
+                                            maxlength="5" pattern="\d{5}"  
+                                            class="form-control">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Citta</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_city"
+
                                                 class="form-control">
                                         </div>
                                     </div>
@@ -180,14 +182,16 @@
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_province"
-                                                class="form-control">
+                                                maxlength="2" pattern="[A-Z]{2}"
+                                            class="form-control">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Stato (IT)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_country"
-                                                class="form-control">
+                                                 maxlength="2" pattern="[A-Z]{2}"  
+                                            class="form-control">
                                         </div>
                                     </div>
 

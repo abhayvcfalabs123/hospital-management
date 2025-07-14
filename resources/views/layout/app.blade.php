@@ -15,6 +15,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
 
+    <script src="{{ asset('admin/js/form-validation.js') }}"></script>
+
     <style>
         body{
             overflow: hidden;

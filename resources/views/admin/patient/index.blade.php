@@ -314,6 +314,7 @@
                                             <label>{{ __('messages.postal_code') }}</label>
                                             <input class="form-control" type="number" id="postal_code"
                                                 name="postal_code"  placeholder="{{ __('messages.postal_code') }}"
+                                                maxlength="5" pattern="\d{5}"
                                                 value="{{ old('postal_code') }}">
                                             @error('postal_code')
                                                 <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
@@ -337,6 +338,7 @@
                                                 <label>{{ __('messages.province') }}</label>
                                                 <input class="form-control" type="text" id="province"
                                                     name="province" placeholder="{{ __('messages.province') }}"
+                                                    maxlength="2" pattern="[A-Z]{2}"
                                                     value="{{ old('province') }}">
                                                 @error('province')
                                                     <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>

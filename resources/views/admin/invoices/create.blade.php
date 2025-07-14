@@ -396,19 +396,23 @@
                                 <div class="form-group">
                                     <label class="form-label">Provincia Residenza (PZ)</label>
                                     <input type="text" class="form-control" name="province"
-                                        style="text-transform:uppercase">
+                                    maxlength="2" pattern="[A-Z]{2}"
+                                    style="text-transform:uppercase">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label class="form-label">CAP Residenza</label>
-                                    <input type="text" class="form-control" name="postal_code">
+                                    <input type="text" class="form-control" name="postal_code"
+                                    maxlength="5" pattern="\d{5}">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Stato Residenza (IT)</label>
-                            <input type="text" class="form-control" name="state" value="Italia">
+                            <input type="text" class="form-control" name="state" 
+                            maxlength="2" pattern="[A-Z]{2}"
+                            value="Italia">
                         </div>
                         <div class="form-row">
                             <div class="form-col-2">

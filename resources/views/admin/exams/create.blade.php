@@ -98,8 +98,10 @@
                                             <h5 id="selectedPatientName"></h5>
                                             <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone"></span></p>
                                             <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail"></span></p>
-                                            <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode"></span></p>
-                                            <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress"></span></p>
+                                            <p><i class="fas fa-solid fa-id-card"></i> <span
+                                                    id="selectedPatientFiscalCode"></span></p>
+                                            <p><i class="fas fa-solid fa-location-dot"></i> <span
+                                                    id="selectedPatientAddress"></span></p>
                                         </div>
                                         <button type="button" class="btn btn-outline-primary btn-sm"
                                             onclick="clearPatientSelection()">
@@ -111,98 +113,114 @@
                             </div>
 
                             <div id="newPatientSection" class="patient-section" style="display: none;">
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="newPatientNome" class="form-label">Nome *</label>
-                                    <input type="text" id="newPatientNome" name="new_patient_name" class="form-control"  >
+                                <div class="form-row">
+                                    <div class="form-col-2">
+                                        <div class="form-group">
+                                            <label for="newPatientNome" class="form-label">Nome *</label>
+                                            <input type="text" id="newPatientNome" name="new_patient_name"
+                                                class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-2">
+                                        <div class="form-group">
+                                            <label for="newPatientCognome" class="form-label">Cognome *</label>
+                                            <input type="text" id="newPatientCognome" name="new_patient_surname"
+                                                class="form-control">
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="newPatientCognome" class="form-label">Cognome *</label>
-                                    <input type="text" id="newPatientCognome" name="new_patient_surname" class="form-control"  >
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="newPatientTelefono" class="form-label">Telefono *</label>
-                                    <input type="tel" id="newPatientTelefono" name="new_patient_phone" class="form-control"  >
+                                <div class="form-row">
+                                    <div class="form-col-2">
+                                        <div class="form-group">
+                                            <label for="newPatientTelefono" class="form-label">Telefono *</label>
+                                            <input type="tel" id="newPatientTelefono" name="new_patient_phone"
+                                                class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-2">
+                                        <div class="form-group">
+                                            <label for="newPatientEmail" class="form-label">Email</label>
+                                            <input type="email" id="newPatientEmail" name="new_patient_email"
+                                                class="form-control">
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="newPatientEmail" class="form-label">Email</label>
-                                    <input type="email" id="newPatientEmail" name="new_patient_email" class="form-control">
-                                </div>
-                            </div>
-                        </div>
 
-                        <div class="form-row">
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
-                                    <input type="date" id="newPatientDataNascita" name="new_patient_date_of_birth" class="form-control">
-                                </div>
-                            </div>
-                             <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
-                                    <input type="text" id="newPatientDataNascita" name="new_patient_place_of_birth" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientCodiceFiscale" class="form-label">Codice Fiscale</label>
-                                    <input type="text" id="newPatientCodiceFiscale" name="new_patient_tax_code" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientSesso" class="form-label">Sesso</label>
-                                    <select id="newPatientSesso" name="new_patient_gender" class="form-control form-select">
-                                        <option value="">Seleziona</option>
-                                        <option value="M">Maschio</option>
-                                        <option value="F">Femmina</option>
-                                    </select>
-                                </div>
-                            </div>
+                                <div class="form-row">
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
+                                            <input type="date" id="newPatientDataNascita"
+                                                name="new_patient_date_of_birth" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
+                                            <input type="text" id="newPatientDataNascita"
+                                                name="new_patient_place_of_birth" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientCodiceFiscale" class="form-label">Codice Fiscale</label>
+                                            <input type="text" id="newPatientCodiceFiscale"
+                                                name="new_patient_tax_code" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientSesso" class="form-label">Sesso</label>
+                                            <select id="newPatientSesso" name="new_patient_gender"
+                                                class="form-control form-select">
+                                                <option value="">Seleziona</option>
+                                                <option value="M">Maschio</option>
+                                                <option value="F">Femmina</option>
+                                            </select>
+                                        </div>
+                                    </div>
 
-                             <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientSesso" class="form-label">CAP</label>
-                                    <input type="text" id="newPatientSesso" name="new_patient_postal_code" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientSesso" class="form-label">Citta</label>
-                                    <input type="text" id="newPatientSesso" name="new_patient_city" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
-                                    <input type="text" id="newPatientSesso" name="new_patient_province" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-col-3">
-                                <div class="form-group">
-                                    <label for="newPatientSesso" class="form-label">Stato (IT)</label>
-                                    <input type="text" id="newPatientSesso" name="new_patient_country" class="form-control">
-                                </div>
-                            </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientSesso" class="form-label">CAP</label>
+                                            <input type="text" id="newPatientSesso" name="new_patient_postal_code"
+                                                  maxlength="5" pattern="[0-9]{5}"
+                                                class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientSesso" class="form-label">Citta</label>
+                                            <input type="text" id="newPatientSesso" name="new_patient_city"
+                                                class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
+                                            <input type="text" id="newPatientSesso" name="new_patient_province"
+                                                maxlength="2" pattern="[A-Z]{2}"
+                                                class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="form-col-3">
+                                        <div class="form-group">
+                                            <label for="newPatientSesso" class="form-label">Stato (IT)</label>
+                                            <input type="text" id="newPatientSesso" name="new_patient_country"
+                                            maxlength="2" pattern="[A-Z]{2}"
+                                                class="form-control">
+                                        </div>
+                                    </div>
 
-                        </div>
+                                </div>
 
-                        <div class="form-group">
-                            <label for="newPatientIndirizzo" class="form-label">Indirizzo</label>
-                            <input type="text" id="newPatientIndirizzo" name="new_patient_address" class="form-control">
-                        </div>
-                    </div>
+                                <div class="form-group">
+                                    <label for="newPatientIndirizzo" class="form-label">Indirizzo</label>
+                                    <input type="text" id="newPatientIndirizzo" name="new_patient_address"
+                                        class="form-control">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -266,16 +284,16 @@
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">
-                                <div class="form-group">
-                                    <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                    <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
-                                        min="<?php echo date('Y-m-d'); ?>">
-                                </div>
-                            </div> -->
+                                    <div class="form-group">
+                                        <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
+                                        <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
+                                            min="<?php echo date('Y-m-d'); ?>">
+                                    </div>
+                                </div> -->
                         </div>
 
                         <div class="form-row">
-                          
+
                         </div>
 
                         <div class="form-group">
@@ -656,6 +674,17 @@
         </style>
 
         <script>
+          document.addEventListener('DOMContentLoaded', function () {
+    var sessoInput = document.getElementById('newPatientSesso');
+    if (sessoInput) {
+        sessoInput.addEventListener('input', function () {
+            if (this.value.length > 2) {
+                this.value = this.value.slice(0, 2);
+            }
+        });
+    }
+});
+
             // Gestione selezione paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
                 radio.addEventListener('change', function() {
@@ -674,7 +703,7 @@
                 });
             });
 
-           
+
             let esamiSelezionati = [];
 
             $('#patientSearch').on('input', function() {
@@ -713,16 +742,16 @@
 
                 const html = $.map(patients, function(patient) {
                     const address = patient.customer_address || {};
-    const addressLine1 = address.address_line_1 ?? '';
-    const city = address.city ?? '';
-    const province = address.state ?? '';
-    const country = address.country ?? '';
-    const postalCode = address.zip ?? '';
+                    const addressLine1 = address.address_line_1 ?? '';
+                    const city = address.city ?? '';
+                    const province = address.state ?? '';
+                    const country = address.country ?? '';
+                    const postalCode = address.zip ?? '';
 
-    const fullAddress = [addressLine1, city, province, country, postalCode]
-        .filter(part => part.trim() !== '')
-        .join(', ');
-    return `
+                    const fullAddress = [addressLine1, city, province, country, postalCode]
+                        .filter(part => part.trim() !== '')
+                        .join(', ');
+                    return `
         <div class="search-result-item" data-id="${patient.id}">
             <div class="result-name">${patient.first_name} ${patient.last_name}</div>
             <div class="result-info">Tel: ${patient.phone1 ?? ''} | Email: ${patient.email_pec ?? 'Non specificata'}</div>
@@ -730,7 +759,7 @@
             <div class="result-address">Indirizzo: ${fullAddress || 'Non specificata'}</div>
         </div>
     `;
-}).join('');
+                }).join('');
 
 
                 $resultsContainer.html(html).show();
@@ -739,44 +768,44 @@
             $(document).on('click', '.search-result-item', function() {
                 if ($(this).hasClass('no-item')) {
                     $('#searchResults').hide();
-                    return; 
+                    return;
                 }
-    const $item = $(this);
+                const $item = $(this);
 
-    const fullName = $item.find('.result-name').text().trim();
-    const [nome, ...lastParts] = fullName.split(' ');
-    const cognome = lastParts.join(' ');
+                const fullName = $item.find('.result-name').text().trim();
+                const [nome, ...lastParts] = fullName.split(' ');
+                const cognome = lastParts.join(' ');
 
-    const infoText = $item.find('.result-info').text();
-    const [telPart, emailPart] = infoText.split('|');
+                const infoText = $item.find('.result-info').text();
+                const [telPart, emailPart] = infoText.split('|');
 
-    const telefono = telPart?.replace('Tel: ', '').trim() ?? '';
-    const email = emailPart?.replace('Email: ', '').trim() ?? 'Non specificata';
+                const telefono = telPart?.replace('Tel: ', '').trim() ?? '';
+                const email = emailPart?.replace('Email: ', '').trim() ?? 'Non specificata';
 
-    const fiscalCode = $item.find('.result-fiscal').text().replace('Fiscal Code: ', '').trim();
-    const address = $item.find('.result-address').text().replace('Address: ', '').trim();
+                const fiscalCode = $item.find('.result-fiscal').text().replace('Fiscal Code: ', '').trim();
+                const address = $item.find('.result-address').text().replace('Address: ', '').trim();
 
-    const patient = {
-        id: $item.data('id'),
-        nome,
-        cognome,
-        telefono,
-        email,
-        fiscal_code: fiscalCode,
-        address
-    };
+                const patient = {
+                    id: $item.data('id'),
+                    nome,
+                    cognome,
+                    telefono,
+                    email,
+                    fiscal_code: fiscalCode,
+                    address
+                };
 
-    // Hide search results and fill in the selected patient's info
-    $('#searchResults').hide();
-    $('#patientSearch').val('');
-    $('#selectedPatientId').val(patient.id);
-    $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
-    $('#selectedPatientPhone').text(patient.telefono);
-    $('#selectedPatientEmail').text(patient.email);
-    $('#selectedPatientAddress').text(patient.address);
-    $('#selectedPatientFiscalCode').text(patient.fiscal_code);
-    $('#selectedPatientInfo').show();
-});
+                // Hide search results and fill in the selected patient's info
+                $('#searchResults').hide();
+                $('#patientSearch').val('');
+                $('#selectedPatientId').val(patient.id);
+                $('#selectedPatientName').text(`${patient.nome} ${patient.cognome}`);
+                $('#selectedPatientPhone').text(patient.telefono);
+                $('#selectedPatientEmail').text(patient.email);
+                $('#selectedPatientAddress').text(patient.address);
+                $('#selectedPatientFiscalCode').text(patient.fiscal_code);
+                $('#selectedPatientInfo').show();
+            });
 
 
 
@@ -850,14 +879,16 @@
                                     const convertedName = fieldName.replace(/\./g, '_');
                                     $input = $form.find(`[name="${convertedName}"]`);
                                 }
-                                if (fieldName=='exam_type'){
+                                if (fieldName == 'exam_type') {
                                     const $container = $('#esamiDisponibili');
-                $container.addClass('is-invalid');
+                                    $container.addClass('is-invalid');
 
-                if ($container.find('.invalid-feedback').length === 0) {
-                    const $error = $('<div class="invalid-feedback d-block mt-1"></div>').text(messages[0]);
-                    $container.append($error);
-                }
+                                    if ($container.find('.invalid-feedback').length === 0) {
+                                        const $error = $(
+                                                '<div class="invalid-feedback d-block mt-1"></div>')
+                                            .text(messages[0]);
+                                        $container.append($error);
+                                    }
                                 }
 
                                 if ($input.length > 0) {
@@ -869,17 +900,18 @@
                                         $input.after($error);
                                     }
                                 }
-                                
-                                if (fieldName === 'customer_id') {
-            const $visibleField = $('#patientSearch');
-            $visibleField.addClass('is-invalid');
 
-            if ($visibleField.next('.invalid-feedback').length === 0) {
-                $visibleField.after(
-                    $('<div class="invalid-feedback"></div>').text(messages[0])
-                );
-            }
-        }
+                                if (fieldName === 'customer_id') {
+                                    const $visibleField = $('#patientSearch');
+                                    $visibleField.addClass('is-invalid');
+
+                                    if ($visibleField.next('.invalid-feedback').length === 0) {
+                                        $visibleField.after(
+                                            $('<div class="invalid-feedback"></div>').text(
+                                                messages[0])
+                                        );
+                                    }
+                                }
                             });
                         } else {
                             toastr.options = {
