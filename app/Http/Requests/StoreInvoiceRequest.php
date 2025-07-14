@@ -91,11 +91,11 @@ public function messages()
         'account_type_id.required' => 'Il conto è obbligatorio.',
         'account_type_id.exists' => 'Conto selezionato non valido.',
 
-        'insurance_id.required_if' => 'La compagnia assicurativa è obbligatoria se l\'assicurazione è selezionata.',
+        'insurance_id.required' => 'La compagnia assicurativa è obbligatoria se l\'assicurazione è selezionata.',
         'insurance_id.exists' => 'Compagnia assicurativa non valida.',
-        'insurance_number.required_if' => 'Il numero assicurativo è obbligatorio se l\'assicurazione è selezionata.',
-        'insurance_number.max' => 'Il numero assicurativo non può superare i 50 caratteri.',
-        'deductible_amount.required_if' => 'La franchigia è obbligatoria se l\'assicurazione è selezionata.',
+        'insurance_number.required' => 'Il assicurativo è obbligatorio se l\'assicurazione è selezionata.',
+        'insurance_number.max' => 'Il assicurativo non può superare i 50 caratteri.',
+        'deductible_amount.required' => 'La franchigia è obbligatoria se l\'assicurazione è selezionata.',
         'deductible_amount.numeric' => 'La franchigia deve essere un numero.',
     ];
 }
