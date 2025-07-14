@@ -427,7 +427,7 @@
                         <label class="form-label">Stato Residenza</label>
                         <input type="text" class="form-control" name="state"
                         maxlength="2" pattern="[A-Z]{2}"
-                        value="Italia">
+                        value="IT">
                     </div>
                     <div class="form-row">
                         <div class="form-col-2">
