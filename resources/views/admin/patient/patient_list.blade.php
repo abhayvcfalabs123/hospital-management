@@ -1020,6 +1020,9 @@
                         const modal = $('#editPatientModal');
                         const form = modal.find('#formEditCliente');
 
+                        // Remove previous error messages
+                        form.find('.text-danger').remove();
+
                         // Fill form fields with data
                         form.find('[name="first_name"]').val(data.first_name || '');
                         form.find('[name="last_name"]').val(data.last_name || '');
@@ -1127,7 +1130,8 @@
             }
 
             function showAddPatientModal() {
-                // showModal('addPatientModal');
+                $('#formNuovoCliente').find('.text-danger').remove();
+                $("#customerFormAlert").remove();
                 $('#formNuovoCliente')[0].reset();
                 $('#addPatientModal').modal('show');
             }
