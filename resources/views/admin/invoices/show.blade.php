@@ -909,7 +909,7 @@
 
                     // Close modal after short delay
                     setTimeout(() => {
-                        $('#modalNuovoCliente').modal('hide');
+                        chiudiModal('modalNuovoCliente');
                         form[0].reset();
                     }, 1500);
                 },

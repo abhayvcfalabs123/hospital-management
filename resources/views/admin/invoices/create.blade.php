@@ -982,9 +982,9 @@
 
                         // Close modal after short delay
                         setTimeout(() => {
-                            $('#modalNuovoCliente').modal('hide');
+                            chiudiModal('modalNuovoCliente')
                             form[0].reset();
-                        }, 1500);
+                        }, 150);
                     },
                     error: function(xhr) {
                         if (xhr.status === 422) {
