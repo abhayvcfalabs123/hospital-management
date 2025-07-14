@@ -478,6 +478,10 @@
             // Use jQuery event delegation to attach the click handler for dynamically added items
             $(document).on('click', '.search-result-item', function() {
     const $item = $(this);
+    if ($item.hasClass('no-item')) {
+                    $('#searchResults').hide();
+                    return; 
+                }
 
     const fullName = $item.find('.result-name').text().trim();
     const [nome, ...lastParts] = fullName.split(' ');
@@ -596,12 +600,12 @@
                             displaySearchResults(response.data);
                         } else {
                             $('#searchResults').html(
-                                '<div class="search-result-item">Errore nella ricerca</div>');
+                                '<div class="search-result-item no-item">Paziente non trovato</div>');
                         }
                     },
                     error: function(xhr, status, error) {
                         $('#searchResults').html(
-                            '<div class="search-result-item">Errore nella richiesta</div>');
+                            '<div class="search-result-item no-item">Errore nella richiesta</div>');
                     }
                 });
             });

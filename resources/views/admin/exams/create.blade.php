@@ -693,12 +693,12 @@
                             displaySearchResults(response.data);
                         } else {
                             $('#searchResults').html(
-                                '<div class="search-result-item">Errore nella ricerca</div>');
+                                '<div class="search-result-item no-item">Paziente non trovato</div>');
                         }
                     },
                     error: function(xhr, status, error) {
                         $('#searchResults').html(
-                            '<div class="search-result-item">Errore nella richiesta</div>');
+                            '<div class="search-result-item no-item">Errore nella richiesta</div>');
                     }
                 });
             });
@@ -737,6 +737,10 @@
             }
 
             $(document).on('click', '.search-result-item', function() {
+                if ($(this).hasClass('no-item')) {
+                    $('#searchResults').hide();
+                    return; 
+                }
     const $item = $(this);
 
     const fullName = $item.find('.result-name').text().trim();
