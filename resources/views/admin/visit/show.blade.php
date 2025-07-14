@@ -83,20 +83,29 @@ $orari_disponibili = [
                 <h4 class="card-title">Dettagli Appuntamento</h4>
             </div>
             <div class="card-body">
+                @if($appointment->appointmentProducts->isNotEmpty())
+                @foreach ($appointment->appointmentProducts as $product)
                 <div class="form-row">
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="doctor" class="form-label">Dottore *</label>
-                            <input readonly  type="text" id="doctor" name="doctor" value="{{ $appointment->doctor->first_name }} {{ $appointment->doctor->last_name }}"  class="form-control" required>
+                            <input readonly  type="text" id="doctor" name="doctor" value="{{ $product->doctor->first_name }} {{ $product->doctor->last_name }}"  class="form-control" required>
                         </div>
                     </div>
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="specializzazione" class="form-label">Specializzazione *</label>
-                            <input readonly type="text" id="specializzazione" name="specialization" value="{{ $appointment->specialization->name }}" class="form-control" required>
+                            <input readonly type="text" id="specializzazione" name="specialization" value="{{ $product->category->name }}" class="form-control" required>
                         </div>
                     </div>
                 </div>
+                @endforeach
+              
+
+                @else
+                 <h2>Not Found</h2>
+                @endif
+                
 
                 <div class="form-row">
                     <div class="form-col-2">
@@ -319,42 +328,7 @@ function clearNewPatientForm() {
 }
 
 
-// Gestione dottori e specializzazioni
-$('#doctor').on('change', function () {
-    var doctorId = $(this).val();
-    var $specializzazioneSelect = $('#specializzazione');
 
-    if (!doctorId) {
-        $specializzazioneSelect
-            .html('<option value="">Prima seleziona un dottore</option>')
-            .prop('disabled', true);
-        return;
-    }
-
-    $.ajax({
-        url: "{{ route('doctor-specialization') }}",
-        type: 'GET',
-        data: { doctor_id: doctorId },
-        success: function(response) {
-            if (response.status === 200) {
-                let options = '<option value="">Seleziona una specializzazione</option>';
-                $.each(response.data, function(index, spec) {
-                    options += `<option value="${spec.specialization.id}">${spec.specialization.name}</option>`;
-                });
-                $specializzazioneSelect.html(options).prop('disabled', false);
-            } else {
-                $specializzazioneSelect
-                    .html('<option value="">Nessuna specializzazione trovata</option>')
-                    .prop('disabled', true);
-            }
-        },
-        error: function() {
-            $specializzazioneSelect
-                .html('<option value="">Errore nella richiesta</option>')
-                .prop('disabled', true);
-        }
-    });
-});
 
 
 

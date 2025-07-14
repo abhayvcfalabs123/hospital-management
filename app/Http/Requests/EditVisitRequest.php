@@ -22,48 +22,46 @@ class EditVisitRequest extends FormRequest
      * @return array<string, mixed>
      */
     public function rules()
-    {
+{
+    return [
+        'appointment_date' => 'required|date',
+        'appointment_time' => 'required|date_format:H:i',
+        'customer_id' => 'required|exists:customers,id',
+        'status' => 'required',
+        'note' => 'nullable|string|max:500',
+        'visit_type' => 'required',
 
-        return [
-            'appointment_date' => 'required|date',
-            'appointment_time' => 'required|date_format:H:i',
-            'doctor_id' => 'required|exists:doctor_info,id',
-            'customer_id' => 'required|exists:customers,id',
-            'status' => 'required',
-            'note' => 'nullable|string|max:500',
-            'specialization_id' => 'required|exists:categories,id',
-            'visit_type' => 'required',
-            // 'cost' => 'required|numeric|min:0',
-        ];
-    }
-    public function messages()
-    {
-        return [
-            'appointment_date.required' => 'La data dell\'appuntamento è obbligatoria.',
-            'appointment_date.date' => 'La data dell\'appuntamento non è valida.',
+        // Repeater validations
+        'appointment_products' => 'required|array|min:1',
+        'appointment_products.*.specialization_id' => 'required|exists:categories,id',
+        'appointment_products.*.doctor_id' => 'required|exists:doctor_info,id',
+    ];
+}
 
-            'appointment_time.required' => 'L\'orario dell\'appuntamento è obbligatorio.',
-            'appointment_time.date_format' => 'L\'orario dell\'appuntamento deve essere nel formato HH:MM.',
+public function messages()
+{
+    return [
+        'appointment_date.required' => 'La data della visita è obbligatoria.',
+        'appointment_date.date' => 'La data della visita non è valida.',
+        
+        'appointment_time.required' => "L'orario della visita è obbligatorio.",
+        'appointment_time.date_format' => "L'orario della visita deve essere nel formato HH:MM.",
+        
+        'customer_id.required' => 'Il paziente è obbligatorio.',
+        'customer_id.exists' => 'Il paziente selezionato non è valido.',
 
-            'doctor_id.required' => 'Il medico è obbligatorio.',
-            'doctor_id.exists' => 'Il medico selezionato non esiste.',
+        'status.required' => 'Lo stato della visita è obbligatorio.',
+        'note.max' => 'La nota non può superare i 500 caratteri.',
+        'visit_type.required' => 'Il tipo di visita è obbligatorio.',
 
-            'customer_id.required' => 'Il paziente è obbligatorio.',
-            'customer_id.exists' => 'Il paziente selezionato non esiste.',
+        // Repeater field messages
+        'appointment_products.required' => 'Almeno una prestazione deve essere aggiunta.',
+        'appointment_products.array' => 'Il formato delle prestazioni non è valido.',
+        'appointment_products.*.specialization_id.required' => 'La specializzazione è obbligatoria per ogni riga.',
+        'appointment_products.*.specialization_id.exists' => 'La specializzazione selezionata non è valida.',
+        'appointment_products.*.doctor_id.required' => 'Il dottore è obbligatorio per ogni riga.',
+        'appointment_products.*.doctor_id.exists' => 'Il dottore selezionato non è valido.',
+    ];
+}
 
-            'status.required' => 'Lo stato è obbligatorio.',
-
-            'note.string' => 'La nota deve essere un testo.',
-            'note.max' => 'La nota non può superare i 500 caratteri.',
-
-            'specialization_id.required' => 'La specializzazione è obbligatoria.',
-            'specialization_id.exists' => 'La specializzazione selezionata non esiste.',
-
-            'visit_type.required' => 'Il tipo di visita è obbligatorio.',
-
-            // 'cost.required' => 'Il costo è obbligatorio.',
-            // 'cost.numeric' => 'Il costo deve essere un numero.',
-            // 'cost.min' => 'Il costo non può essere negativo.',
-        ];
-    }
 }

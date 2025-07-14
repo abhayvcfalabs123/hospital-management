@@ -34,7 +34,7 @@
             @if ($appointments->isNotEmpty())
                 @foreach ($appointments as $appointment)
                     <tr data-date="{{ $appointment->appointment_date }}" data-status="{{ $appointment->status }}"
-                        data-doctor="{{ $appointment->doctor->id }}">
+                        >
                         <td>
                             <div class="patient-info">
                                 <strong>{{ $appointment->customer->first_name }}
@@ -42,16 +42,29 @@
                             </div>
                         </td>
                         <td>
-                            <div class="doctor-info">
-                                <strong>{{ $appointment->doctor->first_name }}
-                                    {{ $appointment->doctor->last_name }}</strong>
-                            </div>
-                        </td>
-                        <td>
-                            <span class="specialization-tag">
-                                {{ $appointment->specialization->name }}
-                            </span>
-                        </td>
+    <div class="doctor-info">
+        @foreach ($appointment->appointmentProducts as $product)
+            @if ($product->doctor)
+                <span class="badge bg-primary">
+                    {{ $product->doctor->first_name }} {{ $product->doctor->last_name }}
+                </span>
+            @endif
+        @endforeach
+    </div>
+</td>
+
+                       
+<td>
+    <div class="specialization-tags">
+        @foreach ($appointment->appointmentProducts as $product)
+            @if ($product->category)
+                <span class="badge bg-info">
+                    {{ $product->category->name }}
+                </span>
+            @endif
+        @endforeach
+    </div>
+</td>
                         <td>{{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d/m/Y') }}</td>
                         <td>
                             <strong class="time-display">{{ $appointment->appointment_time }}</strong>

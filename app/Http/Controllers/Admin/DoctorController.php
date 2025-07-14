@@ -135,23 +135,25 @@ class DoctorController extends Controller
 
    }
 
-   public function getDoctorSpecialization(Request $request)
+   public function getSpecializationDoctors(Request $request)
    {
-       $specializations = DoctorService::with('specialization')
-           ->where('doctor_id', $request->doctor_id)
-           ->whereHas('specialization', function ($query) {
-               $query->where('is_deleted', '0');
+       $doctors = DoctorService::with('doctor')
+           ->where('sub_specialization', $request->specialization_id)
+           ->whereHas('doctor', function ($query) {
+              $query->whereNotNull('first_name');
+              $query->whereNotNull('last_name');
+               $query->whereNull('deleted_at');
            })
            ->get();
-        if ($specializations->isEmpty()) {
+        if ($doctors->isEmpty()) {
            return response()->json([
                'status' => 404,
-               'message' => __('messages.No_specialization_found')
+               'message' => __('messages.No_doctor_found')
            ]);
        }
        return response()->json([
            'status' => 200,
-           'data' => $specializations
+           'data' => $doctors
        ]);
    }
 

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\EditVisitRequest;
 use App\Http\Requests\VisitRequest;
 use App\Models\Appointment;
+use App\Models\AppointmentProduct;
+use App\Models\Category;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
 use App\Models\DoctorInfo;
@@ -34,7 +36,7 @@ class VisitController extends Controller
 
 
 
-        $query = Appointment::with(['customer', 'doctor', 'specialization'])
+        $query = Appointment::with(['customer', 'doctor', 'specialization','appointmentProducts'])
             ->where('company_id', 1)
             ->whereNull('deleted_at');
         if ($searchText) {
@@ -42,13 +44,14 @@ class VisitController extends Controller
                 $q->whereHas('customer', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
-                })->orWhereHas('doctor', function ($q) use ($searchText) {
+                })   ->orWhereHas('appointmentProducts.doctor', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
                 })
-                    ->orWhereHas('specialization', function ($q) use ($searchText) {
-                        $q->where('name', 'LIKE', '%' . $searchText . '%');
-                    });
+                // 🔥 Search appointment product specializations
+                ->orWhereHas('appointmentProducts.category', function ($q) use ($searchText) {
+                    $q->where('name', 'LIKE', '%' . $searchText . '%');
+                });
             });
         }
         if ($appointmentDate && $appointmentDate !== 'all') {
@@ -113,11 +116,12 @@ class VisitController extends Controller
         $customers = Customer::where('is_deleted', '0')
             ->select('id', 'first_name', 'last_name')
             ->get();
-        $doctors = DoctorInfo::whereNull('deleted_at')
-            ->select('id', 'first_name', 'last_name')
+        $specializations = Category::where('status', 1)
+            ->where('is_deleted', 0)
+            ->select('id', 'name')
             ->get();
 
-        return view('admin.visit.create', compact('customers', 'doctors'));
+        return view('admin.visit.create', compact('customers', 'specializations'));
     }
 
     /**
@@ -128,6 +132,7 @@ class VisitController extends Controller
      */
     public function store(VisitRequest $request)
     {
+        // dd($request->all());
         try {
             DB::beginTransaction();
 
@@ -160,7 +165,7 @@ class VisitController extends Controller
 
             $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
 
-            Appointment::create([
+           $appointment= Appointment::create([
                 'doctor_id'         => $request->doctor_id,
                 'customer_id'       => $customerId,
                 'specialization_id' => $request->specialization_id,
@@ -173,6 +178,15 @@ class VisitController extends Controller
                 'status'            => 'booked',
                 'created_by'        => auth()->id(),
             ]);
+            if ($request->has('appointment_products') && is_array($request->appointment_products)) {
+                foreach ($request->appointment_products as $product) {
+                    AppointmentProduct::create([
+                        'appointment_id' => $appointment->id,
+                        'doctor_id'   => $product['doctor_id'] ?? null,
+                        'category_id' => $product['specialization_id'] ?? null,
+                    ]);
+                }
+            }
 
             DB::commit();
 
@@ -203,7 +217,7 @@ class VisitController extends Controller
     public function show($id)
     {
 
-        $appointment = Appointment::with(['customer'=>function($customerQuery) {
+        $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
                 $customerQuery->with('customerAddress');
             }, 'doctor', 'specialization'])
             ->where('id', $id)
@@ -228,12 +242,13 @@ class VisitController extends Controller
      */
     public function edit($id)
     {
-        $appointment = Appointment::with(['customer'=>function($customerQuery) {
+        $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
             $customerQuery->with('customerAddress');
         }, 'doctor', 'specialization'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
+        // dd($appointment);    
 
         if (!$appointment) {
             return response()->json([
@@ -243,13 +258,12 @@ class VisitController extends Controller
         }
 
         // $customers = Customer::where('is_deleted', '0')
-        //     ->select('id', 'first_name', 'last_name')
-        //     ->get();
-        $doctors = DoctorInfo::whereNull('deleted_at')
-            ->select('id', 'first_name', 'last_name')
-            ->get();
+        $specializations = Category::where('status', 1)
+        ->where('is_deleted', 0)
+        ->select('id', 'name')
+        ->get();
 
-        return view('admin.visit.edit', compact('appointment', 'doctors'));
+        return view('admin.visit.edit', compact('appointment', 'specializations'));
     }
 
     /**
@@ -260,33 +274,67 @@ class VisitController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(EditVisitRequest $request, $id)
-    {
-        try {
-            $appointment = Appointment::findOrFail($id);
+{
+    DB::beginTransaction();
 
-            $appointment->update([
-                'appointment_date'    => $request->appointment_date,
-                'appointment_time'    => $request->appointment_time,
-                'doctor_id'           => $request->doctor_id,
-                'customer_id'         => $request->customer_id,
-                'status'              => $request->status,
-                'notes'                => $request->note,
-                'specialization_id'   => $request->specialization_id,
-                'visit_type'          => $request->visit_type,
-                // 'cost'                => $request->cost
-            ]);
+    try {
+        $appointment = Appointment::findOrFail($id);
 
-            return response()->json([
-                'success' => true,
-                'message' => "Apointment Updated Successfully"
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => "Something Wrong Occured"
-            ]);
+        $appointment->update([
+            'appointment_date'    => $request->appointment_date,
+            'appointment_time'    => $request->appointment_time,
+            'doctor_id'           => $request->doctor_id,
+            'customer_id'         => $request->customer_id,
+            'status'              => $request->status,
+            'notes'               => $request->note,
+            'specialization_id'   => $request->specialization_id,
+            'visit_type'          => $request->visit_type,
+        ]);
+
+        $existingProductIds = [];
+
+        foreach ($request->appointment_products as $product) {
+            if (isset($product['id'])) {
+                $appointmentProduct = AppointmentProduct::find($product['id']);
+                if ($appointmentProduct) {
+                    $appointmentProduct->update([
+                        'specialization_id' => $product['specialization_id'],
+                        'doctor_id'         => $product['doctor_id'],
+                    ]);
+                    $existingProductIds[] = $appointmentProduct->id;
+                }
+            } else {
+                // Insert new
+                $newProduct = AppointmentProduct::create([
+                    'appointment_id'     => $appointment->id,
+                    'specialization_id'  => $product['specialization_id'] ?? null,
+                    'doctor_id'          => $product['doctor_id'] ?? null,
+                ]);
+                $existingProductIds[] = $newProduct->id;
+            }
         }
+
+        // Remove deleted ones
+        $appointment->appointmentProducts()
+            ->whereNotIn('id', $existingProductIds)
+            ->delete();
+
+        DB::commit();
+
+        return response()->json([
+            'success' => true,
+            'message' => "Appuntamento aggiornato con successo"
+        ]);
+    } catch (\Exception $e) {
+        DB::rollBack();
+        return response()->json([
+            'success' => false,
+            'message' => "Errore durante l'aggiornamento dell'appuntamento",
+            'error' => $e->getMessage(), // Optional for debugging
+        ], 500);
     }
+}
+
 
 
     /**

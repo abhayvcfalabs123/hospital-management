@@ -25,15 +25,18 @@ class VisitRequest extends FormRequest
     {
         $rules = [
             'patient_type'       => 'required|in:new,existing',
-            'doctor_id'          => 'required|exists:doctor_info,id',
-            'specialization_id'  => 'required|exists:categories,id',
+            // 'doctor_id'          => 'required|exists:doctor_info,id',
+            // 'specialization_id'  => 'required|exists:categories,id',
             'visit_type'         => 'required',
-            // 'cost' => 'required|numeric|min:0',
-            'appointment_date' => 'required|date',
-            'appointment_time' => 'required|date_format:H:i',
-            'note'=> 'nullable|string|max:500',
+            'appointment_date'   => 'required|date',
+            'appointment_time'   => 'required|date_format:H:i',
+            'note'               => 'nullable|string|max:500',
+    
+            'appointment_products'                            => 'nullable|array',
+            'appointment_products.*.specialization_id'        => 'required|exists:categories,id',
+            'appointment_products.*.doctor_id'                => 'required|exists:doctor_info,id',
         ];
-
+    
         if ($this->input('patient_type') === 'new') {
             $rules = array_merge($rules, [
                 'new_patient_name'           => 'required|string|max:255',
@@ -53,9 +56,10 @@ class VisitRequest extends FormRequest
         } else {
             $rules['patient_id'] = 'required|exists:customers,id';
         }
-
+    
         return $rules;
     }
+    
 
     public function messages()
     {
@@ -137,7 +141,11 @@ class VisitRequest extends FormRequest
             'patient_id.required' => 'Il paziente è obbligatorio.',
             'patient_id.exists' => 'Il paziente selezionato non esiste.',
             'note.string' => 'Le note devono essere un testo.',
-'note.max' => 'Le note non possono superare i 500 caratteri.'
+'note.max' => 'Le note non possono superare i 500 caratteri.',
+'appointment_products.*.specialization_id.required' => 'La specializzazione è obbligatoria.',
+'appointment_products.*.specialization_id.exists'   => 'La specializzazione selezionata non è valida.',
+'appointment_products.*.doctor_id.required'         => 'Il dottore è obbligatorio.',
+'appointment_products.*.doctor_id.exists'           => 'Il dottore selezionato non è valido.',
         ];
         
     }
