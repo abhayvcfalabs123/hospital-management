@@ -160,6 +160,8 @@ class InvoiceController extends Controller
     }
     public function exportInvoicesToXLS(Request $request)
 {
+    ini_set('memory_limit', '1024M'); // or -1 for unlimited
+set_time_limit(300); // increase execution time (in seconds)
     $searchTerm = trim($request->searchTerm);
     $filterDateFrom = $request->filterDateFrom;
     $filterDateTo = $request->filterDateTo;
