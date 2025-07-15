@@ -127,7 +127,7 @@
                                                     </div> -->
 
             <div class="age-filter">
-                <label for="filterAge" class="form-label">Età:</label>
+                <label for="filterAge" class="form-label text-center">Età:</label>
                 <select class="form-control form-select" id="filterAge" name="filter_age">
                     <option value="all">Tutte le età</option>
                     <option value="0-18">0 - 18 anni</option>
