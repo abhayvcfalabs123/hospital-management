@@ -914,34 +914,34 @@
             }
 
             function markPresent(visitId) {
-                if (confirm('Confermi che il paziente è presente?')) {
-                    // Aggiorna i dati locali (in un'app reale faresti una chiamata AJAX)
-                    const visita = visiteData.find(v => v.id === visitId);
-                    if (visita) {
-                        visita.stato = 'present';
-                    }
+                // if (confirm('Confermi che il paziente è presente?')) {
+                //     // Aggiorna i dati locali (in un'app reale faresti una chiamata AJAX)
+                //     const visita = visiteData.find(v => v.id === visitId);
+                //     if (visita) {
+                //         visita.stato = 'present';
+                //     }
 
-                    // alert('Paziente segnato come presente');
-                    generateCalendar();
-                    if (selectedDate) {
-                        showDayDetail(selectedDate);
-                    }
-                }
+                //     // alert('Paziente segnato come presente');
+                //     generateCalendar();
+                //     if (selectedDate) {
+                //         showDayDetail(selectedDate);
+                //     }
+                // }
             }
 
             function completeVisit(visitId) {
-                if (confirm('Confermi che la visita è stata completata?')) {
-                    const visita = visiteData.find(v => v.id === visitId);
-                    if (visita) {
-                        visita.stato = 'completed';
-                    }
+                // if (confirm('Confermi che la visita è stata completata?')) {
+                //     const visita = visiteData.find(v => v.id === visitId);
+                //     if (visita) {
+                //         visita.stato = 'completed';
+                //     }
 
-                    // alert('Visita completata');
-                    generateCalendar();
-                    if (selectedDate) {
-                        showDayDetail(selectedDate);
-                    }
-                }
+                //     // alert('Visita completata');
+                //     generateCalendar();
+                //     if (selectedDate) {
+                //         showDayDetail(selectedDate);
+                //     }
+                // }
             }
 
             function createReferto(visitId) {

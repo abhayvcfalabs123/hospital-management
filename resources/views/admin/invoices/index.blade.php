@@ -1032,36 +1032,36 @@
             }
 
             function sendInvoice(id) {
-                if (confirm('Vuoi inviare questa fattura via email al paziente?')) {
-                    // alert('Fattura inviata via email (simulazione)');
-                }
+                // if (confirm('Vuoi inviare questa fattura via email al paziente?')) {
+                //     // alert('Fattura inviata via email (simulazione)');
+                // }
             }
 
             function sendReminder(id) {
-                if (confirm('Vuoi inviare un sollecito di pagamento al paziente?')) {
-                    // alert('Sollecito inviato (simulazione)');
-                }
+                // if (confirm('Vuoi inviare un sollecito di pagamento al paziente?')) {
+                //     // alert('Sollecito inviato (simulazione)');
+                // }
             }
 
             function duplicateInvoice(id) {
-                if (confirm('Vuoi creare una copia di questa fattura?')) {
-                    // alert('Fattura duplicata (simulazione)');
-                    location.reload();
-                }
+                // if (confirm('Vuoi creare una copia di questa fattura?')) {
+                //     // alert('Fattura duplicata (simulazione)');
+                //     location.reload();
+                // }
             }
 
             function createCreditNote(id) {
-                if (confirm('Vuoi creare una nota di credito per questa fattura?')) {
-                    // alert('Nota di credito creata (simulazione)');
-                    location.reload();
-                }
+                // if (confirm('Vuoi creare una nota di credito per questa fattura?')) {
+                //     // alert('Nota di credito creata (simulazione)');
+                //     location.reload();
+                // }
             }
 
             function deleteInvoice(id) {
-                if (confirm('Sei sicuro di voler eliminare questa bozza di fattura?')) {
-                    // alert('Fattura eliminata (simulazione)');
-                    location.reload();
-                }
+                // if (confirm('Sei sicuro di voler eliminare questa bozza di fattura?')) {
+                //     // alert('Fattura eliminata (simulazione)');
+                //     location.reload();
+                // }
             }
 
             function markAsPaid(id) {
@@ -1393,10 +1393,10 @@
             }
 
             function bulkSendInvoices() {
-                if (confirm(`Vuoi inviare ${selectedInvoices.length} fatture selezionate?`)) {
-                    // alert('Fatture inviate (simulazione)');
-                    closeModal('bulkActionsModal');
-                }
+                // if (confirm(`Vuoi inviare ${selectedInvoices.length} fatture selezionate?`)) {
+                //     // alert('Fatture inviate (simulazione)');
+                //     closeModal('bulkActionsModal');
+                // }
             }
 
             function bulkPrintInvoices() {

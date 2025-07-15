@@ -720,9 +720,9 @@
             }
 
             function sendReportNotification(id) {
-                if (confirm('Vuoi inviare una notifica al paziente che il referto è pronto?')) {
+                // if (confirm('Vuoi inviare una notifica al paziente che il referto è pronto?')) {
                     // alert('Notifica inviata al paziente (simulazione)');
-                }
+                // }
             }
 
             function markAsDelivered(id) {

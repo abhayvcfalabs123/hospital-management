@@ -734,10 +734,10 @@
             }
 
             function createFattura(id) {
-                if (confirm('Vuoi creare una fattura per questa visita?')) {
-                    // alert('Fattura creata (simulazione)');
-                    location.reload();
-                }
+                // if (confirm('Vuoi creare una fattura per questa visita?')) {
+                //     // alert('Fattura creata (simulazione)');
+                //     location.reload();
+                // }
             }
 
             function viewFattura(fatturaId) {
