@@ -257,14 +257,14 @@
                                             value="0" oninput="calculateTotals()">
                                     </div>
                                 </div>
-                                <!-- <div class="form-col-2">
+                                <div class="form-col-2">
                                 <div class="form-group">
                                     <div class="form-check" style="margin-top: 25px;">
-                                        <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input" onchange="calculateTotals()">
+                                        <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"  {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }}  onchange="calculateTotals()">
                                         <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
                             </div>
                         </div>
                     </div>

@@ -231,20 +231,20 @@
                         <div class="form-row">
                             <div class="form-col-2">
                                 <div class="form-group">
-                                    <label class="form-label">Franchigia (€)</label>
+                                    <label class="form-label">Franchigia Paziente(€)</label>
                                     <input type="number" class="form-control" name="deductible_amount" step="0.01"
                                         min="0" value="0" oninput="calculateTotals()">
                                 </div>
                             </div>
                             <div class="form-col-2">
-                                <!-- <div class="form-group">
+                                <div class="form-group">
                                         <div class="form-check" style="margin-top: 25px;">
                                             <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
                                                 onchange="calculateTotals()">
                                             <label for="copreBollo" class="form-check-label">L'assicurazione copre il
                                                 bollo</label>
                                         </div>
-                                    </div> -->
+                                    </div>
                             </div>
                         </div>
                     </div>
@@ -379,8 +379,8 @@
                             <label class="form-label">Genere</label>
                             <select class="form-control form-select" name="gender">
                                 <option value="">Seleziona</option>
-                                <option value="uomo">Uomo</option>
-                                <option value="donna">Donna</option>
+                                <option value="male">Maschio</option>
+                                <option value="female">Femmina</option>
                             </select>
                         </div>
                         <div class="form-row">
@@ -1062,60 +1062,76 @@
             }
 
             function calculateTotals() {
-                const $prestazioniItems = $('.service-item');
+    const $prestazioniItems = $('.service-item');
 
-                let imponibile = 0;
-                let nonImponibile = 0;
-                let totaleIva = 0;
+    let imponibile = 0;
+    let nonImponibile = 0;
+    let totaleIva = 0;
 
-                $prestazioniItems.each(function() {
-                    const $item = $(this);
-                    const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-                    const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+    $prestazioniItems.each(function () {
+        const $item = $(this);
+        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
+        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
 
-                    if (ivaPerc === 0) {
-                        nonImponibile += prezzo;
-                    } else {
-                        imponibile += prezzo;
-                        totaleIva += prezzo * (ivaPerc / 100);
-                    }
-                });
+        if (ivaPerc === 0) {
+            nonImponibile += prezzo;
+        } else {
+            imponibile += prezzo;
+            totaleIva += prezzo * (ivaPerc / 100);
+        }
+    });
 
-                const totalAmount = imponibile + nonImponibile + totaleIva;
-                const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
-                const totaleDocumento = totalAmount + bollo;
+    const totalAmount = imponibile + nonImponibile + totaleIva;
+    const shouldApplyBollo = totalAmount > 77.47;
+    const defaultBollo = shouldApplyBollo ? 2.00 : 0.00;
 
-                let importoAssicurazione = 0;
-                let totaleDaPagare = totaleDocumento;
+    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
+    const copreBollo = $('#copreBollo').is(':checked');
+    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
-                const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-                const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
+    // If insurance covers bollo, bollo is not included in patient's total
+    const bollo = defaultBollo;
+    const bolloACaricoAssicurazione = (hasAssicurazione && copreBollo) ? bollo : 0;
 
-                if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
-                    totaleDaPagare = franchigia;
-                    importoAssicurazione = totaleDocumento - franchigia;
-                    $('#caricoAssicurazione').show();
-                } else {
-                    $('#caricoAssicurazione').hide();
-                }
+    const totaleDocumento = totalAmount + bollo;
 
-                // Format Euro
-                const formatEuro = (value) =>
-                    '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    let importoAssicurazione = 0;
+    let totaleDaPagare = totaleDocumento;
 
-                // Update UI
-                $('#imponibile').text(formatEuro(imponibile));
-                $('#nonImponibile').text(formatEuro(nonImponibile));
-                $('#totaleIva').text(formatEuro(totaleIva));
-                $('#bollo').text(formatEuro(bollo));
-                $('#totaleDocumento').text(formatEuro(totaleDocumento));
-                $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
-                $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+    if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
+        // Assicurazione copre il resto (including bollo if coperto)
+        totaleDaPagare = franchigia;
+        importoAssicurazione = totaleDocumento - franchigia;
+        $('#caricoAssicurazione').show();
+    } else {
+        $('#caricoAssicurazione').hide();
+    }
 
-                // Set hidden inputs
-                $('#final_amount').val(totaleDaPagare.toFixed(2));
-                $('#total_amount').val(totalAmount.toFixed(2));
-            }
+    // Final adjustment: subtract bollo from patient if coperto da assicurazione
+    if (bolloACaricoAssicurazione > 0) {
+        totaleDaPagare -= bollo;
+        importoAssicurazione += bollo;
+    }
+
+    // Format Euro values
+    const formatEuro = (value) =>
+        '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    // Update UI
+    $('#imponibile').text(formatEuro(imponibile));
+    $('#nonImponibile').text(formatEuro(nonImponibile));
+    $('#totaleIva').text(formatEuro(totaleIva));
+    $('#bollo').text(formatEuro(bollo));
+    $('#totaleDocumento').text(formatEuro(totaleDocumento));
+    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
+    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+
+    // Update hidden fields
+    $('#final_amount').val(totaleDaPagare.toFixed(2));
+    $('#total_amount').val(totalAmount.toFixed(2));
+}
+
+
 
 
 
@@ -1362,43 +1378,61 @@
                 });
             }
 
-
-            // Funzione per autocompilare dati dal codice fiscale
             function compilaDatiDaCodiceFiscale(cf) {
-                if (cf.length !== 16) return;
+    if (cf.length !== 16) {
+        console.error('Invalid fiscal code (must be 16 characters)');
+        return;
+    }
 
-                // Estrai informazioni dal codice fiscale
-                const sesso = cf.charAt(9);
-                const anno = cf.substring(6, 8);
-                const mese = cf.substring(8, 10);
-                const giorno = cf.substring(10, 12);
+    const yearPart = parseInt(cf.substring(6, 8), 10);
+    const monthLetter = cf.charAt(8).toUpperCase();
+    let day = parseInt(cf.substring(9, 11), 10);
 
-                // Determina il secolo (assumiamo che 00-50 sia 2000-2050, 51-99 sia 1951-1999)
-                let annoCompleto = parseInt(anno);
-                if (annoCompleto <= 50) {
-                    annoCompleto += 2000;
-                } else {
-                    annoCompleto += 1900;
-                }
+    const monthMap = {
+        'A': '01', 'B': '02', 'C': '03', 'D': '04',
+        'E': '05', 'H': '06', 'L': '07', 'M': '08',
+        'P': '09', 'R': '10', 'S': '11', 'T': '12',
+    };
 
-                // Determina il sesso
-                let genere = '';
-                if (sesso >= '0' && sesso <= '9') {
-                    genere = 'uomo';
-                } else {
-                    genere = 'donna';
-                }
+    if (!monthMap[monthLetter]) {
+        console.error('Invalid month letter in fiscal code');
+        return;
+    }
 
-                // Calcola la data di nascita
-                const dataNascita = `${annoCompleto}-${mese}-${giorno}`;
+    const month = monthMap[monthLetter];
 
-                // Salva i dati per il popup
-                window.datiAutocompilati = {
-                    cf: cf,
-                    dataNascita: dataNascita,
-                    genere: genere
-                };
-            }
+    // Determine gender
+    let gender = 'M';
+    if (day > 40) {
+        gender = 'F';
+        day -= 40;
+    }
+
+    // Determine full year
+    const currentYear = new Date().getFullYear();
+    let fullYear = 1900 + yearPart;
+    if (fullYear > currentYear) {
+        fullYear -= 100;
+    }
+
+    const birthDate = `${fullYear}-${month}-${String(day).padStart(2, '0')}`;
+    var data= {
+        cf: cf,
+        dataNascita: birthDate,
+        genere: gender 
+    }
+    console.log("Autocompleted data:",data);
+
+    // Save data globally (or return it if you prefer)
+    window.datiAutocompilati = {
+    cf: cf,
+    dataNascita: birthDate,
+    genere: gender === 'M' ? 'male' : 'female'
+};
+
+}
+
+            
 
             // Modifica la funzione nuovoCliente per autocompilare
             function nuovoCliente() {
@@ -1406,10 +1440,10 @@
 
                 // Se ci sono dati autocompilati, compila i campi
                 if (window.datiAutocompilati) {
-                    document.querySelector('#formNuovoCliente [name="cf"]').value = window.datiAutocompilati.cf;
-                    document.querySelector('#formNuovoCliente [name="data_nascita"]').value = window.datiAutocompilati
+                    document.querySelector('#formNuovoCliente [name="fiscal_code"]').value = window.datiAutocompilati.cf;
+                    document.querySelector('#formNuovoCliente [name="date_of_birth"]').value = window.datiAutocompilati
                         .dataNascita;
-                    document.querySelector('#formNuovoCliente [name="genere"]').value = window.datiAutocompilati.genere;
+                    document.querySelector('#formNuovoCliente [name="gender"]').value = window.datiAutocompilati.genere;
 
                     // Pulisci i dati autocompilati
                     window.datiAutocompilati = null;

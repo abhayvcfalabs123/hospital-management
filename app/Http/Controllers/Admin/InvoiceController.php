@@ -294,6 +294,7 @@ public function printPDF($id)
      */
     public function store(StoreInvoiceRequest $request)
     {
+        // dd($request->all());
         DB::beginTransaction();
 
         try {
@@ -389,7 +390,7 @@ public function printPDF($id)
                     [
                         'insurance_id' => $request->insurance_id ?? null,
                         'amount' => $request->deductible_amount ?? 0,
-                        'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                        'is_stamp_covered' => $request->is_stamp == 'on' ? true : false,
                         'insurance_number' => $request->insurance_number,
                         'created_at' => date('Y-m-d H:i:s'),
                         'updated_at' => date('Y-m-d H:i:s')
@@ -587,7 +588,7 @@ public function printPDF($id)
                      [
                          'insurance_id' => $request->insurance_id ?? null,
                          'amount' => $request->deductible_amount ?? 0,
-                         'is_stamp_covered' => $request->is_stamp == 'true' ? true : false,
+                         'is_stamp_covered' => $request->is_stamp == 'on' ? true : false,
                          'insurance_number' => $request->insurance_number,
                          'created_at' => now(),
                          'updated_at' => now()

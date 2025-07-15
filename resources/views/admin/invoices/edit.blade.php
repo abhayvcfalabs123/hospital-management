@@ -304,10 +304,10 @@
                                 <input type="number" class="form-control" name="deductible_amount" value="{{$invoice?->insurance?->amount}}" step="0.01" min="0" value="0" oninput="calculateTotals()">
                             </div>
                         </div>
-                        <div class="form-col-2 d-none">
+                        <div class="form-col-2">
                             <div class="form-group">
                                 <div class="form-check" style="margin-top: 25px;">
-                                    <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input" onchange="calculateTotals()">
+                                    <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input" {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} onchange="calculateTotals()">
                                     <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
                                 </div>
                             </div>
@@ -1031,27 +1031,38 @@
     });
 
     const baseAmount = imponibile + nonImponibile + totaleIva;
-    const bollo = baseAmount > 77.47 ? 2.00 : 0.00;
+    let bollo = baseAmount > 77.47 ? 2.00 : 0.00;
 
-    const totaleDocumento = baseAmount + bollo;
-
+    let totaleDocumento = baseAmount + bollo;
     let importoAssicurazione = 0;
     let totaleDaPagare = totaleDocumento;
 
     const hasAssicurazione = $('#hasAssicurazione').is(':checked');
+    const copreBollo = $('#copreBollo').is(':checked');
+    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
     const $assItem = $('#caricoAssicurazione');
 
     if (hasAssicurazione) {
-        const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
-
-        // Assume insurance does NOT cover bollo
-        // If deductible is more than total, patient pays total
-        if (franchigia < totaleDocumento) {
-            importoAssicurazione = totaleDocumento - franchigia;
-            totaleDaPagare = franchigia;
+        if (copreBollo) {
+            // Bollo is covered by insurance
+            totaleDocumento = baseAmount + bollo;
+            if (franchigia < baseAmount) {
+                importoAssicurazione = totaleDocumento - franchigia;
+                totaleDaPagare = franchigia;
+            } else {
+                importoAssicurazione = totaleDocumento;
+                totaleDaPagare = 0;
+            }
         } else {
-            importoAssicurazione = 0;
-            totaleDaPagare = totaleDocumento;
+            // Bollo is paid by patient
+            totaleDocumento = baseAmount + bollo;
+            if (franchigia < totaleDocumento) {
+                importoAssicurazione = totaleDocumento - franchigia;
+                totaleDaPagare = franchigia;
+            } else {
+                importoAssicurazione = 0;
+                totaleDaPagare = totaleDocumento;
+            }
         }
 
         $assItem.show();
@@ -1061,7 +1072,7 @@
         $assItem.hide();
     }
 
-    // Format numbers as €1.234,56
+    // Format Euro
     const formatEuro = (val) =>
         '€' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
@@ -1077,7 +1088,6 @@
     // Hidden inputs
     $('#final_amount').val(totaleDaPagare.toFixed(2));
 
-    // Optional: If you want to save the base amount too
     if (!$('#total_amount').length) {
         $('#caricoAssicurazione').append('<input type="hidden" id="total_amount" name="total_amount">');
     }
