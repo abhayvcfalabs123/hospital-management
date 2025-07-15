@@ -179,7 +179,7 @@
             <div class="doctor-filter">
                 <label for="filterDoctor" class="form-label text-center">Dottore:</label>
                 <select class="form-control form-select" id="filterDoctor">
-                    <option selected value="all">All</option>
+                    <option selected value="all">Tutti</option>
                     @foreach ($doctors as $doctor)
                         <option value="{{ $doctor->id }}">{{ $doctor->first_name . ' ' . $doctor->last_name }}</option>
                     @endforeach
@@ -406,6 +406,11 @@
                 $('#cancelVisitModal').modal('hide');
             });
             $(document).ready(function() {
+
+                $("#filterDoctor").select2({
+                    width: '100%',
+                    placeholder: 'Seleziona'
+                });
 
                 let selectedAppointmentId = null;
 

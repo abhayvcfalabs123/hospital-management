@@ -61,7 +61,9 @@ class VisitController extends Controller
             $query->where('status', $status);
         }
         if ($doctorId  && $doctorId !== 'all') {
-            $query->where('doctor_id', $doctorId);
+            $query->whereHas('appointmentProducts',function($query){
+                $query->where('doctor_id', request()->doctor_id);
+            });
         }
          $query->orderBy('appointment_date', 'desc')
             ->orderBy('appointment_time', 'desc');
@@ -86,6 +88,8 @@ class VisitController extends Controller
 
         $doctors = DoctorInfo::whereNull('deleted_at')
             ->select('id', 'first_name', 'last_name')
+            ->orderBy('first_name', 'asc')
+            ->orderBy('last_name', 'asc')
             ->get();
 
         $BookedTodayCount = Appointment::query()
