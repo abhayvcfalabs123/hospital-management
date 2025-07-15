@@ -968,12 +968,12 @@
                 // Reset form
                 document.getElementById('refertoForm').reset();
                 document.getElementById('visitId').value = visita.product.id;
-               document.getElementById('descrizioneVisita').value = visita.product.report.description || '';
-                document.getElementById('diagnosi').value = visita.product.report.diagnosis || '';
-                document.getElementById('prescrizioni').value = visita.product.report.prescriptions_and_therapies || '';
-                document.getElementById('noteAggiuntive').value = visita.product.report.report_notes || '';
-                document.getElementById('next_check').value = visita.product.report.next_checkup_date || '';
-                document.getElementById('urgenzaControllo').value = visita.product.report.urgent_checkup || 'normale';
+               document.getElementById('descrizioneVisita').value = visita?.product?.report?.description || '';
+                document.getElementById('diagnosi').value = visita?.product?.report?.diagnosis || '';
+                document.getElementById('prescrizioni').value = visita?.product?.report?.prescriptions_and_therapies || '';
+                document.getElementById('noteAggiuntive').value = visita?.product?.report?.report_notes || '';
+                document.getElementById('next_check').value = visita?.product?.report?.next_checkup_date || '';
+                document.getElementById('urgenzaControllo').value = visita?.product?.report?.urgent_checkup || 'normale';
 
 
                 showModal('refertoModal');
