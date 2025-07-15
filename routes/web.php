@@ -21,6 +21,7 @@ use App\Http\Controllers\LangController;
 use App\Http\Controllers\Admin\TsListController;
 use App\Http\Controllers\Admin\PaymentbyservController;
 use App\Http\Controllers\Admin\VisitController;
+use App\Http\Controllers\reports\ReportController;
 
 Route::get('/testdsdfsdfs', function () {
     echo "Test route is working!";
@@ -61,6 +62,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
             Route::resource('exams', ExamController::class);
+
+            Route::resource('reports', ReportController::class);
             Route::get('exam-filters', [ExamController::class, 'examFilterSearch'])->name('exam.filters');
             Route::get('patient_search', [CustomerDetailController::class, 'customerSearchByTexts'])->name('patient-search');
             Route::get('medical-calendar', [MedicalController::class, 'index'])->name('medical_calendar.index');

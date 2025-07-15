@@ -240,7 +240,7 @@
                 </div>
                 <div class="modal-body">
                     <form id="refertoForm">
-                        <input type="hidden" id="visitId" name="visit_id">
+                        <input type="hidden" id="visitId" name="appointment_id">
 
                         <div class="patient-summary" id="patientSummary">
                             <!-- Info paziente -->
@@ -248,25 +248,25 @@
 
                         <div class="form-group">
                             <label for="descrizioneVisita" class="form-label">Descrizione della Visita *</label>
-                            <textarea id="descrizioneVisita" name="descrizione_visita" class="form-control" rows="4" required
+                            <textarea id="descrizioneVisita" name="description" class="form-control" rows="4" required
                                 placeholder="Descrivi l'esito della visita..."></textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="diagnosi" class="form-label">Diagnosi</label>
-                            <textarea id="diagnosi" name="diagnosi" class="form-control" rows="3"
+                            <textarea id="diagnosi" name="diagnosis" class="form-control" rows="3"
                                 placeholder="Diagnosi o impressione clinica..."></textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="prescrizioni" class="form-label">Prescrizioni e Terapie</label>
-                            <textarea id="prescrizioni" name="prescrizioni" class="form-control" rows="4"
+                            <textarea id="prescrizioni" name="prescriptions_and_therapies" class="form-control" rows="4"
                                 placeholder="Farmaci prescritti, terapie consigliate, esami da effettuare..."></textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="noteAggiuntive" class="form-label">Note Aggiuntive</label>
-                            <textarea id="noteAggiuntive" name="note_aggiuntive" class="form-control" rows="2"
+                            <textarea id="noteAggiuntive" name="report_notes" class="form-control" rows="2"
                                 placeholder="Eventuali note aggiuntive..."></textarea>
                         </div>
 
@@ -274,15 +274,13 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="prossimoControllo" class="form-label">Prossimo Controllo</label>
-                                    <input type="date" id="prossimoControllo" name="prossimo_controllo"
-                                        class="form-control">
+                                    <input type="date" id="next_check" name="next_checkup_date" class="form-control">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="urgenzaControllo" class="form-label">Urgenza Controllo</label>
-                                    <select id="urgenzaControllo" name="urgenza_controllo"
-                                        class="form-control form-select">
+                                    <select id="urgenzaControllo" name="urgency" class="form-control form-select">
                                         <option value="normale">Normale</option>
                                         <option value="importante">Importante</option>
                                         <option value="urgente">Urgente</option>
@@ -294,7 +292,7 @@
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" onclick="closeModal('refertoModal')">Annulla</button>
-                    <button class="btn btn-success" onclick="saveReferto()">
+                    <button class="btn btn-success" id="saveRefertoBtn" onclick="saveReferto()">
                         <i class="fas fa-save"></i>
                         Salva Referto
                     </button>
@@ -612,6 +610,8 @@
                     },
                     success: function(response) {
                         visiteData = response.data;
+
+                        console.log("Visite Data", visiteData);
                         generateCalendar(response.data);
 
                     }
@@ -834,24 +834,24 @@
                     <i class="fas fa-eye"></i> Dettagli
                 </button>
                 ${visita.status === 'prenotato' ? `
-                                                                <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
-                                                                    <i class="fas fa-user-check"></i> Segna Presente
-                                                                </button>
-                                                            ` : ''}
+                                                                                                                                                        <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
+                                                                                                                                                            <i class="fas fa-user-check"></i> Segna Presente
+                                                                                                                                                        </button>
+                                                                                                                                                    ` : ''}
                 ${visita.status === 'presente' ? `
-                                                                <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
-                                                                    <i class="fas fa-check"></i> Completa
-                                                                </button>
-                                                            ` : ''}
+                                                                                                                                                        <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
+                                                                                                                                                            <i class="fas fa-check"></i> Completa
+                                                                                                                                                        </button>
+                                                                                                                                                    ` : ''}
                 ${visita.referto_presente ? `
-                                                                <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
-                                                                    <i class="fas fa-edit"></i> Modifica Referto
-                                                                </button>
-                                                            ` : `
-                                                                <button class="btn btn-primary btn-sm" onclick="createReferto(${visita.id})" ${visita.stato !== 'completato' ? 'disabled' : ''}>
-                                                                    <i class="fas fa-file-medical"></i> Crea Referto
-                                                                </button>
-                                                            `}
+                                                                                                                                                        <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
+                                                                                                                                                            <i class="fas fa-edit"></i> Modifica Referto
+                                                                                                                                                        </button>
+                                                                                                                                                    ` : `
+                                                                                                                                                        <button class="btn btn-primary btn-sm" id="createReportBtn" onclick="createReferto(${visita.id})" ${visita.status == 'completed' ? 'disabled' : ''}>
+                                                                                                                                                            <i class="fas fa-file-medical"></i> Crea Referto
+                                                                                                                                                        </button>
+                                                                                                                                                    `}
             </div>
         </div>
     `;
@@ -945,30 +945,36 @@
             }
 
             function createReferto(visitId) {
-                const visita = visiteData.find(v => v.id === visitId);
+                const allVisits = Object.values(visiteData).flat();
+                const visita = allVisits.find(v => v.id === visitId);
+
+
                 if (!visita) return;
 
                 // Popola form referto
                 document.getElementById('visitId').value = visitId;
                 document.getElementById('patientSummary').innerHTML = `
-        <h5>Paziente: ${visita.paziente_nome}</h5>
+        <h5>Paziente: ${visita.customer.first_name}</h5>
         <div class="summary-row">
             <span>Data Visita:</span>
-            <span>${new Date(visita.data_visita).toLocaleDateString('it-IT')} - ${visita.orario}</span>
-        </div>
-        <div class="summary-row">
-            <span>Prestazioni:</span>
-            <span>${visita.prestazioni.join(', ')}</span>
+            <span>${new Date(visita.appointment_date).toLocaleDateString('it-IT')} - ${visita.appointment_time}</span>
         </div>
         <div class="summary-row">
             <span>Note Prenotazione:</span>
-            <span>${visita.note_prenotazione || 'Nessuna'}</span>
+            <span>${visita.notes || 'Nessuna'}</span>
         </div>
     `;
 
                 // Reset form
                 document.getElementById('refertoForm').reset();
-                document.getElementById('visitId').value = visitId;
+                document.getElementById('visitId').value = visita.product.id;
+               document.getElementById('descrizioneVisita').value = visita.product.report.description || '';
+                document.getElementById('diagnosi').value = visita.product.report.diagnosis || '';
+                document.getElementById('prescrizioni').value = visita.product.report.prescriptions_and_therapies || '';
+                document.getElementById('noteAggiuntive').value = visita.product.report.report_notes || '';
+                document.getElementById('next_check').value = visita.product.report.next_checkup_date || '';
+                document.getElementById('urgenzaControllo').value = visita.product.report.urgent_checkup || 'normale';
+
 
                 showModal('refertoModal');
             }
@@ -993,30 +999,146 @@
                 const form = document.getElementById('refertoForm');
                 const formData = new FormData(form);
 
-                if (!formData.get('descrizione_visita')) {
-                    // alert('La descrizione della visita è obbligatoria');
+                $(".error-message").remove();
+                // Clear previous errors
+                document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+
+                let hasError = false;
+
+                // Get all form values
+                const appointmentId = parseInt(formData.get('appointment_id'));
+                const description = formData.get('description')?.trim();
+                const diagnosis = formData.get('diagnosis')?.trim();
+                const prescriptions = formData.get('prescriptions_and_therapies')?.trim();
+                const notes = formData.get('report_notes')?.trim();
+                const nextCheckup = formData.get('next_checkup_date');
+                const urgency = formData.get('urgency');
+
+                // Validate appointment ID
+                if (isNaN(appointmentId)) {
+                    // alert("Errore: visita non selezionata.");
                     return;
                 }
 
-                const visitId = parseInt(formData.get('visit_id'));
-                const visita = visiteData.find(v => v.id === visitId);
-
-                if (visita) {
-                    visita.referto_presente = true;
-                    visita.referto_testo = formData.get('descrizione_visita');
+                // Validate required fields
+                if (!description) {
+                    showError('descrizioneVisita', 'La descrizione è obbligatoria.');
+                    hasError = true;
                 }
 
-                // alert('Referto salvato con successo');
-                closeModal('refertoModal');
-
-                if (selectedDate) {
-                    showDayDetail(selectedDate);
+                if (nextCheckup && !/^\d{4}-\d{2}-\d{2}$/.test(nextCheckup)) {
+                    showError('nextCheckup', 'Data non valida.');
+                    hasError = true;
                 }
+
+                if (urgency && !['normale', 'importante', 'urgente'].includes(urgency)) {
+                    showError('urgency', 'Urgenza non valida.');
+                    hasError = true;
+                }
+
+                if (hasError) return;
+
+                // Prepare data for POST
+                const data = {
+                    appointmentId: appointmentId,
+                    description: description,
+                    diagnosis: diagnosis,
+                    prescriptions_and_therapies: prescriptions,
+                    report_notes: notes,
+                    next_checkup_date: nextCheckup,
+                    urgent_checkup: urgency
+                };
+
+                // AJAX post to reports.store
+                $.ajax({
+                    url: "{{ route('reports.store') }}",
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        appointment_product_id: appointmentId,
+                        description: description,
+                        diagnosis: diagnosis,
+                        prescriptions_and_therapies: prescriptions,
+                        report_notes: notes,
+                        next_checkup_date: nextCheckup,
+                        urgent_checkup: urgency
+                    }),
+                    success: function(response) {
+                        toastr.success('Referto salvato con successo.');
+                        $(".error-message").remove();
+                        closeModal('refertoModal');
+                        const doctorId = $("#selectDoctor").val();
+                        fetchDoctorAppointmentDetail(doctorId, currentDate);
+                        if (selectedDate) {
+                            showDayDetail(selectedDate);
+                        }
+
+                        const allVisits = Object.values(visiteData).flat();
+                        const visita = allVisits.find(v => v.id === visitId);
+                        if (visita) {
+                            visita.referto_presente = true;
+                            visita.referto_testo = data.description;
+                        }
+
+
+                        if (typeof selectedDate !== 'undefined' && selectedDate) {
+                            showDayDetail(selectedDate);
+                        }
+
+                        // alert('Referto salvato con successo.');
+                    },
+                    error: function(xhr) {
+                        $('.error-message').remove(); // Clear previous errors
+
+                        if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                            const errors = xhr.responseJSON.errors;
+
+                            for (const field in errors) {
+                                const input = document.querySelector('[name="report[' + field + ']"]');
+                                if (input) {
+                                    const error = document.createElement('div');
+                                    error.className = 'error-message';
+                                    error.style.color = 'red';
+                                    error.style.fontSize = '0.85em';
+                                    error.textContent = errors[field][0];
+                                    input.parentNode.insertBefore(error, input.nextSibling);
+                                }
+                            }
+                        } else {
+                            alert('Errore durante il salvataggio del referto.');
+                        }
+                    }
+                });
+
             }
+
+            function showError(inputId, message) {
+                const input = document.getElementById(inputId);
+
+                // Remove existing error message if any
+                const existingError = input.nextElementSibling;
+                if (existingError && existingError.classList.contains('error-message')) {
+                    existingError.remove();
+                }
+
+                // Create new error element
+                const error = document.createElement('div');
+                error.classList.add('error-message');
+                error.style.color = 'red';
+                error.style.fontSize = '0.85em';
+                error.textContent = message;
+
+                // Insert after the input field
+                input.parentNode.insertBefore(error, input.nextSibling);
+            }
+
+
 
             function saveAndPrint() {
                 saveReferto();
-                // alert('Referto salvato e inviato alla stampa');
             }
 
             function getStatoVisitaBadge(stato) {

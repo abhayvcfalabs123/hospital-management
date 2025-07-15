@@ -16,6 +16,11 @@ class AppointmentProduct extends Model
         return $this->belongsTo(Appointment::class, 'appointment_id', 'id');
     }
 
+    public function report()
+    {
+        return $this->hasOne(Report::class, 'appointment_product_id', 'id');
+    }
+
     public function doctor()
     {
         return $this->belongsTo(DoctorInfo::class, 'doctor_id', 'id');

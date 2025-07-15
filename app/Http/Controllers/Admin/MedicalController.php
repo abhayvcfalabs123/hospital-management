@@ -24,7 +24,9 @@ class MedicalController extends Controller
             $startDate = Carbon::parse($request->current_date)->startOfMonth()->toDateString();
             $endDate = Carbon::parse($request->current_date)->endOfMonth()->toDateString();
             $appointments = Appointment::query()
-                ->with('customer')
+                ->with(['customer','product'=> function ($query) {
+                    $query->where('doctor_id', request()->doctor_id)->with('report');
+                }])
                 ->whereBetween('appointment_date', [$startDate, $endDate])
             
                 ->whereHas('appointmentProducts', function ($query) use ($request) {

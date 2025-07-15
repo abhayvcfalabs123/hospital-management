@@ -28,6 +28,11 @@ class Appointment extends Model
             return $this->belongsTo(Category::class, 'specialization_id', 'id');
         }
 
+        public function product()
+        {
+            return $this->hasOne(AppointmentProduct::class, 'appointment_id', 'id');
+        }
+
     public function appointmentProducts()
     {
         return $this->hasMany(AppointmentProduct::class, 'appointment_id', 'id');
