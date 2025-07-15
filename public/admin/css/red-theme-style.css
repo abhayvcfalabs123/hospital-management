@@ -812,14 +812,11 @@ a {
     background-color: var(--primary-color) !important;
 }
 
-
-
 .filters .form-label {
     font-size: 12px;
     font-weight: 600;
     color: var(--text-light);
- 
- }
+}
 .dashaboard-content table .action-buttons .btn {
     padding: 0;
     width: 29px;
@@ -829,7 +826,6 @@ a {
     justify-content: center;
 }
 
-
 .modal .modal-dialog {
     justify-content: center;
 }
@@ -837,9 +833,9 @@ a {
     text-align: right;
 }
 
-.table .doctor-info, .table .specialization-tags {
-    display: flex
-;
+.table .doctor-info,
+.table .specialization-tags {
+    display: flex;
     flex-wrap: wrap;
     gap: 3px;
 }
@@ -851,19 +847,29 @@ a {
     flex-wrap: wrap;
     gap: 10px 0;
 }
- 
+
 .calendar-controls.calendar-navigation {
     flex-wrap: wrap;
 }
 
 .add_btn_colm .btn {
-height: 37px;
-line-height: 8px;
-display: inline-flex;
-justify-content: center;
-align-items: center;
+    height: 37px;
+    line-height: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 }
-@media screen and (max-width:767px) {
+
+.table .specialization-tags .badge {
+    text-align: center;
+    justify-content: center;
+}
+
+.table .doctor-info .badge {
+    text-align: center;
+    justify-content: center;
+}
+@media screen and (max-width: 767px) {
     .page_header_right {
         display: inline-block;
         text-align: left;
