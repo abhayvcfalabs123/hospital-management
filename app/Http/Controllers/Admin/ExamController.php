@@ -27,6 +27,7 @@ class ExamController extends Controller
 
         $exams = Exam::query()
             ->with(['examTypes', 'customer', 'examCategory'])
+            ->orderByDesc('id')
             ->get();
         $readyCounts = Exam::query()
             ->where('status', 'ready')
