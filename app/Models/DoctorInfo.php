@@ -23,4 +23,8 @@ class DoctorInfo extends Model
     {
         return $this->hasMany(Appointment::class,'doctor_id','id');
     }
+    public function appointmentProducts()
+    {
+        return $this->hasMany(AppointmentProduct::class, 'doctor_id', 'id');
+    }
 }

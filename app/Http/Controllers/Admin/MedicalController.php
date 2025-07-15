@@ -13,7 +13,7 @@ class MedicalController extends Controller
     public function index()
     {
         $doctors = DoctorInfo::query()
-        ->whereHas('appointments')
+        ->whereHas('appointmentProducts')
         ->get();
             return view('admin.medical_calendar.index', compact('doctors'));
     }
@@ -26,7 +26,10 @@ class MedicalController extends Controller
             $appointments = Appointment::query()
                 ->with('customer')
                 ->whereBetween('appointment_date', [$startDate, $endDate])
-                ->where('doctor_id', $request->doctor_id)
+            
+                ->whereHas('appointmentProducts', function ($query) use ($request) {
+                    $query->where('doctor_id', $request->doctor_id);
+                })
                 ->get()
                 ->groupBy('appointment_date')
                 ->sortKeys();
