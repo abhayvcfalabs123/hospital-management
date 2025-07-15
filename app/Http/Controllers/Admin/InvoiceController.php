@@ -207,7 +207,63 @@ class InvoiceController extends Controller
     echo view('admin.invoices.export', compact('invoices', 'totalAmount'));
     exit;
 }
+public function printPDF($id)
+{
+    $invoice = Documents::with(['customer'=>function($q){
+        $q->with('customerAddress');
+    }, 'documentType', 'products' => function ($query) {
+        $query->with(['doctor', 'service' => function ($subquery) {
+            $subquery->with('specialization', 'doctor');
+        }]);
+    }, 'documentPayments' => function ($subquery) {
+        $subquery->with('paymentMode', 'walletItem');
+    }, 'documentPaymentTransactions' => function ($q) {
+        $q->with('paymentMode');
+    }, 'insurance' => function ($query) {
+        $query->with('insuranceType');
+    }])->where('id', $id)
+        ->where('document_is_delete', 0)
+        ->first();
+    // dd($invoice->products); 
+    // $document = Documents::findOrFail($id);
+    // $company = Company::find($document->company_id);
+    // $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
+    // $customer = Customer::find($document->customer_id);
+    // $document_payments = DocumentPayment::where('document_id', $id)->first();
+    // $payment_mode = $document_payments ? PaymentMode::find($document_payments->payment_mode_id) : null;
+    // $documentstatol = DocumentsTotal::where('document_id', $id)->first();
+    // $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
+    // $documentproduct = DocumentProduct::where('document_id', $id)->get();
 
+    // // Totals
+    // $total = $documentproduct->pluck('total')->sum();
+    // $totalvat = $documentproduct->pluck('total_vat')->sum();
+    // $wthoutvat = $documentproduct->pluck('total_withoutvat')->sum();
+    // $stampAmount = $document->stamp_amount ?? 0;
+    // $totalDocument = $stampAmount + $total;
+
+    // // Insurance & Customer payments
+    // $customerPaid = $documentinsurance->amount ?? 0;
+    // $insuranceAmount = $total - $customerPaid;
+
+    // if ($documentinsurance) {
+    //     $insurance = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
+    //     $documentInsuranceName = $insurance->name ?? '';
+    //     if ($documentinsurance->is_stamp_covered) {
+    //         $insuranceAmount += $stampAmount;
+    //     } else {
+    //         $customerPaid += $stampAmount;
+    //     }
+    // } else {
+    //     $documentInsuranceName = '';
+    // }
+
+    // $document_type = DocumentType::find($document->document_type);
+
+    return view('admin.newinvoice1', compact(
+       'invoice'
+    ));
+}
 
     public function doctorByCategory(Request $request)
     {
