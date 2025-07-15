@@ -135,17 +135,24 @@ class CustomerDetailController extends Controller
 
 
         $customerData = Customer::with('customerAddress')
-            ->where(function ($query) use ($searchText) {
-                $query->where('customers.first_name', 'LIKE', "%{$searchText}%")
-                    ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
-                    ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
-                    ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%")
-                    ->orwhereRaw("CONCAT(customers.first_name, ' ', customers.last_name) LIKE ?", ["%{$searchText}%"]);
-            })
             ->where('customers.is_deleted', 0)
+            ->when($request->filled('only_fiscal_code'), function ($query) use ($searchText) {
+                // If only fiscal code should be searched
+                $query->where('customers.fiscal_code', 'LIKE', "%{$searchText}%");
+            }, function ($query) use ($searchText) {
+                // Otherwise, search across multiple fields
+                $query->where(function ($q) use ($searchText) {
+                    $q->where('customers.first_name', 'LIKE', "%{$searchText}%")
+                        ->orWhere('customers.last_name', 'LIKE', "%{$searchText}%")
+                        ->orWhere('customers.phone1', 'LIKE', "%{$searchText}%")
+                        ->orWhere('customers.fiscal_code', 'LIKE', "%{$searchText}%")
+                        ->orWhereRaw("CONCAT(customers.first_name, ' ', customers.last_name) LIKE ?", ["%{$searchText}%"]);
+                });
+            })
             ->limit(50)
             ->orderBy('created_at', 'desc')
             ->get();
+
         if ($customerData->isEmpty()) {
             return response()->json([
                 'status' => 404,
@@ -267,7 +274,7 @@ class CustomerDetailController extends Controller
                 'date_of_birth'      => $request->date_of_birth,
                 'place_of_birth'     => $request->place_of_birth,
                 'province_of_birth'  => $request->province_of_birth,
-                              'gender' => in_array(strtolower($request->gender), ['m', 'male']) ? 'male' : (in_array(strtolower($request->gender), ['f', 'female']) ? 'female' : null),
+                'gender' => in_array(strtolower($request->gender), ['m', 'male']) ? 'male' : (in_array(strtolower($request->gender), ['f', 'female']) ? 'female' : null),
 
                 'email_pec'          => $request->email,
                 'fiscal_code'        => $request->fiscal_code,

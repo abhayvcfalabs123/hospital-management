@@ -49,7 +49,7 @@
                             <div class="form-group">
                                 <label class="form-label">Tipologia</label>
                                 <select class="form-control form-select" name="document_type">
-                                    <option value=""></option>
+                                    {{-- <option value=""></option> --}}
                                     <option selected value="{{ $documentTypes->id }}">{{ $documentTypes->name }}</option>
                                 </select>
                             </div>
@@ -1323,7 +1323,8 @@
                     url: "{{ route('patient-search') }}",
                     method: 'GET',
                     data: {
-                        search_text: cf
+                        search_text: cf,
+                        only_fiscal_code: true
                     },
                     dataType: 'json',
                     success: function(response) {

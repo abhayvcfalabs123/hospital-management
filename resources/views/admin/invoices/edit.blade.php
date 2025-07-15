@@ -51,7 +51,6 @@
                             <div class="form-group">
                                 <label class="form-label">Tipologia</label>
                                 <select class="form-control form-select" name="document_type">
-                                    <option value=""></option>
                                     <option value="{{ $documentTypes->id }}" @selected($invoice?->document_type == $documentTypes->id)>
                                         {{ $documentTypes->name }}</option>
 
