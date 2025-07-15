@@ -137,22 +137,26 @@
         $referti_da_consegnare = count(array_filter($referti, fn($r) => $r['stato'] == 'pronto' && !$r['consegnato']));
         ?>
 
-        <div class="page-header">
-            <h2 class="page-title">Gestione Referti</h2>
-            <p class="page-subtitle">Visualizza e gestisci tutti i referti medici</p>
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Gestione Referti</h2>
+                    <p class="page-subtitle">Visualizza e gestisci tutti i referti medici</p>
+                </div>
+            </div>
         </div>
 
         <div class="filters">
             <div>
-            <label class="form-label text-center"  for="">Cerca</label>
-            <div class="search-box">
-                <input type="text" class="form-control" placeholder="Cerca per  paziente o tipo esame..."
-                    id="searchInput">
-                <i class="fas fa-search"></i>
-            </div>
+                <label class="form-label text-center" for="">Cerca</label>
+                <div class="search-box">
+                    <input type="text" class="form-control" placeholder="Cerca per  paziente o tipo esame..."
+                        id="searchInput">
+                    <i class="fas fa-search"></i>
+                </div>
 
             </div>
-      
+
 
             <div class="date-filter">
                 <label for="filterDate" class="form-label">Data:</label>
@@ -172,14 +176,14 @@
             </div>
 
             <!-- <div class="urgency-filter">
-                <label for="filterUrgency" class="form-label">Urgenza:</label>
-                <select class="form-control form-select" id="filterUrgency">
-                    <option value="all">Tutti</option>
-                    <option value="urgent">Solo Urgenti</option>
-                    <option value="normal">Solo Normali</option>
-                </select>
-            </div> -->
-            
+                    <label for="filterUrgency" class="form-label">Urgenza:</label>
+                    <select class="form-control form-select" id="filterUrgency">
+                        <option value="all">Tutti</option>
+                        <option value="urgent">Solo Urgenti</option>
+                        <option value="normal">Solo Normali</option>
+                    </select>
+                </div> -->
+
 
             <div class="actions ml-3 d-none">
                 <label for="" style="visibility: hidden;">Report Upload</label>
@@ -342,28 +346,31 @@
                 </div>
             </div>
         </div>
-        <div class="modal fade" id="deleteExamModal" tabindex="-1" aria-labelledby="deleteExamLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered mx-auto">
-            <div class="modal-content border-0">
-                <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
-                    <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
-                    <button   style="border:none !important;font-size:19px" type="button" class="btn-close"  aria-label="Chiudi">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+        <div class="modal fade" id="deleteExamModal" tabindex="-1" aria-labelledby="deleteExamLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered mx-auto">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-0 justify-content-center"> <!-- Flexbox used -->
+                        <h5 class="modal-title text-center w-100">Conferma Eliminazione</h5>
+                        <button style="border:none !important;font-size:19px" type="button" class="btn-close"
+                            aria-label="Chiudi">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
 
-                </div>
+                    </div>
 
-                <div class="modal-body text-center">
-                    Sei sicuro di voler eliminare questa esami?
-                </div>
+                    <div class="modal-body text-center">
+                        Sei sicuro di voler eliminare questa esami?
+                    </div>
 
-                <div class="modal-footer justify-content-center border-0">
-                    <button type="button"  class="btn btn-success close-exam-modal btn-close" data-bs-dismiss="modal">Annulla</button>
-                    <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Elimina</button>
+                    <div class="modal-footer justify-content-center border-0">
+                        <button type="button" class="btn btn-success close-exam-modal btn-close"
+                            data-bs-dismiss="modal">Annulla</button>
+                        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Elimina</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
         <!-- Modal per segnare come consegnato -->
         <div class="modal" id="deliveryModal">
             <div class="modal-content">
@@ -409,18 +416,11 @@
         </div>
 
 
-       
+
 
 
 
         <style>
-          #deleteExamModal .modal-dialog {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        margin: 0;
-    }
             .reports-stats {
                 margin-bottom: 25px;
             }
@@ -607,7 +607,7 @@
         </style>
 
         <script>
-             $('#deleteExamModal .btn-close').click(function() {
+            $('#deleteExamModal .btn-close').click(function() {
                 $('#deleteExamModal').modal('hide');
             });
             $(document).ready(function() {
@@ -644,7 +644,7 @@
 
                         if (response.success) {
                             toastr.success(response.message);
-                            setTimeout(() =>filterExamResults() , 2000);
+                            setTimeout(() => filterExamResults(), 2000);
                         } else {
                             toastr.error(response.message);
                         }

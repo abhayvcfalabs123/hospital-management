@@ -122,11 +122,16 @@
         }
         ?>
 
-        <div class="page-header">
-            <h2 class="page-title">Calendario Visite </h2>
-            <p class="page-subtitle">Gestisci le tue visite e inserisci i referti</p>
-        </div>
 
+
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Calendario Visite </h2>
+                    <p class="page-subtitle">Gestisci le tue visite e inserisci i referti</p>
+                </div>
+            </div>
+        </div>
         <div class="calendar-controls">
             <div class="doctor-selector">
                 <label for="selectDoctor" class="form-label">Dottore:</label>
@@ -154,7 +159,7 @@
                 </div>
 
                 <button class="btn btn-outline-primary" onclick="changeMonth(1)">
-                <i class="fas fa-calendar-day"></i>
+                    <i class="fas fa-calendar-day"></i>
                     Mese Successivo
                     <i class="fas fa-chevron-right"></i>
                 </button>
@@ -330,7 +335,8 @@
                 align-items: center;
                 gap: 15px;
             }
-            .calendar-navigation button{
+
+            .calendar-navigation button {
                 border-radius: var(--border-radius);
             }
 
@@ -828,24 +834,24 @@
                     <i class="fas fa-eye"></i> Dettagli
                 </button>
                 ${visita.status === 'prenotato' ? `
-                                                        <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
-                                                            <i class="fas fa-user-check"></i> Segna Presente
-                                                        </button>
-                                                    ` : ''}
+                                                                <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
+                                                                    <i class="fas fa-user-check"></i> Segna Presente
+                                                                </button>
+                                                            ` : ''}
                 ${visita.status === 'presente' ? `
-                                                        <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
-                                                            <i class="fas fa-check"></i> Completa
-                                                        </button>
-                                                    ` : ''}
+                                                                <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
+                                                                    <i class="fas fa-check"></i> Completa
+                                                                </button>
+                                                            ` : ''}
                 ${visita.referto_presente ? `
-                                                        <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
-                                                            <i class="fas fa-edit"></i> Modifica Referto
-                                                        </button>
-                                                    ` : `
-                                                        <button class="btn btn-primary btn-sm" onclick="createReferto(${visita.id})" ${visita.stato !== 'completato' ? 'disabled' : ''}>
-                                                            <i class="fas fa-file-medical"></i> Crea Referto
-                                                        </button>
-                                                    `}
+                                                                <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
+                                                                    <i class="fas fa-edit"></i> Modifica Referto
+                                                                </button>
+                                                            ` : `
+                                                                <button class="btn btn-primary btn-sm" onclick="createReferto(${visita.id})" ${visita.stato !== 'completato' ? 'disabled' : ''}>
+                                                                    <i class="fas fa-file-medical"></i> Crea Referto
+                                                                </button>
+                                                            `}
             </div>
         </div>
     `;

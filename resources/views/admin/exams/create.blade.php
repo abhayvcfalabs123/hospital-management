@@ -51,9 +51,17 @@
         $medici_richiedenti = ['Dr. Bianchi', 'Dr.ssa Rossi', 'Dr. Lupoli', 'Dr.ssa Ferrari', 'Medico di Base', 'Altro Specialista'];
         ?>
 
-        <div class="page-header">
+        {{-- <div class="page-header">
             <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
             <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+        </div> --}}
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
+                    <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+                </div>
+            </div>
         </div>
 
         <form id="newExamForm" class="exam-form">
@@ -185,8 +193,7 @@
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">CAP</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_postal_code"
-                                                  maxlength="5" pattern="[0-9]{5}"
-                                                class="form-control">
+                                                maxlength="5" pattern="[0-9]{5}" class="form-control">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
@@ -200,16 +207,14 @@
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_province"
-                                                maxlength="2" pattern="[A-Z]{2}"
-                                                class="form-control">
+                                                maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Stato (IT)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_country"
-                                            maxlength="2" pattern="[A-Z]{2}"
-                                                class="form-control">
+                                                maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
                                     </div>
 
@@ -284,12 +289,12 @@
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">
-                                    <div class="form-group">
-                                        <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                        <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
-                                            min="<?php echo date('Y-m-d'); ?>">
-                                    </div>
-                                </div> -->
+                                        <div class="form-group">
+                                            <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
+                                            <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
+                                                min="<?php echo date('Y-m-d'); ?>">
+                                        </div>
+                                    </div> -->
                         </div>
 
                         <div class="form-row">
@@ -674,16 +679,16 @@
         </style>
 
         <script>
-          document.addEventListener('DOMContentLoaded', function () {
-    var sessoInput = document.getElementById('newPatientSesso');
-    if (sessoInput) {
-        sessoInput.addEventListener('input', function () {
-            if (this.value.length > 2) {
-                this.value = this.value.slice(0, 2);
-            }
-        });
-    }
-});
+            document.addEventListener('DOMContentLoaded', function() {
+                var sessoInput = document.getElementById('newPatientSesso');
+                if (sessoInput) {
+                    sessoInput.addEventListener('input', function() {
+                        if (this.value.length > 2) {
+                            this.value = this.value.slice(0, 2);
+                        }
+                    });
+                }
+            });
 
             // Gestione selezione paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {

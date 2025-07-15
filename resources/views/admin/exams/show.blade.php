@@ -13,11 +13,14 @@
 @endsection
 @section('content')
     <div class="dashboard-inner">
-      
 
-        <div class="page-header">
-            <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
-            <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
+                    <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+                </div>
+            </div>
         </div>
 
         <form id="newExamForm" class="exam-form">
@@ -29,22 +32,31 @@
                     </div>
                     <div class="card-body">
                         <div class="patient-selection">
-                            
 
-                        <div id="selectedPatientInfo" class="selected-patient" style="">
-                            <div class="patient-card">
-                                <div class="patient-details">
-                                    <h5 id="selectedPatientName">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
-                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1??'Non specificata' }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email_pec??'Non specificata' }}</span></p>
-                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code??'Non specificata' }}</span></p>
-                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$exam->customer->customerAddress?$exam->customer->customerAddress->address_line_1." ".$exam->customer->customerAddress->city:'Non specificata' }} </span></p>
+
+                            <div id="selectedPatientInfo" class="selected-patient" style="">
+                                <div class="patient-card">
+                                    <div class="patient-details">
+                                        <h5 id="selectedPatientName">{{ $exam->customer->first_name }}
+                                            {{ $exam->customer->last_name }}</h5>
+                                        <p><i class="fas fa-phone"></i> <span
+                                                id="selectedPatientPhone">{{ $exam->customer->phone1 ?? 'Non specificata' }}</span>
+                                        </p>
+                                        <p><i class="fas fa-envelope"></i> <span
+                                                id="selectedPatientEmail">{{ $exam->customer->email_pec ?? 'Non specificata' }}</span>
+                                        </p>
+                                        <p><i class="fas fa-solid fa-id-card"></i> <span
+                                                id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code ?? 'Non specificata' }}</span>
+                                        </p>
+                                        <p><i class="fas fa-solid fa-location-dot"></i> <span
+                                                id="selectedPatientAddress">{{ $exam->customer->customerAddress ? $exam->customer->customerAddress->address_line_1 . ' ' . $exam->customer->customerAddress->city : 'Non specificata' }}
+                                            </span></p>
+                                    </div>
+
                                 </div>
-
                             </div>
-                        </div>
 
-                         
+
                         </div>
                     </div>
                 </div>
@@ -60,7 +72,8 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label for="categoria" class="form-label">Categoria Esami *</label>
-                                       <input readonly class="form-control" type="text" value="{{$exam->examCategory->title}}">
+                                        <input readonly class="form-control" type="text"
+                                            value="{{ $exam->examCategory->title }}">
                                     </div>
                                 </div>
                                 <div class="form-col-2">
@@ -70,22 +83,25 @@
                                             @if ($exam->examTypes->isNotEmpty())
                                                 @foreach ($exam->examTypes as $esame)
                                                     <div class="exam-item">
-                                                 
+
                                                         <div class="exam-details">
                                                             <div class="exam-name">{{ $esame->name }}</div>
                                                             <div class="exam-info">
-                                                                <span><i class="fas fa-euro-sign"></i> €{{ number_format($esame->price, 2) }}</span>
-                                                                <span><i class="fas fa-clock"></i> {{ $esame->duration_hours }} ore</span>
+                                                                <span><i class="fas fa-euro-sign"></i>
+                                                                    €{{ number_format($esame->price, 2) }}</span>
+                                                                <span><i class="fas fa-clock"></i>
+                                                                    {{ $esame->duration_hours }} ore</span>
                                                             </div>
                                                             <div class="exam-preparation">
-                                                                <small><i class="fas fa-info-circle"></i> {{ $esame->instructions ?? '' }}</small>
+                                                                <small><i class="fas fa-info-circle"></i>
+                                                                    {{ $esame->instructions ?? '' }}</small>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 @endforeach
                                             @else
-                                             <p>Exam Types Not Found</p>
-                                           @endif  
+                                                <p>Exam Types Not Found</p>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -105,8 +121,8 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input readonly type="date" id="dataRichiesta" name="data_richiesta" class="form-control"
-                                        value="{{$exam->requested_date}}">
+                                    <input readonly type="date" id="dataRichiesta" name="data_richiesta"
+                                        class="form-control" value="{{ $exam->requested_date }}">
                                 </div>
                             </div>
                         </div>
@@ -115,13 +131,13 @@
                         <div class="form-group">
                             <label for="noteClinica" class="form-label">Note Cliniche</label>
                             <textarea readonly value="" id="noteClinica" name="note_clinica" class="form-control" rows="3"
-                                placeholder="Eventuali note cliniche per il laboratorio...">{{$exam->note}}</textarea>
+                                placeholder="Eventuali note cliniche per il laboratorio...">{{ $exam->note }}</textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="indicazioniPaziente" class="form-label">Indicazioni per il Paziente</label>
-                            <textarea readonly  id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2"
-                                placeholder="Istruzioni particolari per la preparazione...">{{$exam->instructions}}</textarea>
+                            <textarea readonly id="indicazioniPaziente" name="indicazioni_paziente" class="form-control" rows="2"
+                                placeholder="Istruzioni particolari per la preparazione...">{{ $exam->instructions }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -163,26 +179,26 @@
                         </div>
 
                         <!-- <div class="form-group">
-                            <div class="form-check">
-                                <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                    class="form-check-input">
-                                <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
-                                    Immediatamente</label>
-                            </div>
-                        </div> -->
+                                <div class="form-check">
+                                    <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
+                                        class="form-check-input">
+                                    <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
+                                        Immediatamente</label>
+                                </div>
+                            </div> -->
 
                         <!-- <div class="form-group">
-                            <div class="form-check">
-                                <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                    class="form-check-input" checked>
-                                <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
-                                    Paziente</label>
-                            </div>
-                        </div> -->
+                                <div class="form-check">
+                                    <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
+                                        class="form-check-input" checked>
+                                    <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
+                                        Paziente</label>
+                                </div>
+                            </div> -->
                     </div>
                 </div>
 
-               
+
             </div>
         </form>
 
@@ -495,7 +511,7 @@
             });
 
             // Dati pazienti
-        
+
             let esamiSelezionati = [];
 
             $('#patientSearch').on('input', function() {

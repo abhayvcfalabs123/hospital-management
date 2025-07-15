@@ -22,12 +22,12 @@ $orari_disponibili = [
 @endphp
 
 <div class="page-header row align-items-center">
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md-6 leftcolm">
         <div class="page_header_left">
             <h2 class="page-title mb-0">Appuntamento Dettagli</h2>
         </div>
     </div>
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md-6 rightcolm">
         <div class="page_header_right">
             <button type="button" class="btn btn-secondary" onclick="window.history.back()">
                 <i class="fas fa-arrow-left"></i>

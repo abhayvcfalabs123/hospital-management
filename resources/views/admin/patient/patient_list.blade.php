@@ -96,9 +96,14 @@
         }
         ?>
 
-        <div class="page-header">
-            <h2 class="page-title">Gestione Pazienti</h2>
-            <p class="page-subtitle">Visualizza e gestisci l'anagrafica dei pazienti</p>
+
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Gestione Pazienti</h2>
+                    <p class="page-subtitle">Visualizza e gestisci l'anagrafica dei pazienti</p>
+                </div>
+            </div>
         </div>
 
         <div class="filters">
@@ -112,14 +117,14 @@
             </div>
 
             <!-- <div class="status-filter">
-                                                    <label for="filterStatus" class="form-label">Stato:</label>
-                                                    <select class="form-control form-select" id="filterStatus">
-                                                        <option value="">Tutti gli stati</option>
-                                                        <option value="attivo">Attivo</option>
-                                                        <option value="inattivo">Inattivo</option>
-                                                        <option value="deceduto">Deceduto</option>
-                                                    </select>
-                                                </div> -->
+                                                        <label for="filterStatus" class="form-label">Stato:</label>
+                                                        <select class="form-control form-select" id="filterStatus">
+                                                            <option value="">Tutti gli stati</option>
+                                                            <option value="attivo">Attivo</option>
+                                                            <option value="inattivo">Inattivo</option>
+                                                            <option value="deceduto">Deceduto</option>
+                                                        </select>
+                                                    </div> -->
 
             <div class="age-filter">
                 <label for="filterAge" class="form-label">Età:</label>
@@ -379,24 +384,22 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label class="form-label">Provincia Residenza (PZ)</label>
-                                        <input type="text" class="form-control" name="province"
-                                            maxlength="2" pattern="[A-Z]{2}"
-                                            style="text-transform:uppercase">
+                                        <input type="text" class="form-control" name="province" maxlength="2"
+                                            pattern="[A-Z]{2}" style="text-transform:uppercase">
                                     </div>
                                 </div>
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label class="form-label">CAP Residenza</label>
-                                        <input type="text" class="form-control" 
-                                        name="postal_code" maxlength="5" pattern="\d{5}">
+                                        <input type="text" class="form-control" name="postal_code" maxlength="5"
+                                            pattern="\d{5}">
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Stato Residenza (IT)</label>
-                                <input type="text" class="form-control" name="state" 
-                                maxlength="2" pattern="[A-Z]{2}"
-                                value="IT">
+                                <input type="text" class="form-control" name="state" maxlength="2"
+                                    pattern="[A-Z]{2}" value="IT">
                             </div>
                             <div class="form-row">
                                 <div class="form-col-2">
@@ -574,13 +577,7 @@
                 margin-bottom: 25px;
             }
 
-            #deleteCustomerModal .modal-dialog {
-                position: fixed !important;
-                top: 50% !important;
-                left: 50% !important;
-                transform: translate(-50%, -50%) !important;
-                margin: 0;
-            }
+
 
             .stats-row {
                 display: grid;
@@ -726,11 +723,11 @@
             }
 
             /* .modal-dialog {
-                    margin-left: auto !important;
-                    margin-right: auto !important;
-                } */
+                        margin-left: auto !important;
+                        margin-right: auto !important;
+                    } */
 
-          
+
 
 
             @media (max-width: 768px) {

@@ -22,9 +22,13 @@
         $conti = [['id' => 1, 'nome' => 'Cassa'], ['id' => 2, 'nome' => 'Banca Intesa'], ['id' => 3, 'nome' => 'Banca Unicredit'], ['id' => 4, 'nome' => 'Banca Sella']];
         ?>
 
-        <div class="page-header">
-            <h2 class="page-title">Nuova Fattura</h2>
-            <p class="page-subtitle">Crea una nuova fattura per le prestazioni mediche</p>
+        <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                    <h2 class="page-title">Nuova Fattura</h2>
+                    <p class="page-subtitle">Crea una nuova fattura per le prestazioni mediche</p>
+                </div>
+            </div>
         </div>
 
         <!-- Select2 CDN -->
@@ -395,24 +399,22 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label class="form-label">Provincia Residenza (PZ)</label>
-                                    <input type="text" class="form-control" name="province"
-                                    maxlength="2" pattern="[A-Z]{2}"
-                                    style="text-transform:uppercase">
+                                    <input type="text" class="form-control" name="province" maxlength="2"
+                                        pattern="[A-Z]{2}" style="text-transform:uppercase">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label class="form-label">CAP Residenza</label>
-                                    <input type="text" class="form-control" name="postal_code"
-                                    maxlength="5" pattern="\d{5}">
+                                    <input type="text" class="form-control" name="postal_code" maxlength="5"
+                                        pattern="\d{5}">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Stato Residenza (IT)</label>
-                            <input type="text" class="form-control" name="state" 
-                            maxlength="2" pattern="[A-Z]{2}"
-                            value="IT">
+                            <input type="text" class="form-control" name="state" maxlength="2" pattern="[A-Z]{2}"
+                                value="IT">
                         </div>
                         <div class="form-row">
                             <div class="form-col-2">
@@ -1145,7 +1147,7 @@
                                 if (!$field.length) {
                                     const bracketName = fieldName
                                         .replace(/\.(\d+)\./g,
-                                        '[$1][') // services.1.price -> services[1][price]
+                                            '[$1][') // services.1.price -> services[1][price]
                                         .replace(/\.(\d+)/g, '[$1]') // services.1 -> services[1]
                                         .replace(/\./g, '][') + ']'; // services.test -> services][test]
                                     $field = form.find(`[name="${bracketName}"]`);
@@ -1211,7 +1213,7 @@
                             $lista.html('');
                             return;
                         }
-                      $('input[name="customer_id"]').next('.text-danger').empty();
+                        $('input[name="customer_id"]').next('.text-danger').empty();
                         var data = data.data
                         const html = data.map(function(p) {
                             const fullName = p.first_name + " " + p.last_name;
@@ -1284,8 +1286,12 @@
 
             function cercaPerCodiceFiscale() {
                 const cf = $('#codiceFiscaleInput').val().trim().toUpperCase();
+                // Always remove previous error first
+                $('#codiceFiscaleInput').closest('.input-group').next('.text-danger').remove();
                 if (!cf) {
-                    alert('Inserisci un codice fiscale');
+                    // Show error after input group
+                    $('#codiceFiscaleInput').closest('.input-group').after(
+                        '<div class="text-danger">Inserisci un codice fiscale</div>');
                     return;
                 }
 
@@ -1297,7 +1303,7 @@
                     },
                     dataType: 'json',
                     success: function(response) {
-                          $('input[name="customer_id"]').next('.text-danger').empty();
+                        $('input[name="customer_id"]').next('.text-danger').empty();
                         if (!response || !response.data || response.data.length === 0) {
                             // Cliente non trovato, apri popup nuovo cliente con autocompilazione
                             compilaDatiDaCodiceFiscale(cf);
@@ -1417,7 +1423,7 @@
                             document.querySelector('#formNuovoCliente [name="nome"]').value = data.data.nome;
                             document.querySelector('#formNuovoCliente [name="cognome"]').value = data.data.cognome;
                             document.querySelector('#formNuovoCliente [name="data_nascita"]').value = data.data
-                            .data_nascita;
+                                .data_nascita;
                             document.querySelector('#formNuovoCliente [name="luogo_nascita"]').value = data.data
                                 .luogo_nascita;
                             document.querySelector('#formNuovoCliente [name="prov_nascita"]').value = data.data

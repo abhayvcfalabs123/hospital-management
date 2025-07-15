@@ -42,7 +42,7 @@
                             </div>
                         </td>
                         <td>
-    <div class="doctor-info">
+    <div class="doctor-info d-flex gap-1 flex-column text-white">
         @foreach ($appointment->appointmentProducts as $product)
             @if ($product->doctor)
                 <span class="badge bg-primary">
@@ -55,7 +55,7 @@
 
                        
 <td>
-    <div class="specialization-tags">
+    <div class="specialization-tags d-flex gap-1 flex-column text-white">
         @foreach ($appointment->appointmentProducts as $product)
             @if ($product->category)
                 <span class="badge bg-info">

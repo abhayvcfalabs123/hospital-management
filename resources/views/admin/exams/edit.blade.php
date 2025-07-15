@@ -50,10 +50,13 @@
         
         $medici_richiedenti = ['Dr. Bianchi', 'Dr.ssa Rossi', 'Dr. Lupoli', 'Dr.ssa Ferrari', 'Medico di Base', 'Altro Specialista'];
         ?>
-
-        <div class="page-header">
-            <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
+         <div class="page-header row align-items-center">
+            <div class="col-12 col-md-12 leftcolm">
+                <div class="page_header_left">
+                  <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
             <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+                </div>
+            </div>
         </div>
 
         <form id="newExamForm" class="exam-form">
