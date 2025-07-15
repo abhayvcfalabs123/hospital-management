@@ -217,7 +217,7 @@
 
                         <div id="appointmentRepeater">
                             <div class="row appointment-products repeater-item align-items-end">
-                                <div class="col-md-5">
+                                <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="form-label">Specializzazione *</label>
                                         <select name="appointment_products[0][specialization_id]"
@@ -231,7 +231,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-6">
+                                <div class="col-md-5">
                                     <div class="form-group">
                                         <label class="form-label">Dottore *</label>
                                         <select name="appointment_products[0][doctor_id]"
@@ -241,7 +241,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-1 d-flex align-items-end mb-3">
+                                <div class="col-md-1 d-flex align-items-end mb-3 add_btn_colm">
                                     <!-- Add button with plus icon -->
                                     <button type="button" class="btn btn-outline-danger addAppointmentBtn"
                                         title="Aggiungi">
@@ -578,7 +578,7 @@
 
                 const html = `
         <div class="row appointment-products repeater-item align-items-end mt-3">
-            <div class="col-md-5">
+            <div class="col-md-6">
                 <div class="form-group">
                     <label class="form-label">Specializzazione *</label>
                     <select name="appointment_products[${appointmentIndex}][specialization_id]" class="form-control specialization-select">
@@ -586,7 +586,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-5">
                 <div class="form-group">
                     <label class="form-label">Dottore *</label>
                     <select name="appointment_products[${appointmentIndex}][doctor_id]" class="form-control doctor-select" disabled>
@@ -594,7 +594,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-1 d-flex align-items-end">
+            <div class="col-md-1 d-flex align-items-end add_btn_colm">
                 <button type="button" class="btn btn-outline-danger removeAppointmentBtn mb-3" title="Rimuovi">
                     <i class="fas fa-minus"></i>
                 </button>

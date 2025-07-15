@@ -117,7 +117,7 @@
                                     <input type="hidden" name="appointment_products[{{ $index }}][appointment_id]"
                                         value="{{ $appointment->id }}">
 
-                                    <div class="col-md-5">
+                                    <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="form-label">Specializzazione *</label>
                                             <select name="appointment_products[{{ $index }}][specialization_id]"
@@ -133,7 +133,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-5">
                                         <div class="form-group">
                                             <label class="form-label">Dottore *</label>
                                             <select name="appointment_products[{{ $index }}][doctor_id]"
@@ -145,18 +145,21 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-1 d-flex align-items-end mb-3">
-                                        @if ($loop->first)
-                                            <button type="button" class="btn btn-outline-danger addAppointmentBtn"
-                                                title="Aggiungi">
-                                                <i class="fas fa-plus"></i>
-                                            </button>
-                                        @else
-                                            <button type="button" class="btn btn-outline-danger removeAppointmentBtn"
-                                                title="Rimuovi">
-                                                <i class="fas fa-minus"></i>
-                                            </button>
-                                        @endif
+                                    <div class="col-md-1 d-flex align-items-end add_btn_colm">
+                                        <div class="form-group">
+                                            <label class="form-label" style="opacity: 0;">butn</label>
+                                            @if ($loop->first)
+                                                <button type="button" class="btn btn-outline-danger addAppointmentBtn"
+                                                    title="Aggiungi">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            @else
+                                                <button type="button" class="btn btn-outline-danger removeAppointmentBtn"
+                                                    title="Rimuovi">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                             @endforeach
@@ -224,10 +227,10 @@
                                 placeholder="Note aggiuntive sull'appuntamento...">{{ $appointment->notes }}</textarea>
                         </div>
                         <!--
-                    <div class="form-group">
-                        <label for="costo" class="form-label">Costo (€)</label>
-                        <input type="number" id="costo" name="cost" value="{{ $appointment->cost }}" class="form-control" min="0" step="0.01" placeholder="0.00">
-                    </div> -->
+                        <div class="form-group">
+                            <label for="costo" class="form-label">Costo (€)</label>
+                            <input type="number" id="costo" name="cost" value="{{ $appointment->cost }}" class="form-control" min="0" step="0.01" placeholder="0.00">
+                        </div> -->
                     </div>
                 </div>
 
@@ -525,7 +528,7 @@
 
                 const html = `
         <div class="row appointment-products repeater-item align-items-end mt-3">
-            <div class="col-md-5">
+            <div class="col-md-6">
                 <div class="form-group">
                     <label class="form-label">Specializzazione *</label>
                     <select name="appointment_products[${appointmentIndex}][specialization_id]" class="form-control specialization-select">
@@ -533,7 +536,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-5">
                 <div class="form-group">
                     <label class="form-label">Dottore *</label>
                     <select name="appointment_products[${appointmentIndex}][doctor_id]" class="form-control doctor-select" >
@@ -541,7 +544,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-1 d-flex align-items-end">
+            <div class="col-md-1 d-flex align-items-end add_btn_colm">
                 <button type="button" class="btn btn-outline-danger removeAppointmentBtn mb-3" title="Rimuovi">
                     <i class="fas fa-minus"></i>
                 </button>

@@ -843,7 +843,26 @@ a {
     flex-wrap: wrap;
     gap: 3px;
 }
+.doctor-selector select#selectDoctor {
+    min-width: 80px;
+}
 
+.calendar-controls {
+    flex-wrap: wrap;
+    gap: 10px 0;
+}
+ 
+.calendar-controls.calendar-navigation {
+    flex-wrap: wrap;
+}
+
+.add_btn_colm .btn {
+height: 37px;
+line-height: 8px;
+display: inline-flex;
+justify-content: center;
+align-items: center;
+}
 @media screen and (max-width:767px) {
     .page_header_right {
         display: inline-block;

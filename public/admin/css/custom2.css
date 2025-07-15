@@ -1115,6 +1115,8 @@ body {
     align-items: center;
     gap: 15px;
     transition: var(--transition);
+    word-wrap: break-word;
+    word-break: break-all;
 }
 
 .stat-item:hover {
@@ -1131,11 +1133,13 @@ body {
     justify-content: center;
     color: white;
     font-size: 20px;
+    flex: 0 0 auto;
 }
 
 .stat-item .stat-content {
     display: flex;
     flex-direction: column;
+        flex: 1;
 }
 
 .stat-item .stat-number {
