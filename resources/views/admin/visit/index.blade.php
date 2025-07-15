@@ -149,7 +149,7 @@
 
         <div class="filters">
             <div>
-                <label class="form-label text-center" for="">Cerca</label>
+                <label class="form-label text-center" for="">Cerca:</label>
                 <div class="search-box">
                     <input type="text" class="form-control" placeholder="Cerca paziente, dottore o specializzazione..."
                         id="searchInput">
@@ -501,7 +501,7 @@
                     },
                     error: function() {
                         $('#confirmPresenceModal').modal('hide');
-                        alert('Errore durante l\'aggiornamento dello stato.');
+                        // alert('Errore durante l\'aggiornamento dello stato.');
                     }
                 });
             });
@@ -648,7 +648,7 @@
 
             // Funzioni azioni
             function viewVisitDetails(id) {
-                alert(`Visualizzazione dettagli visita ID: ${id} (simulazione)`);
+                // alert(`Visualizzazione dettagli visita ID: ${id} (simulazione)`);
             }
 
 
@@ -735,13 +735,13 @@
 
             function createFattura(id) {
                 if (confirm('Vuoi creare una fattura per questa visita?')) {
-                    alert('Fattura creata (simulazione)');
+                    // alert('Fattura creata (simulazione)');
                     location.reload();
                 }
             }
 
             function viewFattura(fatturaId) {
-                alert(`Visualizzazione fattura: ${fatturaId} (simulazione)`);
+                // alert(`Visualizzazione fattura: ${fatturaId} (simulazione)`);
             }
 
             function viewReferto(id) {
@@ -783,7 +783,7 @@
             }
 
             function exportVisite() {
-                alert('Esportazione visite (simulazione)');
+                // alert('Esportazione visite (simulazione)');
             }
 
             function showModal(modalId) {

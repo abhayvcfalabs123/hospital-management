@@ -999,7 +999,7 @@
             });
 
             function saveAsDraft() {
-                alert('Esami salvati come bozza (simulazione)');
+                // alert('Esami salvati come bozza (simulazione)');
             }
 
             // Imposta data minima a oggi

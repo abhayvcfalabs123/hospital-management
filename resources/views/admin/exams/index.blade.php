@@ -148,7 +148,7 @@
 
         <div class="filters">
             <div>
-                <label class="form-label text-center" for="">Cerca</label>
+                <label class="form-label text-center" for="">Cerca:</label>
                 <div class="search-box">
                     <input type="text" class="form-control" placeholder="Cerca per  paziente o tipo esame..."
                         id="searchInput">
@@ -704,24 +704,24 @@
 
             // Funzioni azioni
             function viewReport(id) {
-                alert(`Visualizzazione referto ID: ${id} (simulazione)`);
+                // alert(`Visualizzazione referto ID: ${id} (simulazione)`);
             }
 
             function downloadReport(id) {
-                alert(`Download referto ID: ${id} (simulazione)`);
+                // alert(`Download referto ID: ${id} (simulazione)`);
             }
 
             function printReport(id) {
-                alert(`Stampa referto ID: ${id} (simulazione)`);
+                // alert(`Stampa referto ID: ${id} (simulazione)`);
             }
 
             function editReport(id) {
-                alert(`Modifica referto ID: ${id} (simulazione)`);
+                // alert(`Modifica referto ID: ${id} (simulazione)`);
             }
 
             function sendReportNotification(id) {
                 if (confirm('Vuoi inviare una notifica al paziente che il referto è pronto?')) {
-                    alert('Notifica inviata al paziente (simulazione)');
+                    // alert('Notifica inviata al paziente (simulazione)');
                 }
             }
 
@@ -741,14 +741,14 @@
                 const formData = new FormData(form);
 
                 if (!formData.get('data_consegna') || !formData.get('ritirato_da')) {
-                    alert('Compila tutti i campi obbligatori');
+                    // alert('Compila tutti i campi obbligatori');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Dati consegna:', data);
 
-                alert('Referto segnato come consegnato (simulazione)');
+                // alert('Referto segnato come consegnato (simulazione)');
                 closeModal('deliveryModal');
                 location.reload();
             }
@@ -766,20 +766,20 @@
                 // Validazione base
                 if (!formData.get('paziente_id') || !formData.get('dottore') || !formData.get('tipo_esame') || !formData.get(
                         'conclusioni')) {
-                    alert('Compila tutti i campi obbligatori');
+                    // alert('Compila tutti i campi obbligatori');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Dati referto:', data);
 
-                alert('Referto salvato con successo! (simulazione)');
+                // alert('Referto salvato con successo! (simulazione)');
                 closeModal('uploadReportModal');
                 location.reload();
             }
 
             function exportReferti() {
-                alert('Esportazione referti (simulazione)');
+                // alert('Esportazione referti (simulazione)');
             }
 
             function printElenco() {

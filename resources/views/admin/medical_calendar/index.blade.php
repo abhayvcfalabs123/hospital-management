@@ -921,7 +921,7 @@
                         visita.stato = 'present';
                     }
 
-                    alert('Paziente segnato come presente');
+                    // alert('Paziente segnato come presente');
                     generateCalendar();
                     if (selectedDate) {
                         showDayDetail(selectedDate);
@@ -936,7 +936,7 @@
                         visita.stato = 'completed';
                     }
 
-                    alert('Visita completata');
+                    // alert('Visita completata');
                     generateCalendar();
                     if (selectedDate) {
                         showDayDetail(selectedDate);
@@ -994,7 +994,7 @@
                 const formData = new FormData(form);
 
                 if (!formData.get('descrizione_visita')) {
-                    alert('La descrizione della visita è obbligatoria');
+                    // alert('La descrizione della visita è obbligatoria');
                     return;
                 }
 
@@ -1006,7 +1006,7 @@
                     visita.referto_testo = formData.get('descrizione_visita');
                 }
 
-                alert('Referto salvato con successo');
+                // alert('Referto salvato con successo');
                 closeModal('refertoModal');
 
                 if (selectedDate) {
@@ -1016,7 +1016,7 @@
 
             function saveAndPrint() {
                 saveReferto();
-                alert('Referto salvato e inviato alla stampa');
+                // alert('Referto salvato e inviato alla stampa');
             }
 
             function getStatoVisitaBadge(stato) {

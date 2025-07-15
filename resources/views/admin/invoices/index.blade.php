@@ -201,7 +201,7 @@
 
         <div class="filters">
             <div>
-                <label class="form-label text-center" for="">Cerca</label>
+                <label class="form-label text-center" for="">Cerca:</label>
                 <div class="search-box">
                     <input type="text" class="form-control" placeholder="Cerca per numero, paziente o importo..."
                         id="searchInput">
@@ -1016,50 +1016,50 @@
 
             // Funzioni azioni fatture
             function viewInvoice(id) {
-                alert(`Visualizzazione fattura ID: ${id} (simulazione)`);
+                // alert(`Visualizzazione fattura ID: ${id} (simulazione)`);
             }
 
             function downloadInvoicePDF(id) {
-                alert(`Download PDF fattura ID: ${id} (simulazione)`);
+                // alert(`Download PDF fattura ID: ${id} (simulazione)`);
             }
 
             function printInvoice(id) {
-                alert(`Stampa fattura ID: ${id} (simulazione)`);
+                // alert(`Stampa fattura ID: ${id} (simulazione)`);
             }
 
             function editInvoice(id) {
-                alert(`Modifica fattura ID: ${id} (simulazione)`);
+                // alert(`Modifica fattura ID: ${id} (simulazione)`);
             }
 
             function sendInvoice(id) {
                 if (confirm('Vuoi inviare questa fattura via email al paziente?')) {
-                    alert('Fattura inviata via email (simulazione)');
+                    // alert('Fattura inviata via email (simulazione)');
                 }
             }
 
             function sendReminder(id) {
                 if (confirm('Vuoi inviare un sollecito di pagamento al paziente?')) {
-                    alert('Sollecito inviato (simulazione)');
+                    // alert('Sollecito inviato (simulazione)');
                 }
             }
 
             function duplicateInvoice(id) {
                 if (confirm('Vuoi creare una copia di questa fattura?')) {
-                    alert('Fattura duplicata (simulazione)');
+                    // alert('Fattura duplicata (simulazione)');
                     location.reload();
                 }
             }
 
             function createCreditNote(id) {
                 if (confirm('Vuoi creare una nota di credito per questa fattura?')) {
-                    alert('Nota di credito creata (simulazione)');
+                    // alert('Nota di credito creata (simulazione)');
                     location.reload();
                 }
             }
 
             function deleteInvoice(id) {
                 if (confirm('Sei sicuro di voler eliminare questa bozza di fattura?')) {
-                    alert('Fattura eliminata (simulazione)');
+                    // alert('Fattura eliminata (simulazione)');
                     location.reload();
                 }
             }
@@ -1218,14 +1218,14 @@
                 const formData = new FormData(form);
 
                 if (!formData.get('data_pagamento') || !formData.get('metodo_pagamento') || !formData.get('importo_pagato')) {
-                    alert('Compila tutti i campi obbligatori');
+                    // alert('Compila tutti i campi obbligatori');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Dati pagamento:', data);
 
-                alert('Pagamento registrato con successo (simulazione)');
+                // alert('Pagamento registrato con successo (simulazione)');
                 closeModal('paymentModal');
                 location.reload();
             }
@@ -1335,14 +1335,14 @@
 
                 // Validazione base
                 if (!formData.get('paziente_id')) {
-                    alert('Seleziona un paziente');
+                    // alert('Seleziona un paziente');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Salvataggio bozza fattura:', data);
 
-                alert('Fattura salvata come bozza (simulazione)');
+                // alert('Fattura salvata come bozza (simulazione)');
                 closeModal('newInvoiceModal');
                 location.reload();
             }
@@ -1353,7 +1353,7 @@
 
                 // Validazione completa
                 if (!formData.get('paziente_id')) {
-                    alert('Seleziona un paziente');
+                    // alert('Seleziona un paziente');
                     return;
                 }
 
@@ -1368,14 +1368,14 @@
                 });
 
                 if (!hasValidPrestazione) {
-                    alert('Inserisci almeno una prestazione');
+                    // alert('Inserisci almeno una prestazione');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Emissione fattura:', data);
 
-                alert('Fattura emessa con successo (simulazione)');
+                // alert('Fattura emessa con successo (simulazione)');
                 closeModal('newInvoiceModal');
                 location.reload();
             }
@@ -1385,7 +1385,7 @@
                 updateSelectedInvoices();
 
                 if (selectedInvoices.length === 0) {
-                    alert('Seleziona almeno una fattura');
+                    // alert('Seleziona almeno una fattura');
                     return;
                 }
 
@@ -1394,33 +1394,33 @@
 
             function bulkSendInvoices() {
                 if (confirm(`Vuoi inviare ${selectedInvoices.length} fatture selezionate?`)) {
-                    alert('Fatture inviate (simulazione)');
+                    // alert('Fatture inviate (simulazione)');
                     closeModal('bulkActionsModal');
                 }
             }
 
             function bulkPrintInvoices() {
-                alert(`Stampa di ${selectedInvoices.length} fatture avviata (simulazione)`);
+                // alert(`Stampa di ${selectedInvoices.length} fatture avviata (simulazione)`);
             }
 
             function bulkDownloadPDF() {
-                alert(`Download PDF di ${selectedInvoices.length} fatture avviato (simulazione)`);
+                // alert(`Download PDF di ${selectedInvoices.length} fatture avviato (simulazione)`);
             }
 
             function bulkSendReminders() {
                 if (confirm(`Vuoi inviare solleciti per ${selectedInvoices.length} fatture selezionate?`)) {
-                    alert('Solleciti inviati (simulazione)');
+                    // alert('Solleciti inviati (simulazione)');
                     closeModal('bulkActionsModal');
                 }
             }
 
             function bulkExport() {
-                alert(`Esportazione di ${selectedInvoices.length} fatture avviata (simulazione)`);
+                // alert(`Esportazione di ${selectedInvoices.length} fatture avviata (simulazione)`);
             }
 
             function bulkDelete() {
                 if (confirm(`Sei sicuro di voler eliminare ${selectedInvoices.length} bozze selezionate?`)) {
-                    alert('Bozze eliminate (simulazione)');
+                    // alert('Bozze eliminate (simulazione)');
                     closeModal('bulkActionsModal');
                     location.reload();
                 }
@@ -1428,11 +1428,11 @@
 
             // // Altre funzioni
             // function exportInvoices() {
-            //     alert('Esportazione fatture in Excel (simulazione)');
+                alert('Esportazione fatture in Excel (simulazione)');
             // }
 
             function generateReport() {
-                alert('Generazione report fatturazione (simulazione)');
+                // alert('Generazione report fatturazione (simulazione)');
             }
 
             function showModal(modalId) {

@@ -108,7 +108,7 @@
 
         <div class="filters">
             <div class="search-box">
-                <label class="form-label text-center" for="">Cerca</label>
+                <label class="form-label text-center" for="">Cerca:</label>
                 <div class="search-box">
                     <input type="text" class="form-control"
                         placeholder="Cerca per nome, cognome, telefono o codice fiscale..." id="searchInput">
@@ -1121,7 +1121,7 @@
             }
 
             function patientHistory(id) {
-                alert(`Storico paziente ID: ${id} (simulazione)`);
+                // alert(`Storico paziente ID: ${id} (simulazione)`);
             }
 
             function showAddPatientModal() {
@@ -1137,20 +1137,20 @@
 
                 // Validazione base
                 if (!formData.get('nome') || !formData.get('cognome') || !formData.get('telefono')) {
-                    alert('Compila tutti i campi obbligatori');
+                    // alert('Compila tutti i campi obbligatori');
                     return;
                 }
 
                 const data = Object.fromEntries(formData);
                 console.log('Dati paziente:', data);
 
-                alert('Paziente salvato con successo! (simulazione)');
+                // alert('Paziente salvato con successo! (simulazione)');
                 closeModal('addPatientModal');
                 location.reload();
             }
 
             function exportPazienti() {
-                alert('Esportazione pazienti (simulazione)');
+                // alert('Esportazione pazienti (simulazione)');
             }
 
             function printElenco() {

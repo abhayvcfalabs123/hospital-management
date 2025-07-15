@@ -803,7 +803,7 @@
             //     const formData = new FormData(form);
 
             //     if (!formData.get('nome') || !formData.get('cognome') || !formData.get('cf')) {
-            //         alert('Compila tutti i campi obbligatori');
+                    alert('Compila tutti i campi obbligatori');
             //         return;
             //     }
 
@@ -815,7 +815,7 @@
             //     selezionaCliente(id, nome, cf, tel);
             //     form.reset();
             //     chiudiModal('modalNuovoCliente');
-            //     alert('Cliente salvato!');
+                alert('Cliente salvato!');
             // }
             function buildSearchableSelect(id, options, placeholder, onChange) {
                 return `
@@ -1045,7 +1045,7 @@
             function cercaPerCodiceFiscale() {
                 const cf = $('#codiceFiscaleInput').val().trim().toUpperCase();
                 if (!cf) {
-                    alert('Inserisci un codice fiscale');
+                    // alert('Inserisci un codice fiscale');
                     return;
                 }
 
@@ -1074,7 +1074,7 @@
                         $('#codiceFiscaleInput').val('');
                     },
                     error: function() {
-                        alert('Errore nella ricerca');
+                        // alert('Errore nella ricerca');
                     }
                 });
             }
@@ -1140,7 +1140,7 @@
             function recuperaInfoDaCodiceFiscale() {
                 const cf = document.querySelector('#formNuovoCliente [name="cf"]').value.trim().toUpperCase();
                 if (!cf || cf.length !== 16) {
-                    alert('Inserisci un codice fiscale valido (16 caratteri)');
+                    // alert('Inserisci un codice fiscale valido (16 caratteri)');
                     return;
                 }
 
@@ -1165,13 +1165,13 @@
                                 .provincia_nascita;
                             document.querySelector('#formNuovoCliente [name="genere"]').value = data.data.genere;
 
-                            alert('Informazioni recuperate con successo!');
+                            // alert('Informazioni recuperate con successo!');
                         } else {
-                            alert('Errore: ' + data.error);
+                            // alert('Errore: ' + data.error);
                         }
                     })
                     .catch(() => {
-                        alert('Errore nella connessione');
+                        // alert('Errore nella connessione');
                     })
                     .finally(() => {
                         // Ripristina il pulsante
