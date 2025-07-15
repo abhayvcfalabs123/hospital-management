@@ -812,10 +812,46 @@
             });
         });
 
-        function removeService(id) {
-            $(`.service-item[data-id="${id}"]`).remove();
-            calculateTotals();
+          function removeService(id) {
+    // Remove the element
+    $(`.service-item[data-id="${id}"]`).remove();
+
+    // Re-index remaining services
+    $('#prestazioniContainer .service-item').each(function(index) {
+        const newIndex = index + 1;
+
+        // Update container index
+        $(this).attr('data-id', newIndex);
+        $(this).find('.service-number').text(newIndex);
+
+        // Update all relevant attributes
+        $(this).find('[name], [id]').each(function() {
+            if (this.name) {
+                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
+            }
+            if (this.id) {
+                this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
+            }
+        });
+
+        // Update remove button
+        const $removeBtn = $(this).find('.remove-service');
+        $removeBtn.attr('onclick', `removeService(${newIndex})`);
+
+        // Optional: hide remove button for first item
+        if (index === 0) {
+            $removeBtn.addClass('d-none');
+        } else {
+            $removeBtn.removeClass('d-none');
         }
+    });
+
+    // Update global counter
+    serviceCounter = $('#prestazioniContainer .service-item').length;
+
+    calculateTotals();
+}
+
 
         function updateDoctorOptions(serviceId, specializationId) {
             const $doctorSelect = $(`#doctor_${serviceId}`);
@@ -848,7 +884,7 @@
             });
         }
 
-        @php $serviceCounter = count($invoice-> products);
+        @php $serviceCounter = count($invoice->products);
         @endphp
 
         let serviceCounter = "{{ $serviceCounter}}";

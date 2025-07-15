@@ -238,13 +238,13 @@
                             </div>
                             <div class="form-col-2">
                                 <!-- <div class="form-group">
-                                    <div class="form-check" style="margin-top: 25px;">
-                                        <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
-                                            onchange="calculateTotals()">
-                                        <label for="copreBollo" class="form-check-label">L'assicurazione copre il
-                                            bollo</label>
-                                    </div>
-                                </div> -->
+                                        <div class="form-check" style="margin-top: 25px;">
+                                            <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
+                                                onchange="calculateTotals()">
+                                            <label for="copreBollo" class="form-check-label">L'assicurazione copre il
+                                                bollo</label>
+                                        </div>
+                                    </div> -->
                             </div>
                         </div>
                     </div>
@@ -819,8 +819,30 @@
 
             function removeService(id) {
                 $(`.service-item[data-id="${id}"]`).remove();
+
+                // Renumber remaining services
+                $('#prestazioniContainer .service-item').each(function(index) {
+                    const newIndex = index + 1;
+                    $(this).attr('data-id', newIndex);
+                    $(this).find('.service-number').text(newIndex);
+
+                    // Update name/id attributes for inputs/selects
+                    $(this).find('[name], [id]').each(function() {
+                        if (this.name) {
+                            this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
+                        }
+                        if (this.id) {
+                            this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
+                        }
+                    });
+                });
+
+                // Update global counter
+                serviceCounter = $('#prestazioniContainer .service-item').length;
+
                 calculateTotals();
             }
+
 
             function updateDoctorOptions(serviceId, specializationId) {
                 const $doctorSelect = $(`#doctor_${serviceId}`);
@@ -1040,60 +1062,60 @@
             }
 
             function calculateTotals() {
-    const $prestazioniItems = $('.service-item');
+                const $prestazioniItems = $('.service-item');
 
-    let imponibile = 0;
-    let nonImponibile = 0;
-    let totaleIva = 0;
+                let imponibile = 0;
+                let nonImponibile = 0;
+                let totaleIva = 0;
 
-    $prestazioniItems.each(function () {
-        const $item = $(this);
-        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+                $prestazioniItems.each(function() {
+                    const $item = $(this);
+                    const prezzo = parseFloat($item.find('.price-input').val()) || 0;
+                    const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
 
-        if (ivaPerc === 0) {
-            nonImponibile += prezzo;
-        } else {
-            imponibile += prezzo;
-            totaleIva += prezzo * (ivaPerc / 100);
-        }
-    });
+                    if (ivaPerc === 0) {
+                        nonImponibile += prezzo;
+                    } else {
+                        imponibile += prezzo;
+                        totaleIva += prezzo * (ivaPerc / 100);
+                    }
+                });
 
-    const totalAmount = imponibile + nonImponibile + totaleIva;
-    const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
-    const totaleDocumento = totalAmount + bollo;
+                const totalAmount = imponibile + nonImponibile + totaleIva;
+                const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
+                const totaleDocumento = totalAmount + bollo;
 
-    let importoAssicurazione = 0;
-    let totaleDaPagare = totaleDocumento;
+                let importoAssicurazione = 0;
+                let totaleDaPagare = totaleDocumento;
 
-    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
+                const hasAssicurazione = $('#hasAssicurazione').is(':checked');
+                const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
-    if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
-        totaleDaPagare = franchigia;
-        importoAssicurazione = totaleDocumento - franchigia;
-        $('#caricoAssicurazione').show();
-    } else {
-        $('#caricoAssicurazione').hide();
-    }
+                if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
+                    totaleDaPagare = franchigia;
+                    importoAssicurazione = totaleDocumento - franchigia;
+                    $('#caricoAssicurazione').show();
+                } else {
+                    $('#caricoAssicurazione').hide();
+                }
 
-    // Format Euro
-    const formatEuro = (value) =>
-        '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                // Format Euro
+                const formatEuro = (value) =>
+                    '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-    // Update UI
-    $('#imponibile').text(formatEuro(imponibile));
-    $('#nonImponibile').text(formatEuro(nonImponibile));
-    $('#totaleIva').text(formatEuro(totaleIva));
-    $('#bollo').text(formatEuro(bollo));
-    $('#totaleDocumento').text(formatEuro(totaleDocumento));
-    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
-    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+                // Update UI
+                $('#imponibile').text(formatEuro(imponibile));
+                $('#nonImponibile').text(formatEuro(nonImponibile));
+                $('#totaleIva').text(formatEuro(totaleIva));
+                $('#bollo').text(formatEuro(bollo));
+                $('#totaleDocumento').text(formatEuro(totaleDocumento));
+                $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
+                $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
 
-    // Set hidden inputs
-    $('#final_amount').val(totaleDaPagare.toFixed(2));
-    $('#total_amount').val(totalAmount.toFixed(2));
-}
+                // Set hidden inputs
+                $('#final_amount').val(totaleDaPagare.toFixed(2));
+                $('#total_amount').val(totalAmount.toFixed(2));
+            }
 
 
 
