@@ -1119,7 +1119,7 @@
                             "closeButton": true,
                             "progressBar": true
                         }
-                        toastr.warning('Si prega di compilare i campi obbligatori.');
+                        toastr.error('Si prega di compilare i campi obbligatori.');
 
                     } else {
                         toastr.options = {

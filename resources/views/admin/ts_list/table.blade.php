@@ -232,7 +232,7 @@ $(".sendToTS").click(function(e) {
 
 function downloadXml(documentDate,documentId,status,outCome,xmlFile) {
   if(!xmlFile){
-    return toastr.warning(`{{__('messages.ts_list_page_xml_file_not_ready')}}`);
+    return toastr.error(`{{__('messages.ts_list_page_xml_file_not_ready')}}`);
   }
 
   window.location.href = `/admin/download-xml/${documentId}/${xmlFile}/${documentDate}`;
@@ -240,14 +240,14 @@ function downloadXml(documentDate,documentId,status,outCome,xmlFile) {
 
 function downloadOutCome(id, year, file,outcome){
     if(!outcome){
-      return toastr.warning(`{{__('messages.ts_list_page_outcome_file_not_ready')}}`);
+      return toastr.error(`{{__('messages.ts_list_page_outcome_file_not_ready')}}`);
     }
     window.location.href = `/admin/download-outcome/${id}/${file}/${year}`;
 }
 
 function downloadOutComeCSV(id, year, file,outcome){
     if(!outcome){
-      return toastr.warning(`{{__('messages.ts_list_page_csv_file_not_ready')}}`);
+      return toastr.error(`{{__('messages.ts_list_page_csv_file_not_ready')}}`);
     }
     window.location.href = `/admin/download-csv/${id}/${file}/${year}`;
 }

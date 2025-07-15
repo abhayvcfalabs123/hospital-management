@@ -140,8 +140,8 @@
         <div class="page-header row align-items-center">
             <div class="col-12 col-md-12 leftcolm">
                 <div class="page_header_left">
-                    <h2 class="page-title">Gestione Referti</h2>
-                    <p class="page-subtitle">Visualizza e gestisci tutti i referti medici</p>
+                    <h2 class="page-title">Gestione Esami</h2>
+                    <p class="page-subtitle">Visualizza e gestisci tutti gli esami</p>
                 </div>
             </div>
         </div>
@@ -204,7 +204,7 @@
                     </div>
                     <div class="stat-content">
                         <span class="stat-number">{{ $exams->count() ?? 0 }}</span>
-                        <span class="stat-label">Referti Totali</span>
+                        <span class="stat-label">Esami Totali</span>
                     </div>
                 </div>
                 <div class="stat-item">
@@ -213,7 +213,7 @@
                     </div>
                     <div class="stat-content">
                         <span class="stat-number">{{ $readyCounts ?? 0 }}</span>
-                        <span class="stat-label">Referti Pronti</span>
+                        <span class="stat-label">Esami Pronti</span>
                     </div>
                 </div>
                 <div class="stat-item">
@@ -241,7 +241,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h4 class="card-title">Elenco Referti</h4>
+                <h4 class="card-title">Elenco Esami</h4>
                 <div class="card-actions">
                     <button class="btn btn-outline-success btn-sm" onclick="exportReferti()">
                         <i class="fas fa-download"></i>
