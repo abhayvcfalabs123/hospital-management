@@ -964,33 +964,33 @@
                     }
                 });
 
-                const baseAmount = imponibile + nonImponibile + totaleIva;
-                const bollo = baseAmount > 77.47 ? 2.00 : 0.00;
-                const totaleDocumento = baseAmount + bollo;
+    const totalAmount = imponibile + nonImponibile + totaleIva;
+    const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
+    const totaleDocumento = totalAmount + bollo;
 
-                // Get franchigia (deductible)
-                const franchigiaInput = $('#insurance_deductible_amount');
-                const franchigia = franchigiaInput.length ? parseFloat(franchigiaInput.data('deductible-amount')) || 0 : 0;
+    // Get franchigia (deductible)
+    const franchigiaInput = $('#insurance_deductible_amount');
+    const franchigia = franchigiaInput.length ? parseFloat(franchigiaInput.data('deductible-amount')) || 0 : 0;
 
-                const totaleDaPagare = Math.max(0, totaleDocumento - franchigia);
+    const totaleDaPagare = Math.max(0, totaleDocumento - franchigia);
 
-                function formatEuro(value) {
-                    return '€' + value
-                        .toFixed(2)
-                        .replace('.', ',')
-                        .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-                }
+    function formatEuro(value) {
+        return '€' + value
+            .toFixed(2)
+            .replace('.', ',')
+            .replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
 
-                $('#imponibile').text(formatEuro(imponibile));
-                $('#nonImponibile').text(formatEuro(nonImponibile));
-                $('#totaleIva').text(formatEuro(totaleIva));
-                $('#bollo').text(formatEuro(bollo));
-                $('#importoAssicurazione').text(formatEuro(franchigia));
-                $('#totaleDocumento').text(formatEuro(totaleDocumento));
-                $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
-                $('#final_amount').val(totaleDaPagare.toFixed(2));
-                // $('#caricoAssicurazione').hide();
-            }
+    $('#imponibile').text(formatEuro(imponibile));
+    $('#nonImponibile').text(formatEuro(nonImponibile));
+    $('#totaleIva').text(formatEuro(totaleIva));
+    $('#bollo').text(formatEuro(bollo));
+    $('#importoAssicurazione').text(formatEuro(franchigia));
+    $('#totaleDocumento').text(formatEuro(totaleDocumento));
+    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+    $('#final_amount').val(totaleDaPagare.toFixed(2));
+    // $('#caricoAssicurazione').hide();
+}
 
 
 

@@ -237,14 +237,14 @@
                                 </div>
                             </div>
                             <div class="form-col-2">
-                                <div class="form-group">
+                                <!-- <div class="form-group">
                                     <div class="form-check" style="margin-top: 25px;">
                                         <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
                                             onchange="calculateTotals()">
                                         <label for="copreBollo" class="form-check-label">L'assicurazione copre il
                                             bollo</label>
                                     </div>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -283,6 +283,8 @@
                                 <span class="totale-label">A carico Assicurazione:</span>
                                 <span class="totale-value" id="importoAssicurazione">€0.00</span>
                                 <input type="hidden" name="final_amount" id="final_amount">
+                                <input type="hidden" name="total_amount" id="total_amount" value="0">
+
                             </div>
                             <div class="totale-item finale">
                                 <span class="totale-label">Totale da Pagare:</span>
@@ -1038,61 +1040,61 @@
             }
 
             function calculateTotals() {
-                const $prestazioniItems = $('.service-item');
+    const $prestazioniItems = $('.service-item');
 
-                let imponibile = 0;
-                let nonImponibile = 0;
-                let totaleIva = 0;
+    let imponibile = 0;
+    let nonImponibile = 0;
+    let totaleIva = 0;
 
-                $prestazioniItems.each(function() {
-                    const $item = $(this);
-                    const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-                    const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+    $prestazioniItems.each(function () {
+        const $item = $(this);
+        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
+        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
 
-                    if (ivaPerc === 0) {
-                        nonImponibile += prezzo;
-                    } else {
-                        imponibile += prezzo;
-                        totaleIva += prezzo * (ivaPerc / 100);
-                    }
-                });
+        if (ivaPerc === 0) {
+            nonImponibile += prezzo;
+        } else {
+            imponibile += prezzo;
+            totaleIva += prezzo * (ivaPerc / 100);
+        }
+    });
 
-                const baseAmount = imponibile + nonImponibile + totaleIva;
-                let bollo = baseAmount > 77.47 ? 2.00 : 0.00;
+    const totalAmount = imponibile + nonImponibile + totaleIva;
+    const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
+    const totaleDocumento = totalAmount + bollo;
 
-                let totaleDocumento = baseAmount + bollo;
-                let importoAssicurazione = 0;
-                let totaleDaPagare = totaleDocumento;
+    let importoAssicurazione = 0;
+    let totaleDaPagare = totaleDocumento;
 
-                const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-                const $assItem = $('#caricoAssicurazione');
+    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
+    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
-                if (hasAssicurazione) {
-                    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
+    if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
+        totaleDaPagare = franchigia;
+        importoAssicurazione = totaleDocumento - franchigia;
+        $('#caricoAssicurazione').show();
+    } else {
+        $('#caricoAssicurazione').hide();
+    }
 
-                    // Since copreBollo does NOT exist, assume bollo is NOT covered
-                    importoAssicurazione = Math.max(0, totaleDocumento - franchigia - bollo);
-                    totaleDaPagare = totaleDocumento - importoAssicurazione;
+    // Format Euro
+    const formatEuro = (value) =>
+        '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-                    $assItem.show();
-                } else {
-                    $assItem.hide();
-                }
+    // Update UI
+    $('#imponibile').text(formatEuro(imponibile));
+    $('#nonImponibile').text(formatEuro(nonImponibile));
+    $('#totaleIva').text(formatEuro(totaleIva));
+    $('#bollo').text(formatEuro(bollo));
+    $('#totaleDocumento').text(formatEuro(totaleDocumento));
+    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
+    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
 
-                // Format Euro with comma decimal and thousand separator
-                const formatEuro = (value) =>
-                    '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Set hidden inputs
+    $('#final_amount').val(totaleDaPagare.toFixed(2));
+    $('#total_amount').val(totalAmount.toFixed(2));
+}
 
-                // Update UI
-                $('#imponibile').text(formatEuro(imponibile));
-                $('#nonImponibile').text(formatEuro(nonImponibile));
-                $('#totaleIva').text(formatEuro(totaleIva));
-                $('#bollo').text(formatEuro(bollo));
-                $('#totaleDocumento').text(formatEuro(totaleDocumento));
-                $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
-                $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
-                $('#final_amount').val(totaleDaPagare.toFixed(2));
-            }
 
 
 

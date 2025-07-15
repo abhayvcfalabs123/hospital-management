@@ -9,6 +9,7 @@ use App\Http\Requests\UpdateInvoiceRequest;
 use App\Models\Category;
 use App\Models\DoctorService;
 use App\Models\DocumentPayment;
+use App\Models\DocumentPaymentTransaction;
 use App\Models\DocumentProduct;
 use App\Models\Documents;
 use App\Models\DocumentType;
@@ -258,6 +259,7 @@ class InvoiceController extends Controller
                 'document_notes'           => $request->document_note,
                 'created_at'               => now(),
                 'updated_at'               => now(),
+                'document_amount'=> (float) $request->final_amount,
             ]);
 
             // 2. Add Document Products
@@ -301,7 +303,7 @@ class InvoiceController extends Controller
                 "payment_status"      => 1,
                 "expiry_date_moved"   => 0,
                 "status"              => 1,
-                "amount"              => (float) $request->final_amount,
+                "amount"              => (float) $request->total_amount,
                 "coordinate"          => '',
                 'created_at'          => now(),
                 'updated_at'          => now(),
@@ -430,6 +432,7 @@ class InvoiceController extends Controller
     
      public function update(UpdateInvoiceRequest $request, $id)
      {
+        // dd($request->all());
          try {
              DB::beginTransaction();
      
@@ -439,6 +442,7 @@ class InvoiceController extends Controller
                  'document_type' => $request->document_type,
                  'document_create_date' => $request->document_create_date,
                  'document_number' => $request->document_number,
+                 'document_amount'=> (float) $request->final_amount,
              ]);
      
              // Step 1: Get existing product IDs for this document
@@ -500,9 +504,23 @@ class InvoiceController extends Controller
                  $payment->update([
                      "wallet_id" => $request->account_type_id ?? null,
                      "payment_mode_id" => $request->payment_mode,
-                     "amount" => (float) $request->final_amount,
+                     "amount" => (float) $request->total_amount,
                  ]);
              }
+             $paymentTransaction = DocumentPaymentTransaction::query()
+                 ->where('document_id', $id)
+                 ->first();
+             if ($paymentTransaction) { 
+                $paymentTransaction->update([
+
+                    "payment_date" => $request->payment_date,
+                    "wallet_id" => $request->account_type_id ? $request->account_type_id : null,
+                    "payment_mode_id" => $request->payment_mode,
+                    "amount" => (float) ($request->final_amount),
+                    'updated_at' => now()
+
+                ]);
+             }    
      
              // Insurance handling...
              if ($request->has_insurance && $request->has_insurance == 1) {
