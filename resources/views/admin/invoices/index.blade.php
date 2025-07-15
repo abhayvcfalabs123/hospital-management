@@ -1428,7 +1428,7 @@
 
             // // Altre funzioni
             // function exportInvoices() {
-                alert('Esportazione fatture in Excel (simulazione)');
+                // alert('Esportazione fatture in Excel (simulazione)');
             // }
 
             function generateReport() {
