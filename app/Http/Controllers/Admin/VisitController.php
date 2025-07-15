@@ -248,7 +248,7 @@ class VisitController extends Controller
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
-        // dd($appointment);    
+        // dd($appointment->appointmentProducts);    
 
         if (!$appointment) {
             return response()->json([
@@ -275,7 +275,9 @@ class VisitController extends Controller
      */
     public function update(EditVisitRequest $request, $id)
 {
+    // dd($request->appointment_products);
     DB::beginTransaction();
+    // dd($request->all());
 
     try {
         $appointment = Appointment::findOrFail($id);
@@ -298,7 +300,7 @@ class VisitController extends Controller
                 $appointmentProduct = AppointmentProduct::find($product['id']);
                 if ($appointmentProduct) {
                     $appointmentProduct->update([
-                        'specialization_id' => $product['specialization_id'],
+                        'category_id' => $product['specialization_id'],
                         'doctor_id'         => $product['doctor_id'],
                     ]);
                     $existingProductIds[] = $appointmentProduct->id;
@@ -307,7 +309,7 @@ class VisitController extends Controller
                 // Insert new
                 $newProduct = AppointmentProduct::create([
                     'appointment_id'     => $appointment->id,
-                    'specialization_id'  => $product['specialization_id'] ?? null,
+                    'category_id'  => $product['specialization_id'] ?? null,
                     'doctor_id'          => $product['doctor_id'] ?? null,
                 ]);
                 $existingProductIds[] = $newProduct->id;

@@ -22,14 +22,18 @@ $orari_disponibili = [
 @endphp
 
 <div class="page-header row align-items-center">
-    <div class="col-12 col-md-6 text-center text-md-start">
-        <h2 class="page-title mb-0" style="margin-right: 70px" >Appuntamento Dettagli</h2>
+    <div class="col-12 col-md-6">
+        <div class="page_header_left">
+            <h2 class="page-title mb-0">Appuntamento Dettagli</h2>
+        </div>
     </div>
-    <div class="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
-        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
-            <i class="fas fa-arrow-left"></i>
-            Torna Indietro
-        </button>
+    <div class="col-12 col-md-6">
+        <div class="page_header_right">
+            <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i>
+                Torna Indietro
+            </button>
+        </div>
     </div>
 </div>
 

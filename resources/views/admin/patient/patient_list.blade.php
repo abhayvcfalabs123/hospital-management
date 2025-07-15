@@ -730,13 +730,7 @@
                     margin-right: auto !important;
                 } */
 
-            #addPatientModal .modal-dialog {
-                /* position: fixed !important; */
-                top: 50% !important;
-                left: 50% !important;
-                transform: translate(-50%, -50%) !important;
-                margin: 0;
-            }
+          
 
 
             @media (max-width: 768px) {

@@ -462,7 +462,7 @@
         }
 
 
-        let appointmentIndex = 1;
+        let appointmentIndex = "{{ $appointment->appointmentProducts->count() }}";
         const specializations = @json($specializations);
 
         $(document).ready(function() {

@@ -220,7 +220,7 @@
                                         <div class="form-group">
                                             <label class="form-label">Specializzazione *</label>
                                             <select name="appointment_products[0][specialization_id]" class="form-control form-select specialization-select">
-                                                <!-- <option value="">Seleziona una specializzazione</option> -->
+                                                <option value="">Seleziona una specializzazione</option>
                                                 @foreach ($specializations as $specialization)
                                                 <option value="{{ $specialization['id'] }}">{{ $specialization['name'] }}</option>
                                                 @endforeach

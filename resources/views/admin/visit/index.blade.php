@@ -6,18 +6,7 @@
         width: calc(100% - 410px);
         flex: 0 0 auto;
     }
-    #confirmPresenceModal .modal-dialog,#completeVisitModal .modal-dialog,#cancelVisitModal .modal-dialog {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        margin: 0;
-    }
-    /* #deleteAppointmentModal .btn-close {
-        width: 1.5rem;
-        height: 1.5rem;
-        background-size: 1.5rem;
-    } */
+  
 </style>
 
 @section('title')
