@@ -311,8 +311,8 @@ public function printPDF($id)
                 'sdi_tp'                   => '',
                 'sdi_currency'             => 1,
                 'is_received'              => 0,
-                'is_stamp'                 => $request->stamp === 'on' ? 1 : 0,
-                // 'stamp'                    => $request->stamp,
+                'is_stamp'                 => $request->is_stamp === 'on' ? 1 : 0,
+                'stamp'                    => $request->stamp_number,
                 // 'stamp_amount'            => $request->stampAmount,
                 'opposite_document_accept' => 0,
                 'document_notes'           => $request->document_note,
@@ -502,6 +502,8 @@ public function printPDF($id)
                  'document_create_date' => $request->document_create_date,
                  'document_number' => $request->document_number,
                  'document_amount'=> (float) $request->final_amount,
+                 'is_stamp' => $request->is_stamp === 'on' ? 1 : 0,
+                 'stamp' => $request->stamp_number,
              ]);
      
              // Step 1: Get existing product IDs for this document

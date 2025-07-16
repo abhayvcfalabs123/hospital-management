@@ -40,6 +40,9 @@ class UpdateInvoiceRequest extends FormRequest
             'account_type_id'   => 'required|integer',
             'is_stamp'          => 'nullable|in:on',
             'has_insurance'     => 'nullable|in:1',
+            'stamp_number' => 'required_if:is_stamp,on|nullable|string|size:14',
+
+
         ];
     
         if ( $this->input('has_insurance') &&  $this->input('has_insurance') == 1) {
@@ -111,6 +114,9 @@ public function messages()
         'insurance_number.max' => 'Il numero assicurativo non può superare i 50 caratteri.',
         'deductible_amount.required_if' => 'La franchigia è obbligatoria se l\'assicurazione è selezionata.',
         'deductible_amount.numeric' => 'La franchigia deve essere un numero.',
+        'stamp_number.required_if' => 'Il numero del bollo è obbligatorio se l\'assicurazione lo copre.',
+'stamp_number.alpha_num'   => 'Il numero del bollo può contenere solo lettere e numeri.',
+'stamp_number.size'        => 'Il numero del bollo deve essere esattamente di 14 caratteri.',
     ];
 }
 

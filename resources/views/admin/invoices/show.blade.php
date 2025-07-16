@@ -257,13 +257,22 @@
                                             value="0" oninput="calculateTotals()">
                                     </div>
                                 </div>
-                                <div class="form-col-2">
+                               
+                            <div class="form-col-2">
                                 <div class="form-group">
-                                    <div class="form-check" style="margin-top: 25px;">
-                                        <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"  {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }}  onchange="calculateTotals()">
-                                        <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
+                                       <label for="">
+                                       <div class="form-check" style="margin-bottom: 0px;padding-left:0px" >
+                                            <input type="checkbox" id="copreBollo" name="is_stamp" {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} class="form-check-input"
+                                                onchange="calculateTotals()">
+                                            <label for="copreBollo" class="form-check-label">L'assicurazione copre il
+                                                bollo</label>
+                                        </div>
+                                       </label>
+                                       <input type="text"  disabled class="form-control {{ $invoice?->insurance?->is_stamp_covered ? '' : 'd-none' }}" id="stamp_number"  placeholder="Numero bollo" name="stamp_number"  value="{{$invoice->stamp}}"
+                                      >
+                                       
+                                       
                                     </div>
-                                </div>
                             </div>
                             </div>
                         </div>
@@ -803,7 +812,7 @@
             //     const formData = new FormData(form);
 
             //     if (!formData.get('nome') || !formData.get('cognome') || !formData.get('cf')) {
-                    alert('Compila tutti i campi obbligatori');
+                    // alert('Compila tutti i campi obbligatori');
             //         return;
             //     }
 
@@ -815,7 +824,7 @@
             //     selezionaCliente(id, nome, cf, tel);
             //     form.reset();
             //     chiudiModal('modalNuovoCliente');
-                alert('Cliente salvato!');
+                // alert('Cliente salvato!');
             // }
             function buildSearchableSelect(id, options, placeholder, onChange) {
                 return `

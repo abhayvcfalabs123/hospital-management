@@ -238,12 +238,18 @@
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
-                                        <div class="form-check" style="margin-top: 25px;">
+                                       <label for="">
+                                       <div class="form-check" style="margin-bottom: 0px;padding-left:0px" >
                                             <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
                                                 onchange="calculateTotals()">
                                             <label for="copreBollo" class="form-check-label">L'assicurazione copre il
                                                 bollo</label>
                                         </div>
+                                       </label>
+                                       <input type="text" class="form-control d-none" id="stamp_number"  placeholder="Numero bollo" name="stamp_number" 
+                                      >
+                                       
+                                       
                                     </div>
                             </div>
                         </div>
@@ -1049,12 +1055,22 @@ function removeService(id) {
                     details.style.display = 'none';
                     caricoAssicurazione.style.display = 'none';
                     // Reset campi assicurazione
-                    document.querySelector('[name="franchigia"]').value = 0;
+                    document.querySelector('[name="deductible_amount"]').value = 0;
+                    $("input[name='insurance_id']").trigger('input');
                     document.getElementById('copreBollo').checked = false;
                 }
 
                 calculateTotals();
             }
+            $('#copreBollo').on('change', function () {
+    if ($(this).is(':checked')) {
+        $('#stamp_number').removeClass('d-none').show(); // Show and remove d-none
+        // $('#bollo').text('€0.00');
+    } else {
+        $('#stamp_number').addClass('d-none').hide().val('');
+    }
+});
+
 
             function calculateTotals() {
     const $prestazioniItems = $('.service-item');
@@ -1082,6 +1098,7 @@ function removeService(id) {
 
     const hasAssicurazione = $('#hasAssicurazione').is(':checked');
     const copreBollo = $('#copreBollo').is(':checked');
+
     const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
     // If insurance covers bollo, bollo is not included in patient's total

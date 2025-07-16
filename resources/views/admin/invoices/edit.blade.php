@@ -304,14 +304,23 @@
                                 <input type="number" class="form-control" name="deductible_amount" value="{{$invoice?->insurance?->amount}}" step="0.01" min="0" value="0" oninput="calculateTotals()">
                             </div>
                         </div>
+                       
                         <div class="form-col-2">
-                            <div class="form-group">
-                                <div class="form-check" style="margin-top: 25px;">
-                                    <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input" {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} onchange="calculateTotals()">
-                                    <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
-                                </div>
+                                <div class="form-group">
+                                       <label for="">
+                                       <div class="form-check" style="margin-bottom: 0px;padding-left:0px" >
+                                            <input type="checkbox" id="copreBollo" name="is_stamp" {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} class="form-check-input"
+                                                onchange="calculateTotals()">
+                                            <label for="copreBollo" class="form-check-label">L'assicurazione copre il
+                                                bollo</label>
+                                        </div>
+                                       </label>
+                                       <input type="text"   class="form-control {{ $invoice?->insurance?->is_stamp_covered ? '' : 'd-none' }}" id="stamp_number"  placeholder="Numero bollo" name="stamp_number"  value="{{$invoice->stamp}}"
+                                      >
+                                       
+                                       
+                                    </div>
                             </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -1002,12 +1011,21 @@
                 details.style.display = 'none';
                 caricoAssicurazione.style.display = 'none';
                 // Reset campi assicurazione
-                document.querySelector('[name="franchigia"]').value = 0;
+                document.querySelector('[name="deductible_amount"]').value = 0;
+                $("input[name='insurance_id']").trigger('input');
                 document.getElementById('copreBollo').checked = false;
             }
 
             calculateTotals();
         }
+        $('#copreBollo').on('change', function () {
+    if ($(this).is(':checked')) {
+        $('#stamp_number').removeClass('d-none').show(); // Show and remove d-none
+        // $('#bollo').text('€0.00');
+    } else {
+        $('#stamp_number').addClass('d-none').hide().val('');
+    }
+});
 
         function calculateTotals() {
     const $prestazioniItems = $('.service-item');
