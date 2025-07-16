@@ -826,73 +826,57 @@
 
 
             function updateDoctorOptions(serviceId, specializationId) {
-                const $doctorSelect = $(`#doctor_${serviceId}`);
-                $doctorSelect.html('<option>Loading...</option>');
+    const $doctorSelect = $(`#doctor_${serviceId}`);
 
-                $.ajax({
-                    url: "{{ route('doctor.by.category') }}",
-                    method: 'GET',
-                    data: {
-                        category_id: specializationId
-                    },
-                    success: function(response) {
-                        if (!response.data || response.data.length === 0) {
-                            $doctorSelect.html('<option value="">No doctors found</option>');
-                            return;
-                        }
+    // If it's initialized as Select2, destroy before replacing options
+    if ($doctorSelect.hasClass("select2-hidden-accessible")) {
+        $doctorSelect.select2('destroy');
+    }
 
-                        const options = response.data.map(item => {
+    $doctorSelect.html('<option value="">Loading...</option>');
 
-                            const doctor = item.doctor;
-                            if (!doctor) return '';
-                            return `<option data-amount="${item.amount}"  data-service-id="${item.id}" value="${doctor.id}">${doctor.first_name} ${doctor.last_name}</option>`;
-                        }).join('');
+    $.ajax({
+        url: "{{ route('doctor.by.category') }}",
+        method: 'GET',
+        data: {
+            category_id: specializationId
+        },
+        success: function(response) {
+            if (!response.data || response.data.length === 0) {
+                $doctorSelect.html('<option value="">No doctors found</option>');
+            } else {
+                const options = response.data.map(item => {
+                    const doctor = item.doctor;
+                    if (!doctor) return '';
+                    return `<option data-amount="${item.amount}" data-service-id="${item.id}" value="${doctor.id}">
+                                ${doctor.first_name} ${doctor.last_name}
+                            </option>`;
+                }).join('');
 
-                        $doctorSelect.html(`<option value="">Select</option>${options}`);
-                    },
-                    error: function() {
-                        $doctorSelect.html('<option value="">Error loading doctors</option>');
-                    }
-                });
+                $doctorSelect.html(`<option value="">Select</option>${options}`);
             }
-            let serviceCounter = 0;
-            function renumberServices() {
-    $('#prestazioniContainer .service-item').each(function(index) {
-        const newIndex = index + 1;
-        $(this).attr('data-id', newIndex);
-        $(this).find('.service-number').text(newIndex);
 
-        // Update all name and id attributes
-        $(this).find('[name], [id]').each(function() {
-            if (this.name) {
-                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
-            }
-            if (this.id) {
-                this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
-            }
-        });
+            // ✅ Re-initialize Select2 AFTER updating options
+            $doctorSelect.select2({ width: '100%', placeholder: 'Seleziona' });
+        },
+        error: function() {
+            $doctorSelect.html('<option value="">Error loading doctors</option>');
+            $doctorSelect.select2({ width: '100%', placeholder: 'Seleziona' });
+        }
     });
-
-    serviceCounter = $('#prestazioniContainer .service-item').length;
-}
-
-function removeService(id) {
-    $(`.service-item[data-id="${id}"]`).remove();
-    renumberServices();
-    calculateTotals();
 }
 
             function addService() {
-    serviceCounter = $('#prestazioniContainer .service-item').length + 1;
-
     const $container = $('#prestazioniContainer');
     $container.find('.prestazioni-vuoto').remove();
 
-    const html = `
-        <div class="service-item" data-id="${serviceCounter}">
+    const index = $('#prestazioniContainer .service-item').length;
+
+    let html = `
+        <div class="service-item" data-id="__index__">
             <div class="service-header">
-                <span class="service-number">${serviceCounter}</span>
-                <button type="button" class="remove-service" onclick="removeService(${serviceCounter})">
+                <span class="service-number">__index__</span>
+                <button type="button" class="remove-service" onclick="removeService(__index__)">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -901,9 +885,8 @@ function removeService(id) {
                     <div class="form-group">
                         <label class="form-label">Specializzazione</label>
                         <select class="form-control specialization-select" 
-                                name="services[${serviceCounter}][specialization]" 
-                                id="specialization_${serviceCounter}" 
-                                onchange="updateDoctorOptions(${serviceCounter}, this.value)">
+                                name="services[__index__][specialization]" 
+                                id="specialization___index__">
                             <option value="">Select</option>
                             ${specializations.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
                         </select>
@@ -913,8 +896,8 @@ function removeService(id) {
                     <div class="form-group">
                         <label class="form-label">Medico</label>
                         <select class="form-control doctor-select" 
-                                name="services[${serviceCounter}][doctor]" 
-                                id="doctor_${serviceCounter}">
+                                name="services[__index__][doctor]" 
+                                id="doctor___index__">
                             <option value="">Select</option>
                         </select>
                     </div>
@@ -923,7 +906,8 @@ function removeService(id) {
                     <div class="form-group">
                         <label class="form-label">Prezzo (€)</label>
                         <input type="number" class="form-control price-input" 
-                               name="services[${serviceCounter}][price]" 
+                               name="services[__index__][price]" 
+                               id="price___index__"
                                step="0.01" onchange="calculateTotals()">
                     </div>
                 </div>
@@ -931,119 +915,109 @@ function removeService(id) {
                     <div class="form-group">
                         <label class="form-label">IVA</label>
                         <select class="form-control vat-select" 
-                                name="services[${serviceCounter}][vat]" 
+                                name="services[__index__][vat_id]" 
+                                id="vat___index__"
                                 onchange="calculateTotals()">
                             <option value="">Seleziona</option>    
-                            ${vats.map(s => `<option ${s.id==35 ? 'selected' : ''} value="${s.value}">${s.name}</option>`).join('')}
+                            ${vats.map(s => `<option value="${s.id}" data-value="${s.value}" ${s.id == 35 ? 'selected' : ''}>${s.name}</option>`).join('')}
                         </select>
                     </div>
                 </div>
             </div>
+            <input type="hidden" name="services[__index__][service_id]" id="service_id___index__">
+            <input type="hidden" name="services[__index__][vat_amount]" id="vat_amount___index__" value="0">
+            <input type="hidden" name="services[__index__][product_total]" id="product_total___index__" value="0">
         </div>
     `;
 
+    // 🔁 Replace placeholders BEFORE appending
+    html = html
+        .replace(/__index__/g, index)
+        .replace(/___index__/g, index);
+
     $container.append(html);
+    renumberServices();
+    calculateTotals();
+}
 
-    // Apply Select2
-    $(`#specialization_${serviceCounter}`).select2({ width: '100%', placeholder: 'Seleziona' });
 
-    $(`#doctor_${serviceCounter}`).select2({ width: '100%', placeholder: 'Seleziona' })
-    .on('select2:select', function(e) {
-        const selectedOption = $(this).find('option:selected');
-        const amount = selectedOption.data('amount');
-        const serviceId = selectedOption.data('service-id');
-        const $formRow = $(this).closest('.form-row');
+function renumberServices() {
+    $('#prestazioniContainer .service-item').each(function(index) {
+        const $item = $(this);
+        const newIndex = index;
 
-        // Set price
-        const $priceInput = $formRow.find('.price-input');
-        if (amount) {
-            $priceInput.val(amount).trigger('change');
+        $item.attr('data-id', newIndex);
+        $item.find('.service-number').text(newIndex + 1);
+
+        // Save current selected values
+        const selectedSpecialization = $item.find('.specialization-select').val();
+        const selectedDoctor = $item.find('.doctor-select').val();
+
+        // Update names and IDs
+        $item.find('[name], [id]').each(function () {
+            if (this.name) {
+                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
+            }
+            if (this.id) {
+                this.id = this.id.replace(/_(\d+)+$/, `_${newIndex}`);
+            }
+        });
+
+        const $specialization = $item.find('.specialization-select');
+        const $doctor = $item.find('.doctor-select');
+
+        // ❌ DO NOT initialize Select2 for specialization
+        // ✅ Only update its value
+        if (selectedSpecialization) {
+            $specialization.val(selectedSpecialization);
         }
 
-        // Get current index from the ID of the select box
-        const rowIndex = $(this).attr('id').match(/\d+$/)[0];
-
-        // Create or update hidden input for service_id
-        let $serviceIdInput = $formRow.find(`#service_id_${rowIndex}`);
-        if ($serviceIdInput.length === 0) {
-            $(`<input type="hidden" name="services[${rowIndex}][service_id]" id="service_id_${rowIndex}">`)
-                .appendTo($formRow)
-                .val(serviceId);
-        } else {
-            $serviceIdInput.val(serviceId);
+        // ✅ For doctor dropdown: destroy/reinit Select2
+        if ($doctor.hasClass("select2-hidden-accessible")) {
+            $doctor.select2('destroy');
         }
+
+        if (selectedDoctor) {
+            $doctor.val(selectedDoctor);
+        }
+
+        $doctor.select2({ width: '100%', placeholder: 'Seleziona' });
+        $doctor.trigger('change');
+
+        // Bind change events
+        $specialization.off().on('change', function () {
+            updateDoctorOptions(newIndex, this.value);
+        });
+
+        $doctor.off('select2:select').on('select2:select', function () {
+            const selectedOption = $(this).find('option:selected');
+            const amount = selectedOption.data('amount');
+            const serviceId = selectedOption.data('service-id');
+
+            const $formRow = $(this).closest('.form-row');
+            if (amount) {
+                $formRow.find('.price-input').val(amount).trigger('change');
+            }
+
+            $(`#service_id_${newIndex}`).val(serviceId);
+        });
     });
 
+    serviceCounter = $('#prestazioniContainer .service-item').length;
 }
 
 
 
 
-
-            function saveCustomer() {
-                const form = $('#formNuovoCliente');
-                const formData = form.serialize();
-                const alertBox = $('#customerFormAlert');
-
-
-                form.find('.text-danger').remove();
-                alertBox.addClass('d-none').empty();
+function removeService(id) {
+    $(`.service-item[data-id="${id}"]`).remove();
+    renumberServices();
+    calculateTotals();
+}
 
 
-                $.ajax({
-                    url: "{{ route('customer_store') }}",
-                    method: "POST",
-                    data: formData,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        alertBox
-                            .removeClass('d-none')
-                            .addClass('alert alert-success')
-                            .html('Paziente registrato con successo!');
 
-                        // Append data via your saveCustomerhelper
-                        selezionaCliente(response.data.id, response.data.full_name, response.data.fiscal_code,
-                            response.data.phone, response.data.full_address);
-
-                        // Close modal after short delay
-                        setTimeout(() => {
-                            chiudiModal('modalNuovoCliente')
-                            form[0].reset();
-                        }, 150);
-                    },
-                    error: function(xhr) {
-                        if (xhr.status === 422) {
-                            const errors = xhr.responseJSON.errors;
-
-                            // Inline errors
-                            for (const field in errors) {
-                                const input = form.find(`[name="${field}"]`);
-                                if (input.length) {
-                                    input.after(`<div class="text-danger">${errors[field][0]}</div>`);
-                                }
-                            }
-
-                            alertBox
-                                .removeClass('d-none')
-                                .addClass('alert-danger')
-                                .html('Per favore compila i campi necessari');
-
-                        } else {
-                            alertBox
-                                .removeClass('d-none')
-                                .addClass('alert-danger')
-                                .html('Qualcosa è andato storto. Per favore riprova più tardi.');
-
-                        }
-                    }
-                });
-            }
-
-
-            // Gestione assicurazione
-            function toggleAssicurazione() {
+function toggleAssicurazione() {
                 const checkbox = document.getElementById('hasAssicurazione');
                 const details = document.getElementById('assicurazioneDetails');
                 const caricoAssicurazione = document.getElementById('caricoAssicurazione');
@@ -1071,77 +1045,75 @@ function removeService(id) {
     }
 });
 
+function calculateTotals() {
+    const $serviceItems = $('.service-item');
 
-            function calculateTotals() {
-    const $prestazioniItems = $('.service-item');
+    let taxable = 0;
+    let nonTaxable = 0;
+    let totalVat = 0;
+    let totalAmount = 0;
 
-    let imponibile = 0;
-    let nonImponibile = 0;
-    let totaleIva = 0;
-
-    $prestazioniItems.each(function () {
+    $serviceItems.each(function () {
         const $item = $(this);
-        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+        const id = $item.data('id');
+        const price = parseFloat($item.find('.price-input').val()) || 0;
+        const $vatOption = $item.find('.vat-select option:selected');
+        const vatPercent = parseFloat($vatOption.data('value')) || 0;
 
-        if (ivaPerc === 0) {
-            nonImponibile += prezzo;
+        let vatAmount = 0;
+        if (vatPercent === 0) {
+            nonTaxable += price;
         } else {
-            imponibile += prezzo;
-            totaleIva += prezzo * (ivaPerc / 100);
+            taxable += price;
+            vatAmount = price * (vatPercent / 100);
+            totalVat += vatAmount;
         }
+
+        const productTotal = price + vatAmount;
+        totalAmount += productTotal;
+
+        $(`#vat_amount_${id}`).val(vatAmount.toFixed(2));
+        $(`#product_total_${id}`).val(productTotal.toFixed(2));
     });
 
-    const totalAmount = imponibile + nonImponibile + totaleIva;
-    const shouldApplyBollo = totalAmount > 77.47;
-    const defaultBollo = shouldApplyBollo ? 2.00 : 0.00;
+    const shouldApplyStamp = totalAmount > 77.47;
+    const stamp = shouldApplyStamp ? 2.00 : 0.00;
+    const documentTotal = totalAmount + stamp;
 
-    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-    const copreBollo = $('#copreBollo').is(':checked');
+    let insuranceAmount = 0;
+    let amountToPay = documentTotal;
 
-    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
+    const hasInsurance = $('#hasAssicurazione').is(':checked');
+    const coversStamp = $('#copreBollo').is(':checked');
+    const deductible = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
-    // If insurance covers bollo, bollo is not included in patient's total
-    const bollo = defaultBollo;
-    const bolloACaricoAssicurazione = (hasAssicurazione && copreBollo) ? bollo : 0;
-
-    const totaleDocumento = totalAmount + bollo;
-
-    let importoAssicurazione = 0;
-    let totaleDaPagare = totaleDocumento;
-
-    if (hasAssicurazione && franchigia > 0 && franchigia <= totaleDocumento) {
-        // Assicurazione copre il resto (including bollo if coperto)
-        totaleDaPagare = franchigia;
-        importoAssicurazione = totaleDocumento - franchigia;
+    if (hasInsurance) {
+        const uncoveredStamp = coversStamp ? 0 : stamp;
+        insuranceAmount = Math.max(0, documentTotal - deductible - uncoveredStamp);
+        amountToPay = documentTotal - insuranceAmount;
         $('#caricoAssicurazione').show();
     } else {
         $('#caricoAssicurazione').hide();
     }
 
-    // Final adjustment: subtract bollo from patient if coperto da assicurazione
-    if (bolloACaricoAssicurazione > 0) {
-        totaleDaPagare -= bollo;
-        importoAssicurazione += bollo;
-    }
-
-    // Format Euro values
     const formatEuro = (value) =>
         '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-    // Update UI
-    $('#imponibile').text(formatEuro(imponibile));
-    $('#nonImponibile').text(formatEuro(nonImponibile));
-    $('#totaleIva').text(formatEuro(totaleIva));
-    $('#bollo').text(formatEuro(bollo));
-    $('#totaleDocumento').text(formatEuro(totaleDocumento));
-    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
-    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+    // Update totals
+    $('#imponibile').text(formatEuro(taxable));
+    $('#nonImponibile').text(formatEuro(nonTaxable));
+    $('#totaleIva').text(formatEuro(totalVat));
+    $('#bollo').text(formatEuro(stamp));
+    $('#totaleDocumento').text(formatEuro(documentTotal));
+    $('#importoAssicurazione').text(formatEuro(insuranceAmount));
+    $('#totaleDaPagare').text(formatEuro(amountToPay));
 
-    // Update hidden fields
-    $('#final_amount').val(totaleDaPagare.toFixed(2));
-    $('#total_amount').val(totalAmount.toFixed(2));
+    // Hidden inputs
+    $('#final_amount').val(amountToPay.toFixed(2));
+    $('#total_amount').val(documentTotal.toFixed(2));
 }
+
+
 
 
 

@@ -30,10 +30,11 @@ class StoreInvoiceRequest extends FormRequest
             'customer_id'               => 'required|integer|exists:customers,id',
     
             'services'                          => 'required|array|min:1',
-            'services.*.specialization'         => 'required|integer|exists:categories,id',
-            'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
-            'services.*.price'                  => 'required|numeric|min:0',
-            'services.*.vat'                    => 'required',
+'services.*.specialization'         => 'required|integer|exists:categories,id',
+'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
+'services.*.price'                  => 'required|numeric|min:0',
+'services.*.vat_id'                => 'required|integer|exists:vats,id',
+
     
             'payment_mode'      => 'required|integer',
             'payment_date'      => 'required|date',
@@ -77,14 +78,20 @@ public function messages()
         'customer_id.exists' => 'Cliente non valido.',
 
         'services.required' => 'Almeno una prestazione è richiesta.',
-        'services.*.specialization.required' => 'La specializzazione è obbligatoria.',
-        'services.*.specialization.exists' => 'Specializzazione non valida.',
-        'services.*.doctor.required' => 'Il medico è obbligatorio.',
-        'services.*.doctor.exists' => 'Medico non valido.',
-        'services.*.price.required' => 'Il prezzo è obbligatorio.',
-        'services.*.price.numeric' => 'Il prezzo deve essere un numero.',
-        'services.*.vat.required' => 'L\'IVA è obbligatoria.',
-        'services.*.vat.in' => 'Valore IVA non valido.',
+
+'services.*.specialization.required' => 'La specializzazione è obbligatoria.',
+'services.*.specialization.exists'   => 'Specializzazione non valida.',
+
+'services.*.doctor.required' => 'Il medico è obbligatorio.',
+'services.*.doctor.exists'   => 'Medico non valido.',
+
+'services.*.price.required' => 'Il prezzo è obbligatorio.',
+'services.*.price.numeric'  => 'Il prezzo deve essere un numero.',
+'services.*.price.min'      => 'Il prezzo deve essere maggiore o uguale a zero.',
+
+'services.*.vat_id.required' => 'L\'IVA è obbligatoria.',
+'services.*.vat_id.exists'   => 'Valore IVA non valido.',
+
 
         'payment_mode.required' => 'Il metodo di pagamento è obbligatorio.',
         'payment_mode.exists' => 'Metodo di pagamento non valido.',

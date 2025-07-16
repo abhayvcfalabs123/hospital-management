@@ -292,7 +292,7 @@ public function printPDF($id)
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreInvoiceRequest $request)
+    public function store(StoreInvoiceRequest  $request)
     {
         // dd($request->all());
         DB::beginTransaction();
@@ -329,15 +329,15 @@ public function printPDF($id)
                     'document_id'      => $document->id,
                     'price'            => (float) $sp['price'],
                     'quantity'         => 1,
-                    'vat'              => $sp['vat'],
+                    'vat'              => $sp['vat_id'],
                     // 'commision'        => (float) $sp['percent'],
                     // 'commision_type'   => $sp['commision_type'],
                     'discount'         => 0,
                     'price_discounted' => (float) $sp['price'],
-                    'total_vat'        => (float) $sp['vat'],
+                    'total_vat'        => (float) $sp['vat_amount'],
                     'total_withoutvat' => (float) $sp['price'],
                     'u_measure'        => null,
-                    'total'            => (float) $sp['price'],
+                    'total'            => (float) $sp['product_total'],
                     'type'             => 1,
                     'created_at'       => now(),
                     'updated_at'       => now(),
