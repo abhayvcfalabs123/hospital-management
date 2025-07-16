@@ -760,7 +760,7 @@
         </style>
 
         <script>
-            let serviceCounter = 0;
+           
             const specializations = @json($specializations);
             const vats = @json($vats);
             // console.log(prestazioni);
@@ -816,32 +816,7 @@
             $(document).ready(function() {
                 calculateTotals();
             });
-
-            function removeService(id) {
-                $(`.service-item[data-id="${id}"]`).remove();
-
-                // Renumber remaining services
-                $('#prestazioniContainer .service-item').each(function(index) {
-                    const newIndex = index + 1;
-                    $(this).attr('data-id', newIndex);
-                    $(this).find('.service-number').text(newIndex);
-
-                    // Update name/id attributes for inputs/selects
-                    $(this).find('[name], [id]').each(function() {
-                        if (this.name) {
-                            this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
-                        }
-                        if (this.id) {
-                            this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
-                        }
-                    });
-                });
-
-                // Update global counter
-                serviceCounter = $('#prestazioniContainer .service-item').length;
-
-                calculateTotals();
-            }
+            
 
 
             function updateDoctorOptions(serviceId, specializationId) {
@@ -874,15 +849,40 @@
                     }
                 });
             }
+            let serviceCounter = 0;
+            function renumberServices() {
+    $('#prestazioniContainer .service-item').each(function(index) {
+        const newIndex = index + 1;
+        $(this).attr('data-id', newIndex);
+        $(this).find('.service-number').text(newIndex);
 
+        // Update all name and id attributes
+        $(this).find('[name], [id]').each(function() {
+            if (this.name) {
+                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
+            }
+            if (this.id) {
+                this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
+            }
+        });
+    });
+
+    serviceCounter = $('#prestazioniContainer .service-item').length;
+}
+
+function removeService(id) {
+    $(`.service-item[data-id="${id}"]`).remove();
+    renumberServices();
+    calculateTotals();
+}
 
             function addService() {
-                serviceCounter++;
-                const $container = $('#prestazioniContainer');
-                $container.find('.prestazioni-vuoto').remove();
-                // console.log("clicked");
+    serviceCounter = $('#prestazioniContainer .service-item').length + 1;
 
-                const html = `
+    const $container = $('#prestazioniContainer');
+    $container.find('.prestazioni-vuoto').remove();
+
+    const html = `
         <div class="service-item" data-id="${serviceCounter}">
             <div class="service-header">
                 <span class="service-number">${serviceCounter}</span>
@@ -928,7 +928,7 @@
                                 name="services[${serviceCounter}][vat]" 
                                 onchange="calculateTotals()">
                             <option value="">Seleziona</option>    
-                          ${vats.map(s => `<option ${s.id==35?'selected':''} value="${s.value}">${s.name}</option>`).join('')}
+                            ${vats.map(s => `<option ${s.id==35 ? 'selected' : ''} value="${s.value}">${s.name}</option>`).join('')}
                         </select>
                     </div>
                 </div>
@@ -936,44 +936,39 @@
         </div>
     `;
 
-                $container.append(html);
+    $container.append(html);
 
-                // Apply Select2 to the newly added selects
-                $(`#specialization_${serviceCounter}`).select2({
-                    width: '100%',
-                    placeholder: 'Seleziona'
-                });
-                $(`#doctor_${serviceCounter}`).select2({
-                    width: '100%',
-                    placeholder: 'Seleziona'
-                }).on('select2:select', function(e) {
-                    const selectedOption = $(this).find('option:selected');
-                    const amount = selectedOption.data('amount');
-                    const serviceId = selectedOption.data('service-id');
+    // Apply Select2
+    $(`#specialization_${serviceCounter}`).select2({ width: '100%', placeholder: 'Seleziona' });
 
-                    const $formRow = $(this).closest('.form-row');
+    $(`#doctor_${serviceCounter}`).select2({ width: '100%', placeholder: 'Seleziona' })
+    .on('select2:select', function(e) {
+        const selectedOption = $(this).find('option:selected');
+        const amount = selectedOption.data('amount');
+        const serviceId = selectedOption.data('service-id');
+        const $formRow = $(this).closest('.form-row');
 
-                    // Set price
-                    const $priceInput = $formRow.find('.price-input');
-                    if (amount) {
-                        $priceInput.val(amount).trigger('change');
-                    }
+        // Set price
+        const $priceInput = $formRow.find('.price-input');
+        if (amount) {
+            $priceInput.val(amount).trigger('change');
+        }
 
-                    // Set hidden doctor_id (already included)
-                    $(`#doctor_id_${serviceCounter}`).val($(this).val());
+        // Get current index from the ID of the select box
+        const rowIndex = $(this).attr('id').match(/\d+$/)[0];
 
-                    // Also set or create a hidden input for service_id
-                    let $serviceIdInput = $formRow.find(`#service_id_${serviceCounter}`);
-                    if ($serviceIdInput.length === 0) {
-                        $(`<input type="hidden" name="services[${serviceCounter}][service_id]" id="service_id_${serviceCounter}">`)
-                            .appendTo($formRow)
-                            .val(serviceId);
-                    } else {
-                        $serviceIdInput.val(serviceId);
-                    }
-                });
+        // Create or update hidden input for service_id
+        let $serviceIdInput = $formRow.find(`#service_id_${rowIndex}`);
+        if ($serviceIdInput.length === 0) {
+            $(`<input type="hidden" name="services[${rowIndex}][service_id]" id="service_id_${rowIndex}">`)
+                .appendTo($formRow)
+                .val(serviceId);
+        } else {
+            $serviceIdInput.val(serviceId);
+        }
+    });
 
-            }
+}
 
 
 
