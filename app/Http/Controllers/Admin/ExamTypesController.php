@@ -17,19 +17,33 @@ class ExamTypesController extends Controller
     {
         //
     }
-    public function getTypesByCategory(Request $request){
-
-        $examTypes= ExamTypes::where('exam_category_id',$request->category_id)
-                    ->get()  ;
-
+    public function getTypesByCategory(Request $request)
+    {
+        $categoryIds = (array) $request->input('category_ids', []);
+      
+        $examTypes = ExamTypes::with('examCategory')
+            ->whereIn('exam_category_id', $categoryIds)
+            ->get()
+            ->map(function ($exam) {
+                return [
+                    'id' => $exam->id,
+                    'name' => $exam->name,
+                    'price' => $exam->price,
+                    'duration_hours' => $exam->duration_hours,
+                    'instructions' => $exam->instructions,
+                    'category_id' => $exam->exam_category_id,
+                    'category_title' => $exam->examCategory->title,
+                ];
+            });
+            // dd($examTypes);   
+    
         return response()->json([
-            'success'=>true,
-            'data'=>$examTypes,
-            'message'=>"Exam Tests retrieved successfully"
+            'success' => true,
+            'data' => $examTypes,
+            'message' => "Exam types fetched successfully"
         ]);
-
     }
-
+    
     /**
      * Show the form for creating a new resource.
      *

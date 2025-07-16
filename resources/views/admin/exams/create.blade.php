@@ -1,6 +1,8 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -240,16 +242,14 @@
                             <div class="form-row">
                                 <div class="form-col-2">
                                     <div class="form-group">
-                                        <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <select id="categoria" name="exam_category_id" class="form-control form-select">
-                                            <option value="">Seleziona una categoria</option>
-                                            @foreach ($examCategories as $examCategory)
-                                                <option value="{{ $examCategory->id }}">
-                                                    {{ $examCategory->title }}
-                                                </option>
-                                            @endforeach
+                                    <label for="categoria" class="form-label">Categoria Esami *</label>
+<select id="categoria" name="exam_category_ids[]" multiple class="form-control form-select">
+    @foreach ($examCategories as $examCategory)
+        <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
+    @endforeach
+</select>
 
-                                        </select>
+
                                     </div>
                                 </div>
                                 <div class="form-col-2">
@@ -769,6 +769,13 @@
 
                 $resultsContainer.html(html).show();
             }
+//             $('#categoria').select2({
+//     placeholder: 'Seleziona una o più categorie',
+//     width: '100%',
+//     theme: 'default' // or use 'bootstrap-5' if using Bootstrap 5
+// });
+
+
 
             $(document).on('click', '.search-result-item', function() {
                 if ($(this).hasClass('no-item')) {
@@ -957,115 +964,191 @@
                 newPatientInputs.forEach(input => input.value = '');
             }
 
-            // Gestione categorie ed esami
-            $('#categoria').on('change', function() {
-                const categoryId = $(this).val();
-                const esamiContainer = $('#esamiDisponibili');
+            // // Gestione categorie ed esami
+            // $('#categoria').on('change', function() {
+            //     const categoryId = $(this).val();
+            //     const esamiContainer = $('#esamiDisponibili');
 
-                if (!categoryId) {
-                    esamiContainer.html('<p class="text-muted">Seleziona prima una categoria</p>');
-                    return;
-                }
+            //     if (!categoryId) {
+            //         esamiContainer.html('<p class="text-muted">Seleziona prima una categoria</p>');
+            //         return;
+            //     }
 
-                esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+            //     esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
 
-                var url = "{{ route('exams.type-by-category') }}";
-                $.ajax({
-                    url: url, // Adjust this route as needed
-                    type: 'GET',
-                    data: {
-                        category_id: categoryId
-                    },
-                    success: function(response) {
-                        if (response.success && response.data.length > 0) {
-                            const esami = response.data;
-                            const html = esami.map(esame => `
-                    <div class="exam-item">
-                        <input type="checkbox" name="exam_type[]" id="esame_${esame.id}" value="${esame.id}" onchange="toggleEsame(${esame.id})">
-                        <div class="exam-details">
-                            <div class="exam-name">${esame.name}</div>
-                            <div class="exam-info">
-                                <span><i class="fas fa-euro-sign"></i> €${parseFloat(esame.price).toFixed(2)}</span>
-                                <span><i class="fas fa-clock"></i> ${esame.duration_hours} ore</span>
+            //     var url = "{{ route('exams.type-by-category') }}";
+            //     $.ajax({
+            //         url: url, // Adjust this route as needed
+            //         type: 'GET',
+            //         data: {
+            //             category_id: categoryId
+            //         },
+            //         success: function(response) {
+            //             if (response.success && response.data.length > 0) {
+            //                 const esami = response.data;
+            //                 const html = esami.map(esame => `
+            //         <div class="exam-item">
+            //             <input type="checkbox" name="exam_type[]" id="esame_${esame.id}" value="${esame.id}" onchange="toggleEsame(${esame.id})">
+            //             <div class="exam-details">
+            //                 <div class="exam-name">${esame.name}</div>
+            //                 <div class="exam-info">
+            //                     <span><i class="fas fa-euro-sign"></i> €${parseFloat(esame.price).toFixed(2)}</span>
+            //                     <span><i class="fas fa-clock"></i> ${esame.duration_hours} ore</span>
+            //                 </div>
+            //                 <div class="exam-preparation">
+            //                     <small><i class="fas fa-info-circle"></i> ${esame.instructions ?? ''}</small>
+            //                 </div>
+            //             </div>
+            //         </div>
+            //     `).join('');
+            //                 esamiContainer.html(html);
+            //             } else {
+            //                 esamiContainer.html(
+            //                     '<p class="text-muted">Nessun esame disponibile per questa categoria</p>'
+            //                 );
+            //             }
+            //         },
+            //         error: function() {
+            //             esamiContainer.html('<p class="text-danger">Errore nel recupero degli esami.</p>');
+            //         }
+            //     });
+            // });
+
+            // function toggleEsame(esameId) {
+            //     const checkbox = document.getElementById(`esame_${esameId}`);
+            //     const categoriaSelect = document.getElementById('categoria');
+            //     const selectedOption = categoriaSelect.options[categoriaSelect.selectedIndex];
+            //     const esami = JSON.parse(selectedOption.getAttribute('data-esami') || '[]');
+            //     const esame = esami.find(e => e.id === esameId);
+
+            //     if (!esame) return;
+
+            //     if (checkbox.checked) {
+            //         // Aggiungi esame
+            //         esamiSelezionati.push(esame);
+            //     } else {
+            //         // Rimuovi esame
+            //         esamiSelezionati = esamiSelezionati.filter(e => e.id !== esameId);
+            //     }
+
+            //     updateSelectedExams();
+            //     updateCostSummary();
+            // }
+
+            $('#categoria').select2({
+    placeholder: 'Seleziona una o più categorie',
+    width: '100%',
+    theme: 'default'
+});
+
+const selectedExamsPerCategory = {}; // { categoryId: [examIds] }
+let currentCategories = [];
+
+$('#categoria').on('change', function () {
+    const selectedCategories = $(this).val() || [];
+
+    // Remove exams of unselected categories
+    const removed = currentCategories.filter(id => !selectedCategories.includes(id));
+    removed.forEach(categoryId => delete selectedExamsPerCategory[categoryId]);
+
+    currentCategories = selectedCategories;
+
+    if (selectedCategories.length > 0) {
+        loadMultipleCategoryExams(selectedCategories);
+    } else {
+        $('#esamiDisponibili').html('<p class="text-muted">Seleziona prima una categoria</p>');
+    }
+});
+
+function loadMultipleCategoryExams(categoryIds) {
+    const esamiContainer = $('#esamiDisponibili');
+    esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+
+    $.ajax({
+        url: "{{ route('exams.type-by-category') }}", // Accepts category_ids[]
+        type: 'GET',
+        data: { category_ids: categoryIds },
+        success: function (response) {
+            if (response.success && response.data.length > 0) {
+                const allExams = response.data;
+                const grouped = groupExamsByCategory(allExams);
+                let html = '';
+
+                for (const categoryId in grouped) {
+                    const exams = grouped[categoryId];
+                    const selected = selectedExamsPerCategory[categoryId] || [];
+
+                    html += exams.map(exam => {
+                        const isChecked = selected.includes(String(exam.id)) ? 'checked' : '';
+                        return `
+                        <div class="exam-item border rounded p-2 mb-2 position-relative">
+                            <input type="checkbox" name="exam_types[${categoryId}][]" id="esame_${exam.id}"
+                                value="${exam.id}" ${isChecked}
+                                onchange="toggleEsame(${exam.id}, ${categoryId})">
+                            <div class="exam-details ms-2">
+                                <div class="exam-name fw-bold">${exam.name}</div>
+                                <span class="badge bg-primary position-absolute top-0 end-0 m-2">
+                                    ${exam.category_title}
+                                </span>
+                                <div class="exam-info text-muted">
+                                    <span><i class="fas fa-euro-sign"></i> €${parseFloat(exam.price).toFixed(2)}</span>
+                                    <span class="ms-3"><i class="fas fa-clock"></i> ${exam.duration_hours} ore</span>
+                                </div>
+                                <div class="exam-preparation small mt-1">
+                                    <i class="fas fa-info-circle"></i> ${exam.instructions ?? ''}
+                                </div>
                             </div>
-                            <div class="exam-preparation">
-                                <small><i class="fas fa-info-circle"></i> ${esame.instructions ?? ''}</small>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-                            esamiContainer.html(html);
-                        } else {
-                            esamiContainer.html(
-                                '<p class="text-muted">Nessun esame disponibile per questa categoria</p>'
-                            );
-                        }
-                    },
-                    error: function() {
-                        esamiContainer.html('<p class="text-danger">Errore nel recupero degli esami.</p>');
-                    }
-                });
-            });
-
-            function toggleEsame(esameId) {
-                const checkbox = document.getElementById(`esame_${esameId}`);
-                const categoriaSelect = document.getElementById('categoria');
-                const selectedOption = categoriaSelect.options[categoriaSelect.selectedIndex];
-                const esami = JSON.parse(selectedOption.getAttribute('data-esami') || '[]');
-                const esame = esami.find(e => e.id === esameId);
-
-                if (!esame) return;
-
-                if (checkbox.checked) {
-                    // Aggiungi esame
-                    esamiSelezionati.push(esame);
-                } else {
-                    // Rimuovi esame
-                    esamiSelezionati = esamiSelezionati.filter(e => e.id !== esameId);
+                        </div>`;
+                    }).join('');
                 }
 
-                updateSelectedExams();
-                updateCostSummary();
+                esamiContainer.html(html);
+            } else {
+                esamiContainer.html('<p class="text-muted">Nessun esame disponibile per le categorie selezionate</p>');
             }
+        },
+        error: function () {
+            $('#esamiDisponibili').html('<p class="text-danger">Errore nel recupero degli esami.</p>');
+        }
+    });
+}
 
-            function updateSelectedExams() {
-                const container = document.getElementById('esamiSelezionati');
-                const list = document.getElementById('esamiSelezionatiList');
+function groupExamsByCategory(exams) {
+    const grouped = {};
+    exams.forEach(exam => {
+        const categoryId = exam.category_id;
+        if (!grouped[categoryId]) {
+            grouped[categoryId] = [];
+        }
+        grouped[categoryId].push(exam);
+    });
+    return grouped;
+}
 
-                if (esamiSelezionati.length === 0) {
-                    container.style.display = 'none';
-                    return;
-                }
+function toggleEsame(examId, categoryId) {
+    if (!selectedExamsPerCategory[categoryId]) {
+        selectedExamsPerCategory[categoryId] = [];
+    }
 
-                container.style.display = 'block';
+    const examList = selectedExamsPerCategory[categoryId];
+    const checkbox = $(`#esame_${examId}`);
 
-                const html = esamiSelezionati.map(esame => `
-        <div class="selected-exam-item">
-            <div class="selected-exam-info">
-                <div class="selected-exam-name">${esame.nome}</div>
-                <div class="selected-exam-details">€${esame.costo.toFixed(2)} - ${esame.tempo_elaborazione}</div>
-            </div>
-            <button type="button" class="remove-exam-btn" onclick="removeEsame(${esame.id})" title="Rimuovi">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-    `).join('');
+    if (checkbox.is(':checked')) {
+        if (!examList.includes(String(examId))) {
+            examList.push(String(examId));
+        }
+    } else {
+        const index = examList.indexOf(String(examId));
+        if (index !== -1) {
+            examList.splice(index, 1);
+        }
+    }
+}
 
-                list.innerHTML = html;
-            }
 
-            function removeEsame(esameId) {
-                // Deseleziona checkbox
-                const checkbox = document.getElementById(`esame_${esameId}`);
-                if (checkbox) {
-                    checkbox.checked = false;
-                }
+// You may also update your backend controller to support category_ids[] instead of category_id
+// and return the correct exam data with category_title per exam from relation
 
-                // Rimuovi dalla lista
-                esamiSelezionati = esamiSelezionati.filter(e => e.id !== esameId);
-                updateSelectedExams();
-                updateCostSummary();
-            }
 
             function updateCostSummary() {
                 const container = document.getElementById('costRiepilogo');
