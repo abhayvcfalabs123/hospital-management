@@ -180,19 +180,19 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Sesso</label>
-                                            <select id="newPatientSesso" name="new_patient_gender"
+                                            <select id="newPatientGender" name="new_patient_gender"
                                                 class="form-control form-select">
                                                 <option value="">Seleziona</option>
-                                                <option value="M">Maschio</option>
-                                                <option value="F">Femmina</option>
+                                                <option value="male">Maschio</option>
+                                                <option value="female">Femmina</option>
                                             </select>
                                         </div>
                                     </div>
 
                                     <div class="form-col-3">
                                         <div class="form-group">
-                                            <label for="newPatientSesso" class="form-label">CAP</label>
-                                            <input type="text" id="newPatientSesso" name="new_patient_postal_code"
+                                            <label for="newPatientPostalCode" class="form-label">CAP</label>
+                                            <input type="text" id="newPatientPostalCode" name="new_patient_postal_code"
                                                 maxlength="5" pattern="[0-9]{5}" class="form-control">
                                         </div>
                                     </div>
@@ -1196,7 +1196,7 @@
 
             // Imposta data minima a oggi
             document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
-            document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
+            // document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
         </script>
     </div>
 @endsection
