@@ -243,7 +243,7 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                     <label for="categoria" class="form-label">Categoria Esami *</label>
-<select id="categoria" name="exam_category_ids[]" multiple class="form-control form-select">
+<select id="categoria" name="" multiple class="form-control form-select">
     @foreach ($examCategories as $examCategory)
         <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
     @endforeach
@@ -1082,14 +1082,18 @@ function loadMultipleCategoryExams(categoryIds) {
                         const isChecked = selected.includes(String(exam.id)) ? 'checked' : '';
                         return `
                         <div class="exam-item border rounded p-2 mb-2 position-relative">
-                            <input type="checkbox" name="exam_types[${categoryId}][]" id="esame_${exam.id}"
+                            <input type="checkbox" name="exam_types[]" id="esame_${exam.id}"
                                 value="${exam.id}" ${isChecked}
                                 onchange="toggleEsame(${exam.id}, ${categoryId})">
                             <div class="exam-details ms-2">
-                                <div class="exam-name fw-bold">${exam.name}</div>
-                                <span class="badge bg-primary position-absolute top-0 end-0 m-2">
+                               <div class="d-flex justify-content-between">
+                                 <div class="exam-name fw-bold">${exam.name}</div>
+                                <div>
+                                        <span class="badge bg-primary text-white ">
                                     ${exam.category_title}
-                                </span>
+                                </span></div>
+                                </div>
+                            
                                 <div class="exam-info text-muted">
                                     <span><i class="fas fa-euro-sign"></i> €${parseFloat(exam.price).toFixed(2)}</span>
                                     <span class="ms-3"><i class="fas fa-clock"></i> ${exam.duration_hours} ore</span>

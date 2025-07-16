@@ -108,7 +108,7 @@ class ExamController extends Controller
                 // 'requesting_doctor_id' => $request->doctor_id,
                 'customer_id'       => $customerId,
                 'company_id'        => 1,
-                'exam_category_id'        => $request->exam_category_id,
+                // 'exam_category_id'        => $request->exam_category_id,
                 'requested_date'  => $request->requested_date,
                 // 'schedule_date'  => $request->scheduled_date,
                 'note'             => $request->note,
@@ -121,7 +121,7 @@ class ExamController extends Controller
                 'created_by'        => auth()->id(),
             ]);
 
-            $examTypes = collect($request->exam_type, [])->map(function ($type) {
+            $examTypes = collect($request->exam_types, [])->map(function ($type) {
                 return [
                     'exam_type_id' => $type
                 ];
@@ -159,13 +159,14 @@ class ExamController extends Controller
             'customer' => function ($customerQuery) {
                 $customerQuery->with('customerAddress');
             },
-            'examCategory',
-            'examTypes'
+            'examTypes.examCategory'
         ])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
-        // dd($exam);    
+
+        $examCategories = ExamCategory::all();
+        $selectedExamCategories = ExamCategory::whereIn('id', $exam->examTypes->pluck('exam_category_id')->toArray())->pluck('id')->toArray();
 
         if (!$exam) {
             return response()->json([
@@ -175,7 +176,8 @@ class ExamController extends Controller
             ], 404);
         }
 
-        return view('admin.exams.show', compact('exam'));
+
+        return view('admin.exams.show', compact('exam', 'examCategories','selectedExamCategories'));
     }
 
     public function examFilterSearch(Request $request)
@@ -232,10 +234,13 @@ class ExamController extends Controller
     {
         $exam = Exam::with(['customer' => function ($customerQuery) {
             $customerQuery->with('customerAddress');
-        }, 'examCategory', 'examTypes'])
+        }, 'examTypes'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
+
+
+
 
         if (!$exam) {
             return response()->json([
@@ -246,19 +251,22 @@ class ExamController extends Controller
         }
 
         $examCategories = ExamCategory::all();
-        // $doctors = DoctorInfo::all();
+        $selectedExamCategories = ExamCategory::whereIn('id', $exam->examTypes->pluck('exam_category_id')->toArray())->pluck('id')->toArray();
+
 
         $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
 
+
+
         // Get all exam types for the exam's category
-        $examTypes = ExamTypes::where('exam_category_id', $exam->examCategory->id)->get();
-        // dd($selectedExamTypeIds);
+        $examTypes = ExamTypes::whereIn('exam_category_id', $selectedExamCategories)->get();
 
         return view('admin.exams.edit', compact(
             'exam',
             'examCategories',
             'examTypes',
-            'selectedExamTypeIds'
+            'selectedExamTypeIds',
+            'selectedExamCategories'
         ));
     }
 
@@ -281,7 +289,7 @@ class ExamController extends Controller
             $exam->update([
                 'customer_id' => $request->customer_id,
                 // 'requesting_doctor_id' => $request->requesting_doctor_id,
-                'exam_category_id' => $request->exam_category_id,
+                // 'exam_category_id' => $request->exam_category_id,
                 'requested_date' => $request->requested_date,
                 // 'schedule_date' => $request->scheduled_date,
                 // 'priority' => $request->priority,
@@ -291,7 +299,12 @@ class ExamController extends Controller
                 'status' => $request->status,
                 'instructions' => $request->instructions
             ]);
-            $exam->examTypes()->sync($request->exam_type ?? []);
+            $examTypes = collect($request->exam_types, [])->map(function ($type) {
+                return [
+                    'exam_type_id' => $type
+                ];
+            });
+            $exam->examTypes()->sync($examTypes);
 
             DB::commit();
 

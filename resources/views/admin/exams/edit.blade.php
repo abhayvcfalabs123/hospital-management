@@ -50,11 +50,11 @@
         
         $medici_richiedenti = ['Dr. Bianchi', 'Dr.ssa Rossi', 'Dr. Lupoli', 'Dr.ssa Ferrari', 'Medico di Base', 'Altro Specialista'];
         ?>
-         <div class="page-header row align-items-center">
+        <div class="page-header row align-items-center">
             <div class="col-12 col-md-12 leftcolm">
                 <div class="page_header_left">
-                  <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
-            <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
+                    <h2 class="page-title">Nuovo Esame di Laboratorio</h2>
+                    <p class="page-subtitle">Prenota un nuovo esame di laboratorio per un paziente</p>
                 </div>
             </div>
         </div>
@@ -69,19 +69,26 @@
                     </div>
                     <div class="card-body">
                         <div class="patient-selection">
-                        <div id="selectedPatientInfo" class="selected-patient" style="">
-                            <div class="patient-card">
-                                <input type="hidden" name="customer_id" value="{{$exam->customer->id}}">
-                                <div class="patient-details">
-                                    <h5 id="selectedPatientName">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
-                                    <p><i class="fas fa-phone"></i> <span id="selectedPatientPhone">{{ $exam->customer->phone1 }}</span></p>
-                                    <p><i class="fas fa-envelope"></i> <span id="selectedPatientEmail">{{ $exam->customer->email_pec }}</span></p>
-                                    <p><i class="fas fa-solid fa-id-card"></i> <span id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code??'Non specificata' }}</span></p>
-                                    <p><i class="fas fa-solid fa-location-dot"></i> <span id="selectedPatientAddress">{{$exam->customer->customerAddress?$exam->customer->customerAddress->address_line_1." ".$exam->customer->customerAddress->city:'Non specificata' }} </span></p>
-                                </div>
+                            <div id="selectedPatientInfo" class="selected-patient" style="">
+                                <div class="patient-card">
+                                    <input type="hidden" name="customer_id" value="{{ $exam->customer->id }}">
+                                    <div class="patient-details">
+                                        <h5 id="selectedPatientName">{{ $exam->customer->first_name }}
+                                            {{ $exam->customer->last_name }}</h5>
+                                        <p><i class="fas fa-phone"></i> <span
+                                                id="selectedPatientPhone">{{ $exam->customer->phone1 }}</span></p>
+                                        <p><i class="fas fa-envelope"></i> <span
+                                                id="selectedPatientEmail">{{ $exam->customer->email_pec }}</span></p>
+                                        <p><i class="fas fa-solid fa-id-card"></i> <span
+                                                id="selectedPatientFiscalCode">{{ $exam->customer->fiscal_code ?? 'Non specificata' }}</span>
+                                        </p>
+                                        <p><i class="fas fa-solid fa-location-dot"></i> <span
+                                                id="selectedPatientAddress">{{ $exam->customer->customerAddress ? $exam->customer->customerAddress->address_line_1 . ' ' . $exam->customer->customerAddress->city : 'Non specificata' }}
+                                            </span></p>
+                                    </div>
 
+                                </div>
                             </div>
-                        </div>
                         </div>
                     </div>
                 </div>
@@ -97,52 +104,67 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <select id="categoria" name="exam_category_id" class="form-control form-select">
-                                            <option value="">Seleziona una categoria</option>
+                                        <select id="categoria" name="" multiple class="form-control form-select">
                                             @foreach ($examCategories as $examCategory)
-                                                <option @selected($exam->exam_category_id== $examCategory->id) value="{{ $examCategory->id }}">
+                                                <option value="{{ $examCategory->id }}"
+                                                    @if (in_array($examCategory->id, $selectedExamCategories)) selected @endif>
                                                     {{ $examCategory->title }}
                                                 </option>
                                             @endforeach
-
                                         </select>
+
+
                                     </div>
                                 </div>
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label class="form-label">Esami Disponibili</label>
                                         <div id="esamiDisponibili" class="esami-container">
-                                        @if ($examTypes->isNotEmpty())
-        @foreach ($examTypes as $examType)
-        <div class="exam-item">
-                        <input {{in_array($examType->id,$selectedExamTypeIds)?'checked':''}} type="checkbox" name="exam_type[]" id="esame_1" value="{{$examType->id}}" onchange="toggleEsame(1)">
-                        <div class="exam-details">
-                            <div class="exam-name">{{$examType->name}}</div>
-                            <div class="exam-info">
-                                <span><i class="fas fa-euro-sign"></i> €{{$examType->price}}</span>
-                                <span><i class="fas fa-clock"></i> {{$examType->duration_hours}} ore</span>
-                            </div>
-                            <div class="exam-preparation">
-                                <small><i class="fas fa-info-circle"></i> {{$examType->instructions}}</small>
-                            </div>
-                        </div>
-                    </div>
-        @endforeach
-    @else
-        <p>Data Not Found</p>
-    @endif
+
+                                            @if ($exam->examTypes->isNotEmpty())
+                                                @foreach ($exam->examTypes as $esame)
+                                                    <div class="exam-item border rounded p-2 mb-2 position-relative">
+                                                        <input type="checkbox" name="exam_types[]"
+                                                            id="esame_{{ $esame->id }}" value="{{ $esame->id }}"
+                                                            {{ in_array($esame->id, $selectedExamTypeIds ?? []) ? 'checked' : '' }}
+                                                            onchange="toggleEsame({{ $esame->id }}, '{{ $esame->examCategory->id }}')">
+                                                        <div class="exam-details ms-2">
+                                                         <div class="d-flex justify-content-between">
+                                                               <div class="exam-name fw-bold">{{ $esame->name }}</div>
+                                                            <div> <span
+                                                                    class="badge bg-primary text-white">
+                                                                    {{ $esame->examCategory->title }}
+                                                                </span></div>
+                                                         </div>
+                                                            <div class="exam-info text-muted">
+                                                                <span><i class="fas fa-euro-sign"></i>
+                                                                    €{{ number_format($esame->price, 2) }}</span>
+                                                                <span class="ms-3"><i class="fas fa-clock"></i>
+                                                                    {{ $esame->duration_hours }} ore</span>
+                                                            </div>
+                                                            <div class="exam-preparation small mt-1">
+                                                                <i class="fas fa-info-circle"></i>
+                                                                {{ $esame->instructions ?? '' }}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endforeach
+                                            @else
+                                                <p class="text-muted">Seleziona prima una categoria</p>
+                                            @endif
+
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Esami selezionati -->
-                           
+
                             <div id="esamiSelezionati" class="selected-exams" style="display: none;">
                                 <h5>Esami Selezionati</h5>
                                 <div id="esamiSelezionatiList" class="selected-exams-list">
-   
-</div>
+
+                                </div>
 
                             </div>
                         </div>
@@ -157,20 +179,20 @@
                     <div class="card-body">
 
                         <div class="form-row">
-                        <div class="form-col-2">
+                            <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
                                     <input type="date" id="dataRichiesta" name="requested_date" class="form-control"
-                                        value="{{$exam->requested_date}}">
+                                        value="{{ $exam->requested_date }}">
                                 </div>
                             </div>
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="status" class="form-label">Stata</label>
                                     <select id="status" name="status" class="form-control form-select">
-                                        <option @selected($exam->status=='ready')  value="ready">Pronoto</option>
-                                        <option @selected($exam->status=='in_progress') value="in_progress">In Elaborazione</option>
-                                        <option @selected($exam->status=='delivered') value="delivered">Consegneto</option>
+                                        <option @selected($exam->status == 'ready') value="ready">Pronoto</option>
+                                        <option @selected($exam->status == 'in_progress') value="in_progress">In Elaborazione</option>
+                                        <option @selected($exam->status == 'delivered') value="delivered">Consegneto</option>
                                     </select>
                                 </div>
                             </div>
@@ -179,13 +201,13 @@
                         <div class="form-group">
                             <label for="noteClinica" class="form-label">Note Cliniche</label>
                             <textarea id="noteClinica" name="note" class="form-control" rows="3"
-                                placeholder="Eventuali note cliniche per il laboratorio...">{{$exam->note}}</textarea>
+                                placeholder="Eventuali note cliniche per il laboratorio...">{{ $exam->note }}</textarea>
                         </div>
 
                         <div class="form-group">
                             <label for="indicazioniPaziente" class="form-label">Indicazioni per il Paziente</label>
                             <textarea id="indicazioniPaziente" name="instructions" class="form-control" rows="2"
-                                placeholder="Istruzioni particolari per la preparazione...">{{$exam->instructions}}</textarea>
+                                placeholder="Istruzioni particolari per la preparazione...">{{ $exam->instructions }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -229,7 +251,7 @@
                         <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                    class="form-check-input" @if($exam->is_instant_invoice) checked @endif>
+                                    class="form-check-input" @if ($exam->is_instant_invoice) checked @endif>
                                 <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
                                     Immediatamente</label>
                             </div>
@@ -238,7 +260,7 @@
                         <div class="form-group">
                             <div class="form-check">
                                 <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                    class="form-check-input" @if($exam->send_reminder) checked @endif>
+                                    class="form-check-input" @if ($exam->send_reminder) checked @endif>
                                 <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
                                     Paziente</label>
                             </div>
@@ -553,6 +575,103 @@
             }
         </style>
 
+
+        <script>
+            const selectedExamsPerCategory = {};
+            let currentCategories = [];
+            $('#categoria').select2({
+                placeholder: 'Seleziona una o più categorie',
+                width: '100%',
+                theme: 'default'
+            });
+
+            function loadMultipleCategoryExams(categoryIds) {
+                const esamiContainer = $('#esamiDisponibili');
+                esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+
+                $.ajax({
+                    url: "{{ route('exams.type-by-category') }}",
+                    type: 'GET',
+                    data: {
+                        category_ids: categoryIds
+                    },
+                    success: function(response) {
+                        if (response.success && response.data.length > 0) {
+                            const grouped = groupExamsByCategory(response.data);
+                            let html = '';
+
+                            for (const categoryId in grouped) {
+                                const exams = grouped[categoryId];
+
+                                const selected = selectedExamsPerCategory[categoryId] || [];
+
+
+                                html += exams.map(exam => {
+                                    const isChecked = selected.includes(String(exam.id)) ? 'checked' : '';
+                                    return `
+                                    <div class="exam-item border rounded p-2 mb-2 position-relative">
+                                        <input type="checkbox" name="exam_types[]" id="esame_${exam.id}"
+                                            value="${exam.id}" ${isChecked}
+                                            onchange="toggleEsame(${exam.id}, '${categoryId}')">
+                                        <div class="exam-details ms-2">
+                                            <div class="exam-name fw-bold">${exam.name}</div>
+                                            <span class="badge bg-primary position-absolute top-0 end-0 m-2">
+                                                ${exam.category_title}
+                                            </span>
+                                            <div class="exam-info text-muted">
+                                                <span><i class="fas fa-euro-sign"></i> €${parseFloat(exam.price).toFixed(2)}</span>
+                                                <span class="ms-3"><i class="fas fa-clock"></i> ${exam.duration_hours} ore</span>
+                                            </div>
+                                            <div class="exam-preparation small mt-1">
+                                                <i class="fas fa-info-circle"></i> ${exam.instructions ?? ''}
+                                            </div>
+                                        </div>
+                                    </div>`;
+                                }).join('');
+                            }
+
+                            esamiContainer.html(html);
+                        } else {
+                            esamiContainer.html(
+                                '<p class="text-muted">Nessun esame disponibile per le categorie selezionate</p>'
+                            );
+                        }
+                    },
+                    error: function() {
+                        esamiContainer.html('<p class="text-danger">Errore nel recupero degli esami.</p>');
+                    }
+                });
+            }
+
+            function groupExamsByCategory(exams) {
+                const grouped = {};
+                exams.forEach(exam => {
+                    const categoryId = exam.category_id;
+                    if (!grouped[categoryId]) {
+                        grouped[categoryId] = [];
+                    }
+                    grouped[categoryId].push(exam);
+                });
+                return grouped;
+            }
+
+            function toggleEsame(examId, categoryId) {
+                const catId = String(categoryId);
+                if (!selectedExamsPerCategory[catId]) {
+                    selectedExamsPerCategory[catId] = [];
+                }
+
+                const checkbox = document.getElementById(`esame_${examId}`);
+                if (checkbox.checked) {
+                    if (!selectedExamsPerCategory[catId].includes(String(examId))) {
+                        selectedExamsPerCategory[catId].push(String(examId));
+                    }
+                } else {
+                    selectedExamsPerCategory[catId] = selectedExamsPerCategory[catId].filter(id => id !== String(examId));
+                }
+            }
+        </script>
+
         <script>
             // Gestione selezione paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
@@ -576,7 +695,7 @@
             const pazientiData = <?php echo json_encode($pazienti_esistenti); ?>;
             let esamiSelezionati = [];
 
-         
+
 
 
 
@@ -591,7 +710,7 @@
                 document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
                 document.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
 
-               
+
 
                 // Validate exam category
                 const categoria = document.getElementById('categoria');
@@ -607,9 +726,9 @@
                     showGeneralError('esamiDisponibili', 'Seleziona almeno un esame');
                 }
 
-    
 
-            
+
+
 
                 // If all valid, submit the form
                 if (!isValid) {
@@ -645,7 +764,7 @@
                 $form.find('.invalid-feedback').remove();
 
                 $.ajax({
-                    url: "{{ route('exams.update',$exam->id) }}",
+                    url: "{{ route('exams.update', $exam->id) }}",
                     type: 'PUT',
                     data: data,
                     headers: {
@@ -711,7 +830,7 @@
 
 
 
-        
+
 
             function clearPatientSelection() {
                 document.getElementById('selectedPatientInfo').style.display = 'none';
@@ -724,6 +843,8 @@
                 const newPatientInputs = document.querySelectorAll('#newPatientSection input, #newPatientSection select');
                 newPatientInputs.forEach(input => input.value = '');
             }
+
+
 
             // Gestione categorie ed esami
             $('#categoria').on('change', function() {
@@ -742,7 +863,7 @@
                     url: url, // Adjust this route as needed
                     type: 'GET',
                     data: {
-                        category_id: categoryId
+                        category_ids: categoryId
                     },
                     success: function(response) {
                         if (response.success && response.data.length > 0) {
@@ -751,9 +872,15 @@
                             console.log(selectedExamTypes);
                             const html = esami.map(esame => `
                     <div class="exam-item">
-                        <input  ${selectedExamTypes.includes(esame.id) ? 'checked' : ''} type="checkbox" name="exam_type[]" id="esame_${esame.id}" value="${esame.id}" onchange="toggleEsame(${esame.id})">
+                        <input  ${selectedExamTypes.includes(esame.id) ? 'checked' : ''} type="checkbox" name="exam_types[]" id="esame_${esame.id}" value="${esame.id}" onchange="toggleEsame(${esame.id})">
                         <div class="exam-details">
-                            <div class="exam-name">${esame.name}</div>
+                            <div class="d-flex justify-content-between">
+                                 <div class="exam-name fw-bold">${esame.name}</div>
+                                <div>
+                                        <span class="badge bg-primary text-white ">
+                                    ${esame.category_title}
+                                </span></div>
+                                </div>
                             <div class="exam-info">
                                 <span><i class="fas fa-euro-sign"></i> €${parseFloat(esame.price).toFixed(2)}</span>
                                 <span><i class="fas fa-clock"></i> ${esame.duration_hours} ore</span>
@@ -810,16 +937,16 @@
                 container.style.display = 'block';
 
                 const html = esamiSelezionati.map(esame => `
-        <div class="selected-exam-item">
-            <div class="selected-exam-info">
-                <div class="selected-exam-name">${esame.nome}</div>
-                <div class="selected-exam-details">€${esame.costo.toFixed(2)} - ${esame.tempo_elaborazione}</div>
+            <div class="selected-exam-item">
+                <div class="selected-exam-info">
+                    <div class="selected-exam-name">${esame.nome}</div>
+                    <div class="selected-exam-details">€${esame.costo.toFixed(2)} - ${esame.tempo_elaborazione}</div>
+                </div>
+                <button type="button" class="remove-exam-btn" onclick="removeEsame(${esame.id})" title="Rimuovi">
+                    <i class="fas fa-times"></i>
+                </button>
             </div>
-            <button type="button" class="remove-exam-btn" onclick="removeEsame(${esame.id})" title="Rimuovi">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-    `).join('');
+            `).join('');
 
                 list.innerHTML = html;
             }
@@ -850,12 +977,12 @@
                 // Aggiorna tabella costi
                 const tbody = document.getElementById('summaryTableBody');
                 const html = esamiSelezionati.map(esame => `
-        <tr>
-            <td>${esame.nome}</td>
-            <td>${esame.tempo_elaborazione}</td>
-            <td>€${esame.costo.toFixed(2)}</td>
-        </tr>
-    `).join('');
+                <tr>
+                    <td>${esame.nome}</td>
+                    <td>${esame.tempo_elaborazione}</td>
+                    <td>€${esame.costo.toFixed(2)}</td>
+                </tr>
+            `).join('');
                 tbody.innerHTML = html;
 
                 // Calcola totale
@@ -871,72 +998,15 @@
                 const preparazioni = [...new Set(esamiSelezionati.map(e => e.preparazione))];
 
                 const html = preparazioni.map(prep => `
-        <div class="preparation-item">
-            <i class="fas fa-exclamation-triangle"></i>
-            ${prep}
-        </div>
-    `).join('');
+                <div class="preparation-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    ${prep}
+                </div>
+            `).join('');
 
                 container.innerHTML = html;
             }
 
-          
-
-            // Gestione form submission
-            // document.getElementById('newExamForm').addEventListener('submit', function(e) {
-            //     e.preventDefault();
-
-            //     if (!validateExamForm()) {
-            //         return;
-            //     }
-
-            //     const formData = new FormData(this);
-            //     const data = Object.fromEntries(formData);
-
-            //     // Aggiungi esami selezionati
-            //     data.esami_selezionati = esamiSelezionati;
-
-            //     console.log('Dati esame:', data);
-            //     alert('Esami prenotati con successo! (simulazione)');
-
-            //     window.location.href = 'index.php?page=esami';
-            // });
-
-            // function validateExamForm() {
-            //     const patientType = document.querySelector('input[name="patient_type"]:checked').value;
-
-            //     if (patientType === 'existing') {
-            //         if (!document.getElementById('selectedPatientId').value) {
-            //             alert('Seleziona un paziente esistente');
-            //             return false;
-            //         }
-            //     } else {
-            //         const requiredFields = ['newPatientNome', 'newPatientCognome', 'newPatientTelefono'];
-            //         for (let fieldId of requiredFields) {
-            //             if (!document.getElementById(fieldId).value.trim()) {
-            //                 alert('Compila tutti i campi obbligatori del nuovo paziente');
-            //                 document.getElementById(fieldId).focus();
-            //                 return false;
-            //             }
-            //         }
-            //     }
-
-            //     if (esamiSelezionati.length === 0) {
-            //         alert('Seleziona almeno un esame');
-            //         return false;
-            //     }
-
-            //     const requiredFields = ['dataRichiesta', 'medicoRichiedente'];
-            //     for (let fieldId of requiredFields) {
-            //         if (!document.getElementById(fieldId).value) {
-            //             alert('Compila tutti i campi obbligatori');
-            //             document.getElementById(fieldId).focus();
-            //             return false;
-            //         }
-            //     }
-
-            //     return true;
-            // }
 
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
                 radio.addEventListener('change', function() {
@@ -961,7 +1031,6 @@
 
             // Imposta data minima a oggi
             document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
-          
         </script>
     </div>
 @endsection

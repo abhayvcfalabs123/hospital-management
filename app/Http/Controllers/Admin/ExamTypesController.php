@@ -35,7 +35,8 @@ class ExamTypesController extends Controller
                     'category_title' => $exam->examCategory->title,
                 ];
             });
-            // dd($examTypes);   
+
+         
     
         return response()->json([
             'success' => true,

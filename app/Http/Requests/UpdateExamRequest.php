@@ -26,9 +26,9 @@ class UpdateExamRequest extends FormRequest
         return [
             'customer_id' => 'required|exists:customers,id',
             // 'requesting_doctor_id' => 'required|exists:doctor_info,id',
-            'exam_category_id' => 'required|exists:exam_categories,id',
-            'exam_type' => 'required|array',
-            'exam_type.*' => 'exists:exam_types,id',
+            // 'exam_category_id' => 'required|exists:exam_categories,id',
+            'exam_types' => 'required|array',
+            'exam_types.*' => 'exists:exam_types,id',
             'requested_date' => 'required|date',
             // 'scheduled_date' => 'required|date|after_or_equal:requested_date',
             // 'priority' => 'required',
@@ -49,9 +49,9 @@ class UpdateExamRequest extends FormRequest
             'exam_category_id.required' => 'La categoria dell\'esame è obbligatoria.',
             'exam_category_id.exists' => 'La categoria dell\'esame selezionata non è valida.',
 
-            'exam_type.required' => 'Il tipo di esame è obbligatorio.',
-            'exam_type.array' => 'Il tipo di esame deve essere un array.',
-            'exam_type.*.exists' => 'Uno o più tipi di esame selezionati non sono validi.',
+            'exam_types.required' => 'Il tipo di esame è obbligatorio.',
+            'exam_types.array' => 'Il tipo di esame deve essere un array.',
+            'exam_types.*.exists' => 'Uno o più tipi di esame selezionati non sono validi.',
 
             'requested_date.required' => 'La data richiesta è obbligatoria.',
             'requested_date.date' => 'La data richiesta non è valida.',

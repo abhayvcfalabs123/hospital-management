@@ -71,9 +71,23 @@
                             <div class="form-row">
                                 <div class="form-col-2">
                                     <div class="form-group">
+                                        @php
+                                            // Collect unique category titles from the exam types
+                                            $categoryTitles = collect($exam->examTypes, [])
+                                                ->pluck('examCategory.title')
+                                                ->unique()
+                                                ->values();
+                                        @endphp
                                         <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <input readonly class="form-control" type="text"
-                                            value="{{ $exam->examCategory->title }}">
+                                        <select id="categoria" name="" multiple class="form-control form-select"
+                                            disabled>
+                                            @foreach ($examCategories as $examCategory)
+                                                <option value="{{ $examCategory->id }}"
+                                                    @if (in_array($examCategory->id, $selectedExamCategories)) selected @endif>
+                                                    {{ $examCategory->title }}
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="form-col-2">
@@ -85,17 +99,26 @@
                                                     <div class="exam-item">
 
                                                         <div class="exam-details">
-                                                            <div class="exam-name">{{ $esame->name }}</div>
+                                                            <div class="d-flex justify-content-between">
+                                                                <div class="exam-name fw-bold">{{$esame->name}}</div>
+                                                                <div>
+                                                                    <span class="badge bg-primary text-white ">
+                                                                        {{$esame->examCategory->title}}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
                                                             <div class="exam-info">
                                                                 <span><i class="fas fa-euro-sign"></i>
                                                                     €{{ number_format($esame->price, 2) }}</span>
                                                                 <span><i class="fas fa-clock"></i>
                                                                     {{ $esame->duration_hours }} ore</span>
+                                                            
                                                             </div>
                                                             <div class="exam-preparation">
                                                                 <small><i class="fas fa-info-circle"></i>
                                                                     {{ $esame->instructions ?? '' }}</small>
                                                             </div>
+
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -179,22 +202,22 @@
                         </div>
 
                         <!-- <div class="form-group">
-                                <div class="form-check">
-                                    <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                        class="form-check-input">
-                                    <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
-                                        Immediatamente</label>
-                                </div>
-                            </div> -->
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
+                                                                        class="form-check-input">
+                                                                    <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
+                                                                        Immediatamente</label>
+                                                                </div>
+                                                            </div> -->
 
                         <!-- <div class="form-group">
-                                <div class="form-check">
-                                    <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                        class="form-check-input" checked>
-                                    <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
-                                        Paziente</label>
-                                </div>
-                            </div> -->
+                                                                <div class="form-check">
+                                                                    <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
+                                                                        class="form-check-input" checked>
+                                                                    <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
+                                                                        Paziente</label>
+                                                                </div>
+                                                            </div> -->
                     </div>
                 </div>
 
@@ -492,6 +515,11 @@
         </style>
 
         <script>
+            $('#categoria').select2({
+                placeholder: 'Seleziona una o più categorie',
+                width: '100%',
+                theme: 'default'
+            });
             // Gestione selezione paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
                 radio.addEventListener('change', function() {
