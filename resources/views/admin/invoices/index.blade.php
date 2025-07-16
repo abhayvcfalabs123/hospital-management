@@ -234,7 +234,7 @@
             </div>
 
             <div class="type-filter">
-                <label for="filterType" class="form-label">Tipo:</label>
+                <label for="filterType" class="form-label text-center">Tipo:</label>
                 <select class="form-control form-select" id="filterType">
                     <option selected value="1">Fattura</option>
                     <!-- <option value="all">Tutti i tipi</option>

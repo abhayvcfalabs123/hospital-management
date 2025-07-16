@@ -164,7 +164,7 @@
                     <i class="fas fa-chevron-right"></i>
                 </button>
 
-                <button class="btn btn-primary" onclick="goToToday()">
+                <button class="btn btn-outline-primary" onclick="goToToday()">
                     <i class="fas fa-calendar-day"></i>
                     Oggi
                 </button>

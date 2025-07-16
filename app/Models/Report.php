@@ -11,12 +11,8 @@ class Report extends Model
 
     protected $guarded = [];
 
-    public function customer()
+    public function appointmentProduct()
     {
-        return $this->belongsTo(Customer::class);
-    }
-    public function appointment()
-    {
-        return $this->belongsTo(Appointment::class);
+        return $this->belong(AppointmentProduct::class);
     }
 }
