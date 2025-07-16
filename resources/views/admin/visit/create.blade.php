@@ -161,8 +161,8 @@
                                             <select id="newPatientSesso" name="new_patient_gender"
                                                 class="form-control form-select">
                                                 <option value="">Seleziona</option>
-                                                <option value="M">Maschio</option>
-                                                <option value="F">Femmina</option>
+                                                <option value="male">Maschio</option>
+                                                <option value="female">Femmina</option>
                                             </select>
                                         </div>
                                     </div>

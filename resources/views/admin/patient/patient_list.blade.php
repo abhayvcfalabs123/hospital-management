@@ -253,8 +253,8 @@
                                         <label for="modalSesso" class="form-label">Sesso *</label>
                                         <select id="modalSesso" name="sesso" class="form-control form-select" required>
                                             <option value="">Seleziona</option>
-                                            <option value="M">Maschio</option>
-                                            <option value="F">Femmina</option>
+                                            <option value="male">Maschio</option>
+                                            <option value="female">Femmina</option>
                                         </select>
                                     </div>
                                 </div>
@@ -362,8 +362,8 @@
                                 <label class="form-label">Sesso</label>
                                 <select class="form-control form-select" name="gender">
                                     <option value="">Seleziona</option>
-                                    <option value="M">Maschio</option>
-                                    <option value="F">Femmina</option>
+                                    <option value="male">Maschio</option>
+                                    <option value="female">Femmina</option>
                                 </select>
                             </div>
                             <div class="form-row">
@@ -484,8 +484,8 @@
                                 <label class="form-label">Sesso</label>
                                 <select class="form-control form-select" name="gender">
                                     <option value="">Seleziona</option>
-                                    <option value="M">Maschio</option>
-                                    <option value="F">Femmina</option>
+                                    <option value="male">Maschio</option>
+                                    <option value="female">Femmina</option>
                                 </select>
                             </div>
                             <div class="form-row">
