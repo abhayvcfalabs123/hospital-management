@@ -133,7 +133,7 @@ class ExamController extends Controller
             return response()->json([
                 'status' => 200,
                 'success' => true,
-                'message' => 'Appointment created successfully',
+                'message' => 'Esame creato con successo',
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
@@ -311,7 +311,7 @@ class ExamController extends Controller
             return response()->json([
                 'status' => 200,
                 'success' => true,
-                'message' => 'Exam updated successfully',
+                'message' => 'Esame aggiornato con successo',
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
