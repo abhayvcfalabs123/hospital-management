@@ -138,7 +138,7 @@
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
                                             <input type="date" id="newPatientDataNascita"
-                                                name="new_patient_date_of_birth" class="form-control">
+                                                name="new_patient_date_of_birth" class="form-control disableInput">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
@@ -258,7 +258,7 @@
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
                                     <input type="date" id="dataAppuntamento" name="appointment_date"
-                                        value="{{ date('Y-m-d') }}" class="form-control" min="<?php echo date('Y-m-d'); ?>">
+                                        value="{{ date('Y-m-d') }}" class="form-control disableInput" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">

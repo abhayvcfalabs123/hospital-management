@@ -162,7 +162,7 @@
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
                                             <input type="date" id="newPatientDataNascita"
-                                                name="new_patient_date_of_birth" class="form-control">
+                                                name="new_patient_date_of_birth  " class="form-control disableInput">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
@@ -284,7 +284,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="date" id="dataRichiesta" name="requested_date" class="form-control"
+                                    <input type="date" id="dataRichiesta" name="requested_date" class="form-control disableInput"
                                         value="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>

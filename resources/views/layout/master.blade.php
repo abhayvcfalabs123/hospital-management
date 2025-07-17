@@ -42,6 +42,9 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <link rel="stylesheet" href="{{ asset('admin/css/red-theme-style.css') }}">
+
+
+    <script src="{{asset("admin/js/custom.js")}}"></script>
     {{-- 
     @php
         use Illuminate\Support\Str;

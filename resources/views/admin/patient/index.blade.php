@@ -255,7 +255,7 @@
                                         <div class="col-6 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.customer_page_date_of_birth') }}</label>
-                                                <input type="date" class="form-control" name="date_of_birth" id="date_of_birth" value="" placeholder="{{ __('messages.customer_page_date_of_birth_place_holder') }}">
+                                                <input type="date" class="form-control disableInput" name="date_of_birth" id="date_of_birth" value="" placeholder="{{ __('messages.customer_page_date_of_birth_place_holder') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-6 form-group">

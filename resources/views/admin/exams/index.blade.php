@@ -160,7 +160,7 @@
 
             <div class="date-filter">
                 <label for="filterDate" class="form-label">Data:</label>
-                <input type="date" class="form-control" id="filterDate" value="{{ date('Y-m-d') }}">
+                <input type="date" class="form-control disableInput" id="filterDate" value="{{ date('Y-m-d') }}">
 
             </div>
 
@@ -306,7 +306,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataEsame" class="form-label">Data Esame *</label>
-                                    <input type="date" id="dataEsame" name="data_esame" class="form-control"
+                                    <input type="date" id="dataEsame" name="data_esame" class="form-control disableInput"
                                         required>
                                 </div>
                             </div>

@@ -60,7 +60,7 @@
                         <div class="form-col-3">
                             <div class="form-group">
                                 <label class="form-label">Data</label>
-                                <input type="date" class="form-control" name="document_create_date"
+                                <input type="date" class="form-control disableInput" name="document_create_date"
                                     value="{{ old('document_create_date', $invoice?->document_create_date) }}">
                             </div>
                         </div>
@@ -252,7 +252,7 @@
                         <input type="hidden" name="document_payment_transaction_id" value="{{$invoice?->documentPaymentTransactions?->id}}">
                         <div class="form-group">
                             <label class="form-label">Data Pagamento</label>
-                            <input type="date" class="form-control" name="payment_date"
+                            <input type="date" class="form-control disableInput" name="payment_date"
                                 value="{{ $invoice?->documentPaymentTransactions?->payment_date ? \Carbon\Carbon::parse($invoice->documentPaymentTransactions->payment_date)->format('Y-m-d') : '' }}">
 
                         </div>

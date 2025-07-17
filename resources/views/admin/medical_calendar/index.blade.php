@@ -274,7 +274,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="prossimoControllo" class="form-label">Prossimo Controllo</label>
-                                    <input type="date" id="next_check" name="next_checkup_date" class="form-control">
+                                    <input type="date" id="next_check" name="next_checkup_date" class="form-control disableInput">
                                 </div>
                             </div>
                             <div class="form-col-2">

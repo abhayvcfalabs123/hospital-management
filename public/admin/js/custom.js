@@ -1,17 +1,17 @@
 jQuery('.mobile-nav ').click(function () {
-	jQuery('body').toggleClass('open-menu');
+    jQuery('body').toggleClass('open-menu');
 });
 
 jQuery('.closeIcn > span, .overlay ').click(function () {
-	jQuery('body').removeClass('open-menu');
+    jQuery('body').removeClass('open-menu');
 });
 
 jQuery('.search-toggle ').click(function () {
-	jQuery('body').toggleClass('search-open');
+    jQuery('body').toggleClass('search-open');
 });
 
- //---side-nav-active------
- $('.sidebar-list-item .list-unstyled > li > a').click(function(){
+//---side-nav-active------
+$('.sidebar-list-item .list-unstyled > li > a').click(function () {
     $(this).parent('.sidebar-list-item .list-unstyled > li').toggleClass('active');
     $(this).parent('.sidebar-list-item .list-unstyled > li').siblings().removeClass('active');
     $(this).parent('.sidebar-list-item .list-unstyled > li').siblings().children('.sidebar-list-item .list-unstyled > li > ul').slideUp();
@@ -19,9 +19,13 @@ jQuery('.search-toggle ').click(function () {
 });
 
 
+$(".disableInput").on('keydown', function (event) {
+    event.preventDefault();
+})
 
-  
 
 
 
-  
+
+
+

@@ -212,13 +212,13 @@
 
             <div class="date-filter">
                 <label for="filterDateFrom" class="form-label">Da:</label>
-                <input type="date" name="filterDateFrom" class="form-control" id="filterDateFrom"
+                <input type="date" name="filterDateFrom" class="form-control disableInput" id="filterDateFrom"
                     value="{{ date('Y-m-d') }}">
             </div>
 
             <div class="date-filter">
                 <label for="filterDateTo" class="form-label">A:</label>
-                <input type="date" name="filterDateTo" class="form-control" id="filterDateTo"
+                <input type="date" name="filterDateTo" class="form-control disableInput" id="filterDateTo"
                     value="{{ date('Y-m-d') }}">
             </div>
 
@@ -363,14 +363,14 @@
                                         <div class="form-group">
                                             <label for="dataEmissione" class="form-label">Data Emissione *</label>
                                             <input type="date" id="dataEmissione" name="data_emissione"
-                                                class="form-control" value="<?php echo date('Y-m-d'); ?>" required>
+                                                class="form-control disableInput" value="<?php echo date('Y-m-d'); ?>" required>
                                         </div>
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="dataScadenza" class="form-label">Data Scadenza</label>
                                             <input type="date" id="dataScadenza" name="data_scadenza"
-                                                class="form-control">
+                                                class="form-control disableInput">
                                         </div>
                                     </div>
                                 </div>
@@ -483,7 +483,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataPagamento" class="form-label">Data Pagamento *</label>
-                                    <input type="date" id="dataPagamento" name="data_pagamento" class="form-control"
+                                    <input type="date" id="dataPagamento" name="data_pagamento" class="form-control disableInput"
                                         required>
                                 </div>
                             </div>

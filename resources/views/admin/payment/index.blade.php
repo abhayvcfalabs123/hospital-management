@@ -139,12 +139,12 @@
 
                         <div class="col-md-3">
                             <label>{{__('messages.payment_select_from_date')}}</label>
-                           <input id="fromDate" type="date" class="form-control">
+                           <input id="fromDate" type="date" class="form-control disableInput">
                         </div>
 
                         <div class="col-md-3">
                         <label>{{__('messages.payment_select_to_date')}}</label>
-                           <input id="toDate" type="date" class="form-control">
+                           <input id="toDate" type="date" class="form-control disableInput">
                         </div>
 
                         <div class="col-md-2">

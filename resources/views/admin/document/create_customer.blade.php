@@ -54,7 +54,7 @@
                                         <div class="col-6 form-group">
                                             <div class="filed-box">
                                                 <label>{{ __('messages.customer_date_of_birth') }}</label>
-                                                <input type="date" class="form-control" name="date_of_birth" id="date_of_birth"
+                                                <input type="date" class="form-control disableInput" name="date_of_birth" id="date_of_birth"
                                                     value="{{ old('date_of_birth') }}" placeholder="{{ __('messages.customer_date_of_birth') }}">
 
                                                     <div class="alert alert-danger mt-1 mb-1" style="display: none;"></div>

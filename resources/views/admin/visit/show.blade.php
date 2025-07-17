@@ -115,7 +115,7 @@ $orari_disponibili = [
                     <div class="form-col-2">
                         <div class="form-group">
                             <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                            <input readonly type="text" id="dataAppuntamento" name="appointment_date"  value="{{ $appointment->appointment_date }}" class="form-control"   min="<?php echo date('Y-m-d'); ?>">
+                            <input readonly type="text" id="dataAppuntamento" name="appointment_date disableInput"  value="{{ $appointment->appointment_date }}" class="form-control"   min="<?php echo date('Y-m-d'); ?>">
                         </div>
                     </div>
                     <div class="form-col-2">

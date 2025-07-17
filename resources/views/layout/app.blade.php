@@ -17,6 +17,10 @@
 
     <script src="{{ asset('admin/js/form-validation.js') }}"></script>
 
+    <script>
+      alert("ASDDASD");
+    </script>
+
     <style>
         body{
             overflow: hidden;

@@ -159,7 +159,7 @@
 
             <div class="date-filter">
                 <label for="filterDate" class="form-label">Data:</label>
-                <input type="date" class="form-control" id="filterDate" value="{{ date('Y-m-d') }}">
+                <input type="date" class="form-control disableInput" id="filterDate" value="{{ date('Y-m-d') }}">
             </div>
 
             <div class="status-filter">
