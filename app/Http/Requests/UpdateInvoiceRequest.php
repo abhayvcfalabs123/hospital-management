@@ -29,11 +29,15 @@ class UpdateInvoiceRequest extends FormRequest
             'document_number'           => 'required|string|max:50',
             'customer_id'               => 'required|integer|exists:customers,id',
     
-            'services'                          => 'required|array|min:1',
-            'services.*.specialization'         => 'required|integer|exists:categories,id',
-            // 'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
-            'services.*.price'                  => 'required|numeric|min:0',
-            'services.*.vat'                    => 'required',
+            'services' => 'required|array|min:1',
+
+    'services.*.specialization' => 'required|integer|exists:categories,id',
+    // 'services.*.doctor' => 'required|integer|exists:doctor_info,id',
+    'services.*.price' => 'required|numeric|min:0',
+    'services.*.vat_id' => 'required|integer|exists:vats,id',
+    // 'services.*.service_id' => 'required|integer|exists:services,id',
+    // 'services.*.vat_amount' => 'required|numeric|min:0',
+    // 'services.*.product_total' => 'required|numeric|min:0',
     
             'payment_mode'      => 'required|integer',
             'payment_date'      => 'required|date',
@@ -67,7 +71,7 @@ class UpdateInvoiceRequest extends FormRequest
 //         $attributes["services.$index.specialization"] = "specialization (item $displayIndex)";
 //         $attributes["services.$index.doctor"] = "doctor (item $displayIndex)";
 //         $attributes["services.$index.price"] = "price (item $displayIndex)";
-//         $attributes["services.$index.vat"] = "VAT (item $displayIndex)";
+//         $attributes["services.$index.vat_id"] = "vat_id (item $displayIndex)";
 //     }
 
 //     return $attributes;
@@ -91,15 +95,30 @@ public function messages()
         'customer_id.required' => 'Il cliente è obbligatorio.',
         'customer_id.exists' => 'Cliente non valido.',
 
-        'services.required' => 'Almeno una prestazione è richiesta.',
-        'services.*.specialization.required' => 'La specializzazione è obbligatoria.',
-        'services.*.specialization.exists' => 'Specializzazione non valida.',
-        'services.*.doctor.required' => 'Il medico è obbligatorio.',
-        'services.*.doctor.exists' => 'Medico non valido.',
-        'services.*.price.required' => 'Il prezzo è obbligatorio.',
-        'services.*.price.numeric' => 'Il prezzo deve essere un numero.',
-        'services.*.vat.required' => 'L\'IVA è obbligatoria.',
-        'services.*.vat.in' => 'Valore IVA non valido.',
+        
+    'services.required' => 'Almeno una prestazione è richiesta.',
+
+    'services.*.specialization.required' => 'La specializzazione è obbligatoria.',
+    'services.*.specialization.exists' => 'Specializzazione non valida.',
+
+    // 'services.*.doctor.required' => 'Il medico è obbligatorio.',
+    // 'services.*.doctor.exists' => 'Medico non valido.',
+
+    'services.*.price.required' => 'Il prezzo è obbligatorio.',
+    'services.*.price.numeric' => 'Il prezzo deve essere un numero.',
+    'services.*.price.min' => 'Il prezzo deve essere maggiore o uguale a 0.',
+
+    'services.*.vat_id.required' => 'L\'IVA è obbligatoria.',
+    'services.*.vat_id.exists' => 'Valore IVA non valido.',
+
+    // 'services.*.service_id.required' => 'Il servizio è obbligatorio.',
+    // 'services.*.service_id.exists' => 'Servizio non valido.',
+
+    // 'services.*.vat_amount.required' => 'L\'importo IVA è obbligatorio.',
+    // 'services.*.vat_amount.numeric' => 'L\'importo IVA deve essere un numero.',
+
+    // 'services.*.product_total.required' => 'Il totale del prodotto è obbligatorio.',
+    // 'services.*.product_total.numeric' => 'Il totale del prodotto deve essere un numero.',
 
         'payment_mode.required' => 'Il metodo di pagamento è obbligatorio.',
         'payment_mode.exists' => 'Metodo di pagamento non valido.',

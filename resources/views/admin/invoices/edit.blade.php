@@ -116,100 +116,114 @@
                 </button>
             </div>
             <div class="card-body">
-                <div id="prestazioniContainer">
-                    @if (!empty($invoice->products) && count($invoice->products) > 0)
-                    @php $serviceCounter = 0; @endphp
-                    @foreach ($invoice->products as $index => $product)
-                    @php $serviceCounter++; @endphp
-                    <div class="service-item" data-id="{{ $serviceCounter }}">
-                        <div class="service-header">
-                            <span class="service-number">{{ $serviceCounter }}</span>
-                            <button type="button" class="remove-service {{ $index == 0 ? 'd-none' : '' }}" onclick="removeService({{ $serviceCounter }})">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-                        <input type="hidden" name="services[{{ $serviceCounter }}][product_id]" value="{{$product->id}}">
-                        <div class="form-row">
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Specializzazione</label>
-                                    <select class="form-control specialization-select"
-                                        name="services[{{ $serviceCounter }}][specialization]"
-                                        id="specialization_{{ $serviceCounter }}"
-                                        onchange="updateDoctorOptions({{ $serviceCounter }}, this.value)">
-                                        <option value="">Select</option>
-                                        @foreach ($specializations as $specialization)
-                                        <option value="{{ $specialization->id }}"
-                                            {{ $specialization?->id ==$product?->service?->specialization?->id ? 'selected' : '' }}>
-                                            {{ $specialization?->name }}
-                                        </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-col-4">
-                                <div class="form-group">
-                                    @php
-                                    $doctors = [];
-                                    if ($product?->service?->sub_specialization) {
-                                    $doctors = \App\Models\DoctorService::where('sub_specialization', $product?->service?->sub_specialization)
-                                    ->with('doctor')
-                                    ->get();
-                                    }
-                                    @endphp
-                                    <label class="form-label">Medico</label>
-                                    <select class="form-control doctor-select"
-                                        name="services[{{ $serviceCounter }}][doctor]"
-                                        data-counter="{{ $serviceCounter }}"
-                                        id="doctor_{{ $serviceCounter }}">
-                                        @foreach ($doctors as $doctorService)
+            <div id="prestazioniContainer">
+    @if (!empty($invoice->products) && count($invoice->products) > 0)
+        @foreach ($invoice->products as $index => $product)
+            @php
+                $uuid = Str::uuid();
+                $selectedSpecialization = optional($product->service->specialization)->id;
+                $selectedDoctorId = optional(optional($product->service)->doctor)->id;
+                $doctorServices = [];
 
-                                        <option data-amount="{{$doctorService->amount}}" data-service-id="{{$doctorService->id}}" @selected($doctorService?->doctor?->id==$product?->service?->doctor?->id ) value="{{ $doctorService?->doctor?->id }}">
-                                            {{ $doctorService?->doctor?->first_name }} {{ $doctorService?->doctor?->last_name }}
-                                        </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Prezzo (€)</label>
-                                    <input type="number" class="form-control price-input"
-                                        name="services[{{ $serviceCounter }}][price]"
-                                        value="{{ $product->price }}"
-                                        step="0.01"
-                                        onchange="calculateTotals()">
-                                </div>
-                            </div>
-                            <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">IVA</label>
-                                    <select class="form-control vat-select"
-                                        name="services[{{ $serviceCounter }}][vat]"
-                                        onchange="calculateTotals()">
-                                        <option value="{{ (int) ($product->total_vat ?? 0) }}">
-                                            {{ (int) ($product->total_vat ?? 0) }}%
-                                        </option>
-                                    </select>
-                                </div>
-                            </div>
-                            <input type="hidden"
-                                name="services[{{ $serviceCounter }}][service_id]"
-                                id="service_id_{{ $serviceCounter }}"
-                                value="{{ $product->service_id }}">
+                if ($product->service->sub_specialization) {
+                    $doctorServices = \App\Models\DoctorService::where('sub_specialization', $product->service->sub_specialization)
+                        ->with('doctor')->get();
+                }
+             
+            @endphp
 
-                        </div>
-                    </div>
-                    @endforeach
-
-
-                    @else
-                    <div class="prestazioni-vuoto">
-                        <i class="fas fa-clipboard-list"></i>
-                        <p>Nessuna prestazione aggiunta</p>
-                    </div>
-                    @endif
+            <div class="service-item" data-uuid="{{ $uuid }}">
+                <div class="service-header">
+                    <span class="service-number">{{ $loop->iteration }}</span>
+                    <button type="button" class="remove-service {{ $loop->first ? 'd-none' : '' }}" onclick="removeService('{{ $uuid }}')">
+                        <i class="fas fa-times"></i>
+                    </button>
                 </div>
+
+                <input type="hidden" name="services[{{ $uuid }}][product_id]" value="{{ $product->id }}">
+
+                <div class="form-row">
+                    {{-- Specialization --}}
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label class="form-label">Specializzazione</label>
+                            <select class="form-control specialization-select" name="services[{{ $uuid }}][specialization]" id="specialization_{{ $uuid }}" onchange="updateDoctorOptions('{{ $uuid }}', this.value)">
+                                <option value="">Select</option>
+                                @foreach ($specializations as $specialization)
+                                    <option value="{{ $specialization->id }}" {{ $specialization->id == $selectedSpecialization ? 'selected' : '' }}>
+                                        {{ $specialization->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    {{-- Doctor --}}
+                    <div class="form-col-4">
+                        <div class="form-group">
+                            <label class="form-label">Medico</label>
+                            <select class="form-control doctor-select" name="services[{{ $uuid }}][doctor]" id="doctor_{{ $uuid }}" data-counter="{{ $uuid }}">
+                                <option value="">Select</option>
+                                <p>
+                                    {{$doctorServices}}
+                                </p>
+                                @foreach ($doctorServices as $doctorService)
+                                  
+                                    <option
+                                        value="{{ $doctorService?->doctor?->id }}"
+                                        data-amount="{{ $doctorService->amount }}"
+                                        data-service-id="{{ $doctorService->id }}"
+                                        {{ $doctorService?->doctor?->id == $selectedDoctorId ? 'selected' : '' }}>
+                                        {{ $doctorService?->doctor?->first_name }} {{ $doctorService?->doctor?->last_name }}
+                                    </option>
+                                   
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    {{-- Price --}}
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label class="form-label">Prezzo (€)</label>
+                            <input type="number" class="form-control price-input" name="services[{{ $uuid }}][price]" id="price_{{ $uuid }}" value="{{ $product->price }}" step="0.01" onchange="calculateTotals()">
+                        </div>
+                    </div>
+
+                    {{-- VAT --}}
+                    <div class="form-col-2">
+                        <div class="form-group">
+                            <label class="form-label">IVA</label>
+                            <select class="form-control vat-select" name="services[{{ $uuid }}][vat_id]" id="vat_{{ $uuid }}" onchange="calculateTotals()">
+                                @foreach ($vats as $vat)
+                                    <option value="{{ $vat->id }}"
+                                        data-value="{{ $vat->value }}"
+                                        {{ (int) $vat->id === (int) $product->vat ? 'selected' : '' }}>
+                                        {{ $vat->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    {{-- Hidden fields --}}
+                    <input type="hidden" name="services[{{ $uuid }}][service_id]" id="service_id_{{ $uuid }}" value="{{ $product->service_id }}">
+                    <input type="hidden" name="services[{{ $uuid }}][vat_amount]" id="vat_amount_{{ $uuid }}" value="{{ $product->total_vat }}">
+                    <input type="hidden" name="services[{{ $uuid }}][product_total]" id="product_total_{{ $uuid }}" value="{{ $product->total }}">
+                </div>
+            </div>
+        @endforeach
+    @else
+        <div class="prestazioni-vuoto">
+            <i class="fas fa-clipboard-list"></i>
+            <p>Nessuna prestazione aggiunta</p>
+        </div>
+    @endif
+</div>
+
+
+
+
             </div>
         </div>
 
@@ -715,8 +729,7 @@
 
     <script>
         // let serviceCounter = 0;
-        const specializations = @json($specializations);
-        const vats = @json($vats);
+       
         // console.log(prestazioni);
         const medici = <?php echo json_encode($medici); ?>;
 
@@ -784,81 +797,50 @@
                 $(this).toggle(text.includes(filter));
             });
         }
-        $(document).ready(function() {
-            calculateTotals();
-            $('.doctor-select').each(function() {
-                const counter = $(this).data('counter');
+        // $(document).ready(function() {
+        //     calculateTotals();
+        //     $('.doctor-select').each(function() {
+        //         const counter = $(this).data('counter');
 
-                $(this).on('change', function() {
-                    const selectedOption = $(this).find('option:selected');
-                    const amount = selectedOption.data('amount');
-                    const serviceId = selectedOption.data('service-id');
+        //         $(this).on('change', function() {
+        //             const selectedOption = $(this).find('option:selected');
+        //             const amount = selectedOption.data('amount');
+        //             const serviceId = selectedOption.data('service-id');
 
-                    const $formRow = $(this).closest('.form-row');
+        //             const $formRow = $(this).closest('.form-row');
 
-                    // Set price
-                    const $priceInput = $formRow.find('.price-input');
-                    if (amount) {
-                        $priceInput.val(amount).trigger('change');
-                    }
+        //             // Set price
+        //             const $priceInput = $formRow.find('.price-input');
+        //             if (amount) {
+        //                 $priceInput.val(amount).trigger('change');
+        //             }
 
-                    // Set or update hidden service_id input
-                    let $serviceIdInput = $formRow.find(`#service_id_${counter}`);
-                    if ($serviceIdInput.length) {
-                        $serviceIdInput.val(serviceId);
-                    } else {
-                        $('<input>')
-                            .attr({
-                                type: 'hidden',
-                                name: `services[${counter}][service_id]`,
-                                id: `service_id_${counter}`,
-                                value: serviceId
-                            })
-                            .appendTo($formRow);
-                    }
-                });
-            });
-        });
-
-          function removeService(id) {
-    // Remove the element
-    $(`.service-item[data-id="${id}"]`).remove();
-
-    // Re-index remaining services
-    $('#prestazioniContainer .service-item').each(function(index) {
-        const newIndex = index + 1;
-
-        // Update container index
-        $(this).attr('data-id', newIndex);
-        $(this).find('.service-number').text(newIndex);
-
-        // Update all relevant attributes
-        $(this).find('[name], [id]').each(function() {
-            if (this.name) {
-                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
-            }
-            if (this.id) {
-                this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
-            }
-        });
-
-        // Update remove button
-        const $removeBtn = $(this).find('.remove-service');
-        $removeBtn.attr('onclick', `removeService(${newIndex})`);
-
-        // Optional: hide remove button for first item
-        if (index === 0) {
-            $removeBtn.addClass('d-none');
-        } else {
-            $removeBtn.removeClass('d-none');
-        }
-    });
-
-    // Update global counter
-    serviceCounter = $('#prestazioniContainer .service-item').length;
-
+        //             // Set or update hidden service_id input
+        //             let $serviceIdInput = $formRow.find(`#service_id_${counter}`);
+        //             if ($serviceIdInput.length) {
+        //                 $serviceIdInput.val(serviceId);
+        //             } else {
+        //                 $('<input>')
+        //                     .attr({
+        //                         type: 'hidden',
+        //                         name: `services[${counter}][service_id]`,
+        //                         id: `service_id_${counter}`,
+        //                         value: serviceId
+        //                     })
+        //                     .appendTo($formRow);
+        //             }
+        //         });
+        //     });
+        // });
+        $(document).ready(function () {
+    initializeUpdateFields();
     calculateTotals();
-}
+});
+
+        const specializations = @json($specializations);
+        const vats = @json($vats);
+     
+
 
 
         function updateDoctorOptions(serviceId, specializationId) {
@@ -891,105 +873,151 @@
                 }
             });
         }
+        function initializeUpdateFields() {
+    $('.service-item').each(function () {
+        const $item = $(this);
+        const id = $item.data('uuid');
 
-        @php $serviceCounter = count($invoice->products);
-        @endphp
 
-        let serviceCounter = "{{ $serviceCounter}}";
+        const $specialization = $(`#specialization_${id}`);
+        const $doctor = $(`#doctor_${id}`);
 
-        function addService() {
-            serviceCounter++;
+        // Initialize Select2
+        $specialization.select2({ width: '100%', placeholder: 'Seleziona' });
+        $doctor.select2({ width: '100%', placeholder: 'Seleziona' });
 
-            const $container = $('#prestazioniContainer');
-            $container.find('.prestazioni-vuoto').remove();
+        // On specialization change
+        $specialization.on('change', function () {
+            updateDoctorOptions(id, this.value);
+        });
 
-            const html = `
-    <div class="service-item" data-id="${serviceCounter}">
+        // On doctor change
+        $doctor.on('select2:select', function () {
+            const selected = $(this).find('option:selected');
+            const price = selected.data('amount');
+            const serviceId = selected.data('service-id');
+
+            if (price !== undefined) {
+                $(`#price_${id}`).val(price).trigger('change');
+            }
+
+            $(`#service_id_${id}`).val(serviceId);
+        });
+    });
+}
+
+        let serviceUUID = Date.now(); // ensures unique IDs for new services
+
+function addService() {
+    const uuid = 'new_' + serviceUUID++;
+    const html = generateServiceHTML(uuid);
+    $('#prestazioniContainer').append(html);
+    initializeSelects(uuid);
+    renumberServices();
+    calculateTotals();
+}
+function generateServiceHTML(uuid) {
+    return `
+    <div class="service-item" data-uuid="${uuid}">
         <div class="service-header">
-            <span class="service-number">${serviceCounter}</span>
-            <button type="button" class="remove-service" onclick="removeService(${serviceCounter})">
+            <span class="service-number"></span>
+            <button type="button" class="remove-service" onclick="removeService('${uuid}')">
                 <i class="fas fa-times"></i>
             </button>
         </div>
         <div class="form-row">
             <div class="form-col-2">
-                <div class="form-group">
-                    <label class="form-label">Specializzazione</label>
-                    <select class="form-control specialization-select"
-                            name="services[${serviceCounter}][specialization]"
-                            id="specialization_${serviceCounter}"
-                            onchange="updateDoctorOptions(${serviceCounter}, this.value)">
-                        <option value="">Select</option>
-                        ${specializations.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-                    </select>
-                </div>
+                <label>Specializzazione</label>
+                <select class="form-control specialization-select" name="services[${uuid}][specialization]" id="specialization_${uuid}">
+                    <option value="">Select</option>
+                  ${specializations.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                </select>
             </div>
 
             <div class="form-col-4">
-                <div class="form-group">
-                    <label class="form-label">Medico</label>
-                    <select class="form-control doctor-select"
-                            name="services[${serviceCounter}][doctor]"
-                            id="doctor_${serviceCounter}">
-                        <option value="">Select</option>
-                    </select>
-                </div>
+                <label>Medico</label>
+                <select class="form-control doctor-select" name="services[${uuid}][doctor]" id="doctor_${uuid}" data-counter="${uuid}">
+                    <option value="">Select</option>
+                </select>
             </div>
 
             <div class="form-col-2">
-                <div class="form-group">
-                    <label class="form-label">Prezzo (€)</label>
-                    <input type="number" class="form-control price-input"
-                           name="services[${serviceCounter}][price]"
-                           id="price_${serviceCounter}"
-                           step="0.01"
-                           onchange="calculateTotals()">
-                </div>
+                <label>Prezzo (€)</label>
+                <input type="number" class="form-control price-input" name="services[${uuid}][price]" id="price_${uuid}" step="0.01" onchange="calculateTotals()">
             </div>
 
             <div class="form-col-2">
-                <div class="form-group">
-                    <label class="form-label">IVA</label>
-                    <select class="form-control vat-select"
-                            name="services[${serviceCounter}][vat]"
-                            onchange="calculateTotals()">
-                        <option value="">Selezonia</option>
-                        ${vats.map(v => `<option value="${v.value}" ${v.id == 35 ? 'selected' : ''}>${v.name}</option>`).join('')}
-                    </select>
-                </div>
+                <label>IVA</label>
+                <select class="form-control vat-select" name="services[${uuid}][vat_id]" id="vat_${uuid}" onchange="calculateTotals()">
+                     ${vats.map(v => `<option value="${v.id}" data-value="${v.value}" ${v.id == 35 ? 'selected' : ''}>${v.name}</option>`).join('')}
+                </select>
             </div>
 
-            <input type="hidden" name="services[${serviceCounter}][service_id]" id="service_id_${serviceCounter}">
+            <input type="hidden" name="services[${uuid}][service_id]" id="service_id_${uuid}">
+            <input type="hidden" name="services[${uuid}][vat_amount]" id="vat_amount_${uuid}">
+            <input type="hidden" name="services[${uuid}][product_total]" id="product_total_${uuid}">
         </div>
     </div>`;
+}
+function initializeSelects(uuid) {
+    const $specialization = $(`#specialization_${uuid}`);
+    const $doctor = $(`#doctor_${uuid}`);
 
-            $container.append(html);
+    $specialization.select2({ width: '100%' });
+    $doctor.select2({ width: '100%' });
 
-            // Apply Select2 to new selects
-            $(`#specialization_${serviceCounter}`).select2({
-                width: '100%',
-                placeholder: 'Seleziona'
-            });
-            $(`#doctor_${serviceCounter}`).select2({
-                width: '100%',
-                placeholder: 'Seleziona'
-            });
+    $specialization.on('change', function () {
+        updateDoctorOptions(uuid, this.value);
+    });
 
-            // Handle doctor change
-            $(`#doctor_${serviceCounter}`).on('select2:select', function(e) {
-                const selected = $(this).find('option:selected');
-                const price = selected.data('amount');
-                const serviceId = selected.data('service-id');
+    $doctor.on('select2:select', function () {
+        const selected = $(this).find('option:selected');
+        const price = selected.data('amount');
+        const serviceId = selected.data('service-id');
 
-                // Set price if available
-                if (price !== undefined) {
-                    $(`#price_${serviceCounter}`).val(price).trigger('change');
-                }
-
-                // Set hidden service_id
-                $(`#service_id_${serviceCounter}`).val(serviceId);
-            });
+        if (price !== undefined) {
+            $(`#price_${uuid}`).val(price).trigger('change');
         }
+
+        $(`#service_id_${uuid}`).val(serviceId);
+    });
+}
+function renumberServices() {
+    $('#prestazioniContainer .service-item').each(function (i) {
+        $(this).find('.service-number').text(i + 1);
+        $(this).find('.remove-service').toggleClass('d-none', i === 0);
+    });
+}
+function removeService(uuid) {
+    // Remove the service block
+    $(`.service-item[data-uuid="${uuid}"]`).remove();
+
+    // Re-index all remaining services (for consistent name/id/indexing)
+    $('#prestazioniContainer .service-item').each(function(index) {
+        const $item = $(this);
+        const newIndex = index;
+
+        $item.find('.service-number').text(newIndex + 1);
+
+        // Update name and id attributes
+        $item.find('[name], [id]').each(function () {
+            if (this.name) {
+                this.name = this.name.replace(/services\[\d+\]/, `services[${newIndex}]`);
+            }
+            if (this.id) {
+                this.id = this.id.replace(/_(\d+)$/, `_${newIndex}`);
+            }
+        });
+
+        // Update remove button onclick with current uuid
+        const currentUuid = $item.data('uuid');
+        $item.find('.remove-service').attr('onclick', `removeService(${currentUuid})`);
+    });
+
+    // Recalculate totals after removal
+    calculateTotals();
+}
+
 
 
 
@@ -1027,90 +1055,77 @@
     }
 });
 
-        function calculateTotals() {
-    const $prestazioniItems = $('.service-item');
+function calculateTotals() {
+    const $serviceItems = $('.service-item');
 
-    let imponibile = 0;
-    let nonImponibile = 0;
-    let totaleIva = 0;
+    let taxable = 0;
+    let nonTaxable = 0;
+    let totalVat = 0;
+    let totalAmount = 0;
 
-    // Loop over all service items
-    $prestazioniItems.each(function () {
+    $serviceItems.each(function () {
         const $item = $(this);
-        const prezzo = parseFloat($item.find('.price-input').val()) || 0;
-        const ivaPerc = parseFloat($item.find('.vat-select').val()) || 0;
+        const uuid = $item.data('uuid');
+        const price = parseFloat($item.find('.price-input').val()) || 0;
+        const $vatOption = $item.find('.vat-select option:selected');
+        const vatPercent = parseFloat($vatOption.data('value')) || 0;
 
-        if (ivaPerc === 0) {
-            nonImponibile += prezzo;
+        let vatAmount = 0;
+        if (vatPercent === 0) {
+            nonTaxable += price;
         } else {
-            imponibile += prezzo;
-            totaleIva += prezzo * (ivaPerc / 100);
+            taxable += price;
+            vatAmount = price * (vatPercent / 100);
+            totalVat += vatAmount;
         }
+
+        const productTotal = price + vatAmount;
+        totalAmount += productTotal;
+
+        // Hidden field values update
+        $(`#vat_amount_${uuid}`).val(vatAmount.toFixed(2));
+        $(`#product_total_${uuid}`).val(productTotal.toFixed(2));
     });
 
-    const baseAmount = imponibile + nonImponibile + totaleIva;
-    let bollo = baseAmount > 77.47 ? 2.00 : 0.00;
+    const shouldApplyStamp = totalAmount > 77.47;
+    const stamp = shouldApplyStamp ? 2.00 : 0.00;
+    const documentTotal = totalAmount + stamp;
 
-    let totaleDocumento = baseAmount + bollo;
-    let importoAssicurazione = 0;
-    let totaleDaPagare = totaleDocumento;
+    let insuranceAmount = 0;
+    let amountToPay = documentTotal;
 
-    const hasAssicurazione = $('#hasAssicurazione').is(':checked');
-    const copreBollo = $('#copreBollo').is(':checked');
-    const franchigia = parseFloat($('[name="deductible_amount"]').val()) || 0;
-    const $assItem = $('#caricoAssicurazione');
+    const hasInsurance = $('#hasAssicurazione').is(':checked');
+    const coversStamp = $('#copreBollo').is(':checked');
+    const deductible = parseFloat($('[name="deductible_amount"]').val()) || 0;
 
-    if (hasAssicurazione) {
-        if (copreBollo) {
-            // Bollo is covered by insurance
-            totaleDocumento = baseAmount + bollo;
-            if (franchigia < baseAmount) {
-                importoAssicurazione = totaleDocumento - franchigia;
-                totaleDaPagare = franchigia;
-            } else {
-                importoAssicurazione = totaleDocumento;
-                totaleDaPagare = 0;
-            }
-        } else {
-            // Bollo is paid by patient
-            totaleDocumento = baseAmount + bollo;
-            if (franchigia < totaleDocumento) {
-                importoAssicurazione = totaleDocumento - franchigia;
-                totaleDaPagare = franchigia;
-            } else {
-                importoAssicurazione = 0;
-                totaleDaPagare = totaleDocumento;
-            }
-        }
+    if (hasInsurance) {
+        const uncoveredStamp = coversStamp ? 0 : stamp;
+        insuranceAmount = Math.max(0, documentTotal - deductible - uncoveredStamp);
+        amountToPay = documentTotal - insuranceAmount;
 
-        $assItem.show();
+        $('#caricoAssicurazione').show();
     } else {
-        importoAssicurazione = 0;
-        totaleDaPagare = totaleDocumento;
-        $assItem.hide();
+        $('#caricoAssicurazione').hide();
     }
 
-    // Format Euro
-    const formatEuro = (val) =>
-        '€' + val.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Euro formatting
+    const formatEuro = (value) =>
+        '€' + value.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
-    // Update UI values
-    $('#imponibile').text(formatEuro(imponibile));
-    $('#nonImponibile').text(formatEuro(nonImponibile));
-    $('#totaleIva').text(formatEuro(totaleIva));
-    $('#bollo').text(formatEuro(bollo));
-    $('#totaleDocumento').text(formatEuro(totaleDocumento));
-    $('#importoAssicurazione').text(formatEuro(importoAssicurazione));
-    $('#totaleDaPagare').text(formatEuro(totaleDaPagare));
+    // Update summary UI
+    $('#imponibile').text(formatEuro(taxable));
+    $('#nonImponibile').text(formatEuro(nonTaxable));
+    $('#totaleIva').text(formatEuro(totalVat));
+    $('#bollo').text(formatEuro(stamp));
+    $('#totaleDocumento').text(formatEuro(documentTotal));
+    $('#importoAssicurazione').text(formatEuro(insuranceAmount));
+    $('#totaleDaPagare').text(formatEuro(amountToPay));
 
-    // Hidden inputs
-    $('#final_amount').val(totaleDaPagare.toFixed(2));
-
-    if (!$('#total_amount').length) {
-        $('#caricoAssicurazione').append('<input type="hidden" id="total_amount" name="total_amount">');
-    }
-    $('#total_amount').val(baseAmount.toFixed(2));
+    // Update hidden fields
+    $('#final_amount').val(amountToPay.toFixed(2));
+    $('#total_amount').val(documentTotal.toFixed(2));
 }
+
 
 
 

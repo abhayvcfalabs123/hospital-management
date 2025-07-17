@@ -437,7 +437,7 @@ public function printPDF($id)
         }])->where('id', $id)
             ->where('document_is_delete', 0)
             ->first();
-        // dd($invoice?->insurance);
+        // dd($invoice->products);
 
         return view('admin.invoices.show', compact('invoice'));
     }
@@ -463,7 +463,7 @@ public function printPDF($id)
         }])->where('id', $id)
             ->where('document_is_delete', 0)
             ->first();
-        // dd($invoice?->documentPaymentTransactions?->payment_date);
+        // dd($invoice?->products);
 
         $specializations = Category::where('status', 1)
             ->where('is_deleted', 0)
@@ -505,59 +505,60 @@ public function printPDF($id)
                  'is_stamp' => $request->is_stamp === 'on' ? 1 : 0,
                  'stamp' => $request->stamp_number,
              ]);
-     
-             // Step 1: Get existing product IDs for this document
              $existingProductIds = DocumentProduct::where('document_id', $id)->pluck('id')->toArray();
      
              // Step 2: Track IDs from the request
              $submittedProductIds = [];
      
-             foreach ($request->services as $service) {
-                 if (!empty($service['product_id'])) {
-                     $submittedProductIds[] = (int) $service['product_id'];
-                 }
-     
-                 $product = DocumentProduct::find($service['product_id'] ?? null);
-     
-                 if ($product) {
-                     $product->update([
-                         'doctor_id' => $service['doctor'],
-                         'price' => (float) $service['price'],
-                         'vat' => $service['vat'],
-                         'total_vat' => (float) $service['vat'],
-                         'total_withoutvat' => (float) $service['price'],
-                         'total' => (float) $service['price'],
-                         'service_id' => $service['service_id'],
-                     ]);
-                 } else {
-                     DocumentProduct::create([
-                         'code' => '',
-                         'product_id' => null,
-                         'document_id' => $document->id,
-                         'price' => (float) $service['price'],
-                         'quantity' => 1,
-                         'vat' => $service['vat'],
-                         'discount' => 0,
-                         'price_discounted' => (float) $service['price'],
-                         'total_vat' => (float) $service['vat'],
-                         'total_withoutvat' => (float) $service['price'],
-                         'u_measure' => null,
-                         'total' => (float) $service['price'],
-                         'type' => 1,
-                         'created_at' => now(),
-                         'updated_at' => now(),
-                         'doctor_id' => $service['doctor'],
-                         'doc_info_id' => $service['doctor'] ?? null,
-                         'service_id' => $service['service_id'],
-                     ]);
-                 }
-             }
-     
-             // Step 3: Delete removed products
-             $idsToDelete = array_diff($existingProductIds, $submittedProductIds);
-             if (!empty($idsToDelete)) {
-                 DocumentProduct::whereIn('id', $idsToDelete)->delete();
-             }
+             foreach ($request->services as $key => $service) {
+                $productId = isset($service['product_id']) ? (int) $service['product_id'] : null;
+            
+                if ($productId) {
+                    $submittedProductIds[] = $productId;
+            
+                    $product = DocumentProduct::find($productId);
+            
+                    if ($product) {
+                        $product->update([
+                            'doctor_id' => $service['doctor'],
+                            'price' => (float) $service['price'],
+                            'vat' => $service['vat_id'], // fix here
+                            'total_vat' => (float) $service['vat_amount'],
+                            'total_withoutvat' => (float) $service['price'],
+                            'total' => (float) $service['product_total'],
+                            'service_id' => $service['service_id'],
+                        ]);
+                    }
+                } else {
+                    // New product
+                    DocumentProduct::create([
+                        'code' => '',
+                        'product_id' => null,
+                        'document_id' => $document->id,
+                        'price' => (float) $service['price'],
+                        'quantity' => 1,
+                        'vat' => $service['vat_id'],
+                        'discount' => 0,
+                        'price_discounted' => (float) $service['price'],
+                        'total_vat' => (float) $service['vat_amount'],
+                        'total_withoutvat' => (float) $service['price'],
+                        'u_measure' => null,
+                        'total' => (float) $service['product_total'],
+                        'type' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                        'doctor_id' => $service['doctor'],
+                        'doc_info_id' => $service['doctor'] ?? null,
+                        'service_id' => $service['service_id'],
+                    ]);
+                }
+            }
+            $idsToDelete = array_diff($existingProductIds, $submittedProductIds);
+if (!empty($idsToDelete)) {
+    DocumentProduct::whereIn('id', $idsToDelete)->delete();
+}
+
+            
      
              // Payment update...
              $payment = DocumentPayment::where('document_id', $id)->first();
