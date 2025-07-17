@@ -123,6 +123,7 @@ class VisitController extends Controller
         $specializations = Category::where('status', 1)
             ->where('is_deleted', 0)
             ->select('id', 'name')
+            ->orderBy('name')
             ->get();
 
         return view('admin.visit.create', compact('customers', 'specializations'));

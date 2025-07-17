@@ -14,6 +14,8 @@ class MedicalController extends Controller
     {
         $doctors = DoctorInfo::query()
         ->whereHas('appointmentProducts')
+        ->orderBy('first_name')
+        ->orderBy('last_name')
         ->get();
             return view('admin.medical_calendar.index', compact('doctors'));
     }
