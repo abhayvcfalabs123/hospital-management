@@ -99,75 +99,61 @@
                         <h4 class="card-title">Selezione Esami</h4>
                     </div>
                     <div class="card-body">
-                        <div class="exams-selection">
-                            <div class="form-row">
-                                <div class="form-col-2">
-                                    <div class="form-group">
-                                        <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <select id="categoria" name="" multiple class="form-control form-select">
-                                            @foreach ($examCategories as $examCategory)
-                                                <option value="{{ $examCategory->id }}"
-                                                    @if (in_array($examCategory->id, $selectedExamCategories)) selected @endif>
-                                                    {{ $examCategory->title }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-
-
-                                    </div>
-                                </div>
-                                <div class="form-col-2">
-                                    <div class="form-group">
-                                        <label class="form-label">Esami Disponibili</label>
-                                        <div id="esamiDisponibili" class="esami-container">
-
-                                            @if ($exam->examTypes->isNotEmpty())
-                                                @foreach ($exam->examTypes as $esame)
-                                                    <div class="exam-item border rounded p-2 mb-2 position-relative">
-                                                        <input type="checkbox" name="exam_types[]"
-                                                            id="esame_{{ $esame->id }}" value="{{ $esame->id }}"
-                                                            {{ in_array($esame->id, $selectedExamTypeIds ?? []) ? 'checked' : '' }}
-                                                            onchange="toggleEsame({{ $esame->id }}, '{{ $esame->examCategory->id }}')">
-                                                        <div class="exam-details ms-2">
-                                                         <div class="d-flex justify-content-between">
-                                                               <div class="exam-name fw-bold">{{ $esame->name }}</div>
-                                                            <div> <span
-                                                                    class="badge bg-primary text-white">
-                                                                    {{ $esame->examCategory->title }}
-                                                                </span></div>
-                                                         </div>
-                                                            <div class="exam-info text-muted">
-                                                                <span><i class="fas fa-euro-sign"></i>
-                                                                    €{{ number_format($esame->price, 2) }}</span>
-                                                                <span class="ms-3"><i class="fas fa-clock"></i>
-                                                                    {{ $esame->duration_hours }} ore</span>
-                                                            </div>
-                                                            <div class="exam-preparation small mt-1">
-                                                                <i class="fas fa-info-circle"></i>
-                                                                {{ $esame->instructions ?? '' }}
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                        <div id="examRepeaterItem" class="form-col-2">
+                            @foreach ($groupedExams as $categoryId => $examTypesGroup)
+                                <div class="row appointment-products repeater-item ">
+                                    {{-- Categoria Esami --}}
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Categoria Esami *</label>
+                                            <select name="exam_categories[]"
+                                                class="form-control form-select exam-category-select">
+                                                <option value="">Seleziona una o più categorie</option>
+                                                @foreach ($examCategories as $examCategory)
+                                                    <option value="{{ $examCategory->id }}"
+                                                        {{ $categoryId == $examCategory->id ? 'selected' : '' }}>
+                                                        {{ $examCategory->title }}
+                                                    </option>
                                                 @endforeach
-                                            @else
-                                                <p class="text-muted">Seleziona prima una categoria</p>
-                                            @endif
+                                            </select>
+                                        </div>
+                                    </div>
 
+                                    {{-- Dottore (Exam Types) --}}
+                                    <div class="col-md-6">
+                                        <div class="form-group add_form_group">
+                                            <label class="form-label">Dottore *</label>
+                                            <div class="add_button_rows d-flex flex-wrap position-relative">
+                                                <div class="inputdiv">
+                                                    <select name="exam_types[]" class="form-control form-select doctor-select"
+                                                        multiple>
+                                                        @php
+                                                            $examTypeOptions =
+                                                                $examCategories->firstWhere('id', $categoryId)?->examType ??
+                                                                collect();
+                                                        @endphp
+                                                        @foreach ($examTypeOptions as $examType)
+                                                            <option value="{{ $examType->id }}"
+                                                                {{ in_array($examType->id, $selectedExamTypeIds) ? 'selected' : '' }}>
+                                                                {{ $examType->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="btndiv add_btn_colm">
+                                                    <button type="button"
+                                                    class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
+                                                    title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
+                                                    <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
+                                                </button>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <!-- Esami selezionati -->
-
-                            <div id="esamiSelezionati" class="selected-exams" style="display: none;">
-                                <h5>Esami Selezionati</h5>
-                                <div id="esamiSelezionatiList" class="selected-exams-list">
-
-                                </div>
-
-                            </div>
+                            @endforeach
                         </div>
+
                     </div>
                 </div>
 
@@ -182,8 +168,8 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="date" id="dataRichiesta" name="requested_date" class="form-control disableInput"
-                                        value="{{ $exam->requested_date }}">
+                                    <input type="date" id="dataRichiesta" name="requested_date"
+                                        class="form-control disableInput" value="{{ $exam->requested_date }}">
                                 </div>
                             </div>
                             <div class="form-col-2">
@@ -579,10 +565,101 @@
         <script>
             const selectedExamsPerCategory = {};
             let currentCategories = [];
-            $('#categoria').select2({
-                placeholder: 'Seleziona una o più categorie',
-                width: '100%',
-                theme: 'default'
+            $(document).on('change', '.exam-category-select', function() {
+                var selectedCategory = $(this).val();
+                const wrapper = $(this).closest('.repeater-item');
+                const $doctorSelect = wrapper.find('.doctor-select');
+                const esamiContainer = wrapper.find('#esamiDisponibili');
+                esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+
+                $.ajax({
+                    url: "{{ route('exams.type-by-category') }}",
+                    type: 'GET',
+                    data: {
+                        category_ids: selectedCategory
+                    },
+                    success: function(response) {
+                        esamiContainer.html(''); // Clear loader
+                        if (response.success && response.data.length > 0) {
+                            $doctorSelect.empty();
+                            $doctorSelect.append('<option value="">Seleziona un dottore</option>');
+                            response.data.forEach(function(exam) {
+                                $doctorSelect.append($('<option>', {
+                                    value: exam.id,
+                                    text: exam.name
+                                }));
+                            });
+                        } else {
+                            $doctorSelect.html('<option value="">Nessun dottore disponibile</option>');
+                        }
+                    },
+                    error: function() {
+                        esamiContainer.html('<p class="text-danger">Errore nel recupero degli esami.</p>');
+                    }
+                });
+            });
+
+            $(document).on('click', '.addExamBtn', function() {
+                const $current = $(this).closest('.repeater-item');
+                const $clone = $current.clone();
+
+                // Get the select in the clone
+                const $clonedDoctorSelect = $clone.find('.doctor-select');
+                const $examCategorySelect = $clone.find('.exam-category-select');
+
+
+                // Clean old select2 UI if cloned from an initialized one
+                $clonedDoctorSelect.next('.select2').remove(); // remove select2 UI
+                $clonedDoctorSelect.removeClass('select2-hidden-accessible'); // remove select2 tracking class
+                $clonedDoctorSelect.removeAttr('data-select2-id').removeAttr('aria-hidden'); // optional cleanup
+
+                // Reset options in the cloned select
+                $clonedDoctorSelect
+                    .empty()
+                    .append('<option value="">Seleziona un dottore</option>');
+
+                $examCategorySelect.val('');
+
+                $clone.find('.text-danger, .text-muted,.invalid-feedback').remove();
+
+                const $btn = $clone.find('.addExamBtn');
+                $btn.removeClass('addExamBtn')
+                    .addClass('removeExamBtn')
+                    .attr('id', 'removeBtn')
+                    .attr('title', 'Rimuovi')
+                    .html('<i class="fas fa-minus"></i>');
+
+                $('#examRepeaterItem').append($clone);
+
+                // ✅ Safely re-init Select2 on new clone
+                $clonedDoctorSelect.select2({
+                    placeholder: "Seleziona un dottore",
+                    allowClear: true,
+                    language: {
+                        noResults: function() {
+                            return "Nessun risultato trovato";
+                        }
+                    }
+                });
+            });
+
+
+
+            $(document).on('click', '.removeExamBtn', function() {
+                const $current = $(this).closest('.repeater-item');
+                if ($('#examRepeaterItem .repeater-item').length > 1) {
+                    $current.remove();
+                }
+            });
+
+            $('.doctor-select').select2({
+                placeholder: "Seleziona un dottore",
+                allowClear: true,
+                language: {
+                    noResults: function() {
+                        return "Nessun risultato trovato";
+                    }
+                }
             });
 
             function loadMultipleCategoryExams(categoryIds) {
@@ -700,68 +777,161 @@
 
 
 
+            // $('#updateExamFormBTn').on('click', function(e) {
+            //     e.preventDefault();
+            //     let isValid = true;
+            //     $(".error-message").hide();
+            //     let errors = [];
+
+            //     // Clear previous errors
+            //     document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            //     document.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
+
+
+
+            //     // Validate exam category
+            //     const categoria = document.getElementById('categoria');
+            //     if (!categoria.value) {
+            //         isValid = false;
+            //         showError('categoria', 'Seleziona una categoria');
+            //     }
+
+            //     // Validate at least one exam is selected
+            //     const selectedExams = document.querySelectorAll('#esamiDisponibili input[type="checkbox"]:checked');
+            //     if (selectedExams.length === 0) {
+            //         isValid = false;
+            //         showGeneralError('esamiDisponibili', 'Seleziona almeno un esame');
+            //     }
+
+
+
+
+
+            //     // If all valid, submit the form
+            //     if (!isValid) {
+            //         return;
+            //     }
+
+            //     // Helper: show field-specific error
+            //     function showError(id, message) {
+            //         const input = document.getElementById(id);
+            //         input.classList.add('is-invalid');
+            //         const errorDiv = document.createElement('div');
+            //         errorDiv.className = 'invalid-feedback';
+            //         errorDiv.innerText = message;
+            //         input.parentNode.appendChild(errorDiv);
+            //     }
+
+            //     // Helper: show general error (for checkboxes etc.)
+            //     function showGeneralError(containerId, message) {
+            //         const container = document.getElementById(containerId);
+            //         const errorDiv = document.createElement('div');
+            //         errorDiv.className = 'text-danger mt-2 error-message';
+            //         errorDiv.innerText = message;
+            //         container.appendChild(errorDiv);
+            //     }
+
+
+
+            //     var $form = $('#newExamForm');
+            //     var data = $form.serialize();
+
+            //     // Clear previous validation errors
+            //     $form.find('.is-invalid').removeClass('is-invalid');
+            //     $form.find('.invalid-feedback').remove();
+
+            //     $.ajax({
+            //         url: "{{ route('exams.update', $exam->id) }}",
+            //         type: 'PUT',
+            //         data: data,
+            //         headers: {
+            //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            //         },
+            //         success: function(response) {
+
+            //             if (response.success) {
+            //                 toastr.options = {
+            //                     "closeButton": true,
+            //                     "progressBar": true
+            //                 }
+            //                 toastr.success(response.message);
+            //                 window.location.href = "{{ route('exams.index') }}";
+            //             } else {
+            //                 // Show error message from response
+            //                 toastr.options = {
+            //                     "closeButton": true,
+            //                     "progressBar": true
+            //                 }
+            //                 toastr.error(response.message);
+            //             }
+            //         },
+            //         error: function(xhr) {
+            //             const message = xhr.responseJSON?.message;
+
+            //             if (xhr.status === 400 && typeof message === 'object') {
+            //                 toastr.options = {
+            //                     "closeButton": true,
+            //                     "progressBar": true
+            //                 }
+            //                 toastr.error("Si prega di compilare i campi obbligatori.");
+            //                 // Handle validation errors from message object
+            //                 $.each(message, function(fieldName, messages) {
+            //                     let $input = $form.find(`[name="${fieldName}"]`);
+            //                     console.log($input);
+
+            //                     if ($input.length === 0) {
+            //                         const convertedName = fieldName.replace(/\./g, '_');
+            //                         $input = $form.find(`[name="${convertedName}"]`);
+            //                     }
+
+            //                     if ($input.length > 0) {
+            //                         $input.addClass('is-invalid');
+            //                         const $error = $('<div class="invalid-feedback"></div>').text(
+            //                             messages[0]);
+
+            //                         if ($input.next('.invalid-feedback').length === 0) {
+            //                             $input.after($error);
+            //                         }
+            //                     }
+            //                 });
+            //             } else {
+            //                 toastr.options = {
+            //                     "closeButton": true,
+            //                     "progressBar": true
+            //                 }
+            //                 toastr.error("Internal Server Error");
+            //             }
+            //         }
+            //     });
+            // });
+
+
+
             $('#updateExamFormBTn').on('click', function(e) {
+
                 e.preventDefault();
                 let isValid = true;
                 $(".error-message").hide();
-                let errors = [];
 
                 // Clear previous errors
-                document.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
-                document.querySelectorAll('.invalid-feedback').forEach(el => el.remove());
-
-
-
-                // Validate exam category
-                const categoria = document.getElementById('categoria');
-                if (!categoria.value) {
-                    isValid = false;
-                    showError('categoria', 'Seleziona una categoria');
-                }
-
-                // Validate at least one exam is selected
-                const selectedExams = document.querySelectorAll('#esamiDisponibili input[type="checkbox"]:checked');
-                if (selectedExams.length === 0) {
-                    isValid = false;
-                    showGeneralError('esamiDisponibili', 'Seleziona almeno un esame');
-                }
-
-
-
-
-
-                // If all valid, submit the form
-                if (!isValid) {
-                    return;
-                }
-
-                // Helper: show field-specific error
-                function showError(id, message) {
-                    const input = document.getElementById(id);
-                    input.classList.add('is-invalid');
-                    const errorDiv = document.createElement('div');
-                    errorDiv.className = 'invalid-feedback';
-                    errorDiv.innerText = message;
-                    input.parentNode.appendChild(errorDiv);
-                }
-
-                // Helper: show general error (for checkboxes etc.)
-                function showGeneralError(containerId, message) {
-                    const container = document.getElementById(containerId);
-                    const errorDiv = document.createElement('div');
-                    errorDiv.className = 'text-danger mt-2 error-message';
-                    errorDiv.innerText = message;
-                    container.appendChild(errorDiv);
-                }
-
-
-
-                var $form = $('#newExamForm');
-                var data = $form.serialize();
-
-                // Clear previous validation errors
+                const $form = $('#newExamForm');
                 $form.find('.is-invalid').removeClass('is-invalid');
                 $form.find('.invalid-feedback').remove();
+
+                // Validate patient type (if applicable)
+                // const patientType = document.querySelector('input[name="patient_type"]:checked');
+                // if (!patientType) {
+                //     isValid = false;
+                //     const $el = $('[name="patient_type"]');
+                //     $el.addClass('is-invalid');
+                //     if ($el.next('.invalid-feedback').length === 0) {
+                //         $el.after('<div class="invalid-feedback d-block mt-1">Seleziona tipo paziente</div>');
+                //     }
+                // }
+
+                if (!isValid) return;
+
+                const data = $form.serialize();
 
                 $.ajax({
                     url: "{{ route('exams.update', $exam->id) }}",
@@ -771,63 +941,88 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
+                        toastr.options = {
+                            "closeButton": true,
+                            "progressBar": true
+                        }
 
                         if (response.success) {
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            }
                             toastr.success(response.message);
-                            window.location.href = "{{ route('exams.index') }}";
+                            setTimeout(() => {
+                                window.location.href = "{{ route('exams.index') }}";
+                            }, 200);
+
                         } else {
-                            // Show error message from response
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            }
                             toastr.error(response.message);
                         }
                     },
                     error: function(xhr) {
-                        const message = xhr.responseJSON?.message;
+                        const message = xhr.responseJSON?.errors;
 
-                        if (xhr.status === 400 && typeof message === 'object') {
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            }
+                        if (xhr.status === 422 && typeof message === 'object') {
                             toastr.error("Si prega di compilare i campi obbligatori.");
-                            // Handle validation errors from message object
+
                             $.each(message, function(fieldName, messages) {
                                 let $input = $form.find(`[name="${fieldName}"]`);
-                                console.log($input);
 
                                 if ($input.length === 0) {
                                     const convertedName = fieldName.replace(/\./g, '_');
                                     $input = $form.find(`[name="${convertedName}"]`);
                                 }
 
+                                // Handle exam_types as array
+                                if (fieldName === 'exam_types') {
+                                    const $selects = $form.find('.doctor-select');
+
+                                    $selects.each(function() {
+                                        const $select = $(this);
+
+                                        // Add error only if this one is empty
+                                        if (!$select.val() || $select.val().length === 0) {
+                                            $select.addClass('is-invalid');
+
+                                            const $formGroup = $select.closest(
+                                                '.form-group');
+                                            // Add message only if not already added
+                                            if ($formGroup.find('.invalid-feedback')
+                                                .length === 0) {
+                                                $formGroup.append(
+                                                    $(
+                                                        '<div class="invalid-feedback d-block mt-1"></div>'
+                                                        )
+                                                    .text(messages[0])
+                                                );
+                                            }
+                                        }
+                                    });
+                                }
+                                // Handle customer_id (search field)
+                                if (fieldName === 'customer_id') {
+                                    const $visibleField = $('#patientSearch');
+                                    $visibleField.addClass('is-invalid');
+                                    if ($visibleField.next('.invalid-feedback').length === 0) {
+                                        $visibleField.after(
+                                            $('<div class="invalid-feedback"></div>').text(
+                                                messages[0])
+                                        );
+                                    }
+                                }
+
                                 if ($input.length > 0) {
                                     $input.addClass('is-invalid');
                                     const $error = $('<div class="invalid-feedback"></div>').text(
                                         messages[0]);
-
                                     if ($input.next('.invalid-feedback').length === 0) {
                                         $input.after($error);
                                     }
                                 }
                             });
                         } else {
-                            toastr.options = {
-                                "closeButton": true,
-                                "progressBar": true
-                            }
                             toastr.error("Internal Server Error");
                         }
                     }
                 });
             });
-
 
 
 

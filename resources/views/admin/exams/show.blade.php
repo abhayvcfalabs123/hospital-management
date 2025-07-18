@@ -67,70 +67,59 @@
                         <h4 class="card-title">Selezione Esami</h4>
                     </div>
                     <div class="card-body">
-                        <div class="exams-selection">
-                            <div class="form-row">
-                                <div class="form-col-2">
-                                    <div class="form-group">
-                                        @php
-                                            // Collect unique category titles from the exam types
-                                            $categoryTitles = collect($exam->examTypes, [])
-                                                ->pluck('examCategory.title')
-                                                ->unique()
-                                                ->values();
-                                        @endphp
-                                        <label for="categoria" class="form-label">Categoria Esami *</label>
-                                        <select id="categoria" name="" multiple class="form-control form-select"
-                                            disabled>
-                                            @foreach ($examCategories as $examCategory)
-                                                <option value="{{ $examCategory->id }}"
-                                                    @if (in_array($examCategory->id, $selectedExamCategories)) selected @endif>
-                                                    {{ $examCategory->title }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-col-2">
-                                    <div class="form-group">
-                                        <label class="form-label">Esami Disponibili</label>
-                                        <div id="esamiDisponibili" class="esami-container">
-                                            @if ($exam->examTypes->isNotEmpty())
-                                                @foreach ($exam->examTypes as $esame)
-                                                    <div class="exam-item">
-
-                                                        <div class="exam-details">
-                                                            <div class="d-flex justify-content-between">
-                                                                <div class="exam-name fw-bold">{{$esame->name}}</div>
-                                                                <div>
-                                                                    <span class="badge bg-primary text-white ">
-                                                                        {{$esame->examCategory->title}}
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="exam-info">
-                                                                <span><i class="fas fa-euro-sign"></i>
-                                                                    €{{ number_format($esame->price, 2) }}</span>
-                                                                <span><i class="fas fa-clock"></i>
-                                                                    {{ $esame->duration_hours }} ore</span>
-                                                            
-                                                            </div>
-                                                            <div class="exam-preparation">
-                                                                <small><i class="fas fa-info-circle"></i>
-                                                                    {{ $esame->instructions ?? '' }}</small>
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
+                        <div id="examRepeaterItem" class="form-col-2">
+                            @foreach ($groupedExams as $categoryId => $examTypesGroup)
+                                <div class="row appointment-products repeater-item align-items-end">
+                                    {{-- Categoria Esami --}}
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Categoria Esami *</label>
+                                            <select name="exam_categories[]"
+                                                class="form-control form-select exam-category-select" disabled>
+                                                <option value="">Seleziona una o più categorie</option>
+                                                @foreach ($examCategories as $examCategory)
+                                                    <option value="{{ $examCategory->id }}"
+                                                        {{ $categoryId == $examCategory->id ? 'selected' : '' }}>
+                                                        {{ $examCategory->title }}
+                                                    </option>
                                                 @endforeach
-                                            @else
-                                                <p>Exam Types Not Found</p>
-                                            @endif
+                                            </select>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
 
+                                    {{-- Dottore (Exam Types) --}}
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <label class="form-label">Dottore *</label>
+                                            <select name="exam_types[]" class="form-control form-select doctor-select"
+                                                multiple disabled>
+                                                @php
+                                                    $examTypeOptions =
+                                                        $examCategories->firstWhere('id', $categoryId)?->examType ??
+                                                        collect();
+                                                @endphp
+                                                @foreach ($examTypeOptions as $examType)
+                                                    <option value="{{ $examType->id }}"
+                                                        {{ in_array($examType->id, $selectedExamTypeIds) ? 'selected' : '' }}>
+                                                        {{ $examType->name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    {{-- Add/Remove Button --}}
+                                    {{-- <div class="col-md-1 d-flex align-items-end mb-3 add_btn_colm">
+                                        <button type="button"
+                                            class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
+                                            title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
+                                            <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
+                                        </button>
+                                    </div> --}}
+                                </div>
+                            @endforeach
                         </div>
+
                     </div>
                 </div>
 
@@ -202,22 +191,22 @@
                         </div>
 
                         <!-- <div class="form-group">
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                                                        class="form-check-input">
-                                                                    <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
-                                                                        Immediatamente</label>
-                                                                </div>
-                                                            </div> -->
+                                                                        <div class="form-check">
+                                                                            <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
+                                                                                class="form-check-input">
+                                                                            <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
+                                                                                Immediatamente</label>
+                                                                        </div>
+                                                                    </div> -->
 
                         <!-- <div class="form-group">
-                                                                <div class="form-check">
-                                                                    <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                                                        class="form-check-input" checked>
-                                                                    <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
-                                                                        Paziente</label>
-                                                                </div>
-                                                            </div> -->
+                                                                        <div class="form-check">
+                                                                            <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
+                                                                                class="form-check-input" checked>
+                                                                            <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
+                                                                                Paziente</label>
+                                                                        </div>
+                                                                    </div> -->
                     </div>
                 </div>
 
@@ -515,10 +504,20 @@
         </style>
 
         <script>
-            $('#categoria').select2({
-                placeholder: 'Seleziona una o più categorie',
-                width: '100%',
-                theme: 'default'
+            // $('#categoria').select2({
+            //     placeholder: 'Seleziona una o più categorie',
+            //     width: '100%',
+            //     theme: 'default'
+            // });
+
+             $('.doctor-select').select2({
+                placeholder: "Seleziona un dottore",
+                allowClear: true,
+                language: {
+                    noResults: function() {
+                        return "Nessun risultato trovato";
+                    }
+                }
             });
             // Gestione selezione paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {

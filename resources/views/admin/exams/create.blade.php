@@ -238,8 +238,9 @@
                     <div class="card-header">
                         <h4 class="card-title">Selezione Esami</h4>
                     </div>
-                    <div id="examRepeaterItem" class="form-col-2">
-                        <div class="row appointment-products repeater-item align-items-end">
+              <div class="card-body">
+                      <div id="examRepeaterItem" class="form-col-2">
+                        <div class="row appointment-products repeater-item">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Categoria Esami *</label>
@@ -252,23 +253,26 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-5">
-                                <div class="form-group">
+                            <div class="col-md-6">
+                                <div class="form-group add_form_group">
                                     <label class="form-label">Dottore *</label>
-                                    <select name="exam_types[]" class="form-control form-select doctor-select" multiple>
-                                        {{-- <option value="">Seleziona un dottore</option> --}}
-                                    </select>
+                                    <div class="add_button_rows d-flex flex-wrap position-relative">
+                                        <div class="inputdiv">
+                                            <select name="exam_types[]" class="form-control form-select doctor-select" multiple>
+                                                {{-- <option value="">Seleziona un dottore</option> --}}
+                                            </select>
+                                        </div>
+                                        <div class="btndiv add_btn_colm">
+                                            <button type="button" class="btn btn-outline-danger addExamBtn" title="Aggiungi">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="col-md-1 d-flex align-items-end mb-3 add_btn_colm">
-                                <!-- Add button with plus icon -->
-                                <button type="button" class="btn btn-outline-danger addExamBtn" title="Aggiungi">
-                                    <i class="fas fa-plus"></i>
-                                </button>
                             </div>
                         </div>
                     </div>
+              </div>
                     {{-- <div class="card-body">
                         <div class="exams-selection">
                             <div class="form-row">
@@ -319,12 +323,12 @@
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">
-                                                                                                                                        <div class="form-group">
-                                                                                                                                            <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
-                                                                                                                                            <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
-                                                                                                                                                min="<?php echo date('Y-m-d'); ?>">
-                                                                                                                                        </div>
-                                                                                                                                    </div> -->
+                                                                                                                                                        <div class="form-group">
+                                                                                                                                                            <label for="dataPrelievo" class="form-label">Data Prelievo Programmata</label>
+                                                                                                                                                            <input type="date" id="dataPrelievo" name="scheduled_date" class="form-control"
+                                                                                                                                                                min="<?php echo date('Y-m-d'); ?>">
+                                                                                                                                                        </div>
+                                                                                                                                                    </div> -->
                         </div>
 
                         <div class="form-row">
@@ -893,7 +897,10 @@
                                 "progressBar": true
                             }
                             toastr.success(response.message);
-                            window.location.href = "{{ route('exams.index') }}";
+                            setTimeout(() => {
+                                window.location.href = "{{ route('exams.index') }}";
+                            }, 200);
+
                         } else {
                             // Show error message from response
                             toastr.options = {
@@ -931,10 +938,12 @@
                                         if (!$select.val() || $select.val().length === 0) {
                                             $select.addClass('is-invalid');
 
+                                            const $formGroup = $select.closest(
+                                                '.form-group');
                                             // Add message only if not already added
-                                            if ($select.next('.invalid-feedback').length ===
-                                                0) {
-                                                $select.next('.select2').after(
+                                            if ($formGroup.find('.invalid-feedback')
+                                                .length === 0) {
+                                                $formGroup.append(
                                                     $(
                                                         '<div class="invalid-feedback d-block mt-1"></div>')
                                                     .text(messages[0])
@@ -1152,11 +1161,9 @@
 
                 // Reset options in the cloned select
                 $clonedDoctorSelect
-                    .empty()
-                    .append('<option value="">Seleziona un dottore</option>');
+                    .empty();
 
-                $clone.find('.text-danger, .text-muted').remove();
-
+                $clone.find('.text-danger, .text-muted,.invalid-feedback').remove();
                 const $btn = $clone.find('.addExamBtn');
                 $btn.removeClass('addExamBtn')
                     .addClass('removeExamBtn')
@@ -1166,15 +1173,15 @@
 
                 $('#examRepeaterItem').append($clone);
 
-                // ✅ Safely re-init Select2 on new clone
                 $clonedDoctorSelect.select2({
                     placeholder: "Seleziona un dottore",
                     allowClear: true,
+                    width: 'resolve',
                     language: {
                         noResults: function() {
                             return "Nessun risultato trovato";
                         }
-                    }
+                    },
                 });
             });
 

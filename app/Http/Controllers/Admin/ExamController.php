@@ -121,11 +121,12 @@ class ExamController extends Controller
                 'created_by'        => auth()->id(),
             ]);
 
-            $examTypes = collect($request->exam_types, [])->map(function ($type) {
-                return [
-                    'exam_type_id' => $type
-                ];
-            });
+            $examTypes = collect($request->exam_types, [])
+                ->unique()->map(function ($type) {
+                    return [
+                        'exam_type_id' => $type
+                    ];
+                });
             $exam->examTypes()->sync($examTypes);
 
             DB::commit();
@@ -165,8 +166,12 @@ class ExamController extends Controller
             ->whereNull('deleted_at')
             ->first();
 
+        $groupedExams = $exam->examTypes->groupBy('exam_category_id');
+        $examCategories = ExamCategory::with(['examType'])->get();
+
+        $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
+        $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
         $examCategories = ExamCategory::all();
-        $selectedExamCategories = ExamCategory::whereIn('id', $exam->examTypes->pluck('exam_category_id')->toArray())->pluck('id')->toArray();
 
         if (!$exam) {
             return response()->json([
@@ -177,7 +182,14 @@ class ExamController extends Controller
         }
 
 
-        return view('admin.exams.show', compact('exam', 'examCategories','selectedExamCategories'));
+        return view('admin.exams.show', compact(
+            'exam',
+            'examCategories',
+            'selectedExamCategories',
+            'selectedExamTypeIds',
+            'examCategories',
+            'groupedExams'
+        ));
     }
 
     public function examFilterSearch(Request $request)
@@ -232,44 +244,21 @@ class ExamController extends Controller
      */
     public function edit($id)
     {
-        $exam = Exam::with(['customer' => function ($customerQuery) {
-            $customerQuery->with('customerAddress');
-        }, 'examTypes'])
-            ->where('id', $id)
-            ->whereNull('deleted_at')
-            ->first();
+        $exam = Exam::with(['customer', 'customer.customerAddress', 'examTypes.examCategory'])->findOrFail($id);
 
+        $groupedExams = $exam->examTypes->groupBy('exam_category_id');
+        $examCategories = ExamCategory::with(['examType'])->get();
 
-
-
-        if (!$exam) {
-            return response()->json([
-                'status' => 404,
-                'message' => __('messages.No_records_found'),
-                'success' => false,
-            ], 404);
-        }
-
-        $examCategories = ExamCategory::all();
-        $selectedExamCategories = ExamCategory::whereIn('id', $exam->examTypes->pluck('exam_category_id')->toArray())->pluck('id')->toArray();
-
-
+        $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
         $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
-
-
-
-        // Get all exam types for the exam's category
-        $examTypes = ExamTypes::whereIn('exam_category_id', $selectedExamCategories)->get();
-
         return view('admin.exams.edit', compact(
             'exam',
             'examCategories',
-            'examTypes',
+            'selectedExamCategories',
             'selectedExamTypeIds',
-            'selectedExamCategories'
+            'groupedExams'
         ));
     }
-
 
 
     /**
@@ -299,7 +288,9 @@ class ExamController extends Controller
                 'status' => $request->status,
                 'instructions' => $request->instructions
             ]);
-            $examTypes = collect($request->exam_types, [])->map(function ($type) {
+            $examTypes = collect($request->exam_types, [])
+            ->unique()
+            ->map(function ($type) {
                 return [
                     'exam_type_id' => $type
                 ];
