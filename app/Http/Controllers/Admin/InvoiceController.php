@@ -144,7 +144,7 @@ class InvoiceController extends Controller
 
 
         // Optional ordering
-        $query->orderBy('document_create_date', 'desc');
+        $query->orderBy('id', 'desc');
 
         // Paginate
         $invoices = $query->paginate($perPage, ['*'], 'page', $page);
