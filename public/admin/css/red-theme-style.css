@@ -952,13 +952,13 @@ a {
     padding-left: 10px;
 }
 
-.select2-container--default .select2-search--inline textarea.select2-search__field {
-     min-height: 35px;
+.select2-container--default
+    .select2-search--inline
+    textarea.select2-search__field {
+    min-height: 35px;
     padding-top: 7px;
 }
 
-   
-    
 .select2-search__field {
     width: 100% !important;
 }
@@ -968,4 +968,14 @@ a {
 .add_button_rows .btndiv {
     flex: 0 0 auto;
     padding-left: 10px;
+}
+
+.remove-service {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    /* width: 30px; */
+    /* height: 30px; */
+    border-radius: 50%;
+    cursor: pointer;
 }

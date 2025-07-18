@@ -161,7 +161,7 @@ class ExamController extends Controller
             ->whereNull('deleted_at')
             ->first();
 
-        $groupedExams = $exam->examTypes->groupBy('exam_category_id');
+        $examTypes = $exam->examTypes;
         $examCategories = ExamCategory::with(['examType'])->get();
 
         $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
@@ -183,7 +183,7 @@ class ExamController extends Controller
             'selectedExamCategories',
             'selectedExamTypeIds',
             'examCategories',
-            'groupedExams'
+            'examTypes'
         ));
     }
 
@@ -241,7 +241,10 @@ class ExamController extends Controller
     {
         $exam = Exam::with(['customer', 'customer.customerAddress', 'examTypes.examCategory'])->findOrFail($id);
 
-        $groupedExams = $exam->examTypes->groupBy('exam_category_id');
+
+        $examTypes = $exam->examTypes;
+
+
         $examCategories = ExamCategory::with(['examType'])->get();
 
         $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
@@ -251,7 +254,7 @@ class ExamController extends Controller
             'examCategories',
             'selectedExamCategories',
             'selectedExamTypeIds',
-            'groupedExams'
+            'examTypes'
         ));
     }
 

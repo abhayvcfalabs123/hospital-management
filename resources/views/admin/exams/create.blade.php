@@ -255,15 +255,15 @@
 
                             <div class="col-md-6">
                                 <div class="form-group add_form_group">
-                                    <label class="form-label">Dottore *</label>
+                                    <label class="form-label">Esami *</label>
                                     <div class="add_button_rows d-flex flex-wrap position-relative">
                                         <div class="inputdiv">
-                                            <select name="exam_types[]" class="form-control form-select doctor-select" multiple>
-                                                {{-- <option value="">Seleziona un dottore</option> --}}
+                                            <select name="exam_types[]" class="form-control form-select doctor-select">
+                                                {{-- <option value="">Seleziona un esami</option> --}}
                                             </select>
                                         </div>
                                         <div class="btndiv add_btn_colm">
-                                            <button type="button" class="btn btn-outline-danger addExamBtn" title="Aggiungi">
+                                            <button type="button" class="btn btn-outline-danger addExamBtn remove-service" title="Aggiungi">
                                                 <i class="fas fa-plus"></i>
                                             </button>
                                         </div>
@@ -1130,7 +1130,7 @@
                         esamiContainer.html(''); // Clear loader
                         if (response.success && response.data.length > 0) {
                             $doctorSelect.empty();
-                            $doctorSelect.append('<option value="">Seleziona un dottore</option>');
+                            $doctorSelect.append('<option value="">Seleziona un esami</option>');
                             response.data.forEach(function(exam) {
                                 $doctorSelect.append($('<option>', {
                                     value: exam.id,
@@ -1138,7 +1138,7 @@
                                 }));
                             });
                         } else {
-                            $doctorSelect.html('<option value="">Nessun dottore disponibile</option>');
+                            $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
                         }
                     },
                     error: function() {
@@ -1169,13 +1169,13 @@
                     .addClass('removeExamBtn')
                     .attr('id', 'removeBtn')
                     .attr('title', 'Rimuovi')
-                    .html('<i class="fas fa-minus"></i>');
+                    .html('<i class="fas fa-times"></i>');
 
                 $('#examRepeaterItem').append($clone);
 
                 $clonedDoctorSelect.select2({
-                    placeholder: "Seleziona un dottore",
-                    allowClear: true,
+                    placeholder: "Seleziona un esami",
+                    allowClear: false,
                     width: 'resolve',
                     language: {
                         noResults: function() {
@@ -1195,8 +1195,8 @@
             });
 
             $('.doctor-select').select2({
-                placeholder: "Seleziona un dottore",
-                allowClear: true,
+                placeholder: "Seleziona un esami",
+                allowClear: false,
                 language: {
                     noResults: function() {
                         return "Nessun risultato trovato";

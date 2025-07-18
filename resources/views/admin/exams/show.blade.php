@@ -68,8 +68,8 @@
                     </div>
                     <div class="card-body">
                         <div id="examRepeaterItem" class="form-col-2">
-                            @foreach ($groupedExams as $categoryId => $examTypesGroup)
-                                <div class="row appointment-products repeater-item align-items-end">
+                            @foreach ($examTypes as $index => $newExam)
+                                <div class="row appointment-products repeater-item">
                                     {{-- Categoria Esami --}}
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -79,7 +79,7 @@
                                                 <option value="">Seleziona una o più categorie</option>
                                                 @foreach ($examCategories as $examCategory)
                                                     <option value="{{ $examCategory->id }}"
-                                                        {{ $categoryId == $examCategory->id ? 'selected' : '' }}>
+                                                        {{ $newExam->examCategory->id == $examCategory->id ? 'selected' : '' }}>
                                                         {{ $examCategory->title }}
                                                     </option>
                                                 @endforeach
@@ -87,38 +87,39 @@
                                         </div>
                                     </div>
 
-                                    {{-- Dottore (Exam Types) --}}
-                                    <div class="col-md-5">
-                                        <div class="form-group">
-                                            <label class="form-label">Dottore *</label>
-                                            <select name="exam_types[]" class="form-control form-select doctor-select"
-                                                multiple disabled>
-                                                @php
-                                                    $examTypeOptions =
-                                                        $examCategories->firstWhere('id', $categoryId)?->examType ??
-                                                        collect();
-                                                @endphp
-                                                @foreach ($examTypeOptions as $examType)
-                                                    <option value="{{ $examType->id }}"
-                                                        {{ in_array($examType->id, $selectedExamTypeIds) ? 'selected' : '' }}>
-                                                        {{ $examType->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
+                                    {{-- Esami --}}
+                                    <div class="col-md-6">
+                                        <div class="form-group add_form_group">
+                                            <label class="form-label">Esami *</label>
+                                            <div class="add_button_rows d-flex flex-wrap position-relative">
+                                                <div class="inputdiv">
+                                                    <select name="exam_types[]"
+                                                        class="form-control form-select doctor-select" disabled>
+                                                        @php
+                                                            $categoryId = $newExam->examCategory->id;
+                                                            $examTypeOptions = $examTypes->filter(function ($type) use (
+                                                                $categoryId,
+                                                            ) {
+                                                                return $type->examCategory->id == $categoryId;
+                                                            });
+                                                        @endphp
+
+                                                        @foreach ($examTypeOptions as $type)
+                                                            <option value="{{ $type->id }}"
+                                                                {{ $type->id == $newExam->id ? 'selected' : '' }}>
+                                                                {{ $type->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                               
+                                            </div>
                                         </div>
                                     </div>
-
-                                    {{-- Add/Remove Button --}}
-                                    {{-- <div class="col-md-1 d-flex align-items-end mb-3 add_btn_colm">
-                                        <button type="button"
-                                            class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
-                                            title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
-                                            <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
-                                        </button>
-                                    </div> --}}
                                 </div>
                             @endforeach
                         </div>
+
 
                     </div>
                 </div>
@@ -191,22 +192,22 @@
                         </div>
 
                         <!-- <div class="form-group">
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
-                                                                                class="form-check-input">
-                                                                            <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
-                                                                                Immediatamente</label>
-                                                                        </div>
-                                                                    </div> -->
+                                                                            <div class="form-check">
+                                                                                <input type="checkbox" id="creaFatturaImmediata" name="crea_fattura_immediata"
+                                                                                    class="form-check-input">
+                                                                                <label for="creaFatturaImmediata" class="form-check-label">Crea Fattura
+                                                                                    Immediatamente</label>
+                                                                            </div>
+                                                                        </div> -->
 
                         <!-- <div class="form-group">
-                                                                        <div class="form-check">
-                                                                            <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
-                                                                                class="form-check-input" checked>
-                                                                            <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
-                                                                                Paziente</label>
-                                                                        </div>
-                                                                    </div> -->
+                                                                            <div class="form-check">
+                                                                                <input type="checkbox" id="inviaPromemoria" name="invia_promemoria"
+                                                                                    class="form-check-input" checked>
+                                                                                <label for="inviaPromemoria" class="form-check-label">Invia Promemoria SMS/Email al
+                                                                                    Paziente</label>
+                                                                            </div>
+                                                                        </div> -->
                     </div>
                 </div>
 
@@ -510,9 +511,9 @@
             //     theme: 'default'
             // });
 
-             $('.doctor-select').select2({
-                placeholder: "Seleziona un dottore",
-                allowClear: true,
+            $('.doctor-select').select2({
+                placeholder: "Seleziona un esami",
+                allowClear: false,
                 language: {
                     noResults: function() {
                         return "Nessun risultato trovato";

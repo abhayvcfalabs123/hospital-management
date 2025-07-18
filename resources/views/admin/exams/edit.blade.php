@@ -8,6 +8,8 @@
     }
 </style>
 
+
+
 @section('title')
     {{ __('messages.document_title_Patient') }} | {{ __('messages.title') }}
 @endsection
@@ -100,8 +102,8 @@
                     </div>
                     <div class="card-body">
                         <div id="examRepeaterItem" class="form-col-2">
-                            @foreach ($groupedExams as $categoryId => $examTypesGroup)
-                                <div class="row appointment-products repeater-item ">
+                            @foreach ($examTypes as $index => $newExam)
+                                <div class="row appointment-products repeater-item">
                                     {{-- Categoria Esami --}}
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -111,7 +113,7 @@
                                                 <option value="">Seleziona una o più categorie</option>
                                                 @foreach ($examCategories as $examCategory)
                                                     <option value="{{ $examCategory->id }}"
-                                                        {{ $categoryId == $examCategory->id ? 'selected' : '' }}>
+                                                        {{ $newExam->examCategory->id == $examCategory->id ? 'selected' : '' }}>
                                                         {{ $examCategory->title }}
                                                     </option>
                                                 @endforeach
@@ -119,33 +121,37 @@
                                         </div>
                                     </div>
 
-                                    {{-- Dottore (Exam Types) --}}
+                                    {{-- Esami --}}
                                     <div class="col-md-6">
                                         <div class="form-group add_form_group">
-                                            <label class="form-label">Dottore *</label>
+                                            <label class="form-label">Esami *</label>
                                             <div class="add_button_rows d-flex flex-wrap position-relative">
                                                 <div class="inputdiv">
-                                                    <select name="exam_types[]" class="form-control form-select doctor-select"
-                                                        multiple>
+                                                    <select name="exam_types[]"
+                                                        class="form-control form-select doctor-select">
                                                         @php
-                                                            $examTypeOptions =
-                                                                $examCategories->firstWhere('id', $categoryId)?->examType ??
-                                                                collect();
+                                                            $categoryId = $newExam->examCategory->id;
+                                                            $examTypeOptions = $examTypes->filter(function ($type) use (
+                                                                $categoryId,
+                                                            ) {
+                                                                return $type->examCategory->id == $categoryId;
+                                                            });
                                                         @endphp
-                                                        @foreach ($examTypeOptions as $examType)
-                                                            <option value="{{ $examType->id }}"
-                                                                {{ in_array($examType->id, $selectedExamTypeIds) ? 'selected' : '' }}>
-                                                                {{ $examType->name }}
+
+                                                        @foreach ($examTypeOptions as $type)
+                                                            <option value="{{ $type->id }}"
+                                                                {{ $type->id == $newExam->id ? 'selected' : '' }}>
+                                                                {{ $type->name }}
                                                             </option>
                                                         @endforeach
                                                     </select>
                                                 </div>
                                                 <div class="btndiv add_btn_colm">
                                                     <button type="button"
-                                                    class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
-                                                    title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
-                                                    <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
-                                                </button>
+                                                        class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
+                                                        title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
+                                                        <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -166,6 +172,9 @@
 
                         <div class="form-row">
                             <div class="form-col-2">
+
+
+
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
                                     <input type="date" id="dataRichiesta" name="requested_date"
@@ -582,7 +591,7 @@
                         esamiContainer.html(''); // Clear loader
                         if (response.success && response.data.length > 0) {
                             $doctorSelect.empty();
-                            $doctorSelect.append('<option value="">Seleziona un dottore</option>');
+                            $doctorSelect.append('<option value="">Seleziona un esami</option>');
                             response.data.forEach(function(exam) {
                                 $doctorSelect.append($('<option>', {
                                     value: exam.id,
@@ -590,7 +599,7 @@
                                 }));
                             });
                         } else {
-                            $doctorSelect.html('<option value="">Nessun dottore disponibile</option>');
+                            $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
                         }
                     },
                     error: function() {
@@ -616,7 +625,7 @@
                 // Reset options in the cloned select
                 $clonedDoctorSelect
                     .empty()
-                    .append('<option value="">Seleziona un dottore</option>');
+                    .append('<option value="">Seleziona un esami</option>');
 
                 $examCategorySelect.val('');
 
@@ -633,8 +642,8 @@
 
                 // ✅ Safely re-init Select2 on new clone
                 $clonedDoctorSelect.select2({
-                    placeholder: "Seleziona un dottore",
-                    allowClear: true,
+                    placeholder: "Seleziona un esami",
+                    allowClear: false,
                     language: {
                         noResults: function() {
                             return "Nessun risultato trovato";
@@ -653,8 +662,8 @@
             });
 
             $('.doctor-select').select2({
-                placeholder: "Seleziona un dottore",
-                allowClear: true,
+                placeholder: "Seleziona un esami",
+                allowClear: false,
                 language: {
                     noResults: function() {
                         return "Nessun risultato trovato";
@@ -989,7 +998,7 @@
                                                 $formGroup.append(
                                                     $(
                                                         '<div class="invalid-feedback d-block mt-1"></div>'
-                                                        )
+                                                    )
                                                     .text(messages[0])
                                                 );
                                             }
@@ -1225,7 +1234,7 @@
             }
 
             // Imposta data minima a oggi
-            document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
+            // document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
         </script>
     </div>
 @endsection
