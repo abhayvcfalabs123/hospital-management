@@ -237,25 +237,34 @@
                                 </div>
                             </div>
                             <div class="form-col-2">
-                                <div class="form-group">
-                                       <label for="">
-                                       <div class="form-check" style="margin-bottom: 0px;padding-left:0px" >
-                                            <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
-                                                onchange="calculateTotals()">
-                                            <label for="copreBollo" class="form-check-label">L'assicurazione copre il
-                                                bollo</label>
-                                        </div>
-                                       </label>
-                                       <input type="text" class="form-control d-none" id="stamp_number"  placeholder="Numero bollo" name="stamp_number" 
-                                      >
-                                       
-                                       
-                                    </div>
+                        <div class="form-group">
+                            <div class="form-check" style="margin-top: 25px;">
+                                <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input" onchange="calcolaTotali()">
+                                <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
                             </div>
+                        </div>
+                    </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="card d-none" id="stamp_card">
+    <div class="card-header">
+        <h4 class="card-title"><i class="fas fa-file"></i> Numero Bollo</h4>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="form-col-4">
+                <div class="form-group">
+                    <label class="form-label" for="stampNumber">Numero Bollo</label>
+                    <input type="text" class="form-control" id="stampNumber" name="stamp_number"
+                        placeholder="Inserisci numero bollo">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 
             <!-- Riepilogo Totali -->
             <div class="card">
@@ -887,13 +896,29 @@ function generateServiceHTML(uuid) {
 function addService() {
     const uuid = serviceUUID++;
     const html = generateServiceHTML(uuid);
-    $('#prestazioniContainer').append(html);
+    const container = $('#prestazioniContainer');
+    
+    // Remove the empty message if it exists
+    container.find('.prestazioni-vuoto').remove();
+
+    container.append(html);
     initializeSelects(uuid);
     renumberServices();
     calculateTotals();
 }
 
 function removeService(uuid) {
+    const container = $('#prestazioniContainer');
+
+// If no service-items left, show empty message
+if (container.find('.service-item').length === 0) {
+    container.html(`
+        <div class="prestazioni-vuoto">
+            <i class="fas fa-clipboard-list"></i>
+            <p>Nessuna prestazione aggiunta</p>
+        </div>
+    `);
+}
     $(`.service-item[data-uuid="${uuid}"]`).remove();
     renumberServices();
     calculateTotals();
@@ -1000,6 +1025,15 @@ function calculateTotals() {
     const shouldApplyStamp = totalAmount > 77.47;
     const stamp = shouldApplyStamp ? 2.00 : 0.00;
     const documentTotal = totalAmount + stamp;
+    // console.log("runned by",totalAmount);
+    if (shouldApplyStamp) {
+    $('#stamp_card').removeClass('d-none');
+} else {
+    $('#stamp_card').addClass('d-none');
+    $('#stampNumber').val('');
+}
+
+
 
     let insuranceAmount = 0;
     let amountToPay = documentTotal;
@@ -1056,14 +1090,7 @@ function toggleAssicurazione() {
 
                 calculateTotals();
             }
-            $('#copreBollo').on('change', function () {
-    if ($(this).is(':checked')) {
-        $('#stamp_number').removeClass('d-none').show(); // Show and remove d-none
-        // $('#bollo').text('€0.00');
-    } else {
-        $('#stamp_number').addClass('d-none').hide().val('');
-    }
-});
+           
 
 
 

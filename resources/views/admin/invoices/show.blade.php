@@ -274,6 +274,17 @@
                                        
                                     </div>
                             </div>
+                            <div class="card-body">
+        <div class="form-row">
+            <div class="form-col-4">
+                <div class="form-group">
+                    <label class="form-label" for="stampNumber">Numero Bollo</label>
+                    <input type="text" class="form-control" id="stampNumber" name="stamp_number"
+                        placeholder="Inserisci numero bollo">
+                </div>
+            </div>
+        </div>
+    </div>
                             </div>
                         </div>
                     </div>
@@ -976,6 +987,12 @@
     const totalAmount = imponibile + nonImponibile + totaleIva;
     const bollo = totalAmount > 77.47 ? 2.00 : 0.00;
     const totaleDocumento = totalAmount + bollo;
+    if (bollo) {
+    $('#stamp_card').removeClass('d-none');
+} else {
+    $('#stamp_card').addClass('d-none');
+    $('#stampNumber').val('');
+}
 
     // Get franchigia (deductible)
     const franchigiaInput = $('#insurance_deductible_amount');

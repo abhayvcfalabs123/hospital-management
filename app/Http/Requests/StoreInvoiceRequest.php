@@ -41,7 +41,7 @@ class StoreInvoiceRequest extends FormRequest
             'account_type_id'   => 'required|integer',
             'is_stamp'          => 'nullable|in:on',
             'has_insurance'     => 'nullable|in:1', // always define it here
-            'stamp_number' => 'required_if:is_stamp,on|string|size:14',
+           
 
         ];
     
@@ -54,6 +54,13 @@ class StoreInvoiceRequest extends FormRequest
             $rules['insurance_number']   = 'nullable';
             $rules['deductible_amount']  = 'nullable';
         }
+        // if (request()->input('total_amount') && (float) request()->input('total_amount') > 77.47) {
+        //     $rules['stamp_number'] = 'required|string|size:14';
+        // } else {
+           
+        // }
+        $rules['stamp_number'] = 'nullable|string|size:14';
+        
     
         return $rules;
     }
@@ -106,9 +113,9 @@ public function messages()
         'insurance_number.max' => 'Il assicurativo non può superare i 50 caratteri.',
         'deductible_amount.required' => 'La franchigia è obbligatoria se l\'assicurazione è selezionata.',
         'deductible_amount.numeric' => 'La franchigia deve essmero.',
-        'stamp_number.required_if' => 'Il numero del bollo è obbligatorio se l\'assicurazione lo copre.',
-'stamp_number.alpha_num'   => 'Il numero del bollo può contenere solo lettere e numeri.',
-'stamp_number.size'        => 'Il numero del bollo deve essere esattamente di 14 caratteri.',
+        'stamp_number.required' => 'Il numero del bollo è obbligatorio se l\'importo totale supera €77,47.',
+        'stamp_number.size'     => 'Il numero del bollo deve contenere esattamente 14 caratteri.',
+        'stamp_number.string'   => 'Il numero del bollo deve essere una stringa valida.',
 
     ];
 }

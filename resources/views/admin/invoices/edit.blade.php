@@ -318,27 +318,35 @@
                                 <input type="number" class="form-control" name="deductible_amount" value="{{$invoice?->insurance?->amount}}" step="0.01" min="0" value="0" oninput="calculateTotals()">
                             </div>
                         </div>
-                       
+                      
                         <div class="form-col-2">
-                                <div class="form-group">
-                                       <label for="">
-                                       <div class="form-check" style="margin-bottom: 0px;padding-left:0px" >
-                                            <input type="checkbox" id="copreBollo" name="is_stamp" {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} class="form-check-input"
-                                                onchange="calculateTotals()">
-                                            <label for="copreBollo" class="form-check-label">L'assicurazione copre il
-                                                bollo</label>
-                                        </div>
-                                       </label>
-                                       <input type="text"   class="form-control {{ $invoice?->insurance?->is_stamp_covered ? '' : 'd-none' }}" id="stamp_number"  placeholder="Numero bollo" name="stamp_number"  value="{{$invoice->stamp}}"
-                                      >
-                                       
-                                       
-                                    </div>
+                        <div class="form-group">
+                            <div class="form-check" style="margin-top: 25px;">
+                                <input type="checkbox" id="copreBollo" name="is_stamp"   {{ $invoice?->insurance?->is_stamp_covered ? 'checked' : '' }} class="form-check-input" onchange="calcolaTotali()">
+                                <label for="copreBollo" class="form-check-label">L'assicurazione copre il bollo</label>
                             </div>
+                        </div>
+                    </div>
                     </div>
                 </div>
             </div>
         </div>
+        <div class="card d-none" id="stamp_card">
+    <div class="card-header">
+        <h4 class="card-title"><i class="fas fa-file"></i> Numero Bollo</h4>
+    </div>
+    <div class="card-body">
+        <div class="form-row">
+            <div class="form-col-4">
+                <div class="form-group">
+                    <label class="form-label" for="stampNumber">Numero Bollo</label>
+                    <input type="text" class="form-control" id="stampNumber" name="stamp_number" value="{{ $invoice->stamp}}"
+                        placeholder="Inserisci numero bollo">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
         <!-- Riepilogo Totali -->
         <div class="card">
@@ -992,6 +1000,8 @@ function removeService(uuid) {
     // Remove the service block
     $(`.service-item[data-uuid="${uuid}"]`).remove();
 
+    
+
     // Re-index all remaining services (for consistent name/id/indexing)
     $('#prestazioniContainer .service-item').each(function(index) {
         const $item = $(this);
@@ -1090,6 +1100,12 @@ function calculateTotals() {
     const shouldApplyStamp = totalAmount > 77.47;
     const stamp = shouldApplyStamp ? 2.00 : 0.00;
     const documentTotal = totalAmount + stamp;
+    if (shouldApplyStamp) {
+    $('#stamp_card').removeClass('d-none');
+} else {
+    $('#stamp_card').addClass('d-none');
+    $('#stampNumber').val('');
+}
 
     let insuranceAmount = 0;
     let amountToPay = documentTotal;
