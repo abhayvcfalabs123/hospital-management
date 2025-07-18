@@ -214,7 +214,7 @@ class ExamController extends Controller
         // if ($prority  && $prority !== 'all') {
         //     $query->where('priority', $prority);
         // }
-        $query->orderBy('requested_date', 'ASC');
+        $query->orderByDesc('id');
         $exams = $query->paginate($perPage, ['*'], 'page', $page);
         $view = view('admin.exams.table', compact('exams'))->render();
         return response()->json([
