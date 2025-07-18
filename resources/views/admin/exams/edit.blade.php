@@ -148,7 +148,7 @@
                                                 </div>
                                                 <div class="btndiv add_btn_colm">
                                                     <button type="button"
-                                                        class="btn btn-outline-danger {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
+                                                        class="btn btn-outline-danger remove-service {{ $loop->first ? 'addExamBtn' : 'removeExamBtn' }}"
                                                         title="{{ $loop->first ? 'Aggiungi' : 'Rimuovi' }}">
                                                         <i class="fas fa-{{ $loop->first ? 'plus' : 'minus' }}"></i>
                                                     </button>
