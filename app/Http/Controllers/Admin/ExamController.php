@@ -121,12 +121,7 @@ class ExamController extends Controller
                 'created_by'        => auth()->id(),
             ]);
 
-            $examTypes = collect($request->exam_types, [])
-                ->unique()->map(function ($type) {
-                    return [
-                        'exam_type_id' => $type
-                    ];
-                });
+            $examTypes = collect($request->exam_types, [])->unique();
             $exam->examTypes()->sync($examTypes);
 
             DB::commit();
@@ -288,14 +283,11 @@ class ExamController extends Controller
                 'status' => $request->status,
                 'instructions' => $request->instructions
             ]);
-            $examTypes = collect($request->exam_types, [])
-            ->unique()
-            ->map(function ($type) {
-                return [
-                    'exam_type_id' => $type
-                ];
-            });
+            $examTypes = collect($request->exam_types, [])->unique();
+
+            $exam->examTypes()->detach();
             $exam->examTypes()->sync($examTypes);
+
 
             DB::commit();
 

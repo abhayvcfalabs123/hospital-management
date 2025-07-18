@@ -162,7 +162,7 @@
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
                                             <input type="date" id="newPatientDataNascita"
-                                                name="new_patient_date_of_birth  " class="form-control disableInput">
+                                                name="new_patient_date_of_birth" class="form-control disableInput">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
