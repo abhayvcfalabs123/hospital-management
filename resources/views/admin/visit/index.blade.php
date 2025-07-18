@@ -455,14 +455,33 @@
                 });
             });
 
-            document.addEventListener('DOMContentLoaded', function() {
-                // Inizializza la data corrente
-                filterResults();
+            // document.addEventListener('DOMContentLoaded', function() {
+            //     // Inizializza la data corrente
+            //     filterResults();
 
-                $(document).on('input change', '#searchInput, #filterDate, #filterStatus, #filterDoctor', function() {
+            //     $(document).on('input change', '#searchInput, #filterDate, #filterStatus, #filterDoctor', function() {
+            //         filterResults();
+            //     });
+            // });
+
+            let debounceTimeout = null;
+            $(document).ready(function() {
+                filterResults(); // Initial load
+
+                $(document).on('input', '#searchInput', function() {
+                    clearTimeout(debounceTimeout);
+                    debounceTimeout = setTimeout(() => {
+                        filterResults();
+                        console.log("on input debounce");
+                    }, 300);
+                });
+
+                $(document).on('change', '#filterDate, #filterStatus, #filterDoctor', function() {
                     filterResults();
+                    console.log("on change filterAge");
                 });
             });
+
             let currentDate = new Date();
 
 

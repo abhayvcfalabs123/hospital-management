@@ -238,7 +238,7 @@
                 <select class="form-control form-select" id="filterType">
                     <option selected value="1">Fattura</option>
                     <!-- <option value="all">Tutti i tipi</option>
-                @if (!empty($documentTypes))
+                    @if (!empty($documentTypes))
     @foreach ($documentTypes as $type)
     <option value="{{ $type->id }}">{{ $type->name }}</option>
     @endforeach
@@ -317,9 +317,9 @@
                 <h4 class="card-title">Elenco Fatture e Ricevute</h4>
                 <div class="card-actions">
                     <!-- <button class="btn btn-outline-primary btn-sm" onclick="showBulkActions()">
-                        <i class="fas fa-tasks"></i>
-                        Azioni Multiple
-                    </button> -->
+                            <i class="fas fa-tasks"></i>
+                            Azioni Multiple
+                        </button> -->
                     <button class="btn btn-outline-success btn-sm" onclick="exportInvoices()">
                         <i class="fas fa-download"></i>
                         Esporta
@@ -483,8 +483,8 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataPagamento" class="form-label">Data Pagamento *</label>
-                                    <input type="date" id="dataPagamento" name="data_pagamento" class="form-control disableInput"
-                                        required>
+                                    <input type="date" id="dataPagamento" name="data_pagamento"
+                                        class="form-control disableInput" required>
                                 </div>
                             </div>
                             <div class="form-col-2">
@@ -1088,15 +1088,33 @@
 
                 showModal('paymentModal');
             }
-            $(document).ready(function() {
-                invoiceFilters();
-                $(document).on('input change',
-                    '#searchInput, #filterDateFrom, #filterDateTo, #filterType, #filterStatus',
-                    function() {
-                        invoiceFilters();
-                    });
+            // $(document).ready(function() {
+            //     invoiceFilters();
+            //     $(document).on('input change',
+            //         '#searchInput, #filterDateFrom, #filterDateTo, #filterType, #filterStatus',
+            //         function() {
+            //             invoiceFilters();
+            //         });
 
+            // });
+            let debounceTimeout = null;
+            $(document).ready(function() {
+                invoiceFilters(); // Initial load
+
+                $(document).on('input', '#searchInput', function() {
+                    clearTimeout(debounceTimeout);
+                    debounceTimeout = setTimeout(() => {
+                        invoiceFilters();
+                        console.log("on input debounce");
+                    }, 300);
+                });
+
+                $(document).on('change', '#filterDateFrom, #filterDateTo, #filterType, #filterStatus', function() {
+                    invoiceFilters();
+                    console.log("on change filterAge");
+                });
             });
+
 
             function exportInvoices() {
                 const searchTerm = $('#searchInput').val().toLowerCase().trim();
@@ -1428,7 +1446,7 @@
 
             // // Altre funzioni
             // function exportInvoices() {
-                // alert('Esportazione fatture in Excel (simulazione)');
+            // alert('Esportazione fatture in Excel (simulazione)');
             // }
 
             function generateReport() {

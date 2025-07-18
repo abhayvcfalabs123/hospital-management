@@ -117,14 +117,14 @@
             </div>
 
             <!-- <div class="status-filter">
-                                                        <label for="filterStatus" class="form-label">Stato:</label>
-                                                        <select class="form-control form-select" id="filterStatus">
-                                                            <option value="">Tutti gli stati</option>
-                                                            <option value="attivo">Attivo</option>
-                                                            <option value="inattivo">Inattivo</option>
-                                                            <option value="deceduto">Deceduto</option>
-                                                        </select>
-                                                    </div> -->
+                                                            <label for="filterStatus" class="form-label">Stato:</label>
+                                                            <select class="form-control form-select" id="filterStatus">
+                                                                <option value="">Tutti gli stati</option>
+                                                                <option value="attivo">Attivo</option>
+                                                                <option value="inattivo">Inattivo</option>
+                                                                <option value="deceduto">Deceduto</option>
+                                                            </select>
+                                                        </div> -->
 
             <div class="age-filter">
                 <label for="filterAge" class="form-label text-center">Età:</label>
@@ -723,9 +723,9 @@
             }
 
             /* .modal-dialog {
-                        margin-left: auto !important;
-                        margin-right: auto !important;
-                    } */
+                            margin-left: auto !important;
+                            margin-right: auto !important;
+                        } */
 
 
 
@@ -813,16 +813,31 @@
                 });
             });
 
+            // $(document).ready(function() {
+            //     filterCustomers();
+            //     $(document).on('input change', '#searchInput, #filterAge', function() {
+            //         filterCustomers();
+            //     });
+            // });
+            let debounceTimeout = null;
             $(document).ready(function() {
-                filterCustomers();
-                $(document).on('input change', '#searchInput, #filterAge', function() {
-                    filterCustomers();
+                filterCustomers(); // Initial load
+
+                $(document).on('input', '#searchInput', function() {
+                    clearTimeout(debounceTimeout);
+                    debounceTimeout = setTimeout(() => {
+                        filterCustomers();
+                        console.log("on input debounce");
+                    }, 300);
                 });
 
-
-
-
+                $(document).on('change', '#filterAge', function() {
+                    filterCustomers();
+                    console.log("on change filterAge");
+                });
             });
+
+
 
 
             function saveCustomer() {

@@ -610,13 +610,32 @@
             $('#deleteExamModal .btn-close').click(function() {
                 $('#deleteExamModal').modal('hide');
             });
-            $(document).ready(function() {
+            // $(document).ready(function() {
 
-                filterExamResults();
-                $(document).on('input change', '#searchInput, #filterDate, #filterStatus', function() {
+            //     filterExamResults();
+            //     $(document).on('input change', '#searchInput, #filterDate, #filterStatus', function() {
+            //         filterExamResults();
+            //     });
+            // });
+
+               let debounceTimeout = null;
+            $(document).ready(function() {
+                filterExamResults(); // Initial load
+
+                $(document).on('input', '#searchInput', function() {
+                    clearTimeout(debounceTimeout);
+                    debounceTimeout = setTimeout(() => {
+                        filterExamResults();
+                        console.log("on input debounce");
+                    }, 300);
+                });
+
+                $(document).on('change', '#filterDate, #filterStatus', function() {
                     filterExamResults();
+                    console.log("on change filterAge");
                 });
             });
+
             let selectedExamId = null;
 
             $(document).on('click', '.delete-exam-btn', function() {
