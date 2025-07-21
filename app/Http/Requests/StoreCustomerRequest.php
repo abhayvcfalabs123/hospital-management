@@ -31,7 +31,7 @@ class StoreCustomerRequest extends FormRequest
                 'date_of_birth'  => 'required|date',
                 'place_of_birth' => 'required|string|max:255',
                 'province_of_birth' => 'required|string|max:255',
-                'fiscal_code'       => 'alpha_num|size:16',
+                'fiscal_code'       => 'nullable|alpha_num|size:16',
                 'gender'         => 'required',
                 'postal_code'    => 'required|digits:5',
                 'city'           => 'required|string|max:100',

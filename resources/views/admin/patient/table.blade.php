@@ -12,6 +12,7 @@ function getEta($data_nascita)
     <table class="table table-striped" id="fattureTable">
         <thead>
             <tr>
+                <th>Numero</th>
                 <th>Paziente</th>
                 <th>Età</th>
                 <th>Sesso</th>
@@ -25,8 +26,10 @@ function getEta($data_nascita)
         </thead>
         <tbody>
     @if ($customers->isNotEmpty())
-        @foreach ($customers as $customer)
+        @foreach ($customers as $index=>$customer)
             <tr>
+            <td>{{ ($customers->currentPage() - 1) * $customers->perPage() + $index + 1 }}</td>
+
                 <td>
                     <div class="customer-number">
                         <strong>{{$customer->first_name && $customer->last_name ? $customer->first_name . " " . $customer->last_name:'N/A' }}</strong>

@@ -29,9 +29,9 @@
         </thead>
         <tbody>
             @if ($exams->isNotEmpty() && count($exams) > 0)
-                @foreach ($exams as $exam)
+                @foreach ($exams as $index=>$exam)
                     <tr>
-                        <td>{{ $loop->iteration }}</td>
+                    <td>{{ ($exams->currentPage() - 1) * $exams->perPage() + $index + 1 }}</td>
                         <td>
 
                             <div class="patient-info d-flex flex-column">

@@ -21,6 +21,7 @@
     <table class="table table-striped" id="visiteTable">
         <thead>
             <tr>
+                <th>Numero.</th>
                 <th>Paziente</th>
                 <th>Dottore</th>
                 <th>Specializzazione</th>
@@ -32,9 +33,10 @@
         </thead>
         <tbody>
             @if ($appointments->isNotEmpty())
-                @foreach ($appointments as $appointment)
+                @foreach ($appointments as $index=> $appointment)
                     <tr data-date="{{ $appointment->appointment_date }}" data-status="{{ $appointment->status }}"
                         >
+                        <td>{{ ($appointments->currentPage() - 1) * $appointments->perPage() + $index + 1 }}</td>
                         <td>
                             <div class="patient-info">
                                 <strong>{{ $appointment->customer->first_name }}

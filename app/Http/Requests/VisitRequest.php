@@ -45,7 +45,7 @@ class VisitRequest extends FormRequest
                 'new_patient_email'          => 'required|email|max:255|unique:customers,email_pec',
                 'new_patient_date_of_birth'  => 'required|date',
                 'new_patient_place_of_birth' => 'required|string|max:255',
-                'new_patient_tax_code'       => 'required|string|size:16',
+                'new_patient_tax_code'       => 'nullable|string|size:16',
                 'new_patient_gender'         => 'required',
                 'new_patient_postal_code'    => 'required|digits:5',
                 'new_patient_city'           => 'required|string|max:100',
@@ -113,7 +113,8 @@ class VisitRequest extends FormRequest
 
             'new_patient_tax_code.required' => 'Il codice fiscale è obbligatorio.',
             'new_patient_tax_code.string' => 'Il codice fiscale deve essere una stringa.',
-            'new_patient_tax_code.max' => 'Il codice fiscale non può superare i 50 caratteri.',
+            'new_patient_tax_code.size' => 'Il codice fiscale italiano deve contenere esattamente 16 caratteri.',
+
         
             'new_patient_gender.required' => 'Il genere è obbligatorio.',
         

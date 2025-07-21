@@ -220,7 +220,7 @@ class CustomerDetailController extends Controller
             $query->whereNotNull('date_of_birth')
                 ->whereBetween(DB::raw('TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())'), [(int)$minAge, (int)$maxAge]);
         }
-        $customers = $query->orderBy('created_at', 'DESC')
+        $customers = $query->orderBy('id', 'DESC')
             ->paginate($perPage, ['*'], 'page', $page);
 
         $view = view('admin.patient.table', compact('customers'))->render();

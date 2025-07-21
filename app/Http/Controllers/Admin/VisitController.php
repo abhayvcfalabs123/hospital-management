@@ -65,8 +65,10 @@ class VisitController extends Controller
                 $query->where('doctor_id', request()->doctor_id);
             });
         }
-         $query->orderBy('appointment_date', 'desc')
-            ->orderBy('appointment_time', 'desc');
+        //  $query->orderBy('appointment_date', 'desc')
+        //     ->orderBy('appointment_time', 'desc');
+        $query->orderBy('created_at', 'desc');
+     
         $appointments = $query->paginate($perPage, ['*'], 'page', $page);
 
         $view = view('admin.visit.table', compact('appointments'))->render();

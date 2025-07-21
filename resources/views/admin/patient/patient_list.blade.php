@@ -1041,9 +1041,9 @@
                         form.find('[name="place_of_birth"]').val(data.place_of_birth || '');
                         form.find('[name="province_of_birth"]').val(data.province_of_birth || '');
                         if (data.gender === 'F' || data.gender === 'female') {
-                            form.find('[name="gender"]').val('F');
+                            form.find('[name="gender"]').val('female');
                         } else if (data.gender === 'M' || data.gender === 'male') {
-                            form.find('[name="gender"]').val('M');
+                            form.find('[name="gender"]').val('male');
                         } else {
                             form.find('[name="gender"]').val('');
                         }
