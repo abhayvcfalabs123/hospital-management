@@ -10,6 +10,9 @@ class ExamTypes extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    protected $guarded = [];
+
     public function examCategory()
     {
         return $this->belongsTo(ExamCategory::class, 'exam_category_id', 'id');
