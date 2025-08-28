@@ -60,6 +60,15 @@
                         </div>
                     </div>
                 </div>
+                @if($exam->label_data)
+    <h4>Exam Label</h4>
+    <iframe 
+        src="data:application/pdf;base64,{{ $exam->label_data }}" 
+        width="100%" 
+        height="400px"
+    ></iframe>
+    <!-- <img src="data:image/png;base64,{{ $exam->label_data }}" alt="Base64 Image" /> -->
+@endif
 
                 <!-- Sezione Esami -->
                 <div class="card">

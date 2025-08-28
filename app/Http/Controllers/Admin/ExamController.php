@@ -11,8 +11,11 @@ use App\Models\DoctorInfo;
 use App\Models\Exam;
 use App\Models\ExamCategory;
 use App\Models\ExamTypes;
+use App\Services\ReportService;
+// use App\Services\ReportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 
 class ExamController extends Controller
 {
@@ -70,11 +73,68 @@ class ExamController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(CreateExamRequest $request)
-    {
+    public function store(ReportService $reportService, CreateExamRequest $request)
+    {  
+       
+        // return response()->json($response);
 
         try {
-            DB::beginTransaction();
+            $examCodes=ExamTypes::whereIn('id',$request->exam_types)->pluck('code')->toArray();
+            $customer= Customer::find($request->customer_id);
+            $listaAnalisi=array();
+            foreach ($examCodes as $code) {
+                $listaAnalisi[]=array(
+                    "codice"=>$code,
+                    "materiale"=> "SIE",
+                "sedeAnatomica"=> "",
+                );
+            }
+            $gender="";
+            if ($customer->gender="male") {
+                $gender="M";
+            } else {
+                $gender="F";
+            }
+            $paziente=array(
+                "cognome"=>$customer->last_name,
+                "nome" =>$customer->first_name,
+                "sesso"=>$gender,
+                "dataNascita"=> !empty($customer->date_of_birth) ? date('d-m-Y', strtotime($customer->date_of_birth)) : "",
+                "codiceFiscale"=> $customer->fiscal_code
+            );
+            $identificativo = 'RICHIESTA_' . date('YmdHis');
+            $data = [
+                'identificativo' => $identificativo,
+                'reparto' => "B0417",
+                'puntoPrelievo' => "B01",
+                'listaDate' => [
+                    [
+                        'tipo' => 'dataAcc',
+                        'data' => date('d-m-Y-H:i')
+                    ]
+                ],
+                'tipoRichiesta' => 'NW',
+                'oscuramento' => 'N',
+                'tipologiaAccesso' => 'R',
+                'paziente' => $paziente,
+                'listaAnalisi' => $listaAnalisi
+            ];
+        
+            $response = $reportService->callApi(
+                '/apiS/accettazione/richiesta', 
+                
+                $data, 
+                'POST', 
+                'Test API Call'
+            );
+            if ($response['success']==true){
+                // $identificationId=$response['identificativo'];
+                // $labelData=$response['listaCampioni'][0]['etichetta'];
+                // $codeBar=$response['identificativo'][0]['codabar'];
+                $identificationId = $response['identificativo'] ?? null;
+    $labelData        = $response['listaCampioni'][0]['etichetta'] ?? null;
+    $codeBar          = $response['listaCampioni'][0]['codabar'] ?? null;
+                DB::beginTransaction();
 
             if ($request->patient_type === 'new') {
                 $customer = Customer::create([
@@ -119,6 +179,9 @@ class ExamController extends Controller
                 "instructions" => $request->instructions,
                 // "priority" => $request->priority,
                 'created_by'        => auth()->id(),
+                'identification_id' => $identificationId,
+                'label_data' => $labelData,
+                'codabar' => $codeBar
             ]);
 
             $examTypes = collect($request->exam_types, [])->unique();
@@ -131,6 +194,16 @@ class ExamController extends Controller
                 'success' => true,
                 'message' => 'Esame creato con successo',
             ]);
+            } else {
+                return response()->json([
+                    'status' => 500,
+                    'message' => 'Errore nella creazione della richiesta esterna: ' . ($response['error'] ?? 'Errore sconosciuto'),
+                    'success' => false,
+                    'error' => $response,
+                ], 500);
+
+            }
+            
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -142,13 +215,6 @@ class ExamController extends Controller
             ], 500);
         }
     }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
     public function show($id)
     {
         $exam = Exam::with([
@@ -186,6 +252,14 @@ class ExamController extends Controller
             'examTypes'
         ));
     }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+   
 
     public function examFilterSearch(Request $request)
     {
