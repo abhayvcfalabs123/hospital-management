@@ -1110,80 +1110,137 @@
             //         $('#esamiDisponibili').html('<p class="text-muted">Seleziona prima una categoria</p>');
             //     }
             // });
+       
+        
 
+let examUUID = 0;
 
+// -------------------- GENERATE HTML --------------------
+function generateExamHTML(uuid) {
+    return `
+    <div class="row appointment-products repeater-item" data-uuid="${uuid}">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="form-label">Categoria Esami *</label>
+                <select name="exams[${uuid}][categories][]" 
+                        class="form-control form-select exam-category-select" 
+                        id="exam_category_${uuid}" multiple>
+                    <option value="">Seleziona una o più categorie</option>
+                    @foreach ($examCategories as $examCategory)
+                        <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
+                    @endforeach
+                </select>
+                <div class="exam-status small mt-1" id="exam_status_${uuid}"></div>
+            </div>
+        </div>
 
-            $(document).on('change', '.exam-category-select', function() {
-                var selectedCategory = $(this).val();
-                const wrapper = $(this).closest('.repeater-item');
-                const $doctorSelect = wrapper.find('.doctor-select');
-                const esamiContainer = wrapper.find('#esamiDisponibili');
-                esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+        <div class="col-md-6">
+            <div class="form-group add_form_group">
+                <label class="form-label">Esami *</label>
+                <div class="add_button_rows d-flex flex-wrap position-relative">
+                    <div class="inputdiv">
+                        <select name="exams[${uuid}][exam_type]" 
+                                class="form-control form-select doctor-select" 
+                                id="doctor_${uuid}">
+                            <option value="">Seleziona un esami</option>
+                        </select>
+                    </div>
+                    <div class="btndiv add_btn_colm">
+                        <button type="button" class="btn btn-outline-danger removeExamBtn" onclick="removeExam(${uuid})" title="Rimuovi">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    `;
+}
 
-                $.ajax({
-                    url: "{{ route('exams.type-by-category') }}",
-                    type: 'GET',
-                    data: {
-                        category_ids: selectedCategory
-                    },
-                    success: function(response) {
-                        esamiContainer.html(''); // Clear loader
-                        if (response.success && response.data.length > 0) {
-                            $doctorSelect.empty();
-                            $doctorSelect.append('<option value="">Seleziona un esami</option>');
-                            response.data.forEach(function(exam) {
-                                $doctorSelect.append($('<option>', {
-                                    value: exam.id,
-                                    text: exam.name
-                                }));
-                            });
-                        } else {
-                            $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
-                        }
-                    },
-                    error: function() {
-                        esamiContainer.html('<p class="text-danger">Errore nel recupero degli esami.</p>');
-                    }
+// -------------------- ADD --------------------
+function addExam() {
+    const uuid = examUUID++;
+    const html = generateExamHTML(uuid);
+    const container = $('#examRepeaterItem');
+
+    container.append(html);
+    initializeExamSelects(uuid);
+}
+
+// -------------------- REMOVE --------------------
+function removeExam(uuid) {
+    $(`.repeater-item[data-uuid="${uuid}"]`).remove();
+}
+
+// -------------------- INIT SELECT2 + EVENTS --------------------
+function initializeExamSelects(uuid) {
+    const $categorySelect = $(`#exam_category_${uuid}`);
+    const $doctorSelect = $(`#doctor_${uuid}`);
+
+    $categorySelect.select2({
+        placeholder: "Seleziona una o più categorie",
+        allowClear: true,
+        width: '100%',
+        language: { noResults: () => "Nessun risultato trovato" }
+    });
+
+    $doctorSelect.select2({
+        placeholder: "Seleziona un esami",
+        allowClear: false,
+        width: '100%',
+        language: { noResults: () => "Nessun risultato trovato" }
+    });
+
+    // On change of category -> load exams
+    $categorySelect.on('change', function () {
+        const selected = $(this).val() || [];
+        loadExamsByCategory(uuid, selected);
+    });
+}
+
+// -------------------- AJAX LOAD --------------------
+function loadExamsByCategory(uuid, selectedCategory) {
+    const $doctorSelect = $(`#doctor_${uuid}`);
+    const $status = $(`#exam_status_${uuid}`);
+
+    if (!selectedCategory || selectedCategory.length === 0) {
+        $doctorSelect.html('<option value="">Seleziona un esami</option>').trigger('change');
+        $status.text('');
+        return;
+    }
+
+    $status.removeClass('text-danger').addClass('text-muted').text('Caricamento esami...');
+    $doctorSelect.prop('disabled', true).html('<option>Caricamento...</option>');
+
+    $.ajax({
+        url: "{{ route('exams.type-by-category') }}",
+        type: "GET",
+        data: { category_ids: selectedCategory },
+        success: function (response) {
+            $doctorSelect.prop('disabled', false).empty();
+            $status.text('');
+
+            if (response.success && response.data.length > 0) {
+                $doctorSelect.append('<option value="">Seleziona un esami</option>');
+                response.data.forEach(function (exam) {
+                    $doctorSelect.append(
+                        $('<option>', { value: exam.id, text: exam.name })
+                    );
                 });
-            });
+            } else {
+                $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
+                $status.addClass('text-danger').text('Nessun esami disponibile.');
+            }
 
-            $(document).on('click', '.addExamBtn', function() {
-                const $current = $(this).closest('.repeater-item');
-                const $clone = $current.clone();
-
-                // Get the select in the clone
-                const $clonedDoctorSelect = $clone.find('.doctor-select');
-
-                // Clean old select2 UI if cloned from an initialized one
-                $clonedDoctorSelect.next('.select2').remove(); // remove select2 UI
-                $clonedDoctorSelect.removeClass('select2-hidden-accessible'); // remove select2 tracking class
-                $clonedDoctorSelect.removeAttr('data-select2-id').removeAttr('aria-hidden'); // optional cleanup
-
-                // Reset options in the cloned select
-                $clonedDoctorSelect
-                    .empty();
-
-                $clone.find('.text-danger, .text-muted,.invalid-feedback').remove();
-                const $btn = $clone.find('.addExamBtn');
-                $btn.removeClass('addExamBtn')
-                    .addClass('removeExamBtn')
-                    .attr('id', 'removeBtn')
-                    .attr('title', 'Rimuovi')
-                    .html('<i class="fas fa-times"></i>');
-
-                $('#examRepeaterItem').append($clone);
-
-                $clonedDoctorSelect.select2({
-                    placeholder: "Seleziona un esami",
-                    allowClear: false,
-                    width: 'resolve',
-                    language: {
-                        noResults: function() {
-                            return "Nessun risultato trovato";
-                        }
-                    },
-                });
-            });
+            $doctorSelect.trigger('change'); // refresh Select2
+        },
+        error: function () {
+            $doctorSelect.prop('disabled', false)
+                .html('<option value="">Errore nel recupero degli esami</option>');
+            $status.addClass('text-danger').text('Errore nel recupero degli esami.');
+        }
+    });
+}
 
 
 
@@ -1203,67 +1260,139 @@
                     }
                 }
             });
+            $(document).on('change', '.exam-category-select', function () {
+                var selectedCategory = $(this).val();
+                const wrapper = $(this).closest('.repeater-item');
+                const $doctorSelect = wrapper.find('.doctor-select');
 
-            // function loadMultipleCategoryExams(categoryIds) {
-            //     const esamiContainer = $('#esamiDisponibili');
-            //     esamiContainer.html('<p class="text-muted">Caricamento esami...</p>');
+                if (!selectedCategory) {
+                    $doctorSelect.html('<option value="">Seleziona prima una categoria</option>');
+                    return;
+                }
 
-            //     $.ajax({
-            //         url: "{{ route('exams.type-by-category') }}", // Accepts category_ids[]
-            //         type: 'GET',
-            //         data: {
-            //             category_ids: categoryIds
-            //         },
-            //         success: function(response) {
-            //             if (response.success && response.data.length > 0) {
-            //                 const allExams = response.data;
-            //                 const grouped = groupExamsByCategory(allExams);
-            //                 let html = '';
+                $.ajax({
+                    url: "{{ route('exams.type-by-category') }}",
+                    type: 'GET',
+                    data: {
+                        category_ids: selectedCategory
+                    },
+                    success: function(response) {
+                        if (response.success && response.data.length > 0) {
+                            $doctorSelect.empty();
+                            $doctorSelect.append('<option value="">Seleziona un esami</option>');
+                            response.data.forEach(function(exam) {
+                                $doctorSelect.append($('<option>', {
+                                    value: exam.id,
+                                    text: exam.name
+                                }));
+                            });
+                        } else {
+                            $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
+                        }
+                    },
+                    error: function() {
+                        $doctorSelect.html('<option value="">Errore nel caricamento</option>');
+                    }
+                });
+            });
+$(document).on('click', '.addExamBtn', function () {
+    const $clone = $(`
+        <div class="row appointment-products repeater-item">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">Categoria Esami *</label>
+                    <select onchange="loadMultipleCategoryExams(this)" name="category_ids" class="form-control form-select exam-category-select" >
+                        <option value="">Seleziona una o più categorie</option>
+                        @foreach ($examCategories as $examCategory)
+                            <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
+                        @endforeach
+                    </select>
+                    <div class="exam-status small mt-1"></div>
+                </div>
+            </div>
 
-            //                 for (const categoryId in grouped) {
-            //                     const exams = grouped[categoryId];
-            //                     const selected = selectedExamsPerCategory[categoryId] || [];
+            <div class="col-md-6">
+                <div class="form-group add_form_group">
+                    <label class="form-label">Esami *</label>
+                    <div class="add_button_rows d-flex flex-wrap position-relative">
+                        <div class="inputdiv">
+                            <select name="exam_types[]" class="form-control form-select doctor-select">
+                                <option value="">Seleziona un esami</option>
+                            </select>
+                        </div>
+                        <div class="btndiv add_btn_colm">
+                            <button type="button" class="btn btn-outline-danger removeExamBtn" title="Rimuovi">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `);
 
-            //                     html += exams.map(exam => {
-            //                         const isChecked = selected.includes(String(exam.id)) ? 'checked' : '';
-            //                         return `
-    //             <div class="exam-item border rounded p-2 mb-2 position-relative">
-    //                 <input type="checkbox" name="exam_types[]" id="esame_${exam.id}"
-    //                     value="${exam.id}" ${isChecked}
-    //                     onchange="toggleEsame(${exam.id}, ${categoryId})">
-    //                 <div class="exam-details ms-2">
-    //                    <div class="d-flex justify-content-between">
-    //                      <div class="exam-name fw-bold">${exam.name}</div>
-    //                     <div>
-    //                             <span class="badge bg-primary text-white ">
-    //                         ${exam.category_title}
-    //                     </span></div>
-    //                     </div>
+    $('#examRepeaterItem').append($clone);
 
-    //                     <div class="exam-info text-muted">
-    //                         <span><i class="fas fa-euro-sign"></i> €${parseFloat(exam.price).toFixed(2)}</span>
-    //                         <span class="ms-3"><i class="fas fa-clock"></i> ${exam.duration_hours} ore</span>
-    //                     </div>
-    //                     <div class="exam-preparation small mt-1">
-    //                         <i class="fas fa-info-circle"></i> ${exam.instructions ?? ''}
-    //                     </div>
-    //                 </div>
-    //             </div>`;
-            //                     }).join('');
-            //                 }
+    // Init new row selects
+    $clone.find('.exam-category-select').select2({
+        placeholder: "Seleziona una categoria",
+        allowClear: false,
+        width: '100%'
+    });
+    
+    $clone.find('.doctor-select').select2({
+        placeholder: "Seleziona un esami",
+        allowClear: false,
+        width: '100%'
+    });
+});
+$('.exam-category-select').select2({
+    placeholder: "Seleziona un esami",
+    allowClear: false,
+    width: '100%'
+});
 
-            //                 esamiContainer.html(html);
-            //             } else {
-            //                 esamiContainer.html(
-            //                     '<p class="text-muted">Nessun esame disponibile per le categorie selezionate</p>'
-            //                 );
-            //             }
-            //         },
-            //         error: function() {
-            //             $('#esamiDisponibili').html('<p class="text-danger">Errore nel recupero degli esami.</p>');
-            //         }
-            //     });
-            // }
+
+function loadMultipleCategoryExams(categorySelectEl) {
+    const $categorySelect = $(categorySelectEl);
+    const categoryIds = $categorySelect.val();
+    const $wrapper = $categorySelect.closest('.repeater-item'); // <-- row wrapper
+    const $doctorSelect = $wrapper.find('.doctor-select');
+    const $status = $wrapper.find('.exam-status');
+
+    $status.removeClass('text-danger').addClass('text-muted').text('Caricamento esami...');
+    $doctorSelect.prop('disabled', true).html('<option>Caricamento...</option>').trigger('change');
+
+    $.ajax({
+        url: "{{ route('exams.type-by-category') }}",
+        type: "GET",
+        data: { category_ids: categoryIds },
+        success: function (response) {
+            $doctorSelect.prop('disabled', false).empty();
+            $status.text('');
+
+            if (response.success && response.data.length > 0) {
+                $doctorSelect.append('<option value="">Seleziona un esami</option>');
+                response.data.forEach(function (exam) {
+                    $doctorSelect.append(
+                        $('<option>', { value: exam.id, text: exam.name })
+                    );
+                });
+            } else {
+                $doctorSelect.html('<option value="">Nessun esami disponibile</option>');
+                $status.addClass('text-danger').text('Nessun esami disponibile.');
+            }
+
+            $doctorSelect.trigger('change'); // refresh Select2
+        },
+        error: function () {
+            $doctorSelect.prop('disabled', false)
+                .html('<option value="">Errore nel recupero degli esami</option>')
+                .trigger('change');
+            $status.addClass('text-danger').text('Errore nel recupero degli esami.');
+        }
+    });
+}
 
             function groupExamsByCategory(exams) {
                 const grouped = {};
