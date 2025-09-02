@@ -150,7 +150,7 @@ class VisitController extends Controller
                     'last_name'          => $request->new_patient_surname,
                     'date_of_birth'      => $request->new_patient_date_of_birth,
                     'place_of_birth'     => $request->new_patient_place_of_birth,
-                    'province_of_birth'  => $request->new_patient_province,
+                    // 'province_of_birth'  => $request->new_patient_province,
                     'gender'             => $request->new_patient_gender,
                     'email'          => $request->new_patient_email,
                     'fiscal_code'        => $request->new_patient_tax_code,
@@ -164,7 +164,7 @@ class VisitController extends Controller
                     'address_line_1' => $request->new_patient_address,
                     'zip'            => $request->new_patient_postal_code,
                     'city'           => $request->new_patient_city,
-                    'state'          => $request->new_patient_province,
+                    // 'state'          => $request->new_patient_province,
                     'country'        => $request->new_patient_country,
                     'customer_id'    => $customer->id,
                 ]);

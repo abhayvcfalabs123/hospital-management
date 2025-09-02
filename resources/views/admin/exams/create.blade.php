@@ -202,21 +202,21 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Citta</label>
-                                            <input type="text" id="newPatientSesso" name="new_patient_city"
+                                            <input type="text" id="newPatientSessa" name="new_patient_city"
                                                 class="form-control">
                                         </div>
                                     </div>
-                                    <div class="form-col-3">
+                                    <!-- <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_province"
                                                 maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Stato (IT)</label>
-                                            <input type="text" id="newPatientSesso" name="new_patient_country"
+                                            <input type="text" id="newPatientSesso" value="IT" name="new_patient_country"
                                                 maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
                                     </div>
@@ -225,8 +225,9 @@
 
                                 <div class="form-group">
                                     <label for="newPatientIndirizzo" class="form-label">Indirizzo</label>
-                                    <input type="text" id="newPatientIndirizzo" name="new_patient_address"
+                                    <textarea type="text" id="newPatientIndirizzo" name="new_patient_address"
                                         class="form-control">
+                                    </textarea>
                                 </div>
                             </div>
                         </div>
@@ -1321,7 +1322,7 @@ $(document).on('click', '.addExamBtn', function () {
                             </select>
                         </div>
                         <div class="btndiv add_btn_colm">
-                            <button type="button" class="btn btn-outline-danger removeExamBtn" title="Rimuovi">
+                            <button type="button" class="btn btn-outline-danger remove-service removeExamBtn" title="Rimuovi">
                                 <i class="fas fa-times"></i>
                             </button>
                         </div>

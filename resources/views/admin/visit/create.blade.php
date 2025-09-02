@@ -181,18 +181,18 @@
                                                 class="form-control">
                                         </div>
                                     </div>
-                                    <div class="form-col-3">
+                                    <!-- <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Provincia (PZ)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_province"
                                                 maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
-                                    </div>
+                                    </div> -->
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientSesso" class="form-label">Stato (IT)</label>
                                             <input type="text" id="newPatientSesso" name="new_patient_country"
-                                                maxlength="2" pattern="[A-Z]{2}" class="form-control">
+                                            value="IT"  maxlength="2" pattern="[A-Z]{2}" class="form-control">
                                         </div>
                                     </div>
 

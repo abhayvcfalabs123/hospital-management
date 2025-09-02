@@ -514,11 +514,11 @@
         </style>
 
         <script>
-            // $('#categoria').select2({
-            //     placeholder: 'Seleziona una o più categorie',
-            //     width: '100%',
-            //     theme: 'default'
-            // });
+            $('.exam-category-select').select2({
+                placeholder: 'Seleziona una o più categorie',
+                width: '100%',
+                theme: 'default'
+            });
 
             $('.doctor-select').select2({
                 placeholder: "Seleziona un esami",
