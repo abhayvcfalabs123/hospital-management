@@ -84,6 +84,39 @@ class ImportExamDataCsv extends Command
             }
         });
 
+        // For material and anatomical site details
+        $examDetailPath = public_path('exam_material_anatomical_details.csv');
+
+        if (!file_exists($examDetailPath)) {
+            $this->error("CSV not found at: $examDetailPath");
+            return;
+        }
+
+        $examDetailRows = array_map('str_getcsv', file($examDetailPath));
+        $examDetailHeaders = array_map('trim', array_shift($examDetailRows));
+
+        DB::transaction(function () use ($examDetailRows, $examDetailHeaders) {
+            foreach ($examDetailRows as $index => $row) {
+                if (count($row) !== count($examDetailHeaders)) {
+                    $this->warn("⚠️ Skipped row $index due to mismatch column count.");
+                    continue;
+                }
+
+                $record = array_combine($examDetailHeaders, $row);
+
+                if (!$record || !isset($record['ID_ANALISI']) || !$record['DESCRIZIONE ANALISI']) {
+                    continue;
+                }
+
+                ExamTypes::where('code', $record['ID_ANALISI'])->update([
+                    'material_title'        => $record['DESCRIZIONE MATERIALE'],
+                    'material_id'           => $record['ID_MATERIALE'],
+                    'anatomical_site_title' => $record['DESCRIZIONE SEDE ANATOMICA'],
+                    'anatomical_site_id'    => $record['ID_SEDE_ANATOMICA'],
+                ]);
+            }
+        });
+
 
 
         $this->info('✅ Exams imported successfully.');
