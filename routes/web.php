@@ -62,6 +62,8 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
             Route::resource('exams', ExamController::class);
+            Route::get('/exam-pdf',[ExamController::class,'savePdfFromJson'])->name('invoice1');
+            Route::get('/get-exam-materials/{id}',[ExamTypesController::class,'getExamTypeMaterials'])->name('get-exam-materials');
 
             Route::resource('reports', ReportController::class);
             Route::get('exam-filters', [ExamController::class, 'examFilterSearch'])->name('exam.filters');
