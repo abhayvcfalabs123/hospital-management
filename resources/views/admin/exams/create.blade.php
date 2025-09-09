@@ -241,7 +241,7 @@
                     </div>
               <div class="card-body">
                       <div id="examRepeaterItem" class="form-col-2">
-                        <div class="row appointment-products repeater-item">
+                        <div class="row appointment-products repeater-item" data-index="0">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-label">Categoria Esami *</label>
@@ -259,7 +259,7 @@
                                     <label class="form-label">Esami *</label>
                                     <div class="add_button_rows d-flex flex-wrap position-relative">
                                         <div class="inputdiv">
-                                            <select name="exam_types[]" class="form-control form-select doctor-select">
+                                            <select name="exams[0][exam_type_id]" onchange="checkMultipleMaterial(this)" class="form-control form-select doctor-select">
                                                 {{-- <option value="">Seleziona un esami</option> --}}
                                             </select>
                                         </div>
@@ -988,6 +988,9 @@
                 });
             });
 
+        
+          
+
 
 
             function selectPatient(patientId) {
@@ -1296,63 +1299,134 @@ function loadExamsByCategory(uuid, selectedCategory) {
                     }
                 });
             });
-$(document).on('click', '.addExamBtn', function () {
-    const $clone = $(`
-        <div class="row appointment-products repeater-item">
-            <div class="col-md-6">
-                <div class="form-group">
-                    <label class="form-label">Categoria Esami *</label>
-                    <select onchange="loadMultipleCategoryExams(this)" name="category_ids" class="form-control form-select exam-category-select" >
-                        <option value="">Seleziona una o più categorie</option>
-                        @foreach ($examCategories as $examCategory)
-                            <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
-                        @endforeach
-                    </select>
-                    <div class="exam-status small mt-1"></div>
-                </div>
-            </div>
+            let examIndex = 1;         
+            $(document).on('click', '.addExamBtn', function () {
+                    const index = examIndex++;
+                    const $clone = $(`
+                        <div class="row appointment-products repeater-item" data-index="${index}">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label">Categoria Esami *</label>
+                                    <select onchange="loadMultipleCategoryExams(this)" name="category_ids" class="form-control form-select exam-category-select" >
+                                        <option value="">Seleziona una o più categorie</option>
+                                        @foreach ($examCategories as $examCategory)
+                                            <option value="{{ $examCategory->id }}">{{ $examCategory->title }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="exam-status small mt-1"></div>
+                                </div>
+                            </div>
 
-            <div class="col-md-6">
-                <div class="form-group add_form_group">
-                    <label class="form-label">Esami *</label>
-                    <div class="add_button_rows d-flex flex-wrap position-relative">
-                        <div class="inputdiv">
-                            <select name="exam_types[]" class="form-control form-select doctor-select">
-                                <option value="">Seleziona un esami</option>
-                            </select>
+                            <div class="col-md-6">
+                                <div class="form-group add_form_group">
+                                    <label class="form-label">Esami *</label>
+                                    <div class="add_button_rows d-flex flex-wrap position-relative">
+                                        <div class="inputdiv">
+                                            <select name="exams[${index}][exam_type_id]"  onchange="checkMultipleMaterial(this)" class="form-control form-select doctor-select">
+                                                <option value="">Seleziona un esami</option>
+                                            </select>
+                                        </div>
+                                        <div class="btndiv add_btn_colm">
+                                            <button type="button" class="btn btn-outline-danger remove-service removeExamBtn" title="Rimuovi">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="btndiv add_btn_colm">
-                            <button type="button" class="btn btn-outline-danger remove-service removeExamBtn" title="Rimuovi">
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `);
+                    `);
 
-    $('#examRepeaterItem').append($clone);
+                    $('#examRepeaterItem').append($clone);
 
-    // Init new row selects
-    $clone.find('.exam-category-select').select2({
-        placeholder: "Seleziona una categoria",
-        allowClear: false,
-        width: '100%'
-    });
-    
-    $clone.find('.doctor-select').select2({
-        placeholder: "Seleziona un esami",
-        allowClear: false,
-        width: '100%'
-    });
-});
+                    // Init new row selects
+                    $clone.find('.exam-category-select').select2({
+                        placeholder: "Seleziona una categoria",
+                        allowClear: false,
+                        width: '100%'
+                    });
+                    
+                    $clone.find('.doctor-select').select2({
+                        placeholder: "Seleziona un esami",
+                        allowClear: false,
+                        width: '100%'
+                    });
+                });
 $('.exam-category-select').select2({
     placeholder: "Seleziona un esami",
     allowClear: false,
     width: '100%'
 });
+function checkMultipleMaterial(selectElement) {
+    
+    let examId = $(selectElement).val();
+    if (!examId) return;
 
+    var url = "{{ route('get-exam-materials', ['id' => 'EXAM_ID']) }}";
+    url = url.replace('EXAM_ID', examId);
+    const $row = $(selectElement).closest('.repeater-item');
+    const rowIndex = $row.data('index');
+
+    $.ajax({
+        url: url,
+        method: 'GET',
+        success: function(result) {
+            let $parentDiv = $(selectElement).closest('.col-md-6');
+
+            // Remove any previously added material-section next to this select
+            $parentDiv.siblings('.material-section[data-exam="'+examId+'"]').remove();
+
+            if (!result.success || result.count === 0) {
+                // Case: no materials → do nothing
+                return;
+            }
+
+            if (result.count === 1) {
+                // Case: one material → hidden input inside parent
+                let material = result.data[0];
+                let hiddenInput = `
+                    <input type="hidden" 
+                           name="exams[${rowIndex}][material_id]" 
+                           value="${material.id}" 
+                           class="material-section" 
+                           data-exam="${examId}">
+                `;
+                $parentDiv.append(hiddenInput);
+            } else {
+                // Case: multiple materials → radio group
+                let radiosHtml = result.data.map((material, matIndex) => {
+                        return `
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" 
+                                    name="exams[${rowIndex}][material_id]" 
+                                    value="${material.id}" 
+                                    id="material_${examId}_${matIndex}" 
+                                    ${matIndex === 0 ? 'checked' : ''}>
+                                <label class="form-check-label" for="material_${examId}_${matIndex}">
+                                    ${material.material_title ?? material.name}
+                                </label>
+                            </div>
+                        `;
+                    }).join('');
+
+
+                let wrapper = `
+                    <div class="col-md-6 material-section" data-exam="${examId}">
+                        <div class="form-group">
+                            <label class="form-label">Select Material *</label>
+                            ${radiosHtml}
+                        </div>
+                    </div>
+                `;
+                // Insert right after the select’s column
+                $parentDiv.after(wrapper);
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("Error fetching materials:", error);
+        }
+    });
+}
 
 function loadMultipleCategoryExams(categorySelectEl) {
     const $categorySelect = $(categorySelectEl);
@@ -1395,17 +1469,17 @@ function loadMultipleCategoryExams(categorySelectEl) {
     });
 }
 
-            function groupExamsByCategory(exams) {
-                const grouped = {};
-                exams.forEach(exam => {
-                    const categoryId = exam.category_id;
-                    if (!grouped[categoryId]) {
-                        grouped[categoryId] = [];
-                    }
-                    grouped[categoryId].push(exam);
-                });
-                return grouped;
-            }
+            // function groupExamsByCategory(exams) {
+            //     const grouped = {};
+            //     exams.forEach(exam => {
+            //         const categoryId = exam.category_id;
+            //         if (!grouped[categoryId]) {
+            //             grouped[categoryId] = [];
+            //         }
+            //         grouped[categoryId].push(exam);
+            //     });
+            //     return grouped;
+            // }
 
             function toggleEsame(examId, categoryId) {
                 if (!selectedExamsPerCategory[categoryId]) {
@@ -1562,6 +1636,8 @@ function loadMultipleCategoryExams(categorySelectEl) {
             // Imposta data minima a oggi
             document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
             // document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
+      
+
         </script>
     </div>
 @endsection
