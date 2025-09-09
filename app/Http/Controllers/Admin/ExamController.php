@@ -95,9 +95,9 @@ class ExamController extends Controller
                 $item["materiale"] = $exam['material_id'];
             }
         
-            if (!empty($exam['anatomical_site_id'])) {
-                $item["sedeAnatomica"] = $exam['anatomical_site_id'];
-            }
+            // if (!empty($exam['anatomical_site_id'])) {
+            //     $item["sedeAnatomica"] = $exam['anatomical_site_id'];
+            // }
         
             $listaAnalisi[] = $item;
         }      
@@ -267,24 +267,29 @@ class ExamController extends Controller
             
             $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
             $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
-            $selectedExamCodes = $exam->examTypes->pluck('code')->toArray();
+            $selectedExamCodes = $exam->examTypes()   // note the parentheses
+    ->get(['code', 'material_id', 'anatomical_site_id'])
+    ->toArray();
+
+// dd($selectedExamCodes);
+
             $examCategories = ExamCategory::all();
             $identificativo = $exam->identification_id;
-            // $paziente=array(
-            //     "cognome"=>$exam->customer->last_name,
-            //     "nome" =>$exam->customer->first_name,
-            //     "sesso"=>$exam->customer->gender,
-            //     "dataNascita"=> !empty($exam->customer->date_of_birth) ? date('d-m-Y', strtotime($exam->customer->date_of_birth)) : "",
-            //     "codiceFiscale"=> $exam->customer->fiscal_code
-            // );
-            // $listaAnalisi=array();
-            // foreach ($selectedExamCodes as $code) {
-            //     $listaAnalisi[]=array(
-            //         "codice"=>$code,
-            //         "materiale"=> "SIE",
-            //         "sedeAnatomica"=> "",
-            //     );
-            // }
+            $paziente=array(
+                "cognome"=>$exam->customer->last_name,
+                "nome" =>$exam->customer->first_name,
+                "sesso"=>$exam->customer->gender,
+                "dataNascita"=> !empty($exam->customer->date_of_birth) ? date('d-m-Y', strtotime($exam->customer->date_of_birth)) : "",
+                "codiceFiscale"=> $exam->customer->fiscal_code
+            );
+            $listaAnalisi=array();
+            foreach ($selectedExamCodes as $code) {
+                $listaAnalisi[]=array(
+                    "codice"=>$code,
+                    "materiale"=> "SIE",
+                    "sedeAnatomica"=> "",
+                );
+            }
             
             // $data = [
             //     'identificativo' => $identificativo ,
