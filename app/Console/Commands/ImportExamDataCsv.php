@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\ExamCategory;
 use App\Models\ExamTypes;
+use App\Models\Material;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -101,21 +102,47 @@ class ImportExamDataCsv extends Command
                     $this->warn("⚠️ Skipped row $index due to mismatch column count.");
                     continue;
                 }
-
+        
                 $record = array_combine($examDetailHeaders, $row);
-
+        
                 if (!$record || !isset($record['ID_ANALISI']) || !$record['DESCRIZIONE ANALISI']) {
                     continue;
                 }
-
-                ExamTypes::where('code', $record['ID_ANALISI'])->update([
-                    'material_title'        => $record['DESCRIZIONE MATERIALE'],
-                    'material_id'           => $record['ID_MATERIALE'],
+        
+                // 1. Find the exam type
+                $examType = ExamTypes::where('code', $record['ID_ANALISI'])->first();
+                if (!$examType) {
+                    $this->warn("⚠️ ExamType not found for ID_ANALISI: {$record['ID_ANALISI']}");
+                    continue;
+                }
+        
+                // 2. Find or create the material
+                if (!empty($record['ID_MATERIALE']) ) {
+                    $material = Material::updateOrCreate(
+                        ['code' => $record['ID_MATERIALE']],
+                        ['name' => $record['DESCRIZIONE MATERIALE']]
+                    );
+                    
+                    $examType->materials()->syncWithoutDetaching([$material->id]);
+                } else {
+                    $this->warn("⚠️ Material data missing for ID_MATERIALE: {$record['ID_ANALISI']}");
+                    continue;
+                }
+                // $material = Material::updateOrCreate(
+                //     ['material_id' => $record['ID_MATERIALE']],
+                //     ['material_title' => $record['DESCRIZIONE MATERIALE']]
+                // );
+        
+                // 3. Attach exam ↔ material (pivot table)
+              
+        
+                $examType->update([
                     'anatomical_site_title' => $record['DESCRIZIONE SEDE ANATOMICA'],
                     'anatomical_site_id'    => $record['ID_SEDE_ANATOMICA'],
                 ]);
             }
         });
+        
 
 
 

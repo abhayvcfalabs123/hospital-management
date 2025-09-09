@@ -17,4 +17,8 @@ class ExamTypes extends Model
     {
         return $this->belongsTo(ExamCategory::class, 'exam_category_id', 'id');
     }
+    public function materials()
+    {
+        return $this->belongsToMany(Material::class, 'exam_type_materials', 'exam_type_id', 'material_id');
+    }
 }

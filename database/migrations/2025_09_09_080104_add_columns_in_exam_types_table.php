@@ -14,11 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('exam_types', function (Blueprint $table) {
-            if (!Schema::hasColumn('exam_types', 'material_title')) {
-                $table->string('material_title')->after('code')->nullable();
-            }
             if (!Schema::hasColumn('exam_types', 'material_id')) {
-                $table->string('material_id')->after('material_title')->nullable();
+                $table->unsignedBigInteger('material_id')->after('code')->nullable();
             }
             if (!Schema::hasColumn('exam_types', 'anatomical_site_title')) {
                 $table->string('anatomical_site_title')->after('material_id')->nullable();
@@ -37,9 +34,6 @@ return new class extends Migration
     public function down()
     {
         Schema::table('exam_types', function (Blueprint $table) {
-            if (Schema::hasColumn('exam_types', 'material_title')) {
-                $table->dropColumn('material_title');
-            }
             if (Schema::hasColumn('exam_types', 'material_id')) {
                 $table->dropColumn('material_id');
             }

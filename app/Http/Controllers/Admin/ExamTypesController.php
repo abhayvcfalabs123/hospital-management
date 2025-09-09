@@ -70,6 +70,35 @@ class ExamTypesController extends Controller
             'message' => "Exam types fetched successfully"
         ]);
     }
+
+    public function getExamTypeMaterials($id){
+        $examType = ExamTypes::with('materials')->find($id);
+        if (!$examType) {
+            return response()->json([
+                'success' => false,
+                'data' => null,
+                'message' => "Exam type not found",
+                'count' => 0,
+            ], 404);
+        }
+        if ($examType->materials->isEmpty()) {
+            return response()->json([
+                'success' => false,
+                'data' => null,
+                'message' => "No materials found for this exam type",
+                'status' => 404,
+                'count' => 0,
+            ], 404);
+        }
+        $count=$examType->materials->count();
+        return response()->json([
+            'success' => true,
+            'data' => $examType->materials,
+            'count'=>$count,
+            'message' => "Materials fetched successfully"
+        ]);
+
+    }
     
     /**
      * Show the form for creating a new resource.
@@ -89,7 +118,7 @@ class ExamTypesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        
     }
 
     /**

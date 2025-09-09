@@ -11,11 +11,13 @@ use App\Models\DoctorInfo;
 use App\Models\Exam;
 use App\Models\ExamCategory;
 use App\Models\ExamTypes;
+use App\Models\Material;
 use App\Services\ReportService;
 // use App\Services\ReportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
 
 class ExamController extends Controller
 {
@@ -77,30 +79,38 @@ class ExamController extends Controller
     {  
        
         // return response()->json($response);
-
+        // dd($request->all()); 
         try {
             // dd($request->all());
-            $examTypeData = ExamTypes::whereIn('id', $request->exam_types)
-            ->get(['code', 'material_id', 'anatomical_site_id'])
-            ->toArray();
+            // $examTypeData = ExamTypes::whereIn('id', $request->exam_types)
+            // ->get(['code', 'material_id', 'anatomical_site_id'])
+            // ->toArray();
         
         $listaAnalisi = [];
-        
-        foreach ($examTypeData as $exam) {
-            $item = [
-                "codice" => $exam['code'],
-            ];
-        
+        foreach ($request->exams as $exam){
+            $examCode=ExamTypes::find($exam['exam_type_id'])->code;
             if (!empty($exam['material_id'])) {
-                $item["materiale"] = $exam['material_id'];
+                $examMaterial=Material::find($exam['material_id'])->code;
+            } else {
+                $examMaterial=null;
             }
-        
+            // $examMaterial=Material::find($exam['material_id'])->code;
+            $item = [
+                "codice" => $examCode,
+            ];
+            
+            if (!empty($examMaterial)) {
+                $item["materiale"] = $examMaterial;
+            }
+            
             // if (!empty($exam['anatomical_site_id'])) {
-            //     $item["sedeAnatomica"] = $exam['anatomical_site_id'];
+                //     $item["sedeAnatomica"] = $exam['anatomical_site_id'];
+             
             // }
         
             $listaAnalisi[] = $item;
-        }      
+        }
+        // dd($listaAnalisi);    
             
             if ( !empty($request->customer_id)) {
                 $customer= Customer::find($request->customer_id);
@@ -153,7 +163,8 @@ class ExamController extends Controller
                 'paziente' => $paziente,
                 'listaAnalisi' => $listaAnalisi
             ];
-        
+            // info ('Invio richiesta con i seguenti dati:');
+            //   info(print_r($data, true));
             $response = $reportService->callApi(
                 '/apiS/accettazione/richiesta', 
                 
@@ -161,7 +172,7 @@ class ExamController extends Controller
                 'POST', 
                 'Test API Call'
             );
-            // info("$identificativo response:", $response);
+          
             if ($response['success']==true){
                 // $identificationId=$response['identificativo'];
                 // $labelData=$response['listaCampioni'][0]['etichetta'];
@@ -219,8 +230,15 @@ class ExamController extends Controller
                 'codabar' => $codeBar
             ]);
 
-            $examTypes = collect($request->exam_types, [])->unique();
-            $exam->examTypes()->sync($examTypes);
+            // $examTypes = collect($request->exam_types, [])->unique();
+            // $exam->examTypes()->sync($examTypes);
+            $examTypeIds = collect($request->exams)
+    ->pluck('exam_type_id') 
+    ->unique()              
+    ->toArray();           
+
+// Sync the exam types
+$exam->examTypes()->sync($examTypeIds);
 
             DB::commit();
 
@@ -267,29 +285,38 @@ class ExamController extends Controller
             
             $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
             $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
-            $selectedExamCodes = $exam->examTypes()   // note the parentheses
-    ->get(['code', 'material_id', 'anatomical_site_id'])
-    ->toArray();
+    //         $examTypeData = $exam->examTypes()   // note the parentheses
+    // ->get(['code', 'material_id', 'anatomical_site_id'])
+    // ->toArray();
 
 // dd($selectedExamCodes);
 
-            $examCategories = ExamCategory::all();
-            $identificativo = $exam->identification_id;
-            $paziente=array(
-                "cognome"=>$exam->customer->last_name,
-                "nome" =>$exam->customer->first_name,
-                "sesso"=>$exam->customer->gender,
-                "dataNascita"=> !empty($exam->customer->date_of_birth) ? date('d-m-Y', strtotime($exam->customer->date_of_birth)) : "",
-                "codiceFiscale"=> $exam->customer->fiscal_code
-            );
-            $listaAnalisi=array();
-            foreach ($selectedExamCodes as $code) {
-                $listaAnalisi[]=array(
-                    "codice"=>$code,
-                    "materiale"=> "SIE",
-                    "sedeAnatomica"=> "",
-                );
-            }
+// $examCategories = ExamCategory::all();
+// $identificativo = $exam->identification_id;
+// $paziente=array(
+//     "cognome"=>$exam->customer->last_name,
+//     "nome" =>$exam->customer->first_name,
+//     "sesso"=>$exam->customer->gender,
+//     "dataNascita"=> !empty($exam->customer->date_of_birth) ? date('d-m-Y', strtotime($exam->customer->date_of_birth)) : "",
+//     "codiceFiscale"=> $exam->customer->fiscal_code
+// );
+//             $listaAnalisi=array();
+//             foreach ($examTypeData as $exam) {
+//                 $item = [
+//                     "codice" => $exam['code'],
+//                 ];
+
+//                 if (!empty($exam['material_id'])) {
+//                     $item["materiale"] = $exam['material_id'];
+//                 }
+
+//                 // if (!empty($exam['anatomical_site_id'])) {
+//                 //     $item["sedeAnatomica"] = $exam['anatomical_site_id'];
+//                 // }
+
+//                 $listaAnalisi[] = $item;
+//             } 
+            
             
             // $data = [
             //     'identificativo' => $identificativo ,
@@ -493,4 +520,42 @@ class ExamController extends Controller
             ], 500);
         }
     }
+  
+
+    function savePdfFromJson($saveDirectory = 'pdf_files')
+    {
+        // Read JSON content
+        $jsonFilePath = public_path('pdf_res.json');
+        $jsonContent = file_get_contents($jsonFilePath);
+        $data = json_decode($jsonContent, true);
+    
+        if (!isset($data['listaRisultati'])) {
+            return "No results found in JSON.";
+        }
+    
+        // Ensure directory exists in public/
+        $savePath = public_path($saveDirectory);
+        if (!file_exists($savePath)) {
+            mkdir($savePath, 0777, true);
+        }
+    
+        foreach ($data['listaRisultati'] as $resultIndex => $result) {
+            if (isset($result['listaReferti'])) {
+                foreach ($result['listaReferti'] as $refertoIndex => $referto) {
+                    if (!empty($referto['base64'])) {
+                        // Decode Base64 PDF
+                        $pdfContent = base64_decode($referto['base64']);
+                        // Prepare file name
+                        $fileName = $referto['nome'] . '.pdf';
+                        // Save directly to public/pdf_files
+                        file_put_contents($savePath . '/' . $fileName, $pdfContent);
+                    }
+                }
+            }
+        }
+    
+        return "PDF files saved to public/{$saveDirectory}";
+    }
+    
+
 }
