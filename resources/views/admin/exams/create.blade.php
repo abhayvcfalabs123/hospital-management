@@ -1413,7 +1413,7 @@ function checkMultipleMaterial(selectElement) {
                 let wrapper = `
                     <div class="col-md-6 material-section" data-exam="${examId}">
                         <div class="form-group">
-                            <label class="form-label">Select Material *</label>
+                            <label class="form-label">Seleziona Materiale *</label>
                             ${radiosHtml}
                         </div>
                     </div>
