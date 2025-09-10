@@ -77,14 +77,8 @@ class ExamController extends Controller
      */
     public function store(ReportService $reportService, CreateExamRequest $request)
     {  
-       
-        // return response()->json($response);
         // dd($request->all()); 
         try {
-            // dd($request->all());
-            // $examTypeData = ExamTypes::whereIn('id', $request->exam_types)
-            // ->get(['code', 'material_id', 'anatomical_site_id'])
-            // ->toArray();
         
         $listaAnalisi = [];
         foreach ($request->exams as $exam){
@@ -116,7 +110,7 @@ class ExamController extends Controller
                 $customer= Customer::find($request->customer_id);
            
             $gender="";
-            if ($customer->gender="male") {
+            if ($customer->gender=="male") {
                 $gender="M";
             } else {
                 $gender="F";
@@ -131,7 +125,7 @@ class ExamController extends Controller
                 
             }
             else{
-                if ($request->new_patient_gender="male") {
+                if ($request->new_patient_gender=="male") {
                     $gender="M";
                 } else {
                     $gender="F";
@@ -174,9 +168,6 @@ class ExamController extends Controller
             );
           
             if ($response['success']==true){
-                // $identificationId=$response['identificativo'];
-                // $labelData=$response['listaCampioni'][0]['etichetta'];
-                // $codeBar=$response['identificativo'][0]['codabar'];
                 $identificationId = $response['identificativo'] ?? null;
     $labelData        = $response['listaCampioni'][0]['etichetta'] ?? null;
     $codeBar          = $response['listaCampioni'][0]['codabar'] ?? null;
@@ -232,13 +223,18 @@ class ExamController extends Controller
 
             // $examTypes = collect($request->exam_types, [])->unique();
             // $exam->examTypes()->sync($examTypes);
-            $examTypeIds = collect($request->exams)
-    ->pluck('exam_type_id') 
-    ->unique()              
-    ->toArray();           
-
-// Sync the exam types
-$exam->examTypes()->sync($examTypeIds);
+            $pivotData = collect($request->exams)
+            ->mapWithKeys(function ($exam) {
+                return [
+                    $exam['exam_type_id'] => [
+                        'material_id' => $exam['material_id'] ?? null,
+                    ],
+                ];
+            })
+            ->toArray();
+        
+        $exam->examTypes()->sync($pivotData);
+        
 
             DB::commit();
 
@@ -285,14 +281,15 @@ $exam->examTypes()->sync($examTypeIds);
             
             $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
             $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
-    //         $examTypeData = $exam->examTypes()   // note the parentheses
-    // ->get(['code', 'material_id', 'anatomical_site_id'])
-    // ->toArray();
+            // dd($selectedExamTypeIds);
+//             $examTypeData = $exam->examTypes()   // note the parentheses
+//     ->get(['code', ])
+//     ->toArray();
 
-// dd($selectedExamCodes);
+// dd($examTypeData);
 
-// $examCategories = ExamCategory::all();
-// $identificativo = $exam->identification_id;
+$examCategories = ExamCategory::all();
+$identificativo = $exam->identification_id;
 // $paziente=array(
 //     "cognome"=>$exam->customer->last_name,
 //     "nome" =>$exam->customer->first_name,
@@ -300,6 +297,7 @@ $exam->examTypes()->sync($examTypeIds);
 //     "dataNascita"=> !empty($exam->customer->date_of_birth) ? date('d-m-Y', strtotime($exam->customer->date_of_birth)) : "",
 //     "codiceFiscale"=> $exam->customer->fiscal_code
 // );
+// dd($paziente);
 //             $listaAnalisi=array();
 //             foreach ($examTypeData as $exam) {
 //                 $item = [
@@ -318,23 +316,23 @@ $exam->examTypes()->sync($examTypeIds);
 //             } 
             
             
-            // $data = [
-            //     'identificativo' => $identificativo ,
-            //     'reparto' => "B0417",
-            //     'puntoPrelievo' => "B01",
-            //     'listaDate' => [
-            //         [
-            //             'tipo' => 'dataAcc',
-            //             'data' => date('d-m-Y-H:i')
-            //         ]
-            //     ],
-            //     'tipoRichiesta' => 'NW',
-            //     'oscuramento' => 'N',
-            //     'tipologiaAccesso' => 'R',
-            //     'paziente' =>$paziente, 
-            //     'listaAnalisi' => $listaAnalisi
-            // ];
-            // dd($data);
+//             $data = [
+//                 'identificativo' => $identificativo ,
+//                 'reparto' => "B0417",
+//                 'puntoPrelievo' => "B01",
+//                 'listaDate' => [
+//                     [
+//                         'tipo' => 'dataAcc',
+//                         'data' => date('d-m-Y-H:i')
+//                     ]
+//                 ],
+//                 'tipoRichiesta' => 'NW',
+//                 'oscuramento' => 'N',
+//                 'tipologiaAccesso' => 'R',
+//                 'paziente' =>$paziente, 
+//                 'listaAnalisi' => $listaAnalisi
+//             ];
+//             dd($data);
                 // dd($exam);
             // $response = $reportService->callApi(
             //    '/apiS/accettazione/richiestaReferto',

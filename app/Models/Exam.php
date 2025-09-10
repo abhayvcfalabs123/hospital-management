@@ -17,7 +17,10 @@ class Exam extends Model
 
     public function examTypes()
     {
-        return $this->belongsToMany(ExamTypes::class, 'exam_exam_type', 'exam_id', 'exam_type_id');
+        // return $this->belongsToMany(ExamTypes::class, 'exam_exam_type', 'exam_id', 'exam_type_id');
+        return $this->belongsToMany(ExamTypes::class, 'exam_exam_type', 'exam_id', 'exam_type_id')
+        ->withPivot('material_id'); //  access $examType->pivot->material_id
+
     }
 
     public function customer()
