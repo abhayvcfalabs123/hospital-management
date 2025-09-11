@@ -59,10 +59,27 @@
                                     <i class="fas fa-eye"></i>
                                 </a>
 
+                                @if (!empty($exam->examReport) && (int)$exam->examReport->status === 1 && !empty($exam->examReport->filepath))
+                                    <a class="btn btn-primary btn-sm"
+                                    download
+                                    href="{{ asset('pdf_files/' . $exam->examReport->filepath) }}" target="_blank"
+                                    title="Download">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                @elseif (!empty($exam->examReport) && !empty($exam->examReport->status))
+                                    <button class="btn btn-primary btn-sm"
+                                            onclick="toastReportStatus({{ $exam->examReport->status }})"
+                                            >
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                @else
+                                    <button class="btn btn-primary btn-sm"
+                                            onclick="toastReportStatus(2)"
+                                            >
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                @endif
 
-                                <button class="btn btn-primary btn-sm" onclick="downloadReport(4)" title="Download">
-                                    <i class="fas fa-download"></i>
-                                </button>
                                 <button class="btn btn-success btn-sm" onclick="printReport(4)" title="Stampa">
                                     <i class="fas fa-print"></i>
                                 </button>

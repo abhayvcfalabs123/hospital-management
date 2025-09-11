@@ -725,10 +725,16 @@
             function viewReport(id) {
                 // alert(`Visualizzazione referto ID: ${id} (simulazione)`);
             }
-
-            function downloadReport(id) {
-                // alert(`Download referto ID: ${id} (simulazione)`);
+            function toastReportStatus(status) {
+                if (status === 0) {
+                    toastr.info('Il referto è ancora in fase di elaborazione.');
+                } else if (status === 1) {
+                    toastr.success('Il referto è pronto per il download.');
+                } else {
+                    toastr.error('Errore durante la generazione del referto.');
+                }
             }
+           
 
             function printReport(id) {
                 // alert(`Stampa referto ID: ${id} (simulazione)`);

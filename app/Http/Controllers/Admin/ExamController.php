@@ -10,14 +10,17 @@ use App\Models\CustomerAddress;
 use App\Models\DoctorInfo;
 use App\Models\Exam;
 use App\Models\ExamCategory;
+use App\Models\ExamReportTask;
 use App\Models\ExamTypes;
 use App\Models\Material;
+use App\Models\Report;
 use App\Services\ReportService;
 // use App\Services\ReportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
+use Nette\Utils\Random;
 
 class ExamController extends Controller
 {
@@ -234,6 +237,11 @@ class ExamController extends Controller
             ->toArray();
         
         $exam->examTypes()->sync($pivotData);
+        ExamReportTask::create([ 
+            'exam_id' => $exam->id,
+            'status' => 0,
+            'message'=>"initiated",
+           ]);
         
 
             DB::commit();
@@ -270,12 +278,13 @@ class ExamController extends Controller
             'customer' => function ($customerQuery) {
                 $customerQuery->with('customerAddress');
             },
-            'examTypes.examCategory'
+            'examTypes.examCategory',
+            'examReport'
         ])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
-            
+        //    dd($exam); 
             $examTypes = $exam->examTypes;
             $examCategories = ExamCategory::with(['examType'])->get();
             
@@ -380,7 +389,7 @@ $identificativo = $exam->identification_id;
         $perPage = 10;
         $page = $request->page ?? 1;
 
-        $query = Exam::with(['examTypes', 'customer', 'examCategory'])
+        $query = Exam::with(['examTypes', 'customer', 'examCategory','examReport'])
             ->where('company_id', 1)
             ->whereNull('deleted_at');
         if ($searchText) {
@@ -520,40 +529,80 @@ $identificativo = $exam->identification_id;
     }
   
 
-    function savePdfFromJson($saveDirectory = 'pdf_files')
+  
+    // use Illuminate\Support\Facades\DB;
+    
+    public function checkReportPdf(ReportService $reportService, $saveDirectory = 'pdf_files')
     {
-        // Read JSON content
-        $jsonFilePath = public_path('pdf_res.json');
-        $jsonContent = file_get_contents($jsonFilePath);
-        $data = json_decode($jsonContent, true);
+        try {
+            $exams = Exam::with('examReport')
+                ->whereNotNull('identification_id')
+                ->where('identification_id', '!=', '')
+                ->whereHas('examReport', function ($query) {
+                    $query->where('status', '=', 0);
+                })
+                ->where('created_at', '>=', now()->subDays(30))
+                ->latest('id')
+                ->limit(10)
+                ->get();
+                
+                if ($exams->isEmpty()) {
+                    return "No exams found for processing.";
+                }
+                
+                // 🔹 Ensure save directory exists
+                $savePath = public_path($saveDirectory);
+                if (!file_exists($savePath)) {
+                    mkdir($savePath, 0777, true);
+                }
+                // $jsonFilePath = public_path('pdf_res_new.json');
+                // if (!file_exists($jsonFilePath)) {
+                //     return "Mock JSON file not found.";
+                // }
+                
+                // $mockResponse = json_decode(file_get_contents($jsonFilePath), true);
+                // dd( $mockResponse);    
+            $successCount = 0;
+            $errorCount = 0;
+            foreach ($exams as $exam) {
+                $data = ['identificativo' => $exam->identification_id];
     
-        if (!isset($data['listaRisultati'])) {
-            return "No results found in JSON.";
-        }
-    
-        // Ensure directory exists in public/
-        $savePath = public_path($saveDirectory);
-        if (!file_exists($savePath)) {
-            mkdir($savePath, 0777, true);
-        }
-    
-        foreach ($data['listaRisultati'] as $resultIndex => $result) {
-            if (isset($result['listaReferti'])) {
-                foreach ($result['listaReferti'] as $refertoIndex => $referto) {
-                    if (!empty($referto['base64'])) {
-                        // Decode Base64 PDF
-                        $pdfContent = base64_decode($referto['base64']);
-                        // Prepare file name
-                        $fileName = $referto['nome'] . '.pdf';
-                        // Save directly to public/pdf_files
-                        file_put_contents($savePath . '/' . $fileName, $pdfContent);
-                    }
+                $response = $reportService->callApi(
+                    '/apiS/accettazione/richiestaRefertoSingolo',
+                    $data,
+                    'POST',
+                    'Cron PDF Download'
+                );
+                // $response=$mockResponse;
+                if (isset($response['listaRisultati']) && !empty($response['listaRisultati']) && !empty($response['listaRisultati'][0]) && !empty($response['listaRisultati'][0]['listaReferti']) && !empty($response['listaRisultati'][0]['listaReferti'][0]) && !empty($response['listaRisultati'][0]['listaReferti'][0]['base64'])) {
+                    $pdfContent = base64_decode($response['listaRisultati'][0]['listaReferti'][0]['base64']);
+
+                    $uid=Random::generate(8);
+                    $fileName   =  $exam->identification_id."_" .$uid. '.pdf';
+                    file_put_contents($savePath . '/' . $fileName, $pdfContent);
+                    ExamReportTask::where('exam_id', $exam->id)
+                    ->update(['status' => 1,
+                              'filepath' =>  $fileName,
+                               'message'=>"success"
+                            ]);
+                    $successCount++;   
+                } else {
+                    ExamReportTask::where('exam_id', $exam->id)
+                        ->update(['status' => 2,
+                        'message'=>"Error"
+                    ]);
+                    $errorCount++;
+                 
                 }
             }
-        }
     
-        return "PDF files saved to public/{$saveDirectory}";
+            echo "Success count is $successCount and error count is $errorCount.";
+        } catch (\Exception $e) {
+            echo "Error: " . $e->getMessage();
+        }
     }
     
+    
 
+   
 }

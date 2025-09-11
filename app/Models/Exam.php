@@ -35,4 +35,8 @@ class Exam extends Model
     {
         return $this->belongsTo(ExamCategory::class);
     }
+    public function examReport()
+    {
+        return $this->hasOne(ExamReportTask::class);
+    }
 }

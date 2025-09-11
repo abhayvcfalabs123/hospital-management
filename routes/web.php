@@ -26,6 +26,7 @@ use App\Http\Controllers\reports\ReportController;
 Route::get('/testdsdfsdfs', function () {
     echo "Test route is working!";
 });
+Route::get('/check-report-pdf',[ExamController::class,'checkReportPdf'])->name('check-report-pdf');
 Route::get('/', function () {
     // dd(Session::get('email'));
     if (Session::get('email')) {
@@ -62,7 +63,6 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
             Route::resource('exams', ExamController::class);
-            Route::get('/exam-pdf-data',[ExamController::class,'savePdfFromJson'])->name('exam-pdf-data');
             Route::get('/get-exam-materials/{id}',[ExamTypesController::class,'getExamTypeMaterials'])->name('get-exam-materials');
 
             Route::resource('reports', ReportController::class);
