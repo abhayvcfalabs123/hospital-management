@@ -736,8 +736,12 @@
             }
            
 
-            function printReport(id) {
-                // alert(`Stampa referto ID: ${id} (simulazione)`);
+            function printReport(pdfUrl) {
+                const win = window.open(pdfUrl, '_blank');
+                win.addEventListener('load', () => {
+                    win.focus();
+                    win.print();
+                });
             }
 
             function editReport(id) {

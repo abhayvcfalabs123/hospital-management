@@ -80,9 +80,18 @@
                                     </button>
                                 @endif
 
-                                <button class="btn btn-success btn-sm" onclick="printReport(4)" title="Stampa">
-                                    <i class="fas fa-print"></i>
-                                </button>
+                                @if (!empty($exam->examReport) && (int)$exam->examReport->status === 1 && !empty($exam->examReport->filepath))
+                                    <button class="btn btn-success btn-sm" 
+                                            onclick="printReport('{{ asset('pdf_files/' . $exam->examReport->filepath) }}')" 
+                                            title="Stampa">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                @else
+                                    <button class="btn btn-success btn-sm" onclick="toastReportStatus(2)" title="Stampa">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                @endif
+
                                 <a class="btn btn-warning btn-sm" href="{{ route('exams.edit', $exam->id) }}"
                                     title="Modifica">
                                     <i class="fas fa-edit"></i>
