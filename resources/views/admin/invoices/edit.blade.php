@@ -1038,24 +1038,26 @@ function removeService(uuid) {
 
         // Gestione assicurazione
         function toggleAssicurazione() {
-            const checkbox = document.getElementById('hasAssicurazione');
-            const details = document.getElementById('assicurazioneDetails');
-            const caricoAssicurazione = document.getElementById('caricoAssicurazione');
+    const $checkbox = $('#hasAssicurazione');
+    const $details = $('#assicurazioneDetails');
+    const $caricoAssicurazione = $('#caricoAssicurazione');
 
-            if (checkbox.checked) {
-                details.style.display = 'block';
-                caricoAssicurazione.style.display = 'flex';
-            } else {
-                details.style.display = 'none';
-                caricoAssicurazione.style.display = 'none';
-                // Reset campi assicurazione
-                document.querySelector('[name="deductible_amount"]').value = 0;
-                $("input[name='insurance_id']").trigger('input');
-                document.getElementById('copreBollo').checked = false;
-            }
+    if ($checkbox.is(':checked')) {
+        $details.removeClass('d-none');
+        $caricoAssicurazione.css('display', 'flex');
+    } else {
+        $details.addClass('d-none');
+        $caricoAssicurazione.hide();
 
-            calculateTotals();
-        }
+        // Reset campi assicurazione
+        $('[name="deductible_amount"]').val(0);
+        $("input[name='insurance_id']").trigger('input');
+        $('#copreBollo').prop('checked', false);
+    }
+
+    calculateTotals();
+}
+
         $('#copreBollo').on('change', function () {
     if ($(this).is(':checked')) {
         $('#stamp_number').removeClass('d-none').show(); // Show and remove d-none
