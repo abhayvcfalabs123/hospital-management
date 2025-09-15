@@ -24,7 +24,7 @@
                 <th>Tipo Esame</th>
                 <th>Data Referto</th>
                 <th>Stato</th>
-                <th>Arizono</th>
+                <th>Azione</th>
             </tr>
         </thead>
         <tbody>
