@@ -488,17 +488,21 @@
     </div>
     <div class="col-xs-6 text-right">
     @php
-    $wthoutvat = $invoice?->products?->sum('price') ?? 0;
+    $withvat = $invoice?->products?->sum('total') ?? 0;
+    $total= $withvat ?? 0;
+    if (floatval($total) > 77.43) {
+        $total +=2;
+    }
 @endphp
 
 
 <table class="table table-striped">
     <tbody>
-        <?php $wthoutvat = number_format((float) $wthoutvat, 2, '.', ''); ?>
+       
         <tr>
             <td colspan="0"></td>
             <td class="text-right"><strong>Base imponibile </strong></td>
-            <td class="text-right">€ {{ $wthoutvat ?? '' }}</td>
+            <td class="text-right">€ {{ $withvat ?? '' }}</td>
         </tr>
         <tr>
             @php
@@ -509,14 +513,14 @@
                 <?php $stamp_amount =  number_format((float) $invoice->stamp_amount, 2, '.', ''); ?>
                 <span style="font-size: 12px;visibility:hidden"> Numero : {{ $invoice->stamp ?? '' }}</span>
             </td>
-            <td class="text-right">€ {{( ($invoice?->documentPayments?->amount ?? 0)>77.43) ?'2.00': '0.00' }}</td>
+            <td class="text-right">€ {{( ($withvat ?? 0)>77.43) ?'2.00': '0.00' }}</td>
         </tr>
 
 
         <tr>
             <td colspan="0"></td>
             <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
-            <?php $totaldocument =  number_format((int)($invoice?->documentPayments?->amount ?? 0), 2, '.', ''); ?>
+            <?php $totaldocument =  number_format((int)($total ?? 0), 2, '.', ''); ?>
             <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
         </tr>
 
