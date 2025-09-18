@@ -107,7 +107,7 @@ function getStatoFatturaBadge($stato) {
                         <a class="btn btn-info btn-sm" href="{{route('invoices.show',['invoice'=>$invoice->id])}}" title="Dettagli">
                             <i class="fas fa-eye"></i>
                         </a>
-                        <a class="btn btn-info btn-sm" href="{{route('print',['id'=>$invoice->id])}}"  target="_blank" title="Stampa">
+                        <a class="btn btn-info btn-sm" href="{{route('print',['id'=>$invoice->id,'action'=>'print'])}}"  target="_blank" title="Stampa">
                         <i class="fa-solid fa-print"></i>
                         </a>
 
@@ -124,7 +124,7 @@ function getStatoFatturaBadge($stato) {
 </a>
 <a class="btn btn-danger btn-sm"
    href="{{ route('print', ['id' => $invoice->id, 'action' => 'download']) }}"
-   target="_blank" title="Download">
+   title="Download">
    <i class="fa-solid fa-download"></i>
 </a>
 

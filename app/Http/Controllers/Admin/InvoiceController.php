@@ -14,6 +14,7 @@ use App\Models\DocumentProduct;
 use App\Models\Documents;
 use App\Models\DocumentType;
 use App\Models\PaymentMode;
+use PDF;
 use Dom\Document;
 use Exception;
 use Illuminate\Http\Request;
@@ -227,7 +228,13 @@ public function printPDF($id)
     }])->where('id', $id)
         ->where('document_is_delete', 0)
         ->first();
-    // $action= request('action','print');
+    $action= request('action','print');
+    if ($action === 'print') {
+        return view('admin.invoices.print', compact('invoice'));
+    } elseif ($action === 'download') {
+        $pdf = PDF::loadView('admin.download_invoice', compact('invoice'));
+        return $pdf->download('invoice.pdf');
+    }
     return view('admin.newinvoice1', compact(
        'invoice',
     ));
