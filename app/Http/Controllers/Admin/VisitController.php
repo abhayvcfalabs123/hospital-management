@@ -15,6 +15,9 @@ use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+
 
 class VisitController extends Controller
 {
@@ -381,6 +384,26 @@ class VisitController extends Controller
             return response()->json(['success' => true, 'message' => 'Visita completata (simulazione).']);
         } catch (\Throwable $th) {
             return response()->json(['success' => false, 'message' => $th->getMessage()]);
+        }
+    }
+    public function printPDF($id)
+    {
+        try {
+
+            $appointmentProduct = AppointmentProduct::query()->with([
+                'appointment.customer',
+                'doctor',
+                'category'
+            ])
+            ->where('id', $id)->first();
+            $randomString = Str::upper(Str::random(6));
+            $currentDate = Carbon::now()->format('Y-m-d');
+            $fileName = "report_{$randomString}_{$currentDate}.pdf";
+            $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointmentProduct'));
+            return $pdf->download($fileName);
+        } catch (Exception $e) {
+            return response()->json(['data' => null, 'message' =>$e->getMessage()], 400);
+            // return $this->respondWithError(__('messages.something_went_wrong'));
         }
     }
 }

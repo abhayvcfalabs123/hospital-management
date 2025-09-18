@@ -227,44 +227,9 @@ public function printPDF($id)
     }])->where('id', $id)
         ->where('document_is_delete', 0)
         ->first();
-    // dd($invoice->products); 
-    // $document = Documents::findOrFail($id);
-    // $company = Company::find($document->company_id);
-    // $companyaddress = CompanyAddress::where('company_id', $company->id)->first();
-    // $customer = Customer::find($document->customer_id);
-    // $document_payments = DocumentPayment::where('document_id', $id)->first();
-    // $payment_mode = $document_payments ? PaymentMode::find($document_payments->payment_mode_id) : null;
-    // $documentstatol = DocumentsTotal::where('document_id', $id)->first();
-    // $documentinsurance = DocumentInsurances::where('document_id', $id)->first();
-    // $documentproduct = DocumentProduct::where('document_id', $id)->get();
-
-    // // Totals
-    // $total = $documentproduct->pluck('total')->sum();
-    // $totalvat = $documentproduct->pluck('total_vat')->sum();
-    // $wthoutvat = $documentproduct->pluck('total_withoutvat')->sum();
-    // $stampAmount = $document->stamp_amount ?? 0;
-    // $totalDocument = $stampAmount + $total;
-
-    // // Insurance & Customer payments
-    // $customerPaid = $documentinsurance->amount ?? 0;
-    // $insuranceAmount = $total - $customerPaid;
-
-    // if ($documentinsurance) {
-    //     $insurance = DB::table('cml_insurances')->where('id', $documentinsurance->insurance_id)->first();
-    //     $documentInsuranceName = $insurance->name ?? '';
-    //     if ($documentinsurance->is_stamp_covered) {
-    //         $insuranceAmount += $stampAmount;
-    //     } else {
-    //         $customerPaid += $stampAmount;
-    //     }
-    // } else {
-    //     $documentInsuranceName = '';
-    // }
-
-    // $document_type = DocumentType::find($document->document_type);
-
+    // $action= request('action','print');
     return view('admin.newinvoice1', compact(
-       'invoice'
+       'invoice',
     ));
 }
 
@@ -283,7 +248,7 @@ public function printPDF($id)
         if ($doctors->isEmpty()) {
             return response()->json(['data' => null, 'message' => __('messages.No_records_found')], 404);
         }
-
+    
         return response()->json(['data' => $doctors, 'message' => __('record_found')]);
     }
 

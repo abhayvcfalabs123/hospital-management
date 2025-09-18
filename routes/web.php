@@ -60,7 +60,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::resource('visit', VisitController::class);
             Route::put('visit/{visit}/status', [VisitController::class, 'updateAppointmentStatus'])->name('visit.update-status');
             Route::get('/get-types-by-category', [ExamTypesController::class, 'getTypesByCategory'])->name('exams.type-by-category');
-
+            Route::get('download-appointment/{id}', [VisitController::class, 'printPDF'])->name('download-appointment');
             Route::get('visit-filter', [VisitController::class, 'filterSearch'])->name('visit-filter');
             Route::resource('exams', ExamController::class);
             Route::get('/get-exam-materials/{id}',[ExamTypesController::class,'getExamTypeMaterials'])->name('get-exam-materials');

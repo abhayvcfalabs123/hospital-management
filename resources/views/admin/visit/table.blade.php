@@ -96,14 +96,20 @@
                                         <i class="fas fa-times"></i>
                                         </button>
                                 @endif
+                                <a class="btn btn-danger btn-sm"
+                                    href="{{ route('download-appointment', ['id' => $appointment->id]) }}"
+                                    target="_blank" title="Download">
+                                    <i class="fa-solid fa-download"></i>
+                                </a>
                                 <a class="btn btn-primary btn-sm"
                                     href="{{ route('visit.edit', ['visit' => $appointment->id]) }}" title="Modifica">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <a class="btn btn-danger btn-sm deleteAppointmentBtn" 
-                                    data-id="{{ $appointment->id }}" href="javascript:void(0)" title="Deleta">
+                                    data-id="{{ $appointment->id }}" href="javascript:void(0)" title="Cancella">
                                     <i class="fas fa-trash"></i>
                                 </a>
+
                             </div>
                         </td>
                     </tr>

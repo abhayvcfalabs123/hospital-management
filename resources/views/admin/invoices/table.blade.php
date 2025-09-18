@@ -122,6 +122,11 @@ function getStatoFatturaBadge($stato) {
    title="Cancella">
     <i class="fas fa-trash"></i>
 </a>
+<a class="btn btn-danger btn-sm"
+   href="{{ route('print', ['id' => $invoice->id, 'action' => 'download']) }}"
+   target="_blank" title="Download">
+   <i class="fa-solid fa-download"></i>
+</a>
 
                     </div>
 
