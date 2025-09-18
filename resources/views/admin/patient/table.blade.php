@@ -88,7 +88,7 @@ function getEta($data_nascita)
    data-id="{{ $customer->id }}"
    data-url="{{ route('delete-customer', ['id' => $customer->id]) }}"
                           
-                            title="Delete">
+                            title="Cancella">
                             <i class="fas fa-trash"></i>
                         </a>
                     </div>

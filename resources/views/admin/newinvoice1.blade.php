@@ -32,7 +32,7 @@
             padding: 0;
         }
 
-        @media print {
+        /* @media print {
 
             *,
             :after,
@@ -80,7 +80,7 @@
             .table td {
                 background-color: #fff !important;
             }
-        }
+        } */
 
         * {
             -webkit-box-sizing: border-box;
@@ -300,7 +300,7 @@
         }
 
         .invoice .identity strong {
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .grid {
@@ -310,7 +310,7 @@
             color: #666666;
             border-radius: 2px;
             margin-bottom: 25px;
-            box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.3);
         }
 
         @media print {
@@ -322,14 +322,14 @@
 </head>
 
 <body>
-    <div class="container">
+    <div class="container" >
         <div class="row">
             <div class="col-xs-12">
                 <div class="grid invoice">
                     <div class="grid-body">
                         <div class="invoice-title">
                             <div class="row">
-                                <div class="col-xs-6"> <img src="https://www.centromedicolucano.it/images/LOGO_sito_cml_ok.png" alt="Centro Medico Lucano" alt="" height="60"></div>
+                                <div class="col-xs-6"> <img src="https://www.centromedicolucano.it/images/LOGO_sito_cml_ok.png" alt="" height="60"></div>
                                 <div class="col-xs-6" style="text-align: right">
                                     <address> <strong>CENTRO MEDICO LUCANO S.R.L. </strong><br> 85050 Tito (PZ) - Via Gerhard Rohlfs, 5 <br>
                                         Tel. 0971 485316 <br> Cod.Fis. 01749550768 P.IVA 01749550768 <br> </address>
@@ -354,11 +354,10 @@
 
                             </div>
                             <div class="col-xs-6 text-right">
-                               
                                 <address> <strong>Paziente:</strong>
-                                    <br>{{  $invoice->customer->first_name ?? ''}} {{ $invoice->customer->last_name ?? ''}}<br>
+                                    <br>{{ $invoice->customer->first_name ?? ''}} {{ $invoice->customer->last_name ?? ''}}<br>
                                     {{ $invoice->customer->customerAddress->address_line_1 ?? '' }}<br>
-                                    {{ $invoice->customer->customerAddress->zip ?? '' }} {{ $invoice->customer->customerAddress->city ?? '' }} ( {{ $invoice->customer->customerAddress->state ?? '' }} )<br>
+                                    {{ $invoice->customer->customerAddress->zip ?? '' }} {{ $invoice->customer->customerAddress->city  ?? '' }} ( {{ $invoice->customer->customerAddress->state ?? '' }} )<br>
                                     <strong>{{ $invoice->customer->fiscal_code ?? ''}} {{ $invoice->customer->vat_number ?? ''}} </strong>
 
                                 </address>
@@ -385,11 +384,10 @@
                                             <td> </td>
                                             <td>{{ $item->service->specialization->name ??'' }}</td>
                                             @php
-    $vat = $item->total_vat ?? 0; // VAT as percentage (e.g., 22)
-    $price = $item->price ?? 0;   // Base price
-    $finalPrice = $price + ($price * $vat / 100); // VAT added
-@endphp
-
+                                            $vat = $item->total_vat ?? 0; // VAT as percentage (e.g., 22)
+                                            $price = $item->price ?? 0; // Base price
+                                            $finalPrice = $price + ($price * $vat / 100); // VAT added
+                                            @endphp
 
                                             <?php $total = number_format((float)$finalPrice, 2, '.', ''); ?>
                                             <td class="text-right">€ {{ $total ?? '0.00' }}</td>
@@ -449,101 +447,97 @@
 
     <div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
 
-    <footer>
+    <footer style="margin-top: 140px;">
 
-<div class="row">
-<div class="col-xs-6">
-    <table class="table table-striped">
-            <tbody>
-               
-                <tr>
-                    <td class="text-center" colspan="3"><strong>Pagamenti</strong></td>
-                </tr>
-               @php
-                 $insuranceAmount =($invoice?->documentPayments?->amount ?? 0) -($invoice?->document_amount??0) ;
+        <div class="row">
+            <div class="col-xs-6">
+                <table class="table table-striped">
+                    <tbody>
 
-               @endphp
-                
-                <?php if($insuranceAmount > 0){?>
-                <tr>
-                    <td colspan="0"></td>
-                    <td class="text-right">Quota a carico di {{ $invoice?->insurance?->insuranceType?->name ?? '' }}
-                        <br>
-                    <span style="font-size: 12px"> Numero assicurazione : {{ $invoice->insurance->insurance_number ?? '' }}</span>
-                    </td>
-                    <td class="text-right">€ {{ $insuranceAmount }}</td>
-                </tr>
-                <?php } ?>
+                        <tr>
+                            <td class="text-center" colspan="3"><strong>Pagamenti</strong></td>
+                        </tr>
+                        @php
+                        $insuranceAmount =($invoice?->documentPayments?->amount ?? 0) -($invoice?->document_amount??0) ;
 
-                <tr>
-                    <td colspan="0"></td>
-                    <td class="text-right">Quota a carico del Paziente </td>
-               <?php $paiddfromcustomer= number_format((float) $invoice?->document_amount , 2, '.', ''); ?>
-                    <td class="text-right"><strong>€ {{ $paiddfromcustomer }}</strong></td>
-                </tr>
+                        @endphp
 
-            </tbody>
-        </table>
-    
-    </div>
-    <div class="col-xs-6 text-right">
-    @php
-    $withvat = $invoice?->products?->sum('total') ?? 0;
-    $total= $withvat ?? 0;
-    if (floatval($total) > 77.43) {
-        $total +=2;
-    }
-@endphp
+                        <?php if ($insuranceAmount > 0) { ?>
+                            <tr>
+                                <td colspan="0"></td>
+                                <td class="text-right">Quota a carico di {{ $invoice?->insurance?->insuranceType?->name ?? '' }}
+                                    <br>
+                                    <span style="font-size: 12px"> Numero assicurazione : {{ $invoice->insurance->insurance_number ?? '' }}</span>
+                                </td>
+                                <td class="text-right">€ {{ $insuranceAmount }}</td>
+                            </tr>
+                        <?php } ?>
+
+                        <tr>
+                            <td colspan="0"></td>
+                            <td class="text-right">Quota a carico del Paziente </td>
+                            <?php $paiddfromcustomer = number_format((float) $invoice?->document_amount, 2, '.', ''); ?>
+                            <td class="text-right"><strong>€ {{ $paiddfromcustomer }}</strong></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
 
 
-<table class="table table-striped">
-    <tbody>
-       
-        <tr>
-            <td colspan="0"></td>
-            <td class="text-right"><strong>Base imponibile </strong></td>
-            <td class="text-right">€ {{ $withvat ?? '' }}</td>
-        </tr>
-        <tr>
-            @php
-               
-            @endphp
-            <td colspan="0"></td>
-            <td class="text-right"><strong>Imposta BOLLO</strong> <br>
-                <?php $stamp_amount =  number_format((float) $invoice->stamp_amount, 2, '.', ''); ?>
-                <span style="font-size: 12px;visibility:hidden"> Numero : {{ $invoice->stamp ?? '' }}</span>
-            </td>
-            <td class="text-right">€ {{( ($withvat ?? 0)>77.43) ?'2.00': '0.00' }}</td>
-        </tr>
+            <div class="col-xs-6 text-right">
+                @php
+                $withvat = $invoice?->products?->sum('total') ?? 0;
+                $total= $withvat ?? 0;
+                if (floatval($total) > 77.43) {
+                $total +=2;
+                }
+                @endphp
+
+                <table class="table table-striped">
+                    <tbody>
+                        <tr>
+                            <td colspan="0"></td>
+                            <td class="text-right"><strong>Base imponibile </strong></td>
+                            <td class="text-right">€ {{ $withvat ?? '' }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="0"></td>
+                            <td class="text-right"><strong>Imposta BOLLO</strong> <br>
+                                <?php $stamp_amount =  number_format((float) $invoice->stamp_amount, 2, '.', ''); ?>
+                                <span style="font-size: 12px"> </span>
+                            </td>
+                            <td class="text-right">€ {{( ($withvat ?? 0)>77.43) ?'2.00': '0.00' }}</td>
+                        </tr>
 
 
-        <tr>
-            <td colspan="0"></td>
-            <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
-            <?php $totaldocument =  number_format((int)($total ?? 0), 2, '.', ''); ?>
-            <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
-        </tr>
+                        <tr>
+                            <td colspan="0"></td>
+                            <td class="text-right"><strong>IMPORTO DOCUMENTO</strong></td>
+                            <?php $totaldocument =  number_format((int)($total ?? 0), 2, '.', ''); ?>
+                            <td class="text-right"><strong>€ {{ $totaldocument }}</strong></td>
+                        </tr>
 
-    </tbody>
-</table>
-</div>
-   
-   
-                </div>
-               
-    <hr><hr>
-    <div style="border-top color:#666 1px" class="row" style="text-align: center">
-   
-        <div class="col-md-12 text-center identity">
-            <p>
-               <strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971
-                    485316</strong><br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it |
-                www.centromedicolucano.it
-               </p>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
 
-                </footer>
+        <hr>
+        <hr>
+        <div style="border-top color:#666 1px" class="row" style="text-align: center">
+
+            <div class="col-md-12 text-center identity">
+                <p>
+                    <strong>Via Gerhard Rohlfs, 5 | 85050 Tito Scalo (PZ) Telefono : 0971
+                        485316</strong><br>info@centromedicolucano.it | centromedicolucano@pec.webdec.it |
+                    www.centromedicolucano.it
+                </p>
+            </div>
+        </div>
+
+    </footer>
     <script>
         setTimeout(() => {
             //    let height = $($(".grid_invoice_design")[0]).height();
@@ -552,7 +546,7 @@
             //    $('.extDiv').height(1000-extraHeight);
             // }
             window.print();
-            window.close();
+            //    window.close();
         }, 200);
     </script>
 

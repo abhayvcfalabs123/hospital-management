@@ -101,7 +101,7 @@
                                     <i class="fas fa-bell"></i>
                                 </button>
                                 <a class="btn btn-danger btn-sm delete-exam-btn" data-id="{{ $exam->id }}"
-                                    title="Delete Exam">
+                                    title="Cancella Esame">
                                     <i style="color:#fff" class="fas fa-trash"></i>
                                 </a>
 

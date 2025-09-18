@@ -948,7 +948,7 @@
                             alertBox
                                 .removeClass('d-none')
                                 .addClass('alert-danger')
-                                .html('Please correct the highlighted fields.');
+                                .html('Compila tutti i campi obbligatori..');
 
                         } else {
                             alertBox

@@ -374,7 +374,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label class="form-label">Data di Nascita</label>
-                                    <input type="date" class="form-control disableInput" name="date_of_birth">
+                                    <input type="date" class="form-control" name="date_of_birth">
                                 </div>
                             </div>
                         </div>
@@ -1052,7 +1052,7 @@
                             alertBox
                                 .removeClass('d-none')
                                 .addClass('alert-danger')
-                                .html('Please correct the highlighted fields.');
+                                .html('Compila tutti i campi obbligatori.');
 
                         } else {
                             alertBox
