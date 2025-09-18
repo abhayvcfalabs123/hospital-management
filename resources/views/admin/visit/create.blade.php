@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -137,14 +147,14 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Data di Nascita</label>
-                                            <input type="date" id="newPatientDataNascita"
-                                                name="new_patient_date_of_birth" class="form-control disableInput">
+                                            <input type="text" id="newPatientDataNascita"
+                                                name="new_patient_date_of_birth" class="form-control">
                                         </div>
                                     </div>
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
-                                            <input type="text" id="newPatientDataNascita"
+                                            <input type="text" id="newPatientDataNascitasss"
                                                 name="new_patient_place_of_birth" class="form-control">
                                         </div>
                                     </div>
@@ -547,7 +557,21 @@
                 $('#selectedPatientInfo').show();
             });
 
-
+            $('#newPatientDataNascita').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+            
+  setTimeout(() => {
+                    flatpickr("#newPatientDataNascita", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        maxDate: "today"
+                    });
+                }, 200);
 
 
 

@@ -151,7 +151,7 @@ class VisitController extends Controller
                     'company_name'       => $request->new_patient_surname . ' ' . $request->new_patient_name,
                     'first_name'         => $request->new_patient_name,
                     'last_name'          => $request->new_patient_surname,
-                    'date_of_birth'      => $request->new_patient_date_of_birth,
+                    'date_of_birth'      => Carbon::createFromFormat('d/m/Y', $request->new_patient_date_of_birth)->format('Y-m-d'),
                     'place_of_birth'     => $request->new_patient_place_of_birth,
                     // 'province_of_birth'  => $request->new_patient_province,
                     'gender'             => $request->new_patient_gender,

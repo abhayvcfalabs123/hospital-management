@@ -1,6 +1,20 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
+
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -372,11 +386,14 @@
                                 </div>
                             </div>
                             <div class="form-col-2">
-                                <div class="form-group">
-                                    <label class="form-label">Data di Nascita</label>
-                                    <input type="date" class="form-control" name="date_of_birth">
-                                </div>
-                            </div>
+  <label class="form-label">Data di Nascita</label>
+  <input type="text" 
+         class="form-control" 
+         id="date_of_birth" 
+         name="date_of_birth" 
+         placeholder="dd/mm/yyyy">
+</div>
+
                         </div>
                         <div class="form-row">
                             <div class="form-col-2">
@@ -703,6 +720,8 @@
                 border-radius: var(--border-radius);
                 box-shadow: var(--shadow);
             }
+            /* Change selected date background to red */
+
 
             @media (max-width: 768px) {
                 .cliente-buttons {
@@ -1064,7 +1083,15 @@
                     }
                 });
             }
+            $('#date_of_birth').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
 
+
+          
             function calculateTotals() {
                 const $serviceItems = $('.service-item');
 
@@ -1489,12 +1516,7 @@
 
                 // Se ci sono dati autocompilati, compila i campi
                 if (window.datiAutocompilati) {
-                    document.querySelector('#formNuovoCliente [name="fiscal_code"]').value = window.datiAutocompilati.cf;
-                    document.querySelector('#formNuovoCliente [name="date_of_birth"]').value = window.datiAutocompilati
-                        .dataNascita;
                     document.querySelector('#formNuovoCliente [name="gender"]').value = window.datiAutocompilati.genere;
-
-                    // Pulisci i dati autocompilati
                     window.datiAutocompilati = null;
                 }
             }
@@ -1552,7 +1574,20 @@
                         btn.disabled = false;
                     });
             }
+            
+            $(document).on('click', 'button[onclick="nuovoCliente()"]', function() {
+                setTimeout(() => {
+                    flatpickr("#date_of_birth", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        maxDate: "today"
+                    });
+                }, 200);
+            });
         </script>
+
+      
     </div>
 
 @endsection
