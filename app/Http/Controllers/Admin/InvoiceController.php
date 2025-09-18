@@ -205,6 +205,7 @@ set_time_limit(300); // increase execution time (in seconds)
     header("Content-Disposition: attachment; filename=invoices_export.xls");
     header("Pragma: no-cache");
     header("Expires: 0");
+    echo "\xEF\xBB\xBF";
 
     echo view('admin.invoices.export', compact('invoices', 'totalAmount'));
     exit;
