@@ -325,7 +325,7 @@
                 }
                 @endphp
             <tbody>
-                <?php $wthoutvat = number_format((float) $wthoutvat, 2, '.', ''); ?>
+               
                 <tr>
                     <td class="text-center" colspan="3"><strong>Pagamenti</strong></td>
                 </tr>
@@ -360,7 +360,7 @@
 
         <table class="table table-striped">
             <tbody>
-                <?php $wthoutvat = number_format((float) $wthoutvat, 2, '.', ''); ?>
+               
                 <tr>
                     <td colspan="0"></td>
                     <td class="text-right"><strong>Base imponibile </strong></td>
