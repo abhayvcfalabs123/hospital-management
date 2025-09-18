@@ -351,7 +351,7 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label class="form-label">Data di Nascita</label>
-                                        <input type="text" class="form-control date_of_birth"  name="date_of_birth">
+                                        <input type="text" class="form-control date_of_birth"  name="date_of_birth" placeholder="dd/mm/yyyy">
                                     </div>
                                 </div>
                             </div>
@@ -473,7 +473,7 @@
                                 <div class="form-col-2">
                                     <div class="form-group">
                                         <label class="form-label">Data di Nascita</label>
-                                        <input type="text" class="form-control date_of_birth"  name="date_of_birth">
+                                        <input type="text" class="form-control date_of_birth"  name="date_of_birth" placeholder="dd/mm/yyyy">
                                     </div>
                                 </div>
                             </div>
