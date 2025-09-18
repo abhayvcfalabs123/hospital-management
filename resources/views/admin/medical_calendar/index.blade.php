@@ -868,6 +868,9 @@
                 const visita = getVisitById(visitId);
 
                 var fullName = visita.customer.first_name + " " + visita.customer.last_name;
+                var doctorName=visita?.product?.doctor?.first_name + " " + visita?.product?.doctor?.last_name || 'N/A';
+                var childCategoryName=visita?.product?.category?.name || '';
+                var parentCategoryName=visita?.product?.category?.parent?.name || '';
 
                 if (!visita) return;
 
@@ -877,6 +880,12 @@
             <div class="details-grid">
                 <div class="detail-row">
                     <strong>Paziente:</strong> ${fullName}
+                </div>
+                <div class="detail-row">
+                    <strong>Medico:</strong> ${doctorName}
+                </div>
+                <div class="detail-row">
+                    <strong>Nome della visita:</strong> ${childCategoryName+ (parentCategoryName==''?'': '('+parentCategoryName+')')}
                 </div>
                 <div class="detail-row">
                     <strong>Data e Ora:</strong> ${new Date(visita.appointment_date).toLocaleDateString('it-IT')} alle ${visita.appointment_time}

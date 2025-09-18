@@ -22,7 +22,7 @@ class Category extends Model
     ];
  // Each category may have one parent
     public function parent() {
-        return $this->belongsToOne(Category::class, 'parent_id');
+        return $this->belongsTo(Category::class, 'parent_id');
     }
 
     // Each category may have multiple children
