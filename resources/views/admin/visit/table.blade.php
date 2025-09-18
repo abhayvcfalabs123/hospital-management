@@ -97,6 +97,11 @@
                                         </button>
                                 @endif
                                 <a class="btn btn-danger btn-sm"
+                                    href="{{ route('download-appointment', ['id' => $appointment->id,'action'=>'print']) }}"
+                                    target="_blank" title="Stampa">
+                                    <i class="fa-solid fa-print"></i>
+                                </a>
+                                <a class="btn btn-danger btn-sm"
                                     href="{{ route('download-appointment', ['id' => $appointment->id,'action'=>'download']) }}"
                                     target="_blank" title="Download">
                                     <i class="fa-solid fa-download"></i>
