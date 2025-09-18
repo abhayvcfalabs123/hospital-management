@@ -230,7 +230,7 @@ public function printPDF($id)
         ->first();
     $action= request('action','print');
     if ($action === 'print') {
-        return view('admin.invoices.print', compact('invoice'));
+        return view('admin.print_invoice', compact('invoice'));
     } elseif ($action === 'download') {
         $pdf = PDF::loadView('admin.download_invoice', compact('invoice'));
        
