@@ -292,7 +292,7 @@
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" onclick="closeModal('refertoModal')">Annulla</button>
-                    <button class="btn btn-success" id="saveRefertoBtn" onclick="saveReferto()">
+                    <button class="btn btn-success" id="saveRefertoBtn"  style="font-size:13px" onclick="saveReferto()">
                         <i class="fas fa-save"></i>
                         Salva Referto
                     </button>
