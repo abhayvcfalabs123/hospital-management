@@ -233,11 +233,14 @@ public function printPDF($id)
         return view('admin.invoices.print', compact('invoice'));
     } elseif ($action === 'download') {
         $pdf = PDF::loadView('admin.download_invoice', compact('invoice'));
+       
+        $footer_view= view('admin.download_invoice_footer',compact('invoice'))->render();
+
+        $pdf->setOption('footer-html', $footer_view);
+
+
         return $pdf->download('invoice.pdf');
     }
-    return view('admin.newinvoice1', compact(
-       'invoice',
-    ));
 }
 
     public function doctorByCategory(Request $request)
