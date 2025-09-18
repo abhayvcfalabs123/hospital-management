@@ -396,11 +396,19 @@ class VisitController extends Controller
                 'category'
             ])
             ->where('id', $id)->first();
-            $randomString = Str::upper(Str::random(6));
-            $currentDate = Carbon::now()->format('Y-m-d');
-            $fileName = "report_{$randomString}_{$currentDate}.pdf";
-            $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointmentProduct'));
-            return $pdf->download($fileName);
+            $action= request('action','download');
+            if ($action === 'print') {
+                return view('admin.appointment-pdf', compact('appointmentProduct','action'));
+            }
+            else{
+                $randomString = Str::upper(Str::random(6));
+                $currentDate = Carbon::now()->format('Y-m-d');
+                $fileName = "report_{$randomString}_{$currentDate}.pdf";
+                $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointmentProduct','action'));
+                return $pdf->download($fileName);
+
+            }
+            
         } catch (Exception $e) {
             return response()->json(['data' => null, 'message' =>$e->getMessage()], 400);
             // return $this->respondWithError(__('messages.something_went_wrong'));

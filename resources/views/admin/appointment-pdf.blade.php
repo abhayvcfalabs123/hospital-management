@@ -159,3 +159,10 @@
 </body>
 
 </html>
+<script>
+    @if (isset($action) && $action == 'print')
+        window.onload = function() {
+            window.print();
+        }
+    @endif
+</script>

@@ -851,6 +851,10 @@
                                                                                                                                                         <button class="btn btn-primary btn-sm" id="createReportBtn" onclick="createReferto(${visita.id})" ${visita.status == 'completed' ? 'disabled' : ''}>
                                                                                                                                                             <i class="fas fa-file-medical"></i> Crea Referto
                                                                                                                                                         </button>
+                                                                                                                                                         <a class="btn btn-primary btn-sm" target="_blank"
+                                                                                                                                                            href="download-appointment/${visita.id}?action=print">
+                                                                                                                                                                <i class="fas fa-file-medical"></i> Stampa Visita
+                                                                                                                                                            </a>        
                                                                                                                                                     `}
             </div>
         </div>
