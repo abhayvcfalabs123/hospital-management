@@ -39,7 +39,7 @@
 
                           {{-- <div class="dropdown-divider"></div> --}}
 
-
+                          @if (Session::get('user_type') ==1)
                           <a href="{{route('doctor')}}" class="dropdown-item {{ Request::routeIs('doctor') ? 'active' : '' }}" ><span class="fa_icon"><i class="fa-solid fa-user-doctor"></i></span>
                            {{ __('messages.doctor_info') }}
                          </a>
@@ -53,6 +53,7 @@
                         <a href="{{route('doctor-service')}}" class="dropdown-item {{ Request::routeIs('doctor-service') ? 'active' : '' }}"><span class="fa_icon"><i class="fa-solid fa-hospital-user"></i> </span>
                            {{ __('messages.doctor_service') }}
                          </a>
+                         @endif
                          <div class="dropdown-divider"></div>
                         <a href="{{ url('admin/logout') }}" class="dropdown-item"><i class="fa fa-sign-in" aria-hidden="true"></i> {{ __('messages.log_out') }}
                         </a>

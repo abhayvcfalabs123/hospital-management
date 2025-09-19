@@ -4864,3 +4864,33 @@ a.declartion-btn .button-box.custom_color .btn-modify.btn-stampa {
 .filed-box span.select2-container {
     z-index: 1;
 }
+
+
+.product_services_row_new {
+    display: flex !important;
+    flex-wrap: wrap;
+    margin-left: -7px;
+    margin-right: -7px;
+}
+.product_services_row_new .left_tbl_colm {
+    flex: 1;
+    padding-left: 7px;
+    padding-right: 7px;
+}
+.product_services_row_new .rightsidebar_colm {
+    padding-left: 7px;
+    padding-right: 7px;
+    flex: 0 0 auto;
+    width: 338px;
+}
+
+@media screen and (max-width:1200px) {
+    .product_services_row_new .left_tbl_colm {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .product_services_row_new .rightsidebar_colm {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}

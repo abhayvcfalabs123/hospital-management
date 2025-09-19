@@ -254,7 +254,7 @@
                                 <div class="form-group">
                                     <div class="form-check" style="margin-top: 25px;">
                                         <input type="checkbox" id="copreBollo" name="is_stamp" class="form-check-input"
-                                            onchange="calcolaTotali()">
+                                            onchange="">
                                         <label for="copreBollo" class="form-check-label">L'assicurazione copre il
                                             bollo</label>
                                     </div>

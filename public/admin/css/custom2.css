@@ -1487,3 +1487,19 @@ body {
 .custom_card .card-body {
     padding: 20px 0px;
 }
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.inRange {
+  background:var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: #fff !important; /* make text white */
+}
+
+/* Optional: hover effect also red */
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+}

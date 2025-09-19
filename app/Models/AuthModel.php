@@ -4,7 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Foundation\Auth\AuthModel as Authenticatable;
+use Laravel\Sanctum\HasApiTokens; // only if you're using Sanctum
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class AuthModel extends Authenticatable
 {
@@ -12,5 +13,5 @@ class AuthModel extends Authenticatable
 
     protected $table = 'auth';
     protected $guarded = [];
-
 }
+

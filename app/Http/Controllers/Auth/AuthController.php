@@ -32,7 +32,18 @@ class AuthController extends Controller
 
         $credentials = $request->only('email', 'password');
         if (Auth::attempt($credentials)) {
-            Session::put('email', $request->email);
+            $user = Auth::user();
+            Session::put('email', $user->email);
+        Session::put('user_type', $user->user_type);
+        if ($user->user_type == 2) {
+            $doctor = \App\Models\DoctorInfo::where('auth_id', $user->id)->first();
+
+            if ($doctor) {
+                Session::put('doctor_id', $doctor->id);
+                Session::put('doctor_name', $doctor->first_name . ' ' . $doctor->last_name);
+                Session::put('doctor_email', $doctor->email);
+            }
+        }
 
             if(Session::get('email'))
             {

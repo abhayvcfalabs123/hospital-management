@@ -19,6 +19,8 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                     {{ Session::get('email') }}
                 </a>
             </div>
+            @if (Session::get('user_type') ==1)
+
             <ul class="list-unstyled">
                <li class="nav-section">
                   <span class="nav-section-title">Visite Specialistiche</span>
@@ -64,6 +66,14 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                   </a>
 
                </li>
+               <li class="{{ request()->routeIs('doctor') ? 'active' : '' }}">
+               <a href="{{ route('doctor') }}"><span class="fa_icon mr-2"><i class="fas fa-user-md"></i>
+                     </span>
+                     Lista Dottori
+                  </a>
+
+               </li>
+               
              
                <li class="{{ request()->routeIs('invoices.create') ? 'active' : '' }}">
                   <a href="{{ route('invoices.create') }}"><span class="fa_icon mr-2"><i class="fa-solid fa-plus"></i>
@@ -79,6 +89,18 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                 
                </li>
             </ul>
+            @else
+            <li class="nav-section">
+                  <span class="nav-section-title">Visite Specialistiche</span>
+               </li>
+               <li class="{{ request()->routeIs('medical_calendar.index') ? 'active' : '' }}">
+                  <a href="{{ route('medical_calendar.index') }}"><span class="fa_icon"><i
+                           class="fa-solid fa-calendar-alt"></i> </span>
+                     Calendario Medico
+                  </a>
+               </li>   
+
+            @endif
         </div>
     </div>
 </div>

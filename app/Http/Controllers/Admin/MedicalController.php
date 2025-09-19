@@ -8,17 +8,39 @@ use App\Models\DoctorInfo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
+use Auth;
+
 class MedicalController extends Controller
 {
     public function index()
-    {
+{
+    $user = Auth::user();
+
+    // If doctor login, show only his/her data
+    if ($user->user_type == 2) {
+        $doctor = DoctorInfo::where('auth_id', $user->id)->first();
+
+        $doctors = collect(); // empty collection by default
+        if ($doctor) {
+            $doctors = DoctorInfo::query()
+                ->where('id', $doctor->id)
+                ->whereHas('appointmentProducts')
+                ->orderBy('first_name')
+                ->orderBy('last_name')
+                ->get();
+        }
+    } else {
+        // Admin or other user types => show all doctors
         $doctors = DoctorInfo::query()
-        ->whereHas('appointmentProducts')
-        ->orderBy('first_name')
-        ->orderBy('last_name')
-        ->get();
-            return view('admin.medical_calendar.index', compact('doctors'));
+            ->whereHas('appointmentProducts')
+            ->orderBy('first_name')
+            ->orderBy('last_name')
+            ->get();
     }
+
+    return view('admin.medical_calendar.index', compact('doctors'));
+}
+
     public function doctorAppointments(Request $request)
     {
         try {

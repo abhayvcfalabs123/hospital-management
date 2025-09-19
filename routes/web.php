@@ -56,7 +56,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
             Route::get('lang/change', [LangController::class, 'change'])->name('changeLang');
-            Route::get('logout', [AuthController::class, 'logout']);
+            Route::get('logout', [AuthController::class, 'logout'])->name('logout');
             Route::resource('visit', VisitController::class);
             Route::put('visit/{visit}/status', [VisitController::class, 'updateAppointmentStatus'])->name('visit.update-status');
             Route::get('/get-types-by-category', [ExamTypesController::class, 'getTypesByCategory'])->name('exams.type-by-category');

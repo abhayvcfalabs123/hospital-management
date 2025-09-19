@@ -9,6 +9,8 @@ use App\Models\Specialization;
 use App\Models\Category;
 use App\Models\DoctorService;
 
+use Illuminate\Support\Facades\Hash;
+use App\Models\AuthModel; // Your Auth model (not facade!)
 class DoctorController extends Controller
 {
     /**
@@ -51,39 +53,80 @@ class DoctorController extends Controller
      * @return
      */
 
-    public function store(Request $request)
-    {
+    // public function store(Request $request)
+    // {
 
-        if ($request->doctor_id == null) {
-            $request->validate(
-                [
-                    'first_name' => 'required',
-                    'last_name' => 'required',
-                    // 'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
-                    // 'mobile_no' => 'required|numeric',
-                    'gender' => 'required',
+    //     if ($request->doctor_id == null) {
+    //         $request->validate(
+    //             [
+    //                 'first_name' => 'required',
+    //                 'last_name' => 'required',
+    //                 // 'email'=>'required|email:rfc,dns|unique:doctor_info,email,NULL,id,deleted_at,NULL',
+    //                 // 'mobile_no' => 'required|numeric',
+    //                 'gender' => 'required',
 
-                    'specialization' => 'required'
+    //                 'specialization' => 'required'
 
-                ],
-                [
-                    'first_name.required' =>  __('messages.The_first_name_field_is_required'),
-                    'last_name.required' =>  __('messages.The_last_name_field_is_required'),
-                    // 'email.required' =>  __('messages.The_email_field_is_required'),
-                    // 'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
-                    'gender.required' =>  __('messages.The_gender_field_is_required'),
-                    'specialization.required' =>  __('messages.The_specialization_field_is_required'),
-                    'email.unique' => __('messages.email_exist'),
+    //             ],
+    //             [
+    //                 'first_name.required' =>  __('messages.The_first_name_field_is_required'),
+    //                 'last_name.required' =>  __('messages.The_last_name_field_is_required'),
+    //                 // 'email.required' =>  __('messages.The_email_field_is_required'),
+    //                 // 'mobile_no.required' =>  __('messages.The_mobile_no_field_is_required'),
+    //                 'gender.required' =>  __('messages.The_gender_field_is_required'),
+    //                 'specialization.required' =>  __('messages.The_specialization_field_is_required'),
+    //                 'email.unique' => __('messages.email_exist'),
 
-                ],
-                // [
-                //     'email.unique' => __('messages.email_exist'),
-                // ]
+    //             ],
+    //             // [
+    //             //     'email.unique' => __('messages.email_exist'),
+    //             // ]
 
-            );
-        }
-        //  dd($request->all());
-        $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id], [
+    //         );
+    //     }
+    //     //  dd($request->all());
+    //     $newUser = DoctorInfo::updateOrCreate(['id' => $request->doctor_id], [
+    //         'first_name' => $request->first_name,
+    //         'last_name' => $request->last_name,
+    //         'gender' => $request->gender,
+    //         'email' => $request->email ?? '',
+    //         'mobile_no' => $request->mobile_no ?? '',
+    //         'license_no' => $request->license_no ?? '',
+    //         'specialization_id' => $request->specialization,
+    //     ]);
+    //     if (!empty($request->doctor_id)) {
+    //         return redirect()->back()->with('success', __('messages.doctor_info_update'));
+    //     } else {
+    //         return redirect()->back()->with('success', __('messages.doctor_info_create'));
+    //     }
+    // }
+
+public function store(Request $request)
+{
+    if ($request->doctor_id == null) {
+        $request->validate(
+            [
+                'first_name' => 'required',
+                'last_name' => 'required',
+                'gender' => 'required',
+                'specialization' => 'required',
+                'email' => 'required|email:rfc,dns|unique:auth,email',
+                'password' => 'required|min:6'
+            ],
+            [
+                'first_name.required' =>  __('messages.The_first_name_field_is_required'),
+                'last_name.required' =>  __('messages.The_last_name_field_is_required'),
+                'gender.required' =>  __('messages.The_gender_field_is_required'),
+                'specialization.required' =>  __('messages.The_specialization_field_is_required'),
+                'email.required' => __('messages.The_email_field_is_required'),
+                'email.unique' => __('messages.email_exist'),
+                'password.required' => __('messages.The_password_field_is_required'),
+            ]
+        );
+    }
+    $doctor = DoctorInfo::find($request->doctor_id);
+    if ($doctor) {
+        $doctor->update([
             'first_name' => $request->first_name,
             'last_name' => $request->last_name,
             'gender' => $request->gender,
@@ -92,12 +135,60 @@ class DoctorController extends Controller
             'license_no' => $request->license_no ?? '',
             'specialization_id' => $request->specialization,
         ]);
-        if (!empty($request->doctor_id)) {
-            return redirect()->back()->with('success', __('messages.doctor_info_update'));
-        } else {
-            return redirect()->back()->with('success', __('messages.doctor_info_create'));
+        if ($doctor->auth_id) {
+            $auth = AuthModel::find($doctor->auth_id);
+            if ($auth) {
+                $auth->first_name = $request->first_name;
+                $auth->last_name = $request->last_name;
+                $auth->email = $request->email;
+                if ($request->filled('password')) {
+                    $auth->password = Hash::make($request->password);
+                }
+                $auth->user_type = 2; // doctor type
+                $auth->save();
+            }
         }
+        if (is_null($doctor->auth_id)) {
+            $authUser = AuthModel::create([
+                'first_name'          => $request->first_name,
+                'last_name'           => $request->last_name,
+                'email'               => $request->email,
+                'user_type'           => 2,
+                'verification_status' => 1,
+                'password'            => $request->filled('password')
+                                            ? Hash::make($request->password)
+                                            : Hash::make('default123'),
+            ]);
+
+            $doctor->auth_id = $authUser->id;
+            $doctor->save();
+        }
+
+        return redirect()->back()->with('success', __('messages.doctor_info_update'));
     }
+    $authUser = AuthModel::create([
+        'first_name' => $request->first_name,
+        'last_name' => $request->last_name,
+        'email' => $request->email,
+        'password' => Hash::make($request->password),
+        'user_type' => 2, 
+        'verification_status' => 1, // auto verified
+    ]);
+
+    $newDoctor = DoctorInfo::create([
+        'first_name' => $request->first_name,
+        'last_name' => $request->last_name,
+        'gender' => $request->gender,
+        'email' => $request->email ?? '',
+        'mobile_no' => $request->mobile_no ?? '',
+        'license_no' => $request->license_no ?? '',
+        'specialization_id' => $request->specialization,
+        'auth_id' => $authUser->id,
+    ]);
+
+    return redirect()->back()->with('success', __('messages.doctor_info_create'));
+}
+
     /**
      * this function edit
      *

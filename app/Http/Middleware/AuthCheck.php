@@ -18,12 +18,35 @@ class AuthCheck
      */
     public function handle(Request $request, Closure $next)
     {
-
-        if(FacadesAuth::check()){
-        return $next($request);
-        }
-        else{
+        if (!FacadesAuth::check()) {
             return redirect('/');
         }
+
+        $user = FacadesAuth::user();
+
+        // If admin -> allow everything
+        if ($user->user_type == 1) {
+            return $next($request);
+        }
+        // dd($currentRoute = $request->route()->getName());
+        // If doctor -> restrict to allowed routes
+        if ($user->user_type == 2) {
+            $allowedRoutes = [
+                'doctor.appointments',
+                'reports.store',
+                'medical_calendar.index',
+                'logout'
+            ];
+
+            $currentRoute = $request->route()->getName();
+
+            if (in_array($currentRoute, $allowedRoutes)) {
+                return $next($request);
+            }
+            return redirect()->route('medical_calendar.index')
+                             ->with('error', 'You do not have access to this page.');
+        }
+
+        return redirect('/')->with('error', 'Unauthorized access.');
     }
 }

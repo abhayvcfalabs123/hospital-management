@@ -37,6 +37,7 @@ return [
     'first_name'=> 'Nome',
     'last_name'=> 'Cognome',
     'email'=> 'E-mail',
+    'password'=> 'Password',
     'spe'=> 'Specializzazione',
     'mobile'=> 'Numero di cellulare',
     'license'=> 'Numero di licenza',

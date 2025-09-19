@@ -7,8 +7,8 @@
 
     <div class="dashaboard-inner">
        <div class="sec-product-and-services">
-          <div class="gutter-product-services">
-             <div class="column-md-8">
+          <div class="gutter-product-services product_services_row_new">
+             <div class="left_tbl_colm">
                 <div class="sec-inner">
                    <div class="header-toolbar d-lg-flex align-items-center">
                       <div class="header-title">
@@ -43,7 +43,7 @@
 
                    <div class="product-services-table-wrapper">
                       <div class="table-responsive">
-                         <table class="table table-bordered table-hover table-product-services">
+                         <table class="table table-stripped table-hover table-product-services">
                             <thead>
                                <tr>
 
@@ -86,7 +86,7 @@
 
                 </div>
              </div>
-             <div class="column-md-4"style="max-height:500px !important">
+             <div class="rightsidebar_colm" style="max-height:500px !important">
                 <div class="card-product-services">
                     <div class="block-header d-flex">
                        <h3 class="px-0">{{ __('messages.doctor_info') }}</h3>
@@ -128,6 +128,17 @@
                                <label>{{ __('messages.email') }}</label>
                                <input class="form-control" type="email" id="email" name="email" placeholder="{{ __('messages.email') }}"  value="{{ old('email') }}">
                                @error('email')
+                               <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
+                               @enderror
+                            </div>
+                         </div>
+                      </div>
+                      <div class="row">
+                         <div class="col-12 form-group">
+                            <div class="filed-box">
+                               <label>{{ __('messages.password') }}</label>
+                               <input class="form-control" type="email" id="email" name="password" placeholder="{{ __('messages.password') }}" >
+                               @error('password')
                                <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
                                @enderror
                             </div>
@@ -206,7 +217,7 @@
     </div>
 
     {{-- confirm delete pop modal --}}
-
+ 
  <div style="display:none !important;" id="delete_confirm" role="dialog" tabindex="-1" aria-modal="true" class="alert-modal app-session-modal-window confirmatin-modal custom-modal custom-modal-button d-block fade center-modal dlt_popup">
    <div role="document" class="modal-dialog modal-dialog-centered modal-sm" >
    <div class="modal-content">
