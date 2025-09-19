@@ -84,7 +84,7 @@ function getStatoFatturaBadge($stato) {
                    @endphp
                     <div class="amount-info">
                         <strong class="total-amount">€{{ number_format($totalAmount, 2, ',', '.') }}</strong>
-                        <small class="net-amount">Imp. €{{ number_format($insuranceAmount, 2, ',', '.') }}</small>
+                        <small class="net-amount">Ass. €{{ number_format($insuranceAmount, 2, ',', '.') }}</small>
                     </div>
                 </td>
 <td>{!! getStatoFatturaBadge($paymentStatus) !!}</td>
