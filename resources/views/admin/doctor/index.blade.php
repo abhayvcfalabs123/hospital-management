@@ -427,6 +427,49 @@ $(document).ready(function(){
   /* #specialization{
    color: black;
   } */
+   /* ===== SEZIONI SIDEBAR ===== */
+.nav-section {
+    margin-top: 25px;
+    margin-bottom: 5px;
+}
+
+.nav-section:first-child {
+    margin-top: 15px;
+}
+
+.nav-section-title {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 20px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Stili specifici per sezioni */
+.nav-section + .nav-item .nav-link {
+    padding-left: 30px;
+}
+
+/* Hover effects migliorati */
+.nav-link:hover {
+    background: linear-gradient(
+        90deg,
+        var(--background-color),
+        rgba(208, 17, 35, 0.05)
+    );
+    color: var(--primary-color);
+    padding-left: 35px;
+    transform: translateX(5px);
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
 
 </style>
 
