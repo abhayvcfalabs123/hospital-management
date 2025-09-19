@@ -41,7 +41,7 @@ function getStatoFatturaBadge($stato) {
                 <th>Data Emissione</th>
                 <th>Importo</th>
                 <th>Stato</th>
-                <th>Pagamento</th>
+                <th style="min-width: 150px;">Pagamento</th>
                 <th>Azioni</th>
             </tr>
         </thead>
@@ -96,9 +96,9 @@ function getStatoFatturaBadge($stato) {
                         <span class="payment-date">
                             <i class="fas fa-calendar-check"></i>
                             {{ \Carbon\Carbon::parse( $invoice->documentPaymentTransactions->payment_date)->format('d/m/Y') }}
-                            <b style="color:black">&#8364;   {{$paidAmount}}</b>
+                            
                         </span>
-
+                        <b style="color:var(--success-color)">&#8364;  {{ number_format($paidAmount, 2, ',', '.') }}</b>
                         <small class="payment-method">{{ $invoice->documentPaymentTransactions->paymentMode->name}}</small>
                     </div>
                     @else

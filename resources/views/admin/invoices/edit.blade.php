@@ -379,11 +379,12 @@
                         <div class="totale-item assicurazione-item" id="caricoAssicurazione" style="display: none;">
                             <span class="totale-label">A carico Assicurazione:</span>
                             <span class="totale-value" id="importoAssicurazione">€0.00</span>
-                            <input type="hidden" name="final_amount" id="final_amount">
+                            <input type="hidden" name="final_amount" id="final_amount" value="{{$invoice->document_amount??0}}">
                         </div>
                         <div class="totale-item finale">
                             <span class="totale-label">Totale da Pagare:</span>
                             <span class="totale-value" id="totaleDaPagare">€0.00</span>
+                            <input type="hidden" name="total_amount" id="total_amount" value="{{ $invoice->documentPayments->amount??0}}">
                         </div>
                     </div>
                 </div>
