@@ -75,14 +75,18 @@ function getStatoFatturaBadge($stato) {
                 <td>{{ \Carbon\Carbon::parse($invoice->document_create_date)->format('d/m/Y') }}</td>
 
                 <td>
+                    
+                    @php
+                        $paymentStatus = $invoice->documentPayments ? $invoice->documentPayments->payment_status : 0;
+                        $totalAmount = $invoice->documentPayments->amount??0;
+                        $paidAmount= $invoice->document_amount??0;
+                        $insuranceAmount=$totalAmount-$paidAmount
+                   @endphp
                     <div class="amount-info">
-                        <strong class="total-amount">€{{ number_format($invoice->document_amount, 2, ',', '.') }}</strong>
-                        <small class="net-amount">Imp. €{{ number_format($invoice->document_amount, 2, ',', '.') }}</small>
+                        <strong class="total-amount">€{{ number_format($totalAmount, 2, ',', '.') }}</strong>
+                        <small class="net-amount">Imp. €{{ number_format($insuranceAmount, 2, ',', '.') }}</small>
                     </div>
                 </td>
-                @php
-    $paymentStatus = $invoice->documentPayments ? $invoice->documentPayments->payment_status : 0;
-@endphp
 <td>{!! getStatoFatturaBadge($paymentStatus) !!}</td>
 
 
@@ -92,7 +96,9 @@ function getStatoFatturaBadge($stato) {
                         <span class="payment-date">
                             <i class="fas fa-calendar-check"></i>
                             {{ \Carbon\Carbon::parse( $invoice->documentPaymentTransactions->payment_date)->format('d/m/Y') }}
+                            <b style="color:black">&#8364;   {{$paidAmount}}</b>
                         </span>
+
                         <small class="payment-method">{{ $invoice->documentPaymentTransactions->paymentMode->name}}</small>
                     </div>
                     @else
