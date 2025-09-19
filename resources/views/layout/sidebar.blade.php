@@ -90,6 +90,7 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                </li>
             </ul>
             @else
+            <ul class="list-unstyled">
             <li class="nav-section">
                   <span class="nav-section-title">Visite Specialistiche</span>
                </li>
@@ -98,7 +99,8 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                            class="fa-solid fa-calendar-alt"></i> </span>
                      Calendario Medico
                   </a>
-               </li>   
+               </li> 
+               </ul>  
 
             @endif
         </div>
