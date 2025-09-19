@@ -424,9 +424,9 @@ $(document).ready(function(){
        color: #dc3545;
        font-size: 14px;
   }
-  #specialization{
+  /* #specialization{
    color: black;
-  }
+  } */
 
 </style>
 
