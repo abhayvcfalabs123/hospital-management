@@ -35,7 +35,8 @@ class AuthCheck
                 'doctor.appointments',
                 'reports.store',
                 'medical_calendar.index',
-                'logout'
+                'logout',
+                'download-appointment'
             ];
 
             $currentRoute = $request->route()->getName();
