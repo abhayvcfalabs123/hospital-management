@@ -98,6 +98,31 @@
                 <div class="card-header">
                     <h4 class="card-title"><i class="fas fa-user"></i> Cliente</h4>
                 </div>
+                @if (!empty($type) &&  !empty($appointment))
+                <div id="clienteSelezionato" class="cliente-card" >
+                @php
+    $address = $appointment->customer->customerAddress ?? null;
+
+    $addressLine1 = $address->address_line_1 ?? '';
+    $city = $address->city ?? '';
+    $province = $address->state ?? '';
+    $country = $address->country ?? '';
+    $postalCode = $address->zip ?? '';
+
+    $fullAddress = collect([$addressLine1, $city, $province, $country, $postalCode])
+        ->filter(fn($part) => trim($part) !== '')
+        ->join(', ');
+@endphp
+
+<div class="cliente-info">
+    <h5 id="nomeCliente">{{ $appointment->customer->first_name }} {{ $appointment->customer->last_name }}</h5>
+    <p><i class="fas fa-id-card"></i> <span id="cfCliente">{{ $appointment->customer->first_name }}</span></p>
+    <p><i class="fas fa-phone"></i> <span id="telCliente">{{ $appointment->customer->phone1 }}</span></p>
+    <p><i class="fas fa-solid fa-location-dot"></i> <span id="addressCliente">{{ $fullAddress }}</span></p>
+</div>
+
+<input type="hidden" id="clienteId" name="customer_id" value="{{ $appointment->customer->id }}">
+                @else
                 <div class="card-body">
                     <div class="cliente-section">
                         <div class="form-row">
@@ -139,22 +164,90 @@
                         <input type="hidden" id="fiscalCode" name="fiscal_code_hidden">
                     </div>
                 </div>
+                @endif
             </div>
 
             <!-- Prestazioni -->
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title"><i class="fas fa-clipboard-list"></i> Prestazioni</h4>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="addService()">
+                    <button  type="button" class="btn btn-primary btn-sm {{$type=='appointment'?'d-none':''}}" onclick="addService()">
                         <i class="fas fa-plus"></i> Aggiungi
                     </button>
                 </div>
+
                 <div class="card-body">
                     <div id="prestazioniContainer">
+                        @if (!empty($type) && $type == 'appointment' && !empty($appointment->appointmentProducts) && count($appointment->appointmentProducts) >0)
+                            @foreach ($appointment->appointmentProducts as $index=>$product)
+                                @php
+                                    $doctorService = \App\Models\DoctorService::query()
+                                                                ->where('doctor_id', $product->doctor_id)
+                                                                ->where('sub_specialization', $product->category_id)
+                                                                ->first();
+                                @endphp
+               
+                                <div class="service-item" data-uuid="{{ $index }}">
+                                    <div class="service-header">
+                                        <span class="service-number">{{ $index + 1 }}</span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Specializzazione</label>
+                                                <select class="form-control specialization-select"
+                                                        name="services[{{ $index }}][specialization]"
+                                                        id="specialization_{{ $index }}">
+                                                    <option value="{{ $doctorService->sub_specialization }}">{{ $doctorService->specialization->name }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-4">
+                                            <div class="form-group">
+                                                <label class="form-label">Medico</label>
+                                                <select class="form-control doctor-select"
+                                                        name="services[{{ $index }}][doctor]"
+                                                        id="doctor_{{ $index }}">
+                                                    <option value="{{ $doctorService->doctor_id }}">{{ $doctorService->doctor->first_name }} {{ $doctorService->doctor->last_name }}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Prezzo (€)</label>
+                                                <input type="number" class="form-control price-input"
+                                                    name="services[{{ $index }}][price]"
+                                                    value="{{ $doctorService->amount ?? 0 }}"
+                                                    id="price_{{ $index }}" step="0.01"
+                                                    onchange="calculateTotals()">
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">IVA</label>
+                                                <select class="form-control vat-select"
+                                                        name="services[{{ $index }}][vat_id]"
+                                                        id="vat_{{ $index }}" onchange="calculateTotals()">
+                                                    <option value="">Seleziona</option>
+                                                    @foreach ($vats as $vat)
+                                                        <option data-value="{{$vat->value}}" {{ $vat->id == 35 ? 'selected' : '' }} value="{{ $vat->id }}">{{ $vat->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="services[{{ $index }}][service_id]" id="service_id_{{ $index }}" value="{{$doctorService->id}}">
+                                    <input type="hidden" name="services[{{ $index }}][vat_amount]" id="vat_amount_{{ $index }}" value="0">
+                                    <input type="hidden" name="services[{{ $index }}][product_total]" id="product_total_{{ $index }}" value="0">
+                                </div>
+                            @endforeach
+
+                        @else
                         <div class="prestazioni-vuoto">
                             <i class="fas fa-clipboard-list"></i>
                             <p>Nessuna prestazione aggiunta</p>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -848,6 +941,7 @@
             }
             $(document).ready(function() {
                 calculateTotals();
+                initializeUpdateFields();
             });
             let serviceUUID = 0;
             const specializations = @json($specializations);
@@ -1119,7 +1213,6 @@
                     const productTotal = price + vatAmount;
                     totalAmount += productTotal;
 
-                    // ✅ Corrected hidden input assignment
                     $(`#vat_amount_${uuid}`).val(vatAmount.toFixed(2));
                     $(`#product_total_${uuid}`).val(productTotal.toFixed(2));
                 });
@@ -1170,7 +1263,38 @@
                 $('#total_amount').val(documentTotal.toFixed(2));
             }
 
+            function initializeUpdateFields() {
+    $('.service-item').each(function () {
+        const $item = $(this);
+        const id = $item.data('uuid');
 
+
+        const $specialization = $(`#specialization_${id}`);
+        const $doctor = $(`#doctor_${id}`);
+
+        // Initialize Select2
+        $specialization.select2({ width: '100%', placeholder: 'Seleziona' });
+        $doctor.select2({ width: '100%', placeholder: 'Seleziona' });
+
+        // On specialization change
+        $specialization.on('change', function () {
+            updateDoctorOptions(id, this.value);
+        });
+
+        // On doctor change
+        $doctor.on('select2:select', function () {
+            const selected = $(this).find('option:selected');
+            const price = selected.data('amount');
+            const serviceId = selected.data('service-id');
+
+            if (price !== undefined) {
+                $(`#price_${id}`).val(price).trigger('change');
+            }
+
+            $(`#service_id_${id}`).val(serviceId);
+        });
+    });
+}
 
 
             function toggleAssicurazione() {

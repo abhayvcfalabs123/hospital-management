@@ -106,6 +106,13 @@
                                     target="_blank" title="Download">
                                     <i class="fa-solid fa-download"></i>
                                 </a>
+                                <a class="btn btn-danger btn-sm"
+                                    href="{{ route('invoices.create', ['type'=>'appointment','type_id'=>$appointment->id]) }}"
+                                    target="_blank" title="Generate Invoice">
+                                    <i class="fas fa-file-invoice"></i>
+</span>
+                                </a>
+                              
                                 <a class="btn btn-primary btn-sm"
                                     href="{{ route('visit.edit', ['visit' => $appointment->id]) }}" title="Modifica">
                                     <i class="fas fa-edit"></i>

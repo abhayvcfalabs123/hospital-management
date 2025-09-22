@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\UpdateExamRequest;
 use App\Http\Requests\UpdateInvoiceRequest;
+use App\Models\Appointment;
 use App\Models\Category;
 use App\Models\DoctorService;
 use App\Models\DocumentPayment;
@@ -82,6 +83,19 @@ class InvoiceController extends Controller
      */
     public function create()
     {
+        $appointment=null;
+        $type=request('type','invoice');
+        if (!empty(request()->type_id) && request()->type  == 'appointment'){
+            $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
+                $customerQuery->with('customerAddress');
+            }, 'doctor', 'specialization'])
+            ->where('id', request()->type_id)
+            ->whereNull('deleted_at')
+            ->first();
+            // dd($appointment);
+
+        }
+        
         $totalInvoices = Documents::where('document_type', 1)
             ->count();
         $specializations = Category::where('status', 1)
@@ -95,7 +109,7 @@ class InvoiceController extends Controller
 
         $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
         $documentTypes = DocumentType::first();
-        return view('admin.invoices.create', compact('totalInvoices', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets'));
+        return view('admin.invoices.create', compact('totalInvoices', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets','type','appointment'));
     }
 
     public function invoiceFilterSearch(Request $request)
