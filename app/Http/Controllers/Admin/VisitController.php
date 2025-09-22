@@ -390,21 +390,23 @@ class VisitController extends Controller
     {
         try {
 
-            $appointmentProduct = AppointmentProduct::query()->with([
+            $appointmentProducts = AppointmentProduct::query()->with([
                 'appointment.customer',
                 'doctor',
                 'category'
             ])
-            ->where('id', $id)->first();
+            ->where('appointment_id', $id)->get();
+            $appointment=Appointment::with(['customer','appointmentProducts','appointmentProducts.category','appointmentProducts.doctor','appointmentProducts.report'])->where('id',$id)->first();
+            // dd($appointment);
             $action= request('action','download');
             if ($action === 'print') {
-                return view('admin.appointment-pdf', compact('appointmentProduct','action'));
+                return view('admin.appointment-pdf', compact('appointment','action'));
             }
             else{
                 $randomString = Str::upper(Str::random(6));
                 $currentDate = Carbon::now()->format('Y-m-d');
                 $fileName = "report_{$randomString}_{$currentDate}.pdf";
-                $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointmentProduct','action'));
+                $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointment','action'));
                 return $pdf->download($fileName);
 
             }

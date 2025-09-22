@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
+use App\Models\AppointmentProduct;
 use App\Models\DoctorInfo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use Auth;
+use Session;
 
 class MedicalController extends Controller
 {
@@ -16,26 +18,30 @@ class MedicalController extends Controller
 {
     $user = Auth::user();
 
-    // If doctor login, show only his/her data
     if ($user->user_type == 2) {
+        // Doctor login → only their appointments
         $doctor = DoctorInfo::where('auth_id', $user->id)->first();
 
-        $doctors = collect(); // empty collection by default
+        $doctors = collect();
         if ($doctor) {
-            $doctors = DoctorInfo::query()
-                ->where('id', $doctor->id)
-                ->whereHas('appointmentProducts')
-                ->orderBy('first_name')
-                ->orderBy('last_name')
-                ->get();
+            $doctors = AppointmentProduct::with('doctor')
+                ->where('doctor_id', $doctor->id)
+                ->get()
+                ->pluck('doctor')
+                ->unique('id')
+                ->sortBy('first_name')
+                ->values();
         }
     } else {
-        // Admin or other user types => show all doctors
-        $doctors = DoctorInfo::query()
-            ->whereHas('appointmentProducts')
-            ->orderBy('first_name')
-            ->orderBy('last_name')
-            ->get();
+        // Admin → all doctors who have appointment products
+        $doctors = AppointmentProduct::with('doctor')
+            ->whereNotNull('doctor_id')
+            ->get()
+            ->pluck('doctor')
+            ->unique('id')
+            ->sortBy('first_name')
+            ->values();
+        // dd($doctors);       
     }
 
     return view('admin.medical_calendar.index', compact('doctors'));

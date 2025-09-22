@@ -41,13 +41,13 @@
                                 <td
                                     style="border: none;padding: 10px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
                                     <strong class="labels" style="font-weight:bold;">Nome:
-                                    </strong>{{ $appointmentProduct->appointment->customer->first_name }}
+                                    </strong>{{ $appointment->customer->first_name }}
 
                                 </td>
                                 <td
                                     style="border: none; padding: 10px 0;color:#333333;font-size:14px;line-height:16px;">
                                     <strong class="labels" style="font-weight:bold;">Cognome:
-                                    </strong>{{ $appointmentProduct->appointment->customer->last_name }}
+                                    </strong>{{ $appointment->customer->last_name }}
                                 </td>
                             </tr>
                             <tr>
@@ -62,9 +62,9 @@
                             <tr>
                                 <td
                                     style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    {{ $appointmentProduct->appointment->customer->fiscal_code ?? '' }}</td>
+                                    {{ $appointment->customer->fiscal_code ?? '' }}</td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;">
-                                    {{ $appointmentProduct->appointment->customer->date_of_birth ?? '' }}</td>
+                                    {{ $appointment->customer->date_of_birth ?? '' }}</td>
                             </tr>
                         </table>
                     </td>
@@ -80,26 +80,29 @@
                 </tr>
             </table>
             <table style="border: none; border-collapse: collapse; width: 100%;margin: 0px;" class="infotable">
-                <tr>
+                @if (!empty($appointment?->appointmentProducts) && count($appointment?->appointmentProducts) > 0)
+                @foreach ($appointment->appointmentProducts as $appointmentProduct)
+
+                <tr style="border-bottom: 1px solid #e0e0e0;color:#d01123">
                     <td style="padding: 0px;border:none;">
                         <table style="border: none; border-collapse: collapse; width: 100%;margin: 0px;">
                             <tr>
                                 <td
-                                    style="border: none;padding: 10px 0 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    style="border: none;padding: 10px 0 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;width:80%">
                                     <strong class="labels" style="font-weight:bold;">Tipologia:
                                     </strong>{{ $appointmentProduct->category->name }}
                                 </td>
                                 <td
-                                    style="border: none;padding: 10px 0 5px 0;color:#333333;font-size:14px;line-height:16px;">
+                                    style="border: none;padding: 10px 0 5px 0;color:#333333;font-size:14px;line-height:16px;width:20%">
                                     <strong class="labels" style="font-weight:bold;">Data:
-                                    </strong>{{ $appointmentProduct->appointment->appointment_date ?? '' }}
+                                    </strong>{{ $appointment->appointment_date ?? '' }}
                                 </td>
                             </tr>
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
                                     <strong class="labels" style="font-weight:bold;">Ora:
-                                    </strong>{{ $appointmentProduct->appointment->appointment_time ?? '' }}
+                                    </strong>{{ $appointment->appointment_time ?? '' }}
                                 </td>
                                 <td style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;">
                                     {{-- <strong class="labels" style="font-weight:bold;">Ambulatorio: </strong> 3 --}}
@@ -113,9 +116,54 @@
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
                             </tr>
+                            @if (!empty($appointmentProduct->report) )
+                            <tr>
+                                <td
+                                    style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    <strong class="labels" style="font-weight:bold;">Description:</strong>
+                                    {{ $appointmentProduct->report->description ?? 'N/A' }}
+                                </td>
+                                <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    <strong class="labels" style="font-weight:bold;">Diagnosis:</strong>
+                                    {{ $appointmentProduct->report->diagnosis ?? 'N/A' }}
+                                </td>
+                                <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    <strong class="labels" style="font-weight:bold;">Prescriptions & therapies:</strong>
+                                    {{ $appointmentProduct->report->prescriptions_and_therapies ?? 'N/A' }}
+                                </td>
+                                <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    <strong class="labels" style="font-weight:bold;">report_notes:</strong>
+                                    {{ $appointmentProduct->report->report_notes ?? 'N/A' }}
+                                </td>
+                                <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
+                            </tr>
+                            <tr>
+                                <td
+                                    style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
+                                    <strong class="labels" style="font-weight:bold;">next_checkup_date:</strong>
+                                    {{ !empty($appointmentProduct->report->next_checkup_date) ? \Carbon\Carbon::parse($appointmentProduct->report->next_checkup_date)->format('d/m/Y') : 'N/A' }}
+                                </td>
+                                <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
+                            </tr>
+                            @endif
                         </table>
                     </td>
                 </tr>
+                @endforeach
+
+                @endif
             </table>
 
             {{-- <table style="border: none; border-collapse: collapse; width: 100%;" class="heading_table">
@@ -138,7 +186,7 @@
                     </td>
                 </tr>
             </table> --}}
-            <table style="border: none; border-collapse: collapse; width: 100%;margin: 0px;" class="footertable">
+            <!-- <table style="border: none; border-collapse: collapse; width: 100%;margin: 0px;" class="footertable">
                 <tr>
                     <td style="padding: 0px;border:none;padding-top:30px;text-align:right;">
                         <div class="footer_box" style="">
@@ -153,7 +201,7 @@
                         </div>
                     </td>
                 </tr>
-            </table>
+            </table> -->
         </div>
     </div>
 </body>
