@@ -35,13 +35,15 @@ class MedicalController extends Controller
     } else {
         // Admin → all doctors who have appointment products
         $doctors = AppointmentProduct::with('doctor')
-            ->whereNotNull('doctor_id')
-            ->get()
-            ->pluck('doctor')
-            ->unique('id')
-            ->sortBy('first_name')
-            ->values();
-        // dd($doctors);       
+        ->whereNotNull('doctor_id')
+        ->get()
+        ->pluck('doctor')
+        ->filter() // remove null values
+        ->unique('id')
+        ->sortBy('first_name')
+        ->values();
+    
+        dd($doctors);       
     }
 
     return view('admin.medical_calendar.index', compact('doctors'));
