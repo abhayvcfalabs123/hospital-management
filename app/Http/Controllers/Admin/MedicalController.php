@@ -43,7 +43,7 @@ class MedicalController extends Controller
         ->sortBy('first_name')
         ->values();
     
-        dd($doctors);       
+        // dd($doctors);       
     }
 
     return view('admin.medical_calendar.index', compact('doctors'));
