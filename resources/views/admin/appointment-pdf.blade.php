@@ -120,7 +120,7 @@
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    <strong class="labels" style="font-weight:bold;">Description:</strong>
+                                    <strong class="labels" style="font-weight:bold;">Descrizione della Visita:</strong>
                                     {{ $appointmentProduct->report->description ?? 'N/A' }}
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
@@ -128,7 +128,7 @@
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    <strong class="labels" style="font-weight:bold;">Diagnosis:</strong>
+                                    <strong class="labels" style="font-weight:bold;">Diagnosi:</strong>
                                     {{ $appointmentProduct->report->diagnosis ?? 'N/A' }}
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
@@ -136,7 +136,7 @@
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    <strong class="labels" style="font-weight:bold;">Prescriptions & therapies:</strong>
+                                    <strong class="labels" style="font-weight:bold;">Prescrizioni e Terapie:</strong>
                                     {{ $appointmentProduct->report->prescriptions_and_therapies ?? 'N/A' }}
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
@@ -144,7 +144,7 @@
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    <strong class="labels" style="font-weight:bold;">report_notes:</strong>
+                                    <strong class="labels" style="font-weight:bold;">Note Aggiuntive:</strong>
                                     {{ $appointmentProduct->report->report_notes ?? 'N/A' }}
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
@@ -152,7 +152,7 @@
                             <tr>
                                 <td
                                     style="border: none; padding: 5px 0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
-                                    <strong class="labels" style="font-weight:bold;">next_checkup_date:</strong>
+                                    <strong class="labels" style="font-weight:bold;">Prossimo Controllo:</strong>
                                     {{ !empty($appointmentProduct->report->next_checkup_date) ? \Carbon\Carbon::parse($appointmentProduct->report->next_checkup_date)->format('d/m/Y') : 'N/A' }}
                                 </td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;"></td>
