@@ -109,7 +109,8 @@
                                 <a class="btn btn-danger btn-sm"
                                     href="{{ route('invoices.create', ['type'=>'appointment','type_id'=>$appointment->id]) }}"
                                     target="_blank" title="Generate Invoice">
-                                    <i class="fas fa-file-invoice"></i>
+                                    <!-- <i class="fas fa-file-invoice"></i> -->
+                                     <img src="{{asset('admin/fonts/new_invoice_icon.png')}}" alt="">
 </span>
                                 </a>
                               
