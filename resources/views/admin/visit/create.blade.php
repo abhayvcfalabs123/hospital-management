@@ -267,7 +267,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                                    <input type="date" id="dataAppuntamento" name="appointment_date"
+                                    <input type="text" id="dataAppuntamento" name="appointment_date"
                                         value="{{ date('Y-m-d') }}" class="form-control disableInput" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
@@ -456,9 +456,9 @@
         </style>
 
         <script>
-            document.getElementById('dataAppuntamento').addEventListener('keydown', function(e) {
-                e.preventDefault();
-            });
+            // document.getElementById('dataAppuntamento').addEventListener('keydown', function(e) {
+            //     e.preventDefault();
+            // });
 
             // Gestione della selezione del tipo di paziente
             document.querySelectorAll('input[name="patient_type"]').forEach(radio => {
@@ -572,6 +572,21 @@
                         maxDate: "today"
                     });
                 }, 200);
+                $('#dataAppuntamento').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+            
+  setTimeout(() => {
+                    flatpickr("#dataAppuntamento", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "today",
+                        // maxDate: "today"
+                    });
+                }, 200);        
 
 
 

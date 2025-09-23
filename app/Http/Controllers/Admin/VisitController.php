@@ -142,7 +142,7 @@ class VisitController extends Controller
      */
     public function store(VisitRequest $request)
     {
-        // dd($request->all());
+        // dd(Carbon::createFromFormat('d/m/Y',$request->appointment_date)->format('Y-m-d'));
         try {
             DB::beginTransaction();
 
@@ -180,7 +180,7 @@ class VisitController extends Controller
                 'customer_id'       => $customerId,
                 'specialization_id' => $request->specialization_id,
                 'company_id'        => 1,
-                'appointment_date'  => $request->appointment_date,
+                'appointment_date'  =>  Carbon::createFromFormat('d/m/Y',$request->appointment_date)->format('Y-m-d'),
                 'appointment_time'  => $request->appointment_time,
                 'visit_type'        => $request->visit_type,
                 'notes'             => $request->note,
@@ -272,6 +272,9 @@ class VisitController extends Controller
         ->where('is_deleted', 0)
         ->select('id', 'name')
         ->get();
+        if (!empty($appointment->appointment_date)) {
+            $appointment->appointment_date = \Carbon\Carbon::parse($appointment->appointment_date)->format('d-m-Y');
+        }
 
         return view('admin.visit.edit', compact('appointment', 'specializations'));
     }
@@ -293,8 +296,8 @@ class VisitController extends Controller
         $appointment = Appointment::findOrFail($id);
 
         $appointment->update([
-            'appointment_date'    => $request->appointment_date,
-            'appointment_time'    => $request->appointment_time,
+            'appointment_date'    => Carbon::createFromFormat('d/m/Y',$request->appointment_date)->format('Y-m-d'),
+            'appointment_time'    => $request->appointment_time ,
             'doctor_id'           => $request->doctor_id,
             'customer_id'         => $request->customer_id,
             'status'              => $request->status,

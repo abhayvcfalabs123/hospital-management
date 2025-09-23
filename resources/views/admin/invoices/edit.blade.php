@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -60,8 +70,9 @@
                         <div class="form-col-3">
                             <div class="form-group">
                                 <label class="form-label">Data</label>
-                                <input type="date" class="form-control disableInput" name="document_create_date"
-                                    value="{{ old('document_create_date', $invoice?->document_create_date) }}">
+                                <input type="text" class="form-control" id="document_create_date" name="document_create_date"
+    value="{{ old('document_create_date', $invoice?->document_create_date ? \Carbon\Carbon::parse($invoice->document_create_date)->format('d-m-Y') : '') }}">
+
                             </div>
                         </div>
 
@@ -252,8 +263,8 @@
                         <input type="hidden" name="document_payment_transaction_id" value="{{$invoice?->documentPaymentTransactions?->id}}">
                         <div class="form-group">
                             <label class="form-label">Data Pagamento</label>
-                            <input type="date" class="form-control disableInput" name="payment_date"
-                                value="{{ $invoice?->documentPaymentTransactions?->payment_date ? \Carbon\Carbon::parse($invoice->documentPaymentTransactions->payment_date)->format('Y-m-d') : '' }}">
+                            <input type="text" class="form-control" id="payment_date" name="payment_date"
+                                value="{{ $invoice?->documentPaymentTransactions?->payment_date ? \Carbon\Carbon::parse($invoice->documentPaymentTransactions->payment_date)->format('d-m-Y') : '' }}">
 
                         </div>
                     </div>
@@ -738,6 +749,34 @@
 
     <script>
         // let serviceCounter = 0;
+        setTimeout(() => {
+                    flatpickr("#document_create_date", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today"
+                    });
+                }, 200);
+                $('#document_create_date').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+            setTimeout(() => {
+                    flatpickr("#payment_date", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today"
+                    });
+                }, 200);
+                $('#payment_date').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
        
         // console.log(prestazioni);
         const medici = <?php echo json_encode($medici); ?>;

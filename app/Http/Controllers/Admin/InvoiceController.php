@@ -15,6 +15,7 @@ use App\Models\DocumentProduct;
 use App\Models\Documents;
 use App\Models\DocumentType;
 use App\Models\PaymentMode;
+use Carbon\Carbon;
 use PDF;
 use Dom\Document;
 use Exception;
@@ -293,7 +294,7 @@ public function printPDF($id)
                 'customer_id'              => $request->customer_id,
                 'company_id'               => 1,
                 'user_id'                  => auth()->id(),
-                'document_create_date'     => $request->document_create_date,
+                'document_create_date'     => Carbon::createFromFormat('d/m/Y',$request->document_create_date)->format('Y-m-d'),
                 'document_number'          => $request->document_number,
                 'document_type'            => $request->document_type ?? 1,
                 'customer_recipient_code'  => '',
@@ -365,7 +366,7 @@ public function printPDF($id)
                 "document_payment_id" => $payment->id,
                 "transfar" => 0,
                 "relate_document" => 1,
-                "payment_date" => $request->payment_date,
+                "payment_date" => Carbon::createFromFormat('d/m/Y',$request->payment_date)->format('Y-m-d') ,
                 "wallet_id" => $request->account_type_id ? $request->account_type_id : null,
                 "payment_mode_id" => $request->payment_mode,
                 "amount" => (float) ($request->final_amount),
@@ -489,7 +490,7 @@ public function printPDF($id)
              $document->update([
                  'customer_id' => $request->customer_id,
                  'document_type' => $request->document_type,
-                 'document_create_date' => $request->document_create_date,
+                 'document_create_date' =>Carbon::createFromFormat('d/m/Y',$request->document_create_date)->format('Y-m-d') ,
                  'document_number' => $request->document_number,
                  'document_amount'=> (float) $request->final_amount,
                  'is_stamp' => $request->is_stamp === 'on' ? 1 : 0,
@@ -565,7 +566,7 @@ if (!empty($idsToDelete)) {
              if ($paymentTransaction) { 
                 $paymentTransaction->update([
 
-                    "payment_date" => $request->payment_date,
+                    "payment_date" => Carbon::createFromFormat('d/m/Y',$request->payment_date)->format('Y-m-d'),
                     "wallet_id" => $request->account_type_id ? $request->account_type_id : null,
                     "payment_mode_id" => $request->payment_mode,
                     "amount" => (float) ($request->final_amount),

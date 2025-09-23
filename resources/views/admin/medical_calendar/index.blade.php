@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -274,7 +284,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="prossimoControllo" class="form-label">Prossimo Controllo</label>
-                                    <input type="date" id="next_check" name="next_checkup_date" class="form-control disableInput">
+                                    <input type="text" id="next_check" name="next_checkup_date" class="form-control disableInput">
                                 </div>
                             </div>
                             <div class="form-col-2">
@@ -591,6 +601,20 @@
             document.addEventListener('DOMContentLoaded', function() {
                 doctorId = $("#selectDoctor").val();
                 changeDottore(doctorId);
+            });
+            setTimeout(() => {
+                    flatpickr("#next_check", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today"
+                    });
+                }, 200);
+                $('#next_check').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
             });
 
             function changeDottore(doctorId) {
@@ -1039,10 +1063,10 @@
                     hasError = true;
                 }
 
-                if (nextCheckup && !/^\d{4}-\d{2}-\d{2}$/.test(nextCheckup)) {
-                    showError('nextCheckup', 'Data non valida.');
-                    hasError = true;
-                }
+                // if (nextCheckup && !/^\d{4}-\d{2}-\d{2}$/.test(nextCheckup)) {
+                //     showError('nextCheckup', 'Data non valida.');
+                //     hasError = true;
+                // }
 
                 if (urgency && !['normale', 'importante', 'urgente'].includes(urgency)) {
                     showError('urgency', 'Urgenza non valida.');

@@ -210,7 +210,7 @@ class ExamController extends Controller
                 'customer_id'       => $customerId,
                 'company_id'        => 1,
                 // 'exam_category_id'        => $request->exam_category_id,
-                'requested_date'  => $request->requested_date,
+                'requested_date'  =>Carbon::createFromFormat('d/m/Y',$request->requested_date)->format('Y-m-d') ,
                 // 'schedule_date'  => $request->scheduled_date,
                 'note'             => $request->note,
                 "is_instant_invoice" => ($request->crea_fattura_immediata === 'on'),
@@ -436,12 +436,15 @@ $identificativo = $exam->identification_id;
 
 
         $examTypes = $exam->examTypes;
-
+        if (!empty($exam->requested_date)) {
+            $exam->requested_date = \Carbon\Carbon::parse($exam->requested_date)->format('d-m-Y');
+        }
 
         $examCategories = ExamCategory::with(['examType'])->get();
 
         $selectedExamCategories = $exam->examTypes->pluck('exam_category_id')->unique()->toArray();
         $selectedExamTypeIds = $exam->examTypes->pluck('id')->toArray();
+        // dd($exam->requested_date);
         return view('admin.exams.edit', compact(
             'exam',
             'examCategories',
@@ -470,7 +473,7 @@ $identificativo = $exam->identification_id;
                 'customer_id' => $request->customer_id,
                 // 'requesting_doctor_id' => $request->requesting_doctor_id,
                 // 'exam_category_id' => $request->exam_category_id,
-                'requested_date' => $request->requested_date,
+                'requested_date' => Carbon::createFromFormat('d/m/Y',$request->requested_date)->format('Y-m-d')  ,
                 // 'schedule_date' => $request->scheduled_date,
                 // 'priority' => $request->priority,
                 'note' => $request->note,

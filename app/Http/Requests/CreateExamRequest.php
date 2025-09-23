@@ -34,7 +34,7 @@ class CreateExamRequest extends FormRequest
             // 'exam_category_id' => 'required|exists:exam_categories,id',
             'exams' => 'required|array',
             // 'exam_types.*' => 'required|exists:exam_types,id',
-            'requested_date' => 'required|date',
+            'requested_date' => 'required|date_format:d/m/Y',
             // 'scheduled_date' => 'required|date|after_or_equal:requested_date',
             // 'priority' => 'required',
             'note' => 'nullable|string|max:255',

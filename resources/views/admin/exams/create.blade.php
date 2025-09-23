@@ -329,8 +329,8 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="date" id="dataRichiesta" name="requested_date"
-                                        class="form-control disableInput" value="<?php echo date('Y-m-d'); ?>">
+                                    <input type="text" id="dataRichiesta" name="requested_date"
+                                        class="form-control disableInput" value="<?php echo date('d-m-Y'); ?>">
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">
@@ -733,6 +733,20 @@
                         }
                     });
                 }
+                setTimeout(() => {
+                    flatpickr("#dataRichiesta", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        maxDate: ""
+                    });
+                }, 200);
+                $('#dataRichiesta').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
             });
             $('#newPatientDataNascita').on('input', function() {
                             let val = $(this).val().replace(/\D/g, '');
@@ -1659,7 +1673,7 @@ function loadMultipleCategoryExams(categorySelectEl) {
             }
 
             // Imposta data minima a oggi
-            document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
+            // document.getElementById('dataRichiesta').min = new Date().toISOString().split('T')[0];
             // document.getElementById('dataPrelievo').min = new Date().toISOString().split('T')[0];
       
 

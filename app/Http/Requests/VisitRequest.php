@@ -28,7 +28,7 @@ class VisitRequest extends FormRequest
             // 'doctor_id'          => 'required|exists:doctor_info,id',
             // 'specialization_id'  => 'required|exists:categories,id',
             'visit_type'         => 'required',
-            'appointment_date'   => 'required|date',
+            'appointment_date'   => 'required|date_format:d/m/Y',
             'appointment_time'   => 'required|date_format:H:i',
             'note'               => 'nullable|string|max:500',
     

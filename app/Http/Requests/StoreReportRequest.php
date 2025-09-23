@@ -30,7 +30,7 @@ class StoreReportRequest extends FormRequest
             'prescriptions_and_therapies' => 'nullable|string|max:1000',
             'report_notes' => 'nullable|string|max:1000',
             'pdf_path' => 'nullable|file|mimes:pdf|max:2048',
-            'next_checkup_date' => 'nullable|date',
+            'next_checkup_date' => 'nullable|date_format:d/m/Y',
             'urgent_checkup' => 'nullable|string|max:255',
 
         ];

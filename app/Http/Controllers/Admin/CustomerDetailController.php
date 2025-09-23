@@ -254,7 +254,10 @@ class CustomerDetailController extends Controller
         if (!$customer) {
             return response()->json(['status' => 404, 'message' => 'Customer not found'], 404);
         }
-
+        if (!empty($customer->date_of_birth)) {
+            $customer->date_of_birth = \Carbon\Carbon::parse($customer->date_of_birth)->format('d-m-Y');
+        }
+        // dd($customer);
         return response()->json([
             'status' => 200,
             'data' => $customer,

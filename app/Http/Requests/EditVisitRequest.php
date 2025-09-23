@@ -24,7 +24,7 @@ class EditVisitRequest extends FormRequest
     public function rules()
 {
     return [
-        'appointment_date' => 'required|date',
+        'appointment_date' => 'required|date_format:d/m/Y',
         'appointment_time' => 'required|date_format:H:i',
         'customer_id' => 'required|exists:customers,id',
         'status' => 'required',

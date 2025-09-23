@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -191,7 +201,7 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
-                                    <input type="date" id="dataAppuntamento"
+                                    <input type="text" id="dataAppuntamento"
                                         value="{{ $appointment->appointment_date }}" name="appointment_date"
                                         class="form-control disableInput" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
@@ -721,7 +731,24 @@
 
 
             // Imposta data minima a oggi
-            document.getElementById('dataAppuntamento').min = new Date().toISOString().split('T')[0];
+            // document.getElementById('dataAppuntamento').min = new Date().toISOString().split('T')[0];
+            $('#dataAppuntamento').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+            
+  setTimeout(() => {
+                    flatpickr("#dataAppuntamento", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "today",
+                        // maxDate: "today"
+                    });
+                }, 200);        
+
+
         </script>
     </div>
 @endsection

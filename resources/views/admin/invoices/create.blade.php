@@ -71,8 +71,8 @@
                         <div class="form-col-3">
                             <div class="form-group">
                                 <label class="form-label">Data</label>
-                                <input type="date" class="form-control disableInput" name="document_create_date"
-                                    value="<?php echo date('Y-m-d'); ?>">
+                                <input type="text" class="form-control" id="document_create_date" name="document_create_date"
+                                    value="<?php echo date('d-m-Y'); ?>">
                             </div>
                         </div>
 
@@ -276,8 +276,8 @@
                         <div class="form-col-4">
                             <div class="form-group">
                                 <label class="form-label">Data Pagamento</label>
-                                <input type="date" class="form-control disableInput" name="payment_date"
-                                    value="<?php echo date('Y-m-d'); ?>">
+                                <input type="text" class="form-control" id="payment_date" name="payment_date"
+                                    value="<?php echo date('d-m-Y'); ?>">
                             </div>
                         </div>
                         <div class="form-col-4">
@@ -889,6 +889,37 @@
         </style>
 
         <script>
+            
+
+setTimeout(() => {
+                    flatpickr("#document_create_date", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today"
+                    });
+                }, 200);
+                $('#document_create_date').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+            setTimeout(() => {
+                    flatpickr("#payment_date", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today"
+                    });
+                }, 200);
+                $('#payment_date').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
+      
             // console.log(prestazioni);
             const medici = <?php echo json_encode($medici); ?>;
 

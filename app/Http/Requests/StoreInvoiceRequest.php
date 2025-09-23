@@ -25,7 +25,7 @@ class StoreInvoiceRequest extends FormRequest
     {
         $rules = [
             'document_type'              => 'required', 
-            'document_create_date'      => 'required|date',
+            'document_create_date'      => 'required|date_format:d/m/Y',
             'document_number'           => 'required|string|max:50',
             'customer_id'               => 'required|integer|exists:customers,id',
     
@@ -37,7 +37,7 @@ class StoreInvoiceRequest extends FormRequest
 
     
             'payment_mode'      => 'required|integer',
-            'payment_date'      => 'required|date',
+            'payment_date'      => 'required|date_format:d/m/Y',
             'account_type_id'   => 'required|integer',
             'is_stamp'          => 'nullable|in:on',
             'has_insurance'     => 'nullable|in:1', // always define it here

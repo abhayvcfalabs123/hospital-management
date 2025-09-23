@@ -7,6 +7,7 @@ use App\Http\Requests\StoreReportRequest;
 use App\Models\Appointment;
 use App\Models\AppointmentProduct;
 use App\Models\Report;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
@@ -30,6 +31,7 @@ class ReportController extends Controller
     public function store(StoreReportRequest $request)
     {
         $data = $request->validated();
+        $data['next_checkup_date'] =  Carbon::createFromFormat('d/m/Y',$request->next_checkup_date)->format('Y-m-d');
         $appointment = AppointmentProduct::find($data['appointment_product_id']);
         $report = Report::updateOrCreate(
             ['appointment_product_id' => $data['appointment_product_id']], 
