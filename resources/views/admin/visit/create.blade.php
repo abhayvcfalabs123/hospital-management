@@ -268,7 +268,7 @@
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
                                     <input type="text" id="dataAppuntamento" name="appointment_date"
-                                        value="{{ date('d-m-Y') }}" class="form-control" min="<?php echo date('d-m-Y'); ?>">
+                                        value="{{ date('d-m-Y') }}" class="form-control" >
                                 </div>
                             </div>
                             <div class="form-col-2">
@@ -584,7 +584,9 @@
                         dateFormat: "d/m/Y",
                         allowInput: true,
                         minDate: "today",
-                        // maxDate: "today"
+                        parseDate: (datestr, format) => {
+                            return new Date(datestr.split('-').reverse().join('-'));
+                        }
                     });
                 }, 200);        
 
@@ -849,7 +851,7 @@
 
 
             // Imposta data minima a oggi
-            document.getElementById('dataAppuntamento').min = new Date().toISOString().split('T')[0];
+            // document.getElementById('dataAppuntamento').min = new Date().toISOString().split('T')[0];
         </script>
     </div>
 @endsection
