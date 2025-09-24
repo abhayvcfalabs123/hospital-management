@@ -330,7 +330,7 @@
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
                                     <input type="text" id="dataRichiesta" name="requested_date"
-                                        class="form-control disableInput" value="<?php echo date('d-m-Y'); ?>">
+                                        class="form-control" value="<?php echo date('d-m-Y'); ?>">
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">
