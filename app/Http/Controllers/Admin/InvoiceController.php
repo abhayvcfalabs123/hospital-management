@@ -116,8 +116,8 @@ class InvoiceController extends Controller
     public function invoiceFilterSearch(Request $request)
     {
         $searchTerm = trim($request->searchTerm);
-        $filterDateFrom = $request->filterDateFrom;
-        $filterDateTo = $request->filterDateTo;
+        $filterDateFrom = $request->filterDateFrom?Carbon::createFromFormat('d/m/Y',$request->filterDateFrom)->format('Y-m-d'):null;
+        $filterDateTo = $request->filterDateTo?Carbon::createFromFormat('d/m/Y',$request->filterDateTo)->format('Y-m-d'):null;
         $filterStatus = $request->filterStatus;
         $filterType = $request->filterType;
 
@@ -142,7 +142,7 @@ class InvoiceController extends Controller
             });
         });
 
-        // Date filter
+        // Date filterFilter
         $query->when($filterDateFrom && $filterDateTo, function ($q) use ($filterDateFrom, $filterDateTo) {
             $q->whereBetween('document_create_date', [$filterDateFrom, $filterDateTo]);
         })->when($filterDateFrom && !$filterDateTo, function ($q) use ($filterDateFrom) {

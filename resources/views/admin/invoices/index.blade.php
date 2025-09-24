@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -212,14 +222,14 @@
 
             <div class="date-filter">
                 <label for="filterDateFrom" class="form-label">Da:</label>
-                <input type="date" name="filterDateFrom" class="form-control disableInput" id="filterDateFrom"
-                    value="{{ date('Y-m-d') }}">
+                <input type="text" name="filterDateFrom" class="form-control filterdate" id="filterDateFrom" placeholder="dd/mm/yyyy"
+                    value="{{ date('d/m/Y') }}">
             </div>
 
             <div class="date-filter">
                 <label for="filterDateTo" class="form-label">A:</label>
-                <input type="date" name="filterDateTo" class="form-control disableInput" id="filterDateTo"
-                    value="{{ date('Y-m-d') }}">
+                <input type="text" name="filterDateTo" class="form-control filterdate" id="filterDateTo" placeholder="dd/mm/yyyy"
+                    value="{{ date('d/m/Y') }}">
             </div>
 
             <div class="status-filter d-none">
@@ -960,6 +970,30 @@
         </style>
 
         <script>
+            setTimeout(() => {
+                    flatpickr(".filterDate", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        onReady: function(selectedDates, dateStr, instance) {
+                                            const clearBtn = document.createElement("button");
+                                            clearBtn.textContent = "Clear";
+                                            clearBtn.type = "button";
+                                            clearBtn.classList.add("flatpickr-clear", "btn", "btn-primary");
+                                            clearBtn.addEventListener("click", function() {
+                                                instance.clear();
+                                                instance.close();
+                                            });
+                                            instance.calendarContainer.appendChild(clearBtn);
+                                }
+                    });
+                }, 200);
+                $('.filterDate').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
             let prestazioniCount = 1;
             let selectedInvoices = [];
 

@@ -406,6 +406,8 @@ $identificativo = $exam->identification_id;
                 });
         }
         if ($examDate && $examDate !== 'all') {
+            // $query->whereDate('requested_date', $examDate);
+            $examDate = Carbon::createFromFormat('d/m/Y', $examDate)->format('Y-m-d');
             $query->whereDate('requested_date', $examDate);
         }
         if ($status && $status !== 'all') {

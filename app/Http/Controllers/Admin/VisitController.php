@@ -39,7 +39,7 @@ class VisitController extends Controller
 
 
 
-        $query = Appointment::with(['customer', 'doctor', 'specialization','appointmentProducts'])
+        $query = Appointment::with(['customer', 'doctor', 'specialization', 'appointmentProducts'])
             ->where('company_id', 1)
             ->whereNull('deleted_at');
         if ($searchText) {
@@ -47,31 +47,33 @@ class VisitController extends Controller
                 $q->whereHas('customer', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
-                })   ->orWhereHas('appointmentProducts.doctor', function ($q) use ($searchText) {
+                })->orWhereHas('appointmentProducts.doctor', function ($q) use ($searchText) {
                     $q->where('first_name', 'LIKE', '%' . $searchText . '%')
                         ->orWhere('last_name', 'LIKE', '%' . $searchText . '%');
                 })
-                // 🔥 Search appointment product specializations
-                ->orWhereHas('appointmentProducts.category', function ($q) use ($searchText) {
-                    $q->where('name', 'LIKE', '%' . $searchText . '%');
-                });
+                    // 🔥 Search appointment product specializations
+                    ->orWhereHas('appointmentProducts.category', function ($q) use ($searchText) {
+                        $q->where('name', 'LIKE', '%' . $searchText . '%');
+                    });
             });
         }
         if ($appointmentDate && $appointmentDate !== 'all') {
+            $appointmentDate = Carbon::createFromFormat('d/m/Y', $appointmentDate)->format('Y-m-d');
             $query->whereDate('appointment_date', $appointmentDate);
         }
+        
         if ($status && $status !== 'all') {
             $query->where('status', $status);
         }
         if ($doctorId  && $doctorId !== 'all') {
-            $query->whereHas('appointmentProducts',function($query){
+            $query->whereHas('appointmentProducts', function ($query) {
                 $query->where('doctor_id', request()->doctor_id);
             });
         }
         //  $query->orderBy('appointment_date', 'desc')
         //     ->orderBy('appointment_time', 'desc');
         $query->orderBy('created_at', 'desc');
-     
+
         $appointments = $query->paginate($perPage, ['*'], 'page', $page);
 
         $view = view('admin.visit.table', compact('appointments'))->render();
@@ -160,7 +162,7 @@ class VisitController extends Controller
                     'recipient_code'     => $request->new_patient_es_code ?? null,
                     'phone1'             => $request->new_patient_phone,
                     'companies_id'       => 1,
-                    'email_pec'=>$request->new_patient_email
+                    'email_pec' => $request->new_patient_email
                 ]);
 
                 CustomerAddress::create([
@@ -175,12 +177,12 @@ class VisitController extends Controller
 
             $customerId = $request->patient_type === 'new' ? $customer->id : $request->patient_id;
 
-           $appointment= Appointment::create([
+            $appointment = Appointment::create([
                 'doctor_id'         => $request->doctor_id,
                 'customer_id'       => $customerId,
                 'specialization_id' => $request->specialization_id,
                 'company_id'        => 1,
-                'appointment_date'  =>  Carbon::createFromFormat('d/m/Y',$request->appointment_date)->format('Y-m-d'),
+                'appointment_date'  =>  Carbon::createFromFormat('d/m/Y', $request->appointment_date)->format('Y-m-d'),
                 'appointment_time'  => $request->appointment_time,
                 'visit_type'        => $request->visit_type,
                 'notes'             => $request->note,
@@ -227,9 +229,9 @@ class VisitController extends Controller
     public function show($id)
     {
 
-        $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
-                $customerQuery->with('customerAddress');
-            }, 'doctor', 'specialization'])
+        $appointment = Appointment::with(['appointmentProducts', 'customer' => function ($customerQuery) {
+            $customerQuery->with('customerAddress');
+        }, 'doctor', 'specialization'])
             ->where('id', $id)
             ->whereNull('deleted_at')
             ->first();
@@ -252,7 +254,7 @@ class VisitController extends Controller
      */
     public function edit($id)
     {
-        $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
+        $appointment = Appointment::with(['appointmentProducts', 'customer' => function ($customerQuery) {
             $customerQuery->with('customerAddress');
         }, 'doctor', 'specialization'])
             ->where('id', $id)
@@ -269,9 +271,9 @@ class VisitController extends Controller
 
         // $customers = Customer::where('is_deleted', '0')
         $specializations = Category::where('status', 1)
-        ->where('is_deleted', 0)
-        ->select('id', 'name')
-        ->get();
+            ->where('is_deleted', 0)
+            ->select('id', 'name')
+            ->get();
         if (!empty($appointment->appointment_date)) {
             $appointment->appointment_date = \Carbon\Carbon::parse($appointment->appointment_date)->format('d-m-Y');
         }
@@ -287,68 +289,68 @@ class VisitController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(EditVisitRequest $request, $id)
-{
-    // dd($request->appointment_products);
-    DB::beginTransaction();
-    // dd($request->all());
+    {
+        // dd($request->appointment_products);
+        DB::beginTransaction();
+        // dd($request->all());
 
-    try {
-        $appointment = Appointment::findOrFail($id);
+        try {
+            $appointment = Appointment::findOrFail($id);
 
-        $appointment->update([
-            'appointment_date'    => Carbon::createFromFormat('d/m/Y',$request->appointment_date)->format('Y-m-d'),
-            'appointment_time'    => $request->appointment_time ,
-            'doctor_id'           => $request->doctor_id,
-            'customer_id'         => $request->customer_id,
-            'status'              => $request->status,
-            'notes'               => $request->note,
-            'specialization_id'   => $request->specialization_id,
-            'visit_type'          => $request->visit_type,
-        ]);
+            $appointment->update([
+                'appointment_date'    => Carbon::createFromFormat('d/m/Y', $request->appointment_date)->format('Y-m-d'),
+                'appointment_time'    => $request->appointment_time,
+                'doctor_id'           => $request->doctor_id,
+                'customer_id'         => $request->customer_id,
+                'status'              => $request->status,
+                'notes'               => $request->note,
+                'specialization_id'   => $request->specialization_id,
+                'visit_type'          => $request->visit_type,
+            ]);
 
-        $existingProductIds = [];
+            $existingProductIds = [];
 
-        foreach ($request->appointment_products as $product) {
-            if (isset($product['id'])) {
-                $appointmentProduct = AppointmentProduct::find($product['id']);
-                if ($appointmentProduct) {
-                    $appointmentProduct->update([
-                        'category_id' => $product['specialization_id'],
-                        'doctor_id'         => $product['doctor_id'],
+            foreach ($request->appointment_products as $product) {
+                if (isset($product['id'])) {
+                    $appointmentProduct = AppointmentProduct::find($product['id']);
+                    if ($appointmentProduct) {
+                        $appointmentProduct->update([
+                            'category_id' => $product['specialization_id'],
+                            'doctor_id'         => $product['doctor_id'],
+                        ]);
+                        $existingProductIds[] = $appointmentProduct->id;
+                    }
+                } else {
+                    // Insert new
+                    $newProduct = AppointmentProduct::create([
+                        'appointment_id'     => $appointment->id,
+                        'category_id'  => $product['specialization_id'] ?? null,
+                        'doctor_id'          => $product['doctor_id'] ?? null,
                     ]);
-                    $existingProductIds[] = $appointmentProduct->id;
+                    $existingProductIds[] = $newProduct->id;
                 }
-            } else {
-                // Insert new
-                $newProduct = AppointmentProduct::create([
-                    'appointment_id'     => $appointment->id,
-                    'category_id'  => $product['specialization_id'] ?? null,
-                    'doctor_id'          => $product['doctor_id'] ?? null,
-                ]);
-                $existingProductIds[] = $newProduct->id;
             }
+
+            // Remove deleted ones
+            $appointment->appointmentProducts()
+                ->whereNotIn('id', $existingProductIds)
+                ->delete();
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => "Appuntamento aggiornato con successo"
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => "Errore durante l'aggiornamento dell'appuntamento",
+                'error' => $e->getMessage(), // Optional for debugging
+            ], 500);
         }
-
-        // Remove deleted ones
-        $appointment->appointmentProducts()
-            ->whereNotIn('id', $existingProductIds)
-            ->delete();
-
-        DB::commit();
-
-        return response()->json([
-            'success' => true,
-            'message' => "Appuntamento aggiornato con successo"
-        ]);
-    } catch (\Exception $e) {
-        DB::rollBack();
-        return response()->json([
-            'success' => false,
-            'message' => "Errore durante l'aggiornamento dell'appuntamento",
-            'error' => $e->getMessage(), // Optional for debugging
-        ], 500);
     }
-}
 
 
 
@@ -398,24 +400,21 @@ class VisitController extends Controller
                 'doctor',
                 'category'
             ])
-            ->where('appointment_id', $id)->get();
-            $appointment=Appointment::with(['customer','appointmentProducts','appointmentProducts.category','appointmentProducts.doctor','appointmentProducts.report'])->where('id',$id)->first();
+                ->where('appointment_id', $id)->get();
+            $appointment = Appointment::with(['customer', 'appointmentProducts', 'appointmentProducts.category', 'appointmentProducts.doctor', 'appointmentProducts.report'])->where('id', $id)->first();
             // dd($appointment);
-            $action= request('action','download');
+            $action = request('action', 'download');
             if ($action === 'print') {
-                return view('admin.appointment-pdf', compact('appointment','action'));
-            }
-            else{
+                return view('admin.appointment-pdf', compact('appointment', 'action'));
+            } else {
                 $randomString = Str::upper(Str::random(6));
                 $currentDate = Carbon::now()->format('Y-m-d');
                 $fileName = "report_{$randomString}_{$currentDate}.pdf";
-                $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointment','action'));
+                $pdf = Pdf::loadView('admin.appointment-pdf', compact('appointment', 'action'));
                 return $pdf->download($fileName);
-
             }
-            
         } catch (Exception $e) {
-            return response()->json(['data' => null, 'message' =>$e->getMessage()], 400);
+            return response()->json(['data' => null, 'message' => $e->getMessage()], 400);
             // return $this->respondWithError(__('messages.something_went_wrong'));
         }
     }

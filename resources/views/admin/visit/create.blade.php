@@ -154,7 +154,7 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
-                                            <input type="text" id="newPatientDataNascitasss"
+                                            <input type="text" id="newPatientDataNascitasss" placeholder="dd/mm/yyyy"
                                                 name="new_patient_place_of_birth" class="form-control">
                                         </div>
                                     </div>
@@ -268,7 +268,7 @@
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
                                     <input type="text" id="dataAppuntamento" name="appointment_date"
-                                        value="{{ date('d-m-Y') }}" class="form-control" >
+                                        value="{{ date('d/m/Y') }}" class="form-control" placeholder="dd/mm/yyyy" >
                                 </div>
                             </div>
                             <div class="form-col-2">

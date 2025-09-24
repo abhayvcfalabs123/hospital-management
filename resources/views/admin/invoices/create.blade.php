@@ -71,7 +71,7 @@
                         <div class="form-col-3">
                             <div class="form-group">
                                 <label class="form-label">Data</label>
-                                <input type="text" class="form-control" id="document_create_date" name="document_create_date"
+                                <input type="text" class="form-control" id="document_create_date" name="document_create_date"  placeholder="dd/mm/yyyy"
                                     value="<?php echo date('d-m-Y'); ?>">
                             </div>
                         </div>
@@ -276,7 +276,7 @@
                         <div class="form-col-4">
                             <div class="form-group">
                                 <label class="form-label">Data Pagamento</label>
-                                <input type="text" class="form-control" id="payment_date" name="payment_date"
+                                <input type="text" class="form-control" id="payment_date" name="payment_date"  placeholder="dd/mm/yyyy"
                                     value="<?php echo date('d-m-Y'); ?>">
                             </div>
                         </div>

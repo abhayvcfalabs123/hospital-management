@@ -178,7 +178,7 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
-                                            <input type="text" id="newPatientDataNascitadd"
+                                            <input type="text" id="newPatientDataNascitadd"  placeholder="dd/mm/yyyy"
                                                 name="new_patient_place_of_birth" class="form-control">
                                         </div>
                                     </div>
@@ -329,8 +329,8 @@
                             <div class="form-col-2">
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="text" id="dataRichiesta" name="requested_date"
-                                        class="form-control" value="<?php echo date('d-m-Y'); ?>">
+                                    <input type="text" id="dataRichiesta" name="requested_date" placeholder="dd/mm/yyyy"
+                                        class="form-control" value="<?php echo date('d/m/Y'); ?>">
                                 </div>
                             </div>
                             <!-- <div class="form-col-2">

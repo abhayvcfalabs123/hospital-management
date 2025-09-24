@@ -1,6 +1,16 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{ asset('admin/css/delete-confirm-popup.css') }}>
 <link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- jQuery (required by Bootstrap Datepicker) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap JS (make sure you already have this) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <style>
     .invoices-no-gutter .column-9 {
         width: calc(100% - 410px);
@@ -159,7 +169,7 @@
 
             <div class="date-filter">
                 <label for="filterDate" class="form-label">Data:</label>
-                <input type="date" class="form-control disableInput" id="filterDate" value="{{ date('Y-m-d') }}">
+                <input type="text" class="form-control" id="filterDate"  placeholder="dd/mm/yyyy" value="{{ date('d/m/Y') }}">
             </div>
 
             <div class="status-filter">
@@ -393,6 +403,31 @@
 
 
         <script>
+            setTimeout(() => {
+                    flatpickr("#filterDate", {
+                        dateFormat: "d/m/Y",
+                        allowInput: true,
+                        minDate: "01/01/1900",
+                        // maxDate: "today",
+                        onReady: function(selectedDates, dateStr, instance) {
+        const clearBtn = document.createElement("button");
+        clearBtn.textContent = "Clear";
+        clearBtn.type = "button";
+        clearBtn.classList.add("flatpickr-clear", "btn", "btn-primary");
+        clearBtn.addEventListener("click", function() {
+            instance.clear();
+            instance.close();
+        });
+        instance.calendarContainer.appendChild(clearBtn);
+    }
+                    });
+                }, 200);
+                $('#filterDate').on('input', function() {
+                let val = $(this).val().replace(/\D/g, '');
+                if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
+                if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
+                $(this).val(val);
+            });
             $('#deleteAppointmentModal .btn-close').click(function() {
                 $('#deleteAppointmentModal').modal('hide');
             });
@@ -591,22 +626,10 @@
             function updateDateDisplay() {
                 const dateStr = currentDate.toLocaleDateString('it-IT');
                 document.getElementById('currentDateDisplay').textContent = dateStr;
-                document.getElementById('filterDate').value = currentDate.toISOString().split('T')[0];
+                // document.getElementById('filterDate').value = currentDate.toISOString().split('T')[0];
             }
 
-            function filterByDate() {
-                const filterDate = currentDate.toISOString().split('T')[0];
-                const rows = document.querySelectorAll('#visiteTable tbody tr');
-
-                rows.forEach(row => {
-                    const rowDate = row.getAttribute('data-date');
-                    if (rowDate === filterDate || !filterDate) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
-                });
-            }
+           
 
             // Filtri
             document.getElementById('searchInput').addEventListener('input', function() {
@@ -651,24 +674,7 @@
                 });
             });
 
-            document.getElementById('filterDate').addEventListener('change', function() {
-                const filterDate = this.value;
-                const rows = document.querySelectorAll('#visiteTable tbody tr');
-
-                rows.forEach(row => {
-                    const rowDate = row.getAttribute('data-date');
-                    if (!filterDate || rowDate === filterDate) {
-                        row.style.display = '';
-                    } else {
-                        row.style.display = 'none';
-                    }
-                });
-
-                if (filterDate) {
-                    currentDate = new Date(filterDate);
-                    updateDateDisplay();
-                }
-            });
+           
 
             // Funzioni azioni
             function viewVisitDetails(id) {

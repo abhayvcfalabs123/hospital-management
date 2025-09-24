@@ -187,7 +187,7 @@
 
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
-                                    <input type="text" id="dataRichiesta" name="requested_date"
+                                    <input type="text" id="dataRichiesta"  placeholder="dd/mm/yyyy" name="requested_date"
                                         class="form-control" value="{{ $exam->requested_date }}">
                                 </div>
                             </div>

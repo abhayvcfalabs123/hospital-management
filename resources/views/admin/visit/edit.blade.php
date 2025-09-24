@@ -203,7 +203,7 @@
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
                                     <input type="text" id="dataAppuntamento"
                                         value="{{ $appointment->appointment_date }}" name="appointment_date"
-                                        class="form-control" min="<?php echo date('Y-m-d'); ?>">
+                                        placeholder="dd/mm/yyyy" class="form-control" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">

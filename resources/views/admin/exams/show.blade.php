@@ -144,7 +144,7 @@
                                 <div class="form-group">
                                     <label for="dataRichiesta" class="form-label">Data Richiesta *</label>
                                     <input readonly type="date" id="dataRichiesta" name="data_richiesta"
-                                        class="form-control disableInput" value="{{ $exam->requested_date }}">
+                                        class="form-control" value="{{ $exam->requested_date }}">
                                 </div>
                             </div>
                         </div>
