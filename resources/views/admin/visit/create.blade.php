@@ -268,7 +268,7 @@
                                 <div class="form-group">
                                     <label for="dataAppuntamento" class="form-label">Data Appuntamento *</label>
                                     <input type="text" id="dataAppuntamento" name="appointment_date"
-                                        value="{{ date('Y-m-d') }}" class="form-control disableInput" min="<?php echo date('Y-m-d'); ?>">
+                                        value="{{ date('Y-m-d') }}" class="form-control" min="<?php echo date('Y-m-d'); ?>">
                                 </div>
                             </div>
                             <div class="form-col-2">
