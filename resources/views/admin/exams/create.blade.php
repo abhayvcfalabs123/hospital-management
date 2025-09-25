@@ -737,7 +737,7 @@
                     flatpickr("#dataRichiesta", {
                         dateFormat: "d/m/Y",
                         allowInput: true,
-                        minDate: "today",
+                       minDate: "today",
                         maxDate: ""
                     });
                 }, 200);
