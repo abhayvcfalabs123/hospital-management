@@ -154,7 +154,7 @@
                                     <div class="form-col-3">
                                         <div class="form-group">
                                             <label for="newPatientDataNascita" class="form-label">Luogo di Nascita</label>
-                                            <input type="text" id="newPatientDataNascitasss" placeholder="dd/mm/yyyy"
+                                            <input type="text" id="newPatientDataNascitasss" 
                                                 name="new_patient_place_of_birth" class="form-control">
                                         </div>
                                     </div>
