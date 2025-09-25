@@ -403,25 +403,7 @@
 
 
         <script>
-            setTimeout(() => {
-                    flatpickr("#filterDate", {
-                        dateFormat: "d/m/Y",
-                        allowInput: true,
-                        minDate: "01/01/1900",
-                        // maxDate: "today",
-                        onReady: function(selectedDates, dateStr, instance) {
-        const clearBtn = document.createElement("button");
-        clearBtn.textContent = "Clear";
-        clearBtn.type = "button";
-        clearBtn.classList.add("flatpickr-clear", "btn", "btn-primary");
-        clearBtn.addEventListener("click", function() {
-            instance.clear();
-            instance.close();
-        });
-        instance.calendarContainer.appendChild(clearBtn);
-    }
-                    });
-                }, 200);
+
                 $('#filterDate').on('input', function() {
                 let val = $(this).val().replace(/\D/g, '');
                 if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
@@ -518,19 +500,48 @@
             });
 
             let currentDate = new Date();
+            let fp; // flatpickr instance
 
-
-
+            setTimeout(() => {
+                fp = flatpickr("#filterDate", {
+                    dateFormat: "d/m/Y",
+                    defaultDate: currentDate,
+                    allowInput: true,
+                    minDate: "01/01/1900",
+                    onChange: function (selectedDates, dateStr) {
+                        if (selectedDates.length > 0) {
+                            currentDate = selectedDates[0];
+                            updateDateDisplay();
+                            filterResults();
+                        }
+                    },
+                    onReady: function(selectedDates, dateStr, instance) {
+        const clearBtn = document.createElement("button");
+        clearBtn.textContent = "Clear";
+        clearBtn.type = "button";
+        clearBtn.classList.add("flatpickr-clear", "btn", "btn-primary");
+        clearBtn.addEventListener("click", function() {
+            instance.clear();
+            currentDate = new Date();
+            updateDateDisplay();
+            instance.close();
+        });
+        instance.calendarContainer.appendChild(clearBtn);
+    }
+                });
+            }, 200);
 
             function changeDate(days) {
                 currentDate.setDate(currentDate.getDate() + days);
                 updateDateDisplay();
+                if (fp) fp.setDate(currentDate, true);
                 filterResults();
             }
 
             function goToToday() {
                 currentDate = new Date();
                 updateDateDisplay();
+                if (fp) fp.setDate(currentDate, true);
                 filterResults();
             }
             var selectedVisitId = null;
@@ -626,7 +637,7 @@
             function updateDateDisplay() {
                 const dateStr = currentDate.toLocaleDateString('it-IT');
                 document.getElementById('currentDateDisplay').textContent = dateStr;
-                // document.getElementById('filterDate').value = currentDate.toISOString().split('T')[0];
+                document.getElementById('filterDate').value = dateStr;
             }
 
            

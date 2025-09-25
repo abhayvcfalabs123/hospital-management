@@ -64,7 +64,7 @@
                                     style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;padding-right:10px;">
                                     {{ $appointment->customer->fiscal_code ?? '' }}</td>
                                 <td style="border: none; padding:0;color:#333333;font-size:14px;line-height:16px;">
-                                    {{ $appointment->customer->date_of_birth ?? '' }}</td>
+                                    {{  !empty( $appointment->customer->date_of_birth) ? \Carbon\Carbon::parse( $appointment->customer->date_of_birth)->format('d/m/Y') : 'N/A' }}</td>
                             </tr>
                         </table>
                     </td>
@@ -95,7 +95,7 @@
                                 <td
                                     style="border: none;padding: 10px 0 5px 0;color:#333333;font-size:14px;line-height:16px;width:20%">
                                     <strong class="labels" style="font-weight:bold;">Data:
-                                    </strong>{{ $appointment->appointment_date ?? '' }}
+                                    </strong>{{  !empty($appointment->appointment_date) ? \Carbon\Carbon::parse($appointment->appointment_date)->format('d/m/Y') : 'N/A' }}
                                 </td>
                             </tr>
                             <tr>
