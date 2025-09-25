@@ -737,7 +737,7 @@
                     flatpickr("#dataRichiesta", {
                         dateFormat: "d/m/Y",
                         allowInput: true,
-                        minDate: "01/01/1900",
+                        minDate: "today",
                         maxDate: ""
                     });
                 }, 200);
