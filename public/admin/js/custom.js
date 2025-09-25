@@ -1,5 +1,6 @@
 jQuery('.mobile-nav ').click(function () {
     jQuery('body').toggleClass('open-menu');
+    jQuery('.nav-section-title').toggleClass('d-none');
 });
 
 jQuery('.closeIcn > span, .overlay ').click(function () {
