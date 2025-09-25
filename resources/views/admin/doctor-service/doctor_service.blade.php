@@ -1,5 +1,6 @@
 @extends('layout.master')
 <link rel="stylesheet" href={{asset("admin/css/delete-confirm-popup.css") }}>
+<link rel="stylesheet" href="{{ asset('admin/css/custom2.css') }}">
 <style>
     .btn-search{
         right: 45px!important;
