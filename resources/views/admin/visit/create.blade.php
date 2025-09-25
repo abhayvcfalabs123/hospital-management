@@ -572,25 +572,49 @@
                         maxDate: "today"
                     });
                 }, 200);
-                $('#dataAppuntamento').on('input', function() {
-                let val = $(this).val().replace(/\D/g, '');
+                       // Initialize Flatpickr for appointment date
+setTimeout(() => {
+    const fp = flatpickr("#dataAppuntamento", {
+        dateFormat: "d/m/Y",
+        allowInput: true,
+        minDate: "today",
+        disableMobile: true,
+        errorHandler: () => {},
+        onReady: function(selectedDates, dateStr, instance) {
+            instance.input.addEventListener('input', function(e) {
+                e.stopImmediatePropagation();
+                let val = this.value.replace(/\D/g, '');
                 if (val.length >= 2) val = val.substring(0,2) + '/' + val.substring(2);
                 if (val.length >= 5) val = val.substring(0,5) + '/' + val.substring(5,9);
-                $(this).val(val);
+                this.value = val;
             });
             
-  setTimeout(() => {
-                    flatpickr("#dataAppuntamento", {
-                        dateFormat: "d/m/Y",
-                        allowInput: true,
-                        minDate: "today",
-                        parseDate: (datestr, format) => {
-                            return new Date(datestr.split('-').reverse().join('-'));
-                        }
-                    });
-                }, 200);        
-
-
+            instance.input.addEventListener('blur', function(e) {
+                const val = this.value;
+                if (val.length === 10) {
+                    const parts = val.split('/');
+                    const day = parseInt(parts[0], 10);
+                    const month = parseInt(parts[1], 10);
+                    const year = parseInt(parts[2], 10);
+                    
+                    const date = new Date(year, month - 1, day);
+                    const isValidDate = date.getFullYear() === year && 
+                                       date.getMonth() === month - 1 && 
+                                       date.getDate() === day &&
+                                       month >= 1 && month <= 12 &&
+                                       day >= 1 && day <= 31;
+                    
+                    if (!isValidDate) {
+                        setTimeout(() => {
+                            this.value = '';
+                            fp.clear();
+                        }, 0);
+                    }
+                }
+            });
+        }
+    });
+}, 200);
 
             function clearPatientSelection() {
                 $('#selectedPatientInfo').hide();
