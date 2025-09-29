@@ -13,6 +13,6 @@ class Report extends Model
 
     public function appointmentProduct()
     {
-        return $this->belong(AppointmentProduct::class);
+        return $this->belongsTo(AppointmentProduct::class);
     }
 }

@@ -104,7 +104,7 @@ Route::group(["middleware" => ["authCheck"]], function () {
             Route::post('patient_update', [PatientController::class, 'update'])->name('patient_update');
             Route::post('patient_delete', [PatientController::class, 'delete'])->name('patient_delete');
 
-
+            Route::get('download-report/{id}', [ReportController::class, 'printPDF']);
 
             // patient payment module
             // Route::get('patient_payment', [PatientController::class, 'patientPayment'])->name('patient-payment');

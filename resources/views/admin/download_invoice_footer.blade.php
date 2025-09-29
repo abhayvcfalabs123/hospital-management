@@ -2,7 +2,7 @@
 <html lang="en">
 	<meta charset="utf-8">
    <head>
-<style>
+   <style>
         abbr[title] {
             border-bottom: 1px dotted;
         }
@@ -31,7 +31,55 @@
             padding: 0;
         }
 
-       
+        @media print {
+
+            *,
+            :after,
+            :before {
+                /* color: #000 !important; */
+                text-shadow: none !important;
+                background: 0 0 !important;
+                -webkit-box-shadow: none !important;
+                box-shadow: none !important;
+            }
+
+            abbr[title]:after {
+                content: " ("attr(title) ")";
+            }
+
+            thead {
+                display: table-header-group !important;
+            }
+
+            img,
+            tr {
+                page-break-inside: avoid;
+            }
+
+            img {
+                max-width: 100% !important;
+            }
+
+            h2,
+            h3,
+            p {
+                orphans: 3;
+                widows: 3;
+            }
+
+            h2,
+            h3 {
+                page-break-after: avoid;
+            }
+
+            .table {
+                border-collapse: collapse !important;
+            }
+
+            .table td {
+                background-color: #fff !important;
+            }
+        }
 
         * {
             -webkit-box-sizing: border-box;
@@ -62,7 +110,7 @@
             font-family: inherit;
             font-weight: 500;
             line-height: 1.1;
-            color: inherit;
+            /* color: inherit; */
         }
 
         h2 .small {
@@ -310,7 +358,7 @@
     </div>
     <div class="col-xs-6 text-right">
 
-        <table class="table table-striped">
+        <table class="table table-striped yash">
             <tbody>
                
                 <tr>

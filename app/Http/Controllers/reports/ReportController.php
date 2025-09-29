@@ -9,6 +9,9 @@ use App\Models\AppointmentProduct;
 use App\Models\Report;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use PDF;
+use Faker\Factory as Faker;
+use Illuminate\Support\Str;
 
 class ReportController extends Controller
 {
@@ -87,5 +90,30 @@ class ReportController extends Controller
     public function destroy($id)
     {
         //
+    }    
+    public function printPDF($id)
+    {
+        try {
+            $report = Report::with([
+                'appointmentProduct',
+                'appointmentProduct.doctor',
+                'appointmentProduct.appointment.customer',
+                'appointmentProduct.category.parent'
+                ])->findOrFail($id);
+                // dd($report);
+            $randomString = Str::upper(Str::random(6));
+            $currentDate = Carbon::now()->format('Y-m-d');
+            $fileName = "report_{$randomString}_{$currentDate}.pdf";    
+            // return view('admin.report-pdf', compact('report'));
+            // For actual PDF download:
+            $pdf = Pdf::loadView('admin.report-pdf', compact('report'));
+            return $pdf->download($fileName);
+    
+        } catch (\Throwable $th) {
+            info('Error generating PDF: ' . $th->getMessage());
+            // return back()->with('error', 'Impossibile generare il PDF al momento.');
+        }
     }
+    
+    
 }

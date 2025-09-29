@@ -244,19 +244,14 @@ public function printPDF($id)
         ->where('document_is_delete', 0)
         ->first();
     $action= request('action','print');
+    $footer_view = view('admin.download_invoice_footer', compact('invoice'))->render();
+    
     if ($action === 'print') {
-        // return view('admin.print_invoice', compact('invoice'));
-        $footer_view = view('admin.download_invoice_footer', compact('invoice'))->render();
         return view('admin.download_invoice', compact('invoice', 'footer_view'));
     } elseif ($action === 'download') {
-        $pdf = PDF::loadView('admin.download_invoice', compact('invoice'));
-        $footer_view= view('admin.download_invoice_footer',compact('invoice'))->render();
-
+        $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
         $pdf->setOption('footer-html', $footer_view);
-
-
-
-        return $pdf->download('invoice.pdf');
+        return $pdf->stream('invoice.pdf');
     }
 }
 
