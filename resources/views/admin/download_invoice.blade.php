@@ -150,9 +150,23 @@ table{background-color:transparent;}
 	</div></div><div class="row"><div class="col-md-12 text-right identity"><p><br><strong> </strong></p></div></div></div></div></div></div></div>
 
 <div style="font-size: 12px" class="text-center"><br>Esenzione da IVA ex D.P.R 663/72 Art.10 n 18 n 19; es Art.2 = Esenzione da IVA Art.2 Comma 3 DRP663/72<br><br></div>
+@if(isset($footer_view))
+    {!! $footer_view !!}
+@endif
 
 	<script>
-
+		@if(isset($footer_view))
+		setTimeout(() => {
+            //    let height = $($(".grid_invoice_design")[0]).height();
+            // let extraHeight = height%1000;
+            // if(extraHeight){
+            //    $('.extDiv').height(1000-extraHeight);
+            // }
+            window.print();
+            //    window.close();
+        }, 200);
+@endif
+ 
           
 
 

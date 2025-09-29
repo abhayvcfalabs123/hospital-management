@@ -245,13 +245,15 @@ public function printPDF($id)
         ->first();
     $action= request('action','print');
     if ($action === 'print') {
-        return view('admin.print_invoice', compact('invoice'));
+        // return view('admin.print_invoice', compact('invoice'));
+        $footer_view = view('admin.download_invoice_footer', compact('invoice'))->render();
+        return view('admin.download_invoice', compact('invoice', 'footer_view'));
     } elseif ($action === 'download') {
         $pdf = PDF::loadView('admin.download_invoice', compact('invoice'));
-       
         $footer_view= view('admin.download_invoice_footer',compact('invoice'))->render();
 
         $pdf->setOption('footer-html', $footer_view);
+
 
 
         return $pdf->download('invoice.pdf');
