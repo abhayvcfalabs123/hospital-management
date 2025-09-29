@@ -31,55 +31,7 @@
             padding: 0;
         }
 
-        @media print {
-
-            *,
-            :after,
-            :before {
-                color: #000 !important;
-                text-shadow: none !important;
-                background: 0 0 !important;
-                -webkit-box-shadow: none !important;
-                box-shadow: none !important;
-            }
-
-            abbr[title]:after {
-                content: " ("attr(title) ")";
-            }
-
-            thead {
-                display: table-header-group;
-            }
-
-            img,
-            tr {
-                page-break-inside: avoid;
-            }
-
-            img {
-                max-width: 100% !important;
-            }
-
-            h2,
-            h3,
-            p {
-                orphans: 3;
-                widows: 3;
-            }
-
-            h2,
-            h3 {
-                page-break-after: avoid;
-            }
-
-            .table {
-                border-collapse: collapse !important;
-            }
-
-            .table td {
-                background-color: #fff !important;
-            }
-        }
+       
 
         * {
             -webkit-box-sizing: border-box;
