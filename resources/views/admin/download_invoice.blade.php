@@ -11,15 +11,15 @@ hr{height:0;-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizin
 table{border-spacing:0;border-collapse:collapse;}
 td{padding:0;}
 @media print{
-*,:after,:before{color:#000!important;text-shadow:none!important;background:0 0!important;-webkit-box-shadow:none!important;box-shadow:none!important;}
-abbr[title]:after{content:" (" attr(title) ")";}
-thead{display:table-header-group;}
+/* *,:after,:before{color:#000!important;text-shadow:none!important;background:0 0!important;-webkit-box-shadow:none!important;box-shadow:none!important;}
+abbr[title]:after{content:" (" attr(title) ")";} */
+/* thead{display:table-header-group;}
 img,tr{page-break-inside:avoid;}
 img{max-width:100%!important;}
 h2,h3,p{orphans:3;widows:3;}
 h2,h3{page-break-after:avoid;}
 .table{border-collapse:collapse!important;}
-.table td{background-color:#fff!important;}
+.table td{background-color:#fff!important;} */
 }
 *{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;}
 :after,:before{-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;}
@@ -157,14 +157,11 @@ table{background-color:transparent;}
 	<script>
 		@if(isset($footer_view))
 		setTimeout(() => {
-            //    let height = $($(".grid_invoice_design")[0]).height();
-            // let extraHeight = height%1000;
-            // if(extraHeight){
-            //    $('.extDiv').height(1000-extraHeight);
-            // }
-            window.print();
-            //    window.close();
-        }, 200);
+			const originalTitle = document.title;
+			document.title = 'invoice_{{ $invoice->document_number ?? "unknown" }}.pdf';
+			window.print();
+			document.title = originalTitle; // Restore the original title after printing
+		}, 200);
 @endif
  
           
