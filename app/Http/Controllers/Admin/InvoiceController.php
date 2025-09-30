@@ -250,7 +250,7 @@ public function printPDF($id)
         return view('admin.download_invoice', compact('invoice', 'footer_view'));
     } elseif ($action === 'download') {
         $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
-        $pdf->setOption('footer-html', $footer_view);
+        // $pdf->setOption('footer-html', $footer_view);
         return $pdf->stream('invoice.pdf');
     }
 }

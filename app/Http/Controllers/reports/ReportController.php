@@ -98,6 +98,7 @@ class ReportController extends Controller
                 'appointmentProduct',
                 'appointmentProduct.doctor',
                 'appointmentProduct.appointment.customer',
+                'appointmentProduct.appointment.customer.customerAddress',
                 'appointmentProduct.category.parent'
                 ])->findOrFail($id);
                 // dd($report);
