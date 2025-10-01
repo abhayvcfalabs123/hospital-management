@@ -13,7 +13,7 @@ class CustomerAddress extends Model
     protected function state(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ucfirst(strtolower($value))
+            get: fn ($value) => $value !== null ? strtoupper($value) : null
         );
     }
 }
