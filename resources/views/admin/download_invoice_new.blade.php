@@ -18,13 +18,7 @@
 			/* background-color: #f9f9f9; */
 		}
 
-        @media print{
-            h2{
-                font-size: 21px;
-            
-            }
-
-        }
+        
 	</style>
 </head>
 
