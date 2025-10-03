@@ -281,13 +281,14 @@ public function printPDF($id)
     
     if ($action === 'print') {
         // return view('admin.download_invoice', compact('invoice', 'footer_view'));
-        return view('admin.download_invoice_new', compact('invoice'));
+        return view('admin.download_invoice_new', compact('invoice','action'));
     } elseif ($action === 'download') {
         // $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
-        $pdf = PDF::loadView('admin.download_invoice_new', compact('invoice'));
+        $pdf = PDF::loadView('admin.download_invoice_new', compact('invoice','action'));
         // $pdf->setOption('footer-html', $footer_view);
+        
         return $pdf->download('invoice.pdf');
-    }
+    }        
 }
 
     public function doctorByCategory(Request $request)
