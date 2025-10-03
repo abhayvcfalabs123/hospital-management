@@ -281,11 +281,21 @@ public function printPDF($id)
     
     if ($action === 'print') {
         // return view('admin.download_invoice', compact('invoice', 'footer_view'));
-        return view('admin.download_invoice_new', compact('invoice','action'));
+        // return view('admin.download_invoice_new', compact('invoice','action'));
+        $pdf = PDF::loadView('admin.download_invoice_new', compact('invoice','action'))
+        ->setOption('print-media-type', true)
+        ->setOption('encoding', 'UTF-8')
+        ->setOption('dpi', 96)
+        ->setOption('page-size', 'A4');
+
+    // Stream PDF to browser instead of downloading
+    return $pdf->stream('invoice.pdf'); 
     } elseif ($action === 'download') {
         // $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
         $pdf = PDF::loadView('admin.download_invoice_new', compact('invoice','action'));
         // $pdf->setOption('footer-html', $footer_view);
+        $pdf->setOption('print-media-type', true);
+
         
         return $pdf->download('invoice.pdf');
     }        

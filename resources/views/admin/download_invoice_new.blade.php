@@ -24,7 +24,7 @@
 
 <body style="margin:0;">
 	<div class="temp_mainwrap" style="background-color:#FFFFFF;padding: 30px;">
-		<div class="pdf_container" style="max-width: 800px; margin: 0 auto;padding: 0px;font-size: 14px;font-weight: 400;background: #fff;font-family: Times New Roman;">
+		<div class="pdf_container" style="max-width: 800px; margin: 0 auto;padding: 0px;font-size: 14px;font-weight: 400;background: #fff;font-family: 'Times New Roman', Times, serif">
 			<div class="topdiv" style="padding:20px;padding-bottom: 70px;width:100%;position: relative;width: 100%;background: #fff;color: #666666;border-radius: 2px;margin-bottom: 70px;">
 				<table style="border: none; border-collapse: collapse; border-spacing: 0; width: 100%;" class="topheader">
 					<tr>
