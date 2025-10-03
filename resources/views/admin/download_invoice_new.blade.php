@@ -17,6 +17,14 @@
 		.table-striped>tbody>tr:nth-of-type(odd) {
 			/* background-color: #f9f9f9; */
 		}
+
+        @media print{
+            h2{
+                font-size: 21px;
+            
+            }
+
+        }
 	</style>
 </head>
 
@@ -162,7 +170,7 @@
 									</td>
 									<td style="text-align: right;font-size: 14px;color: #000000;padding: 8px;">
                                     <?php $paiddfromcustomer= number_format((float) $invoice?->document_amount , 2, '.', ''); ?>
-										<strong>€ {{ number_format($paiddfromcustomer,2) }}</strong>
+										€ {{ number_format($paiddfromcustomer,2) }}
 									</td>
 								</tr>
 				
