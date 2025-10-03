@@ -162,7 +162,7 @@
 									</td>
 									<td style="text-align: right;font-size: 14px;color: #000000;padding: 8px;">
                                     <?php $paiddfromcustomer= number_format((float) $invoice?->document_amount , 2, '.', ''); ?>
-										<strong>{{ number_format($paiddfromcustomer,2) }}</strong>
+										<strong>€ {{ number_format($paiddfromcustomer,2) }}</strong>
 									</td>
 								</tr>
 				
@@ -223,9 +223,12 @@
 
 </html>
 <script>
+    @if (isset($action) && $action=='print')
+        
     setTimeout(() => {
 		
 			window.print();
 			
 		}, 200);
+    @endif  
 </script>
