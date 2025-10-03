@@ -19,5 +19,9 @@ class DocumentProduct extends Model
     {
         return $this->belongsTo(DoctorService::class, 'service_id', 'id');
     }
+    public function examType()
+{
+    return $this->belongsTo(ExamTypes::class, 'exam_type_id', 'id');
+}
 
 }

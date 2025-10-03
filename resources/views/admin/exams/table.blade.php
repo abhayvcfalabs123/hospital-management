@@ -100,6 +100,13 @@
                                     title="Notifica Paziente">
                                     <i class="fas fa-bell"></i>
                                 </button>
+                                <a class="btn btn-danger btn-sm"
+                                    href="{{ route('invoices.create', ['type'=>'exam','type_id'=>$exam->id]) }}"
+                                    target="_blank" title="Genera Fattura">
+                                    <!-- <i class="fas fa-file-invoice"></i> -->
+                                     <img src="{{asset('admin/fonts/new_invoice_icon.png')}}" alt="">
+</span>
+                                </a>
                                 <a class="btn btn-danger btn-sm delete-exam-btn" data-id="{{ $exam->id }}"
                                     title="Cancella Esame">
                                     <i style="color:#fff" class="fas fa-trash"></i>

@@ -116,114 +116,182 @@
                 </div>
             </div>
 
-          
+            <input type="hidden" name="invoice_type" value="{{$invoice?->type??'invoice'}}">
               
         <!-- Prestazioni -->
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title"><i class="fas fa-clipboard-list"></i> Prestazioni</h4>
-                <button type="button" class="btn btn-primary btn-sm" onclick="addService()">
+                <button type="button" class="btn btn-primary btn-sm {{$invoice->type=='exam' ?'d-none':''}}" onclick="addService()">
                     <i class="fas fa-plus"></i> Aggiungi
                 </button>
             </div>
             <div class="card-body">
             <div id="prestazioniContainer">
+
     @if (!empty($invoice->products) && count($invoice->products) > 0)
-        @foreach ($invoice->products as $index => $product)
-            @php
-                $uuid = Str::uuid();
-                $selectedSpecialization = optional($product->service->specialization)->id;
-                $selectedDoctorId = optional(optional($product->service)->doctor)->id;
-                $doctorServices = [];
+         @if ($invoice->type=='exam')
+         @foreach ($invoice->products as $index=>$product)
+                                
+               
+                                <div class="service-item" data-uuid="{{ $index }}">
+                                    <div class="service-header">
+                                        <span class="service-number">{{ $index + 1 }}</span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Categoria Esami *</label>
+                                                <select class="form-control specialization-select"
+                                                        name="exam_category[{{ $index }}][specialization]"
+                                                        id="specialization_{{ $index }}">
+                                                    <option value="{{ $product->examType?->examCategory?->id }}">{{$product->examType?->examCategory?->title}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-4">
+                                            <div class="form-group">
+                                                <label class="form-label">Esami *</label>
+                                               
+                                                <select class="form-control doctor-select"
+                                                        name="exam_type[{{ $index }}][doctor]"
+                                                        id="doctor_{{ $index }}">
+                                                    
+                                                            <option value="{{ $product->exam_type_id }}">
+                                                            {{ $product->examType?->name }}
+                                                            </option>
+                                                
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Prezzo (€)</label>
+                                                <input type="number" class="form-control price-input"
+                                                    name="services[{{ $index }}][price]"
+                                                    value="{{ $product->price }}"
+                                                    id="price_{{ $index }}" step="0.01"
+                                                    onchange="calculateTotals()">
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">IVA</label>
+                                                <select class="form-control vat-select" name="services[{{ $index }}][vat_id]" id="vat_{{ $index }}" onchange="calculateTotals()">
+                                                    @foreach ($vats as $vat)
+                                                        <option value="{{ $vat->id }}"
+                                                            data-value="{{ $vat->value }}"
+                                                            {{ (int) $vat->id === (int) $product->vat ? 'selected' : '' }}>
+                                                            {{ $vat->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="services[{{ $index }}][product_id]" value="{{ $product->id }}">
+                                    <input type="hidden" name="services[{{ $index}}][exam_type_id]" id="service_id_{{$index }}" value="{{ $product->exam_type_id }}">
+                        <input type="hidden" name="services[{{ $index }}][vat_amount]" id="vat_amount_{{ $index}}" value="{{ $product->total_vat }}">
+                        <input type="hidden" name="services[{{$index}}][product_total]" id="product_total_{{ $index}}" value="{{ $product->total }}">
+                                </div>
+                        @endforeach
+        @else
+            @foreach ($invoice->products as $index => $product)
+                @php
+                    $uuid = Str::uuid();
+                    $selectedSpecialization = optional($product->service->specialization)->id;
+                    $selectedDoctorId = optional(optional($product->service)->doctor)->id;
+                    $doctorServices = [];
 
-                if ($product->service->sub_specialization) {
-                    $doctorServices = \App\Models\DoctorService::where('sub_specialization', $product->service->sub_specialization)
-                        ->with('doctor')->get();
-                }
-             
-            @endphp
+                    if ($product->service->sub_specialization) {
+                        $doctorServices = \App\Models\DoctorService::where('sub_specialization', $product->service->sub_specialization)
+                            ->with('doctor')->get();
+                    }
+                
+                @endphp
 
-            <div class="service-item" data-uuid="{{ $uuid }}">
-                <div class="service-header">
-                    <span class="service-number">{{ $loop->iteration }}</span>
-                    <button type="button" class="remove-service {{ $loop->first ? 'd-none' : '' }}" onclick="removeService('{{ $uuid }}')">
-                        <i class="fas fa-times"></i>
-                    </button>
+                <div class="service-item" data-uuid="{{ $uuid }}">
+                    <div class="service-header">
+                        <span class="service-number">{{ $loop->iteration }}</span>
+                        <button type="button" class="remove-service {{ $loop->first ? 'd-none' : '' }}" onclick="removeService('{{ $uuid }}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <input type="hidden" name="services[{{ $uuid }}][product_id]" value="{{ $product->id }}">
+
+                    <div class="form-row">
+                        {{-- Specialization --}}
+                        <div class="form-col-2">
+                            <div class="form-group">
+                                <label class="form-label">Specializzazione</label>
+                                <select class="form-control specialization-select" name="services[{{ $uuid }}][specialization]" id="specialization_{{ $uuid }}" onchange="updateDoctorOptions('{{ $uuid }}', this.value)">
+                                    <option value="">Select</option>
+                                    @foreach ($specializations as $specialization)
+                                        <option value="{{ $specialization->id }}" {{ $specialization->id == $selectedSpecialization ? 'selected' : '' }}>
+                                            {{ $specialization->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- Doctor --}}
+                        <div class="form-col-4">
+                            <div class="form-group">
+                                <label class="form-label">Medico</label>
+                                <select class="form-control doctor-select" name="services[{{ $uuid }}][doctor]" id="doctor_{{ $uuid }}" data-counter="{{ $uuid }}">
+                                    <option value="">Select</option>
+                                    <p>
+                                        {{$doctorServices}}
+                                    </p>
+                                    @foreach ($doctorServices as $doctorService)
+                                    
+                                        <option
+                                            value="{{ $doctorService?->doctor?->id }}"
+                                            data-amount="{{ $doctorService->amount }}"
+                                            data-service-id="{{ $doctorService->id }}"
+                                            {{ $doctorService?->doctor?->id == $selectedDoctorId ? 'selected' : '' }}>
+                                            {{ $doctorService?->doctor?->first_name }} {{ $doctorService?->doctor?->last_name }}
+                                        </option>
+                                    
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- Price --}}
+                        <div class="form-col-2">
+                            <div class="form-group">
+                                <label class="form-label">Prezzo (€)</label>
+                                <input type="number" class="form-control price-input" name="services[{{ $uuid }}][price]" id="price_{{ $uuid }}" value="{{ $product->price }}" step="0.01" onchange="calculateTotals()">
+                            </div>
+                        </div>
+
+                        {{-- VAT --}}
+                        <div class="form-col-2">
+                            <div class="form-group">
+                                <label class="form-label">IVA</label>
+                                <select class="form-control vat-select" name="services[{{ $uuid }}][vat_id]" id="vat_{{ $uuid }}" onchange="calculateTotals()">
+                                    @foreach ($vats as $vat)
+                                        <option value="{{ $vat->id }}"
+                                            data-value="{{ $vat->value }}"
+                                            {{ (int) $vat->id === (int) $product->vat ? 'selected' : '' }}>
+                                            {{ $vat->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        {{-- Hidden fields --}}
+                        <input type="hidden" name="services[{{ $uuid }}][service_id]" id="service_id_{{ $uuid }}" value="{{ $product->service_id }}">
+                        <input type="hidden" name="services[{{ $uuid }}][vat_amount]" id="vat_amount_{{ $uuid }}" value="{{ $product->total_vat }}">
+                        <input type="hidden" name="services[{{ $uuid }}][product_total]" id="product_total_{{ $uuid }}" value="{{ $product->total }}">
+                    </div>
                 </div>
-
-                <input type="hidden" name="services[{{ $uuid }}][product_id]" value="{{ $product->id }}">
-
-                <div class="form-row">
-                    {{-- Specialization --}}
-                    <div class="form-col-2">
-                        <div class="form-group">
-                            <label class="form-label">Specializzazione</label>
-                            <select class="form-control specialization-select" name="services[{{ $uuid }}][specialization]" id="specialization_{{ $uuid }}" onchange="updateDoctorOptions('{{ $uuid }}', this.value)">
-                                <option value="">Select</option>
-                                @foreach ($specializations as $specialization)
-                                    <option value="{{ $specialization->id }}" {{ $specialization->id == $selectedSpecialization ? 'selected' : '' }}>
-                                        {{ $specialization->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    {{-- Doctor --}}
-                    <div class="form-col-4">
-                        <div class="form-group">
-                            <label class="form-label">Medico</label>
-                            <select class="form-control doctor-select" name="services[{{ $uuid }}][doctor]" id="doctor_{{ $uuid }}" data-counter="{{ $uuid }}">
-                                <option value="">Select</option>
-                                <p>
-                                    {{$doctorServices}}
-                                </p>
-                                @foreach ($doctorServices as $doctorService)
-                                  
-                                    <option
-                                        value="{{ $doctorService?->doctor?->id }}"
-                                        data-amount="{{ $doctorService->amount }}"
-                                        data-service-id="{{ $doctorService->id }}"
-                                        {{ $doctorService?->doctor?->id == $selectedDoctorId ? 'selected' : '' }}>
-                                        {{ $doctorService?->doctor?->first_name }} {{ $doctorService?->doctor?->last_name }}
-                                    </option>
-                                   
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    {{-- Price --}}
-                    <div class="form-col-2">
-                        <div class="form-group">
-                            <label class="form-label">Prezzo (€)</label>
-                            <input type="number" class="form-control price-input" name="services[{{ $uuid }}][price]" id="price_{{ $uuid }}" value="{{ $product->price }}" step="0.01" onchange="calculateTotals()">
-                        </div>
-                    </div>
-
-                    {{-- VAT --}}
-                    <div class="form-col-2">
-                        <div class="form-group">
-                            <label class="form-label">IVA</label>
-                            <select class="form-control vat-select" name="services[{{ $uuid }}][vat_id]" id="vat_{{ $uuid }}" onchange="calculateTotals()">
-                                @foreach ($vats as $vat)
-                                    <option value="{{ $vat->id }}"
-                                        data-value="{{ $vat->value }}"
-                                        {{ (int) $vat->id === (int) $product->vat ? 'selected' : '' }}>
-                                        {{ $vat->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-
-                    {{-- Hidden fields --}}
-                    <input type="hidden" name="services[{{ $uuid }}][service_id]" id="service_id_{{ $uuid }}" value="{{ $product->service_id }}">
-                    <input type="hidden" name="services[{{ $uuid }}][vat_amount]" id="vat_amount_{{ $uuid }}" value="{{ $product->total_vat }}">
-                    <input type="hidden" name="services[{{ $uuid }}][product_total]" id="product_total_{{ $uuid }}" value="{{ $product->total }}">
-                </div>
-            </div>
-        @endforeach
+            @endforeach
+        @endif
     @else
         <div class="prestazioni-vuoto">
             <i class="fas fa-clipboard-list"></i>

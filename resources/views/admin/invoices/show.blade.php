@@ -113,6 +113,62 @@
                 <div class="card-body">
                     <div id="prestazioniContainer">
                         @if (!empty($invoice->products) && count($invoice->products) > 0)
+                            @if ($invoice->type=='exam')
+                            @foreach ($invoice->products as $index => $product)
+                                <div class="service-item" data-id="${serviceCounter}">
+                                    <div class="service-header">
+                                        <span class="service-number">{{ $index + 1 }}</span>
+
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Categoria Esami *</label>
+                                                <select class="form-control specialization-select" disabled name=""
+                                                    id="specialization">
+                                                    <option value="">{{ $product?->examType?->examCategory?->title }}
+                                                    </option>
+
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-4">
+                                            <div class="form-group">
+                                                <label class="form-label">Esami</label>
+                                                <select disabled class="form-control doctor-select">
+                                                    <option value="">
+                                                        {{ $product?->examType?->name}}
+                                                    </option>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Price (€)</label>
+                                                <input type="number" data-price="{{ $product->price }}"
+                                                    class="form-control price-input" disabled
+                                                    name="services[${serviceCounter}][price]" value="{{ $product->price }}"
+                                                    step="0.01">
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">VAT</label>
+                                                <select data-vat="{{ (int) ($product->total_vat ?? 0) }}"
+                                                    class="form-control vat-select" disabled name=""
+                                                    onchange="calculateTotals()">
+                                                    <option value="">{{ (int) ($product->total_vat ?? 0) }}%</option>
+
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                            @else
                             @foreach ($invoice->products as $index => $product)
                                 <div class="service-item" data-id="${serviceCounter}">
                                     <div class="service-header">
@@ -167,6 +223,7 @@
                                     </div>
                                 </div>
                             @endforeach
+                            @endif
                         @else
                             <h2>Data Not Found</h2>
                         @endif

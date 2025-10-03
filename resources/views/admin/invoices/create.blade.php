@@ -116,12 +116,37 @@
 
 <div class="cliente-info">
     <h5 id="nomeCliente">{{ $appointment->customer->first_name }} {{ $appointment->customer->last_name }}</h5>
-    <p><i class="fas fa-id-card"></i> <span id="cfCliente">{{ $appointment->customer->first_name }}</span></p>
+    <p><i class="fas fa-id-card"></i> <span id="cfCliente">{{ $appointment->customer->fiscal_code }}</span></p>
     <p><i class="fas fa-phone"></i> <span id="telCliente">{{ $appointment->customer->phone1 }}</span></p>
     <p><i class="fas fa-solid fa-location-dot"></i> <span id="addressCliente">{{ $fullAddress }}</span></p>
 </div>
 
 <input type="hidden" id="clienteId" name="customer_id" value="{{ $appointment->customer->id }}">
+@elseif (!empty($type) &&  !empty($exam))
+<div id="clienteSelezionato" class="cliente-card" >
+                @php
+    $address = $exam->customer->customerAddress ?? null;
+
+    $addressLine1 = $address->address_line_1 ?? '';
+    $city = $address->city ?? '';
+    $province = $address->state ?? '';
+    $country = $address->country ?? '';
+    $postalCode = $address->zip ?? '';
+
+    $fullAddress = collect([$addressLine1, $city, $province, $country, $postalCode])
+        ->filter(fn($part) => trim($part) !== '')
+        ->join(', ');
+@endphp
+
+<div class="cliente-info">
+    <h5 id="nomeCliente">{{ $exam->customer->first_name }} {{ $exam->customer->last_name }}</h5>
+    <p><i class="fas fa-id-card"></i> <span id="cfCliente">{{ $exam->customer->fiscal_code }}</span></p>
+    <p><i class="fas fa-phone"></i> <span id="telCliente">{{ $exam->customer->phone1 }}</span></p>
+    <p><i class="fas fa-solid fa-location-dot"></i> <span id="addressCliente">{{ $fullAddress }}</span></p>
+</div>
+<input type="hidden" id="clienteId" name="customer_id" value="{{ $exam->customer->id }}">
+
+
                 @else
                 <div class="card-body">
                     <div class="cliente-section">
@@ -166,16 +191,16 @@
                 </div>
                 @endif
             </div>
-
+           <input type="hidden" name="invoice_type" value="{{isset($type) && !empty($type)?$type:'invoice'}}">
             <!-- Prestazioni -->
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title"><i class="fas fa-clipboard-list"></i> Prestazioni</h4>
-                    <button  type="button" class="btn btn-primary btn-sm {{$type=='appointment'?'d-none':''}}" onclick="addService()">
+                    <button  type="button" class="btn btn-primary btn-sm {{$type=='appointment' || $type=='exam'?'d-none':''}}" onclick="addService()">
                         <i class="fas fa-plus"></i> Aggiungi
                     </button>
                 </div>
-
+       
                 <div class="card-body">
                     <div id="prestazioniContainer">
                         @if (!empty($type) && $type == 'appointment' && !empty($appointment->appointmentProducts) && count($appointment->appointmentProducts) >0)
@@ -241,7 +266,79 @@
                                     <input type="hidden" name="services[{{ $index }}][product_total]" id="product_total_{{ $index }}" value="0">
                                 </div>
                             @endforeach
+                        @elseif (!empty($type) && $type == 'exam' && !empty($exam->examTypes) && count($exam->examTypes) >0)
+                        @foreach ($exam->examTypes as $index=>$type)
+                                
+               
+                                <div class="service-item" data-uuid="{{ $index }}">
+                                    <div class="service-header">
+                                        <span class="service-number">{{ $index + 1 }}</span>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Categoria Esami *</label>
+                                                <select class="form-control specialization-select"
+                                                        name="exam_category[{{ $index }}][specialization]"
+                                                        id="specialization_{{ $index }}">
+                                                    <option value="{{ $type->examCategory->id }}">{{$type->examCategory->title}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-4">
+                                            <div class="form-group">
+                                                <label class="form-label">Esami *</label>
+                                               
+                                                <select class="form-control doctor-select"
+                                                        name="exam_type[{{ $index }}][doctor]"
+                                                        id="doctor_{{ $index }}">
+                                                        @php
+                                                            $categoryId = $type->examCategory->id;
+                                                            $examTypeOptions = $examTypes->filter(function ($type) use (
+                                                                $categoryId,
+                                                            ) {
+                                                                return $type->examCategory->id == $categoryId;
+                                                            });
+                                                        @endphp
 
+                                                        @foreach ($examTypeOptions as $typeoptions)
+                                                            <option value="{{ $type->id }}"
+                                                                {{ $typeoptions->id == $type->id ? 'selected' : '' }}>
+                                                                {{ $typeoptions->name }}
+                                                            </option>
+                                                        @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Prezzo (€)</label>
+                                                <input type="number" class="form-control price-input"
+                                                    name="services[{{ $index }}][price]"
+                                                    value="{{ 1 }}"
+                                                    id="price_{{ $index }}" step="0.01"
+                                                    onchange="calculateTotals()">
+                                            </div>
+                                        </div>
+                                        <div class="form-col-2">
+                                            <div class="form-group">
+                                                <label class="form-label">IVA</label>
+                                                <select class="form-control vat-select"
+                                                        name="services[{{ $index }}][vat_id]"
+                                                        id="vat_{{ $index }}" onchange="calculateTotals()">
+                                                    <option value="">Seleziona</option>
+                                                    @foreach ($vats as $vat)
+                                                        <option data-value="{{$vat->value}}" {{ $vat->id == 35 ? 'selected' : '' }} value="{{ $vat->id }}">{{ $vat->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="services[{{ $index }}][exam_type_id]" id="exam_type_id_{{ $index }}" value="{{$type->id}}">
+                                    <input type="hidden" name="services[{{ $index }}][vat_amount]" id="vat_amount_{{ $index }}" value="0">
+                                    <input type="hidden" name="services[{{ $index }}][product_total]" id="product_total_{{ $index }}" value="0">
+                                </div>
+                        @endforeach
                         @else
                         <div class="prestazioni-vuoto">
                             <i class="fas fa-clipboard-list"></i>

@@ -14,6 +14,7 @@ use App\Models\DocumentPaymentTransaction;
 use App\Models\DocumentProduct;
 use App\Models\Documents;
 use App\Models\DocumentType;
+use App\Models\Exam;
 use App\Models\PaymentMode;
 use Carbon\Carbon;
 use PDF;
@@ -85,6 +86,8 @@ class InvoiceController extends Controller
     public function create()
     {
         $appointment=null;
+        $exam=null;
+        $examTypes=null;
         $type=request('type','invoice');
         if (!empty(request()->type_id) && request()->type  == 'appointment'){
             $appointment = Appointment::with(['appointmentProducts','customer'=>function($customerQuery) {
@@ -93,6 +96,22 @@ class InvoiceController extends Controller
             ->where('id', request()->type_id)
             ->whereNull('deleted_at')
             ->first();
+            // dd($appointment);
+
+        }
+        if (!empty(request()->type_id) && request()->type  == 'exam'){
+            $exam = Exam::with([
+                'customer' => function ($customerQuery) {
+                    $customerQuery->with('customerAddress');
+                },
+                'examTypes.examCategory',
+                'examReport'
+            ])
+                ->where('id', request()->type_id)
+                ->whereNull('deleted_at')
+                ->first();
+                $examTypes = $exam->examTypes;
+            //  dd($exam);   
             // dd($appointment);
 
         }
@@ -110,7 +129,7 @@ class InvoiceController extends Controller
 
         $wallets = DB::table('wallet_items')->where('delete_status', '0')->get();
         $documentTypes = DocumentType::first();
-        return view('admin.invoices.create', compact('totalInvoices', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets','type','appointment'));
+        return view('admin.invoices.create', compact('totalInvoices', 'documentTypes', 'specializations', 'vats', 'payment_mode', 'insurances', 'wallets','type','appointment','exam','examTypes'));
     }
 
     public function invoiceFilterSearch(Request $request)
@@ -228,12 +247,25 @@ set_time_limit(300); // increase execution time (in seconds)
 }
 public function printPDF($id)
 {
+    $document = Documents::select('id', 'type')->findOrFail($id);
+    $type = $document->type;
+    
+    $action= request('action','print');
     $invoice = Documents::with(['customer'=>function($q){
         $q->with('customerAddress');
-    }, 'documentType', 'products' => function ($query) {
-        $query->with(['doctor', 'service' => function ($subquery) {
-            $subquery->with('specialization', 'doctor');
-        }]);
+    }, 'documentType', 'products' => function ($query) use ($type) {
+        if ($type == 'exam') {
+            $query->with([
+                'examType' => function ($subquery) {
+                    $subquery->with('examCategory');
+                }
+            ]);
+        } else {
+            $query->with(['doctor', 'service' => function ($subquery) {
+                $subquery->with('specialization', 'doctor');
+            }]);
+        }
+       
     }, 'documentPayments' => function ($subquery) {
         $subquery->with('paymentMode', 'walletItem');
     }, 'documentPaymentTransactions' => function ($q) {
@@ -243,13 +275,16 @@ public function printPDF($id)
     }])->where('id', $id)
         ->where('document_is_delete', 0)
         ->first();
+    // dd($invoice->products);    
     $action= request('action','print');
-    $footer_view = view('admin.download_invoice_footer', compact('invoice'))->render();
+    // $footer_view = view('admin.download_invoice_footer', compact('invoice'))->render();
     
     if ($action === 'print') {
-        return view('admin.download_invoice', compact('invoice', 'footer_view'));
+        // return view('admin.download_invoice', compact('invoice', 'footer_view'));
+        return view('admin.download_invoice_new', compact('invoice'));
     } elseif ($action === 'download') {
-        $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
+        // $pdf = PDF::loadView('admin.download_invoice', compact('invoice', 'footer_view'));
+        $pdf = PDF::loadView('admin.download_invoice_new', compact('invoice'));
         // $pdf->setOption('footer-html', $footer_view);
         return $pdf->download('invoice.pdf');
     }
@@ -307,6 +342,7 @@ public function printPDF($id)
                 'created_at'               => now(),
                 'updated_at'               => now(),
                 'document_amount'=> (float) $request->final_amount,
+                'type'                     =>$request->invoice_type??'invoice',
             ]);
 
             // 2. Add Document Products
@@ -330,9 +366,10 @@ public function printPDF($id)
                     'created_at'       => now(),
                     'updated_at'       => now(),
                     // 'description'      => $sp['service_name'],
-                    'doctor_id'        => $sp['doctor'],
+                    'doctor_id'        => $sp['doctor']??null,
                     'doc_info_id'      => $sp['doctor'] ?? null,
-                    'service_id'       => $sp['service_id'],
+                    'service_id'       => $sp['service_id']??null,
+                    'exam_type_id'=> $sp['exam_type_id'] ?? null,
                     // 'doctor_name'      => $sp['doctor_name'],
                     // 'service_name'     => $sp['service_name'],
                 ]);
@@ -412,23 +449,45 @@ public function printPDF($id)
      */
     public function show($id)
     {
-        $invoice = Documents::with(['customer', 'documentType', 'products' => function ($query) {
-            $query->with(['doctor', 'service' => function ($subquery) {
-                $subquery->with('specialization', 'doctor');
-            }]);
-        }, 'documentPayments' => function ($subquery) {
-            $subquery->with('paymentMode', 'walletItem');
-        }, 'documentPaymentTransactions' => function ($q) {
-            $q->with('paymentMode');
-        }, 'insurance' => function ($query) {
-            $query->with('insuranceType');
-        }])->where('id', $id)
+        $document = Documents::select('id', 'type')->findOrFail($id);
+        $type = $document->type;
+    
+        $invoice = Documents::with([
+            'customer',
+            'documentType',
+            'products' => function ($query) use ($type) {
+                if ($type == 'exam') {
+                    $query->with([
+                        'examType' => function ($subquery) {
+                            $subquery->with('examCategory');
+                        }
+                    ]);
+                } else {
+                    $query->with([
+                        'doctor',
+                        'service' => function ($subquery) {
+                            $subquery->with('specialization', 'doctor');
+                        }
+                    ]);
+                }
+            },
+            'documentPayments' => function ($subquery) {
+                $subquery->with('paymentMode', 'walletItem');
+            },
+            'documentPaymentTransactions' => function ($q) {
+                $q->with('paymentMode');
+            },
+            'insurance' => function ($query) {
+                $query->with('insuranceType');
+            }
+        ])
+            ->where('id', $id)
             ->where('document_is_delete', 0)
-            ->first();
-        // dd($invoice->products);
-
+            ->first();    
+    
         return view('admin.invoices.show', compact('invoice'));
     }
+    
 
     /**
      * Show the form for editing the specified resource.
@@ -438,10 +497,21 @@ public function printPDF($id)
      */
     public function edit($id)
     {
-        $invoice = Documents::with(['customer', 'documentType', 'products' => function ($query) {
-            $query->with(['doctor', 'service' => function ($subquery) {
-                $subquery->with('specialization', 'doctor');
-            }]);
+        $document = Documents::select('id', 'type')->findOrFail($id);
+        $type = $document->type;
+        $invoice = Documents::with(['customer', 'documentType', 'products' => function ($query) use ($type) {
+            if ($type == 'exam') {
+                $query->with([
+                    'examType' => function ($subquery) {
+                        $subquery->with('examCategory');
+                    }
+                ]);
+            } else {
+                $query->with(['doctor', 'service' => function ($subquery) {
+                    $subquery->with('specialization', 'doctor');
+                }]);
+            }
+           
         }, 'documentPayments' => function ($subquery) {
             $subquery->with('paymentMode', 'walletItem');
         }, 'documentPaymentTransactions' => function ($q) {
@@ -451,7 +521,7 @@ public function printPDF($id)
         }])->where('id', $id)
             ->where('document_is_delete', 0)
             ->first();
-        // dd($invoice?->products);
+        // dd($invoice?->products);sss
 
         $specializations = Category::where('status', 1)
             ->where('is_deleted', 0)
@@ -507,15 +577,30 @@ public function printPDF($id)
                     $product = DocumentProduct::find($productId);
             
                     if ($product) {
-                        $product->update([
-                            'doctor_id' => $service['doctor'],
-                            'price' => (float) $service['price'],
-                            'vat' => $service['vat_id'], // fix here
-                            'total_vat' => (float) $service['vat_amount'],
-                            'total_withoutvat' => (float) $service['price'],
-                            'total' => (float) $service['product_total'],
-                            'service_id' => $service['service_id'],
-                        ]);
+                        if ($request->invoice_type == 'exam'){
+                            $product->update([
+                         
+                                'price' => (float) $service['price'],
+                                'vat' => $service['vat_id'], // fix here
+                                'total_vat' => (float) $service['vat_amount'],
+                                'total_withoutvat' => (float) $service['price'],
+                                'total' => (float) $service['product_total'],
+                            
+                            ]);
+
+                        }
+                        else{
+                            $product->update([
+                                'doctor_id' => $service['doctor'],
+                                'price' => (float) $service['price'],
+                                'vat' => $service['vat_id'], // fix here
+                                'total_vat' => (float) $service['vat_amount'],
+                                'total_withoutvat' => (float) $service['price'],
+                                'total' => (float) $service['product_total'],
+                                'service_id' => $service['service_id'],
+                            ]);
+                    }
+                        
                     }
                 } else {
                     // New product

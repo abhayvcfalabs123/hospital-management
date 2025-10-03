@@ -30,8 +30,7 @@ class StoreInvoiceRequest extends FormRequest
             'customer_id'               => 'required|integer|exists:customers,id',
     
             'services'                          => 'required|array|min:1',
-'services.*.specialization'         => 'required|integer|exists:categories,id',
-'services.*.doctor'                 => 'required|integer|exists:doctor_info,id',
+
 'services.*.price'                  => 'required|numeric|min:0',
 'services.*.vat_id'                => 'required|integer|exists:vats,id',
 
@@ -44,6 +43,10 @@ class StoreInvoiceRequest extends FormRequest
            
 
         ];
+        if ($this->input('invoice_type') && $this->input('invoice_type') != 'exam') {
+         $rules['services.*.specialization' ]        = 'required|integer|exists:categories,id';
+         $rules['services.*.doctor'  ]               = 'required|integer|exists:doctor_info,id';
+        } 
     
         if ( $this->input('has_insurance') &&  $this->input('has_insurance') == 1) {
             $rules['insurance_id']       = 'required|integer';
