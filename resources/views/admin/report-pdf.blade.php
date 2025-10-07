@@ -70,7 +70,7 @@ s-webkit-box-shadow: 0 4px 6px rgba(0,0,0,0.2);border:1px solid #e0e0e0;border-r
           <tr>
             <td style="width:50%;">
               <div style="margin-bottom:8px;">
-                <span style="font-weight:bold;color:#333333;margin-right:6px;">Street:</span>
+                <span style="font-weight:bold;color:#333333;margin-right:6px;">Via:</span>
                 <span>{{ $report->appointmentProduct->appointment->customer?->customerAddress?->address_line_1 }}</span>
               </div>
 
