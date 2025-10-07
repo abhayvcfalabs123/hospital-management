@@ -830,59 +830,68 @@
 
 
             function createVisitCard(visita) {
-
+                console.log("visita", visita);
                 var fullName = visita.customer.first_name + " " + visita.customer.last_name;
+                var baseUrl = "{{ route('download-appointment') }}";
+                var downloadAppointmentUrl = `${baseUrl}?appointment_id=${visita.id}&appointment_product_id=${visita.product?.id ?? ''}&action=print`;
+                var reportCondition=visita?.product?.report && typeof visita.product.report === 'object' && Object.keys(visita.product.report).length > 0;
+
                 return `
-        <div class="visit-card">
-            <div class="visit-header">
-                <div class="visit-time">${visita.appointment_time}</div>
-                <div class="visit-patient">
-                    <h5>${fullName}</h5>
-                    <div class="patient-details">
-                        Tel: ${visita.customer.phone1} | Durata: ${30}min
+                    <div class="visit-card">
+                        <div class="visit-header">
+                            <div class="visit-time">${visita.appointment_time}</div>
+                            <div class="visit-patient">
+                                <h5>${fullName}</h5>
+                                <div class="patient-details">
+                                    Tel: ${visita.customer.phone1} | Durata: ${30}min
+                                </div>
+                            </div>
+                            <div class="visit-status">
+                                ${getStatoVisitaBadge(visita.status)}
+                            </div>
+                        </div>
+                        <div class="visit-body">
+                            <div class="prestazioni-tags">
+                                ${visita.exams ? visita.exams.map(p => `<span class="prestazione-tag">${p}</span>`).join('') : ''}
+                            </div>
+                            ${visita.note ? `<p><strong>Note:</strong> ${visita.note}</p>` : ''}
+                            ${visita.referto_presente ? `<p class="text-success"><i class="fas fa-file-medical"></i> Referto presente</p>` : ''}
+                        </div>
+                        <div class="visit-actions">
+                            <button class="btn btn-info btn-sm" onclick="viewVisitDetails(${visita.id})">
+                                <i class="fas fa-eye"></i> Dettagli
+                            </button>
+                            ${visita.status === 'prenotato' ? `
+                                <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
+                                    <i class="fas fa-user-check"></i> Segna Presente
+                                </button>
+                            ` : ''}
+                            ${visita.status === 'presente' ? `
+                                <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
+                                    <i class="fas fa-check"></i> Completa
+                                </button>
+                            ` : ''}
+                            ${visita.referto_presente ? `
+                                <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
+                                    <i class="fas fa-edit"></i> Modifica Referto
+                                </button>
+                            ` : `
+                                <button class="btn btn-primary btn-sm" id="createReportBtn" onclick="createReferto(${visita.id})" ${visita.status == 'completed' ? 'disabled' : ''}>
+                                     ${reportCondition  ?'<i class="fas fa-eye"></i>Visualizza Referto' :'<i class="fas fa-file-medical"></i> Crea Referto' } 
+                                </button>
+                            `}
+                            <a class="btn btn-primary btn-sm" target="_blank" href="${downloadAppointmentUrl}">
+                                <i class="fas fa-file-medical"></i> Stampa Visita
+                            </a>
+                            ${reportCondition ? `
+                                <a class="btn btn-primary btn-sm" target="_blank" href="download-report/${visita.product.report.id}?action=print">
+                                <i class="fas fa-file-medical"></i> Stampa Referto
+                                </a>
+                            ` : ''}
+
+                        </div>
                     </div>
-                </div>
-                <div class="visit-status">
-                    ${getStatoVisitaBadge(visita.status)}
-                </div>
-            </div>
-            <div class="visit-body">
-                <div class="prestazioni-tags">
-                    ${ visita.exams ? visita.exams.map(p => `<span class="prestazione-tag">${p}</span>`).join('') : ''}
-                </div>
-                ${visita.note ? `<p><strong>Note:</strong> ${visita.note}</p>` : ''}
-                ${visita.referto_presente ? `<p class="text-success"><i class="fas fa-file-medical"></i> Referto presente</p>` : ''}
-            </div>
-            <div class="visit-actions">
-                <button class="btn btn-info btn-sm" onclick="viewVisitDetails(${visita.id})">
-                    <i class="fas fa-eye"></i> Dettagli
-                </button>
-                ${visita.status === 'prenotato' ? `
-                                                                                                                                                        <button class="btn btn-warning btn-sm" onclick="markPresent(${visita.id})">
-                                                                                                                                                            <i class="fas fa-user-check"></i> Segna Presente
-                                                                                                                                                        </button>
-                                                                                                                                                    ` : ''}
-                ${visita.status === 'presente' ? `
-                                                                                                                                                        <button class="btn btn-success btn-sm" onclick="completeVisit(${visita.id})">
-                                                                                                                                                            <i class="fas fa-check"></i> Completa
-                                                                                                                                                        </button>
-                                                                                                                                                    ` : ''}
-                ${visita.referto_presente ? `
-                                                                                                                                                        <button class="btn btn-primary btn-sm" onclick="editReferto(${visita.id})">
-                                                                                                                                                            <i class="fas fa-edit"></i> Modifica Referto
-                                                                                                                                                        </button>
-                                                                                                                                                    ` : `
-                                                                                                                                                        <button class="btn btn-primary btn-sm" id="createReportBtn" onclick="createReferto(${visita.id})" ${visita.status == 'completed' ? 'disabled' : ''}>
-                                                                                                                                                            <i class="fas fa-file-medical"></i> Crea Referto
-                                                                                                                                                        </button>
-                                                                                                                                                         <a class="btn btn-primary btn-sm" target="_blank"
-                                                                                                                                                            href="download-appointment/${visita.id}?action=print">
-                                                                                                                                                                <i class="fas fa-file-medical"></i> Stampa Visita
-                                                                                                                                                            </a>        
-                                                                                                                                                    `}
-            </div>
-        </div>
-    `;
+                `;
             }
 
             function closeDayDetail() {
@@ -916,7 +925,7 @@
                     <strong>Nome della visita:</strong> ${childCategoryName+ (parentCategoryName==''?'': '('+parentCategoryName+')')}
                 </div>
                 <div class="detail-row">
-                    <strong>Data e Ora:</strong> ${new Date(visita.appointment_date).toLocaleDateString('it-IT')} alle ${visita.appointment_time}
+                    <strong>Data e Ora:</strong> ${formatDateToDMY(visita.appointment_date)} alle ${visita.appointment_time}
                 </div>
                 <div class="detail-row">
                     <strong>Durata:</strong> ${30} minuti
@@ -1009,7 +1018,7 @@
                 document.getElementById('diagnosi').value = visita?.product?.report?.diagnosis || '';
                 document.getElementById('prescrizioni').value = visita?.product?.report?.prescriptions_and_therapies || '';
                 document.getElementById('noteAggiuntive').value = visita?.product?.report?.report_notes || '';
-                document.getElementById('next_check').value = visita?.product?.report?.next_checkup_date || '';
+                document.getElementById('next_check').value =visita?.product?.report?.next_checkup_date ? formatDateToDMY(visita?.product?.report?.next_checkup_date ):'';
                 document.getElementById('urgenzaControllo').value = visita?.product?.report?.urgent_checkup || 'normale';
 
 
@@ -1176,6 +1185,14 @@
 
             function saveAndPrint() {
                 saveReferto();
+            }
+
+            function formatDateToDMY(dateString) {
+                const date = new Date(dateString);
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                return `${day}/${month}/${year}`;
             }
 
             function getStatoVisitaBadge(stato) {

@@ -391,17 +391,27 @@ class VisitController extends Controller
             return response()->json(['success' => false, 'message' => $th->getMessage()]);
         }
     }
-    public function printPDF($id)
+    public function printPDF( Request $request)
     {
+        $appointmentId= $request->appointment_id;
+        $appointmentProductId=$request->appointment_product_id;
         try {
-
-            $appointmentProducts = AppointmentProduct::query()->with([
-                'appointment.customer',
-                'doctor',
-                'category'
-            ])
-                ->where('appointment_id', $id)->get();
-            $appointment = Appointment::with(['customer', 'appointmentProducts', 'appointmentProducts.category', 'appointmentProducts.doctor', 'appointmentProducts.report'])->where('id', $id)->first();
+            // $appointmentProducts = AppointmentProduct::query()->with([
+            //     'appointment.customer',
+            //     'doctor',
+            //     'category'
+            // ])
+            //     ->where('appointment_id', $id)->get();
+            $appointment = Appointment::with(['customer',
+                'appointmentProducts'=>function ($q) use ($appointmentProductId) {
+                    if(!empty($appointmentProductId) ){
+                        $q->where('id', $appointmentProductId);
+                    }
+                },
+               'appointmentProducts.category',
+                'appointmentProducts.doctor', 
+                'appointmentProducts.report'])
+                ->where('id', $appointmentId)->first();
             // dd($appointment);
             $action = request('action', 'download');
             if ($action === 'print') {

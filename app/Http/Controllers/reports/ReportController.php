@@ -104,11 +104,17 @@ class ReportController extends Controller
                 // dd($report);
             $randomString = Str::upper(Str::random(6));
             $currentDate = Carbon::now()->format('Y-m-d');
-            $fileName = "report_{$randomString}_{$currentDate}.pdf";    
-            // return view('admin.report-pdf', compact('report'));
-            // For actual PDF download:
-            $pdf = Pdf::loadView('admin.report-pdf', compact('report'));
-            return $pdf->download($fileName);
+            $fileName = "report_{$randomString}_{$currentDate}.pdf"; 
+            
+            $action= request('action', 'download');
+
+            if ($action === 'print') {
+                return view('admin.report-pdf', compact('report','action'));
+            }
+            elseif ($action === 'download') {
+                $pdf = Pdf::loadView('admin.report-pdf', compact('report','action'));
+                return $pdf->download($fileName);
+            }
     
         } catch (\Throwable $th) {
             info('Error generating PDF: ' . $th->getMessage());

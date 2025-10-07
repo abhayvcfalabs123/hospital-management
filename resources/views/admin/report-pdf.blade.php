@@ -56,14 +56,14 @@ s-webkit-box-shadow: 0 4px 6px rgba(0,0,0,0.2);border:1px solid #e0e0e0;border-r
             <td style="width:50%;">
               <div style="margin-bottom:8px;">
                 <span style="font-weight:bold;color:#333333;margin-right:6px;">Nome:</span>
-                <span>{{ $report->appointmentProduct->appointment->customer->first_name }}</span>
+                <span style="text-transform: capitalize;">{{ $report->appointmentProduct->appointment->customer->first_name }}</span>
               </div>
 
             </td>
             <td style="width:50%;">
               <div style="margin-bottom:8px;">
                 <span style="font-weight:bold;color:#333333;margin-right:6px;">Cognome:</span>
-                <span>{{ $report->appointmentProduct->appointment->customer->last_name }}</span>
+                <span style="text-transform: capitalize;">{{ $report->appointmentProduct->appointment->customer->last_name }}</span>
               </div>
             </td>
           </tr>
@@ -81,9 +81,11 @@ s-webkit-box-shadow: 0 4px 6px rgba(0,0,0,0.2);border:1px solid #e0e0e0;border-r
                 <span>
                   {{ $report->appointmentProduct->appointment->customer?->customerAddress?->zip }}
                   {{ $report->appointmentProduct->appointment->customer?->customerAddress?->city }}
+                  <span style="text-transform: uppercase;">
                   @if(!empty($report->appointmentProduct->appointment->customer?->customerAddress?->state))
                   ({{ $report->appointmentProduct->appointment->customer?->customerAddress?->state }})
                   @endif
+                  </span>
                 </span>
 
               </div>
@@ -217,3 +219,11 @@ s-webkit-box-shadow: 0 4px 6px rgba(0,0,0,0.2);border:1px solid #e0e0e0;border-r
 </body>
 
 </html>
+<script>
+  @if (isset($action) && $action === 'print')
+        window.onload = function() {
+          document.title = "referto_{{ now()->format('Ymd_His') }}";
+            window.print();
+        };
+    @endif
+</script>
