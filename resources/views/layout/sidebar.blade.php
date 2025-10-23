@@ -88,6 +88,13 @@ $companyData = DB::table('companies')->select('last_type_of_document_loaded_id')
                   </a>
                 
                </li>
+               
+               <li class="{{ request()->routeIs('DoctorImportPage') ? 'active' : '' }}">
+                  <a href="{{ route('DoctorImportPage') }}"><span class="fa_icon"><i class="fa-solid fa-file-invoice"></i>
+                     </span>
+                     DoctorImport
+                  </a>
+               </li>
             </ul>
             @else
             <ul class="list-unstyled">

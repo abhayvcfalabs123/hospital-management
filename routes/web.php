@@ -21,6 +21,7 @@ use App\Http\Controllers\LangController;
 use App\Http\Controllers\Admin\TsListController;
 use App\Http\Controllers\Admin\PaymentbyservController;
 use App\Http\Controllers\Admin\VisitController;
+use App\Http\Controllers\DoctordataController;
 use App\Http\Controllers\reports\ReportController;
 
 Route::get('/testdsdfsdfs', function () {
@@ -48,6 +49,9 @@ Route::group(["middleware" => ["authCheck"]], function () {
     Route::group(
         ['prefix' => 'admin'],
         function () {
+            Route::get('/export-doctors', [DoctordataController::class, 'DoctorListExportCSV'])->name('doctorExport');
+            Route::get('/doctor-import', [DoctordataController::class, 'index'])->name('DoctorImportPage');
+            Route::post('/doctor-import', [DoctordataController::class, 'ImportCsv'])->name('DoctorImport');
 
             //custom route
 

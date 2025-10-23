@@ -1,0 +1,11 @@
+first_name,last_name,email,phone,specialization
+John,Doe,john.doe@example.com,1234567890,Cardiology
+Jane,Smith,jane.smith@example.com,9876543210,Neurology
+Michael,Brown,michael.brown@example.com,5551234567,Pediatrics
+Emily,Davis,emily.davis@example.com,4449876543,Dermatology
+William,Johnson,william.johnson@example.com,3332221110,Orthopedics
+Sophia,Williams,sophia.williams@example.com,7778889990,Gynecology
+James,Miller,james.miller@example.com,6665554443,ENT
+Olivia,Wilson,olivia.wilson@example.com,1112223334,Oncology
+Benjamin,Moore,benjamin.moore@example.com,9998887776,Urology
+Ava,Taylor,ava.taylor@example.com,2223334445,Ophthalmology
