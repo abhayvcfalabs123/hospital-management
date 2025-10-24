@@ -30,7 +30,7 @@
                                                 <img width="15"  src="images/icon-excel.svg" alt="">{{ __('messages.patient_page_export') }}
                                             </span>
                                         </a>
-                                    </li>
+                                    </li>z
                                     <li>
                                          <a href="" class="btn-services btn-create-page">
                                             <img src="images/ic-new-product.svg" alt="">{{ __('messages.add_patient') }}

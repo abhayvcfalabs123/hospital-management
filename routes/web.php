@@ -200,7 +200,5 @@ Route::group(["middleware" => ["authCheck"]], function () {
 
             Route::get('/manage-files-temp', [TsListController::class, 'manageFileTemp']);
         }
-
-
     );
 });

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Appointment;
 use Illuminate\Http\Request;
 use App\Models\DoctorInfo;
 use App\Models\Customer;
 use App\Models\CustomerAddress;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -45,15 +47,12 @@ class PatientController extends Controller
                 ->where('customers.is_deleted', 0)
                 ->where('customer_address.is_deleted', '=', 0)
                 ->paginate(50);
-
-
-
         } else {
 
             $patient = CustomerAddress::join('customers', 'customers.id', '=', 'customer_address.customer_id')
                 ->select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
                 ->where('customers.is_deleted', '0')
-                    //->where('customer_address.is_deleted', '0')
+                //->where('customer_address.is_deleted', '0')
                 ->paginate(50);
             //  dd($patient);
         }
@@ -66,21 +65,71 @@ class PatientController extends Controller
 
     function exportPaitent(Request $request)
     {
-        $patient = CustomerAddress::select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
-            ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
+        // $patient = CustomerAddress::select('customers.*', 'customer_address.address_line_1', 'customer_address.zip', 'customer_address.city', 'customer_address.state', 'customer_address.country')
+        //     ->join('customers', 'customers.id', '=', 'customer_address.customer_id')
 
-            ->where('customers.is_deleted', 0)
-            ->where('customer_address.is_deleted', '=', 0)->get();
+        //     ->where('customers.is_deleted', 0)
+        //     ->where('customer_address.is_deleted', '=', 0)->get();
 
-        header("Content-Type: application/xls");
-        header("Content-Disposition: attachment; filename=filename.xls");
-        header("Pragma: no-cache");
-        header("Expires: 0");
-        
+        // header("Content-Type: application/xls");
+        // header("Content-Disposition: attachment; filename=filename.xls");
+        // header("Pragma: no-cache");
+        // header("Expires: 0");
 
-        $html = view('admin.patient.xls', ['patient' => $patient]);
-        echo $html;
-        
+
+        // $html = view('admin.patient.xls', ['patient' => $patient]);
+        // echo $html;
+        $data = Customer::with(['customerAddress', 'appointments.doctor'])->get();
+
+        $filename = 'Patients.csv';
+        $fp = fopen($filename, 'w+');
+        fprintf($fp, chr(0xEF) . chr(0xBB) . chr(0xBF)); // UTF-8 BOM
+
+        // Use TAB as delimiter
+        $delimiter = "\t";
+
+        fputcsv($fp, [
+            'First Name',
+            'Last Name',
+            'Email',
+            'Phone',
+            'Address Line 1',
+            'City',
+            'State',
+            'Doctor Name(s)'
+        ], $delimiter);
+
+        foreach ($data as $customer) {
+            $address = $customer->customerAddress;
+
+            $doctorNames = $customer->appointments
+                ->map(function ($appointment) {
+                    return $appointment->doctors->map(function ($doctor) {
+                        return trim($doctor->first_name . ' ' . $doctor->last_name);
+                    });
+                })
+                ->flatten()      // nested collections ko ek flat list me convert kare
+                ->unique()       // duplicate doctor names remove kare
+                ->join(', ');    // comma separated
+
+
+            fputcsv($fp, [
+                $customer->first_name,
+                $customer->last_name,
+                $customer->email,
+                $customer->phone,
+                $address->address_line_1 ?? '',
+                $address->city ?? '',
+                $address->state ?? '',
+                $doctorNames
+            ], $delimiter);
+        }
+
+        fclose($fp);
+
+        $headers = ['Content-Type' => 'text/csv'];
+
+        return response()->download($filename, 'patients.csv', $headers);
     }
 
     /**
@@ -142,7 +191,6 @@ class PatientController extends Controller
 
         if (!empty($request->patient_id)) {
             return redirect()->back()->with('success', __('messages.patient_info_update'));
-
         } else {
             return redirect()->back()->with('success', __('messages.patient_info_create'));
         }
@@ -187,7 +235,6 @@ class PatientController extends Controller
             'status' => 200,
             'id' => $id
         ]);
-
     }
 
     // public function patientPayment(Request $request)
@@ -347,13 +394,12 @@ class PatientController extends Controller
             ->whereYear('document_products.created_at', $year)
             ->whereMonth('document_products.created_at', $month)
             ->select('documents.*', 'document_products.doctor_name', 'documents_totals.TotalToPaid', 'documents_totals.TotalPaid')
-                // ->get();
-                // $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)
+            // ->get();
+            // $documentsData = Documents::where('document_create_date', $year.'-'.$month.'-'.$date)
             ->paginate(30);
         // dd($documentsData);
 
         return view('admin.patient.patient_payment', compact('monthTotal', 'documentTotalCount', 'documentsData', 'd', 'doctor', 'patient'));
-
     }
 
     public function patientPaymentDoctorSearch(Request $request)
@@ -372,7 +418,7 @@ class PatientController extends Controller
                 ->where('documents.document_is_delete', 0)
                 ->select('documents.*', 'document_products.doctor_name', 'documents_totals.TotalToPaid', 'documents_totals.TotalPaid')
 
-                    // ->paginate(5);
+                // ->paginate(5);
                 ->get();
 
             // dd($documentsData);
@@ -382,6 +428,5 @@ class PatientController extends Controller
             'status' => 200,
             'data' => $documentsData
         ]);
-
     }
 }

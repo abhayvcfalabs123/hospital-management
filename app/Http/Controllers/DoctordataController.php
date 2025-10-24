@@ -8,22 +8,22 @@ use Illuminate\Support\Arr;
 
 class DoctordataController extends Controller
 {
-    // Show the import page with existing doctors
+   
     public function index()
     {
         $doctors = Doctordata::all();
         return view('Doctorimport', compact('doctors'));
     }
 
-    // Handle CSV import from uploaded file
+
     public function ImportCsv(Request $request)
     {
-        // Validate uploaded file
+    
         $request->validate([
             'csv_file' => 'required|mimes:csv,txt',
         ]);
 
-        // Get uploaded file
+    
         $file = $request->file('csv_file');
 
         if (!$file->isValid()) {
@@ -43,7 +43,6 @@ class DoctordataController extends Controller
             return back()->with('error', 'Missing columns: ' . implode(', ', $missing));
         }
 
-        // Loop through CSV rows
         while (($data = fgetcsv($fileHandle)) !== false) {
             $row = array_combine($header, $data);
 
@@ -66,7 +65,7 @@ class DoctordataController extends Controller
 
 
     public function DoctorListExportCSV(){
-
+        
         $data=Doctordata::all();
         $filename='Doctorlist.csv';
         $fp=fopen($filename,'w+');

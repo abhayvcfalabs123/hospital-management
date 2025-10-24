@@ -208,10 +208,10 @@
             <div class="card-header">
                 <h4 class="card-title">Elenco Pazienti</h4>
                 <div class="card-actions">
-                    <button class="btn btn-outline-success btn-sm" onclick="exportPazienti()">
+                    <a href="{{ route('patient_export')}}"><button class="btn btn-outline-success btn-sm" >
                         <i class="fas fa-download"></i>
                         Esporta
-                    </button>
+                    </button></a>
                     <button class="btn btn-outline-info btn-sm" onclick="printElenco()">
                         <i class="fas fa-print"></i>
                         Stampa
